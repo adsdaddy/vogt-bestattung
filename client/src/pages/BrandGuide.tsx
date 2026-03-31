@@ -249,61 +249,58 @@ export default function BrandGuide() {
 
       {/* ── INTRO / HERO ──────────────────────────────────────────────────── */}
       <section id="intro" className="relative min-h-screen flex items-center overflow-hidden">
-        {/* Background */}
+        {/* Background forest */}
         <div className="absolute inset-0">
           <img src={ASSETS.imgLightForest} alt="" className="w-full h-full object-cover" />
-          <div className="absolute inset-0" style={{ background: "linear-gradient(110deg, rgba(13,27,42,0.88) 45%, rgba(13,27,42,0.3) 100%)" }} />
+          <div className="absolute inset-0" style={{ background: "rgba(13,27,42,0.75)" }} />
         </div>
-
-        <div className="relative max-w-6xl mx-auto px-6 lg:px-16 pt-24 pb-16 w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            {/* Left: Text */}
-            <div>
-              <FadeUp>
-                <p className="text-xs font-semibold tracking-[0.25em] uppercase mb-6"
-                  style={{ color: C.gold, fontFamily: "'Source Sans 3', sans-serif" }}>
-                  Brand Guide · 2025
-                </p>
-                <img
-                  src={ASSETS.logoWordmark}
-                  alt="VOGT Bestattungen"
-                  className="w-auto mb-8 object-contain"
-                  style={{ height: "clamp(90px, 14vw, 160px)", filter: "brightness(0) invert(1) drop-shadow(0 4px 24px rgba(201,168,76,0.25))" }}
-                />
-                <p className="text-xl md:text-2xl font-light mb-10 leading-relaxed"
-                  style={{ color: "rgba(255,255,255,0.75)", fontFamily: "'Playfair Display', serif", fontStyle: "italic" }}>
-                  Ihre Bestatterin mit Herz
-                </p>
-                <div className="flex flex-wrap gap-3">
-                  {["Würde", "Wärme", "Vertrauen", "Herz"].map(v => (
-                    <span key={v} className="px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase"
-                      style={{ backgroundColor: "rgba(201,168,76,0.18)", color: C.gold, border: `1px solid rgba(201,168,76,0.35)`, fontFamily: "'Source Sans 3', sans-serif" }}>
-                      {v}
-                    </span>
-                  ))}
-                </div>
-              </FadeUp>
-            </div>
-
-            {/* Right: Leonie portrait */}
-            <div className="hidden lg:flex justify-end">
-              <FadeUp delay={200}>
-                <div className="relative">
-                  <div className="w-80 h-[480px] rounded-2xl overflow-hidden"
-                    style={{ border: `2px solid rgba(201,168,76,0.3)`, boxShadow: "0 32px 80px rgba(0,0,0,0.4)" }}>
-                    <img src={ASSETS.leonieHQ} alt="Leonie Vogt"
-                      className="w-full h-full object-cover object-top" />
-                  </div>
-                  {/* Name badge */}
-                  <div className="absolute -bottom-5 -left-5 px-5 py-3 rounded-xl"
-                    style={{ backgroundColor: C.navy, border: `1px solid rgba(201,168,76,0.3)`, boxShadow: "0 8px 32px rgba(0,0,0,0.3)" }}>
-                    <p className="text-sm font-semibold" style={{ color: C.white, fontFamily: "'Playfair Display', serif" }}>Leonie Vogt</p>
-                    <p className="text-xs tracking-wider" style={{ color: C.gold, fontFamily: "'Source Sans 3', sans-serif" }}>Gründerin & Geschäftsführerin</p>
-                  </div>
-                </div>
-              </FadeUp>
-            </div>
+        {/* Leonie — full-height right half, absolutely positioned */}
+        <div className="absolute inset-y-0 right-0 w-1/2 hidden lg:block">
+          <img src={ASSETS.leonieHQ} alt="Leonie Vogt"
+            className="w-full h-full object-cover" style={{ objectPosition: "center top" }} />
+          {/* Fade from left so text stays readable */}
+          <div className="absolute inset-0" style={{ background: "linear-gradient(to right, rgba(13,27,42,1) 0%, rgba(13,27,42,0.5) 30%, transparent 65%)" }} />
+          {/* Bottom fade */}
+          <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(13,27,42,0.55) 0%, transparent 45%)" }} />
+          {/* Name badge */}
+          <div className="absolute bottom-10 left-10 px-5 py-3 rounded-xl"
+            style={{ backgroundColor: "rgba(13,27,42,0.82)", border: `1px solid rgba(201,168,76,0.35)`, backdropFilter: "blur(8px)" }}>
+            <p className="text-sm font-semibold" style={{ color: C.white, fontFamily: "'Playfair Display', serif" }}>Leonie Vogt</p>
+            <p className="text-xs tracking-wider" style={{ color: C.gold, fontFamily: "'Source Sans 3', sans-serif" }}>Gründerin & Geschäftsführerin</p>
           </div>
+        </div>
+        {/* Left: Text content */}
+        <div className="relative w-full lg:w-[55%] px-8 lg:px-16 pt-28 pb-16">
+          <FadeUp>
+            <p className="text-xs font-semibold tracking-[0.25em] uppercase mb-8"
+              style={{ color: C.gold, fontFamily: "'Source Sans 3', sans-serif" }}>
+              Brand Guide · 2025
+            </p>
+            {/* Heart logo — transparent PNG, no white box */}
+            <img src={ASSETS.logoHeartPng} alt="VOGT Herz"
+              className="h-20 w-auto mb-3 object-contain"
+              style={{ filter: "drop-shadow(0 4px 20px rgba(201,168,76,0.45))" }} />
+            <h1 className="text-5xl md:text-7xl font-bold mb-1 leading-none"
+              style={{ color: C.white, fontFamily: "'Playfair Display', serif", letterSpacing: "-0.03em" }}>
+              VOGT
+            </h1>
+            <h2 className="text-xl md:text-2xl font-light mb-8 tracking-[0.22em] uppercase"
+              style={{ color: C.gold, fontFamily: "'Source Sans 3', sans-serif" }}>
+              Bestattungen
+            </h2>
+            <p className="text-lg font-light mb-10 leading-relaxed max-w-sm"
+              style={{ color: "rgba(255,255,255,0.72)", fontFamily: "'Playfair Display', serif", fontStyle: "italic" }}>
+              Ihre Bestatterin mit Herz
+            </p>
+            <div className="flex flex-wrap gap-3">
+              {["Würde", "Wärme", "Vertrauen", "Nähe"].map(v => (
+                <span key={v} className="px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider"
+                  style={{ color: C.gold, border: `1px solid rgba(201,168,76,0.45)`, fontFamily: "'Source Sans 3', sans-serif" }}>
+                  {v}
+                </span>
+              ))}
+            </div>
+          </FadeUp>
         </div>
       </section>
 
