@@ -30,6 +30,9 @@ export const CDN = "https://d2xsxph8kpxj0f.cloudfront.net/310519663451841155/V2n
 export const ASSETS = {
   logoSvg: `${CDN}/logo-vogt_93e3dc02.svg`,
   logoPng: `${CDN}/logo-neu_06fa145b.png`,
+  logoFull: `${CDN}/logo-full_58376573.webp`,
+  logoOfficial: `${CDN}/logo-official_67f12291.svg`,
+  leonieHQ: `${CDN}/leonie-portrait-hq_c2dcb1d8.webp`,
   imgLeafRock: `${CDN}/img-leaf-rock_d9a05683.webp`,
   imgFoggyForest: `${CDN}/img-foggy-forest_4f5afc58.webp`,
   imgPoppyField: `${CDN}/img-poppy-field_556eebcc.webp`,
