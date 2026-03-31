@@ -138,9 +138,9 @@ function PartnerCard({ img, name, role, desc, isLogo = false, imgPosition = "cen
     <FadeUp>
       <div className="rounded-2xl overflow-hidden bg-white" style={{ border: `1px solid ${C.cream}` }}>
         <div className="relative overflow-hidden flex items-center justify-center"
-          style={{ height: "220px", backgroundColor: isLogo ? C.warmWhite : undefined }}>
+          style={{ minHeight: "260px", backgroundColor: isLogo ? C.warmWhite : undefined }}>
           <img src={img} alt={name}
-            className={`transition-transform duration-700 hover:scale-105 ${isLogo ? "object-contain p-8 max-h-40" : "w-full h-full object-cover"}`}
+            className={`transition-transform duration-700 hover:scale-105 ${isLogo ? "object-contain p-8 max-h-40" : "w-full object-contain"}`}
             style={!isLogo ? { objectPosition: imgPosition } : undefined}
             loading="lazy" />
           {!isLogo && (
@@ -264,11 +264,9 @@ export default function BrandGuide() {
                   style={{ color: C.gold, fontFamily: "'Source Sans 3', sans-serif" }}>
                   Brand Guide · 2025
                 </p>
-                <img src={ASSETS.logoHeartPng} alt="VOGT Herz" className="h-20 w-auto mb-8 object-contain"
-                  style={{ filter: "drop-shadow(0 4px 24px rgba(201,168,76,0.4))" }} />
                 <h1 className="text-5xl md:text-7xl font-bold mb-2 leading-none"
                   style={{ color: C.white, fontFamily: "'Playfair Display', serif", letterSpacing: "-0.03em" }}>
-                  VOGT
+                  V<span style={{ color: C.gold }}>♡</span>GT
                 </h1>
                 <h2 className="text-2xl md:text-3xl font-light mb-6 tracking-[0.18em] uppercase"
                   style={{ color: C.gold, fontFamily: "'Source Sans 3', sans-serif" }}>
@@ -684,7 +682,10 @@ export default function BrandGuide() {
           <div className="p-8 rounded-2xl" style={{ backgroundColor: C.white, border: `1px solid ${C.cream}` }}>
             <p className="text-xs font-semibold tracking-[0.2em] uppercase mb-6" style={{ color: C.gold, fontFamily: "'Source Sans 3', sans-serif" }}>Zertifizierungen & Mitgliedschaften</p>
             <div className="flex flex-wrap items-center gap-6">
-              <img src={ASSETS.trustDe} alt="Deutschland" className="h-10 w-auto object-contain" />
+              <div className="flex items-center gap-3 px-4 py-2 rounded-xl" style={{ backgroundColor: C.navy }}>
+                <img src={ASSETS.trustDe} alt="Hergestellt in Deutschland" className="h-12 w-auto object-contain" />
+                <span className="text-xs font-semibold tracking-wider" style={{ color: C.white, fontFamily: "'Source Sans 3', sans-serif" }}>Hergestellt<br/>in Deutschland</span>
+              </div>
               {["VuB – Verband unabhängiger Bestatter", "FriedWald®-Partner", "Bestattungstreuhand", "Zertifizierte Trauerbegleitung für Kinder"].map(cert => (
                 <div key={cert} className="flex items-center gap-2">
                   <span style={{ color: C.gold }}>✦</span>
