@@ -247,60 +247,73 @@ export default function BrandGuide() {
     <div style={{ backgroundColor: C.warmWhite, fontFamily: "'Source Sans 3', sans-serif" }}>
       <Nav />
 
-      {/* ── INTRO / HERO ──────────────────────────────────────────────────── */}
-      <section id="intro" className="relative min-h-screen flex items-center overflow-hidden">
-        {/* Background forest */}
-        <div className="absolute inset-0">
-          <img src={ASSETS.imgLightForest} alt="" className="w-full h-full object-cover" />
-          <div className="absolute inset-0" style={{ background: "rgba(13,27,42,0.75)" }} />
+      {/* ── INTRO ─────────────────────────────────────────────────────────── */}
+      <section
+        id="intro"
+        className="relative min-h-screen flex items-end overflow-hidden"
+        style={{ backgroundColor: C.navy }}
+      >
+        {/* Background image — subtle, right side */}
+        <div
+          className="absolute inset-0"
+          style={{
+            backgroundImage: `url(${ASSETS.imgLightForest})`,
+            backgroundSize: "cover",
+            backgroundPosition: "center 35%",
+            opacity: 0.18,
+          }}
+        />
+        {/* Leonie — large, right-aligned, prominent */}
+        <div className="absolute right-0 bottom-0 h-full flex items-end pointer-events-none" style={{ width: "45%" }}>
+          <img
+            src={ASSETS.leonieHQ}
+            alt="Leonie Vogt"
+            className="w-full h-full object-cover object-top"
+            style={{ maskImage: "linear-gradient(to right, transparent 0%, black 25%, black 80%, transparent 100%), linear-gradient(to top, transparent 0%, black 8%)", WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 25%, black 80%, transparent 100%)", maskComposite: "intersect", WebkitMaskComposite: "source-in" }}
+          />
+          {/* Gradient fade at bottom */}
+          <div className="absolute bottom-0 left-0 right-0 h-40" style={{ background: `linear-gradient(to top, ${C.navy}, transparent)` }} />
         </div>
-        {/* Leonie — full-height right half, absolutely positioned */}
-        <div className="absolute inset-y-0 right-0 w-1/2 hidden lg:block">
-          <img src={ASSETS.leonieHQ} alt="Leonie Vogt"
-            className="w-full h-full object-cover" style={{ objectPosition: "center top" }} />
-          {/* Fade from left so text stays readable */}
-          <div className="absolute inset-0" style={{ background: "linear-gradient(to right, rgba(13,27,42,1) 0%, rgba(13,27,42,0.5) 30%, transparent 65%)" }} />
-          {/* Bottom fade */}
-          <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(13,27,42,0.55) 0%, transparent 45%)" }} />
-          {/* Name badge */}
-          <div className="absolute bottom-10 left-10 px-5 py-3 rounded-xl"
-            style={{ backgroundColor: "rgba(13,27,42,0.82)", border: `1px solid rgba(201,168,76,0.35)`, backdropFilter: "blur(8px)" }}>
-            <p className="text-sm font-semibold" style={{ color: C.white, fontFamily: "'Playfair Display', serif" }}>Leonie Vogt</p>
-            <p className="text-xs tracking-wider" style={{ color: C.gold, fontFamily: "'Source Sans 3', sans-serif" }}>Gründerin & Geschäftsführerin</p>
+        {/* Left content */}
+        <div className="relative z-10 max-w-6xl mx-auto px-8 lg:px-16 pb-24 pt-32 w-full">
+          <div className="max-w-lg">
+            <FadeUp>
+              <p className="text-xs tracking-[0.3em] uppercase font-semibold mb-8" style={{ color: C.gold, fontFamily: "'Source Sans 3', sans-serif" }}>
+                Identitätshandbuch · {COMPANY.year}
+              </p>
+            </FadeUp>
+            <FadeUp delay={100}>
+              <h1
+                className="text-7xl md:text-8xl font-semibold leading-none mb-6"
+                style={{ color: C.white, fontFamily: "'Playfair Display', serif", letterSpacing: "-0.03em" }}
+              >
+                Brand<br />
+                <span style={{ color: C.gold }}>Guide</span>
+              </h1>
+            </FadeUp>
+            <FadeUp delay={200}>
+              <p className="text-lg mb-10 leading-relaxed" style={{ color: "rgba(255,255,255,0.65)" }}>
+                Die visuelle Identität von <strong style={{ color: C.white }}>Vogt Bestattungen</strong> — ein Leitfaden für würdevolle, moderne Kommunikation.
+              </p>
+            </FadeUp>
+            <FadeUp delay={300}>
+              <div className="flex flex-wrap gap-2">
+                {["Würde", "Wärme", "Vertrauen", "Nähe"].map(v => (
+                  <span
+                    key={v}
+                    className="px-4 py-1.5 text-sm rounded-full"
+                    style={{ border: `1px solid rgba(221,170,42,0.4)`, color: C.gold, fontFamily: "'Source Sans 3', sans-serif" }}
+                  >
+                    {v}
+                  </span>
+                ))}
+              </div>
+            </FadeUp>
           </div>
         </div>
-        {/* Left: Text content */}
-        <div className="relative w-full lg:w-[55%] px-8 lg:px-16 pt-28 pb-16">
-          <FadeUp>
-            <p className="text-xs font-semibold tracking-[0.25em] uppercase mb-8"
-              style={{ color: C.gold, fontFamily: "'Source Sans 3', sans-serif" }}>
-              Brand Guide · 2025
-            </p>
-            {/* Heart logo — transparent PNG, no white box */}
-            <img src={ASSETS.logoHeartPng} alt="VOGT Herz"
-              className="h-20 w-auto mb-3 object-contain"
-              style={{ filter: "drop-shadow(0 4px 20px rgba(201,168,76,0.45))" }} />
-            <h1 className="text-5xl md:text-7xl font-bold mb-1 leading-none"
-              style={{ color: C.white, fontFamily: "'Playfair Display', serif", letterSpacing: "-0.03em" }}>
-              VOGT
-            </h1>
-            <h2 className="text-xl md:text-2xl font-light mb-8 tracking-[0.22em] uppercase"
-              style={{ color: C.gold, fontFamily: "'Source Sans 3', sans-serif" }}>
-              Bestattungen
-            </h2>
-            <p className="text-lg font-light mb-10 leading-relaxed max-w-sm"
-              style={{ color: "rgba(255,255,255,0.72)", fontFamily: "'Playfair Display', serif", fontStyle: "italic" }}>
-              Ihre Bestatterin mit Herz
-            </p>
-            <div className="flex flex-wrap gap-3">
-              {["Würde", "Wärme", "Vertrauen", "Nähe"].map(v => (
-                <span key={v} className="px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider"
-                  style={{ color: C.gold, border: `1px solid rgba(201,168,76,0.45)`, fontFamily: "'Source Sans 3', sans-serif" }}>
-                  {v}
-                </span>
-              ))}
-            </div>
-          </FadeUp>
+        {/* Scroll cue */}
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2">
+          <div className="w-px h-12" style={{ background: `linear-gradient(to bottom, ${C.gold}, transparent)` }} />
         </div>
       </section>
 
