@@ -264,14 +264,12 @@ export default function BrandGuide() {
                   style={{ color: C.gold, fontFamily: "'Source Sans 3', sans-serif" }}>
                   Brand Guide · 2025
                 </p>
-                <h1 className="text-5xl md:text-7xl font-bold mb-2 leading-none"
-                  style={{ color: C.white, fontFamily: "'Playfair Display', serif", letterSpacing: "-0.03em" }}>
-                  V<span style={{ color: C.gold }}>♡</span>GT
-                </h1>
-                <h2 className="text-2xl md:text-3xl font-light mb-6 tracking-[0.18em] uppercase"
-                  style={{ color: C.gold, fontFamily: "'Source Sans 3', sans-serif" }}>
-                  Bestattungen
-                </h2>
+                <img
+                  src={ASSETS.logoWordmark}
+                  alt="VOGT Bestattungen"
+                  className="w-auto mb-8 object-contain"
+                  style={{ height: "clamp(90px, 14vw, 160px)", filter: "brightness(0) invert(1) drop-shadow(0 4px 24px rgba(201,168,76,0.25))" }}
+                />
                 <p className="text-xl md:text-2xl font-light mb-10 leading-relaxed"
                   style={{ color: "rgba(255,255,255,0.75)", fontFamily: "'Playfair Display', serif", fontStyle: "italic" }}>
                   Ihre Bestatterin mit Herz
