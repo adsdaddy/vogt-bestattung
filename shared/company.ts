@@ -56,4 +56,8 @@ export const ASSETS = {
   markusKaufmann:   `${CDN}/markus-kaufmann_b076a5af.png`,
   meinHerzjuwel:    `${CDN}/mein-herzjuwel_c5801cc3.webp`,
   trustDe:          `${CDN}/trust-de_649ba43d.png`,
+  // Kirchheimerleben article images
+  kirchheimFull:    `${CDN}/kirchheim-article-full_5c51d590.webp`,
+  kirchheimProducts:`${CDN}/kirchheim-products_1fd14fbe.webp`,
+  kirchheimMoped:   `${CDN}/kirchheim-moped_216d9512.webp`,
 } as const;
