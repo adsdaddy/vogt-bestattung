@@ -60,4 +60,5 @@ export const ASSETS = {
   kirchheimFull:    `${CDN}/kirchheim-article-full_5c51d590.webp`,
   kirchheimProducts:`${CDN}/kirchheim-products_1fd14fbe.webp`,
   kirchheimMoped:   `${CDN}/kirchheim-moped_216d9512.webp`,
+  kirchheimPdf:     `${CDN}/BerichtKirchheimerleben_VogtBestattungen_740f88e0.pdf`,
 } as const;

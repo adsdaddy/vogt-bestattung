@@ -369,6 +369,55 @@ export default function Presse() {
           </div>
         </div>
 
+        {/* ── PDF VIEWER ──────────────────────────────────────────────────── */}
+        <div className="mt-16">
+          <div className="flex items-center gap-4 mb-6">
+            <div className="h-px flex-1" style={{ background: `linear-gradient(to right, ${C.gold}, transparent)` }} />
+            <h3
+              className="text-sm font-semibold tracking-widest uppercase"
+              style={{ color: C.gold, fontFamily: "'Source Sans 3', sans-serif" }}
+            >
+              Original Artikel
+            </h3>
+            <div className="h-px flex-1" style={{ background: `linear-gradient(to left, ${C.gold}, transparent)` }} />
+          </div>
+          <p
+            className="text-sm text-center mb-6"
+            style={{ color: C.stone, fontFamily: "'Source Sans 3', sans-serif" }}
+          >
+            Kirchheimerleben Magazin · Ausgabe 2024 · Seite 36
+          </p>
+          {/* PDF iframe viewer */}
+          <div
+            className="rounded-xl overflow-hidden shadow-xl"
+            style={{ border: `1px solid ${C.cream}`, background: C.anthracite }}
+          >
+            <iframe
+              src={`${ASSETS.kirchheimPdf}#toolbar=1&navpanes=0&scrollbar=1&view=FitH`}
+              title="Kirchheimerleben – Vogt Bestattungen"
+              className="w-full"
+              style={{ height: "85vh", minHeight: "600px", border: "none" }}
+            />
+          </div>
+          {/* Download link */}
+          <div className="flex justify-center mt-4">
+            <a
+              href={ASSETS.kirchheimPdf}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-2 text-xs font-semibold tracking-widest uppercase transition-opacity hover:opacity-80"
+              style={{
+                border: `1px solid rgba(221,170,42,0.4)`,
+                color: C.gold,
+                fontFamily: "'Source Sans 3', sans-serif",
+                borderRadius: "2px",
+              }}
+            >
+              PDF herunterladen
+            </a>
+          </div>
+        </div>
+
         {/* ── CLOSING CTA ─────────────────────────────────────────────────── */}
         <div
           className="mt-16 p-10 rounded-xl text-center"
