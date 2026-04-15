@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- MAIN PAGES -->
+  <url><loc>https://www.vogtbestattung.de/</loc><priority>1.0</priority><changefreq>weekly</changefreq></url>
+  <url><loc>https://www.vogtbestattung.de/im-trauerfall</loc><priority>0.9</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://www.vogtbestattung.de/vorsorge</loc><priority>0.9</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://www.vogtbestattung.de/trauerbegleitung</loc><priority>0.9</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://www.vogtbestattung.de/ueber-uns</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://www.vogtbestattung.de/kontakt</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://www.vogtbestattung.de/faq</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <!-- BESTATTUNGSARTEN -->
+  <url><loc>https://www.vogtbestattung.de/bestattungsarten</loc><priority>0.9</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://www.vogtbestattung.de/bestattungsarten/erdbestattung</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://www.vogtbestattung.de/bestattungsarten/feuerbestattung</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://www.vogtbestattung.de/bestattungsarten/einaescherung</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://www.vogtbestattung.de/bestattungsarten/baumbestattung</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://www.vogtbestattung.de/bestattungsarten/anonyme-bestattung</loc><priority>0.7</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://www.vogtbestattung.de/bestattungsarten/seebestattung</loc><priority>0.7</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://www.vogtbestattung.de/bestattungsarten/luftbestattung</loc><priority>0.7</priority><changefreq>monthly</changefreq></url>
+  <!-- LOCAL LANDING PAGES -->
+  <url><loc>https://www.vogtbestattung.de/bestatter/kirchheim-teck</loc><priority>0.9</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://www.vogtbestattung.de/bestatter/dettingen</loc><priority>0.9</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://www.vogtbestattung.de/bestatter/weilheim-teck</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://www.vogtbestattung.de/bestatter/bissingen</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://www.vogtbestattung.de/bestatter/lenningen</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://www.vogtbestattung.de/bestatter/owen</loc><priority>0.7</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://www.vogtbestattung.de/bestatter/holzmaden</loc><priority>0.7</priority><changefreq>monthly</changefreq></url>
+  <!-- PRESSE -->
+  <url><loc>https://www.vogtbestattung.de/presse</loc><priority>0.6</priority><changefreq>monthly</changefreq></url>
+</urlset>

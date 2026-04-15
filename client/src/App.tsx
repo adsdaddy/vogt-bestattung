@@ -19,6 +19,8 @@ import Trauerbegleitung from "./pages/website/Trauerbegleitung";
 import Kontakt from "./pages/website/Kontakt";
 import FAQ from "./pages/website/FAQ";
 import Ortschaft from "./pages/website/Ortschaft";
+import Bestattungsarten from "./pages/website/Bestattungsarten";
+import Bestattungsart from "./pages/website/Bestattungsart";
 
 function Router() {
   return (
@@ -32,6 +34,9 @@ function Router() {
       <Route path="/kontakt" component={Kontakt} />
       <Route path="/faq" component={FAQ} />
 
+      {/* ── BESTATTUNGSARTEN ──────────────────────────────────────── */}
+      <Route path="/bestattungsarten" component={Bestattungsarten} />
+      <Route path="/bestattungsarten/:art" component={Bestattungsart} />
       {/* ── LOCAL LANDING PAGES ──────────────────────────────────── */}
       <Route path="/bestatter/:ort" component={Ortschaft} />
 
