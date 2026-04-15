@@ -5,6 +5,7 @@
 import { useEffect, useRef, useState } from "react";
 import Layout, { C } from "../../components/Layout";
 import { COMPANY, ASSETS } from "../../../../shared/company";
+import SEO, { breadcrumbSchema } from "../../components/SEO";
 
 function useFadeIn(delay = 0) {
   const ref = useRef<HTMLDivElement>(null);
@@ -35,6 +36,15 @@ export default function Kontakt() {
 
   return (
     <Layout>
+      <SEO
+        title="Kontakt | VOGT Bestattungen Kirchheim Teck"
+        description="Nehmen Sie Kontakt auf mit VOGT Bestattungen. Telefon, E-Mail, WhatsApp oder Kontaktformular. 24/7 erreichbar in Kirchheim unter Teck & Dettingen."
+        canonical="/kontakt"
+        jsonLd={breadcrumbSchema([
+          { name: "Startseite", url: "/" },
+          { name: "Kontakt", url: "/kontakt" },
+        ])}
+      />
       {/* Hero */}
       <section className="relative py-24 px-6 md:px-10 overflow-hidden" style={{ background: C.navy, minHeight: "40vh" }}>
         <div className="absolute inset-0" style={{ backgroundImage: `url(${ASSETS.imgLightForest})`, backgroundSize: "cover", backgroundPosition: "center", opacity: 0.12 }} />

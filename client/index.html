@@ -2,9 +2,25 @@
 <html lang="de">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>VOGT Bestattungen – Brand Guide</title>
-    <meta name="description" content="Markenidentität und Brand Guide von Vogt Bestattungen – Ihre Bestatterin mit Herz, Dettingen unter Teck." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
+
+    <!-- Default title & description (overridden per page by react-helmet-async) -->
+    <title>VOGT Bestattungen – Ihr Bestatter in Kirchheim unter Teck</title>
+    <meta name="description" content="Bestattungsunternehmen in Kirchheim unter Teck & Dettingen. Leonie Vogt begleitet Familien persönlich, würdevoll und 24/7. Zertifizierte Trauerbegleitung für Kinder." />
+
+    <!-- Canonical & robots (overridden per page) -->
+    <meta name="robots" content="index, follow" />
+
+    <!-- Theme color for mobile browsers -->
+    <meta name="theme-color" content="#0D1B2A" />
+
+    <!-- Open Graph defaults -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:site_name" content="VOGT Bestattungen" />
+
+    <!-- Sitemap -->
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 
     <!-- Preconnect for font performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,6 +31,14 @@
 
     <!-- Source Sans 3: 300, 400, 600 -->
     <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet" />
+
+    <!-- Preload LCP hero image (Leonie portrait) -->
+    <link
+      rel="preload"
+      as="image"
+      href="https://d2xsxph8kpxj0f.cloudfront.net/310519663451841155/V2n7PhE4HHx92aTiXbF8Ev/leonie-portrait-hq_c2dcb1d8.webp"
+      fetchpriority="high"
+    />
   </head>
   <body>
     <div id="root"></div>

@@ -7,6 +7,7 @@ import { useEffect, useRef } from "react";
 import { Link } from "wouter";
 import Layout, { C } from "../../components/Layout";
 import { COMPANY, ASSETS } from "../../../../shared/company";
+import SEO, { breadcrumbSchema } from "../../components/SEO";
 
 function useFadeIn(delay = 0) {
   const ref = useRef<HTMLDivElement>(null);
@@ -87,6 +88,15 @@ const arten = [
 export default function Bestattungsarten() {
   return (
     <Layout>
+      <SEO
+        title="Bestattungsarten Kirchheim Teck | VOGT Bestattungen"
+        description="Alle Bestattungsarten im Überblick: Erdbestattung, Feuerbestattung, Baumbestattung, Seebestattung, anonyme Bestattung und mehr. Persönliche Beratung durch Leonie Vogt."
+        canonical="/bestattungsarten"
+        jsonLd={breadcrumbSchema([
+          { name: "Startseite", url: "/" },
+          { name: "Bestattungsarten", url: "/bestattungsarten" },
+        ])}
+      />
       {/* HERO */}
       <section className="relative overflow-hidden" style={{ background: C.navy, minHeight: "40vh" }}>
         <div className="absolute inset-0" style={{ backgroundImage: `url(${ASSETS.imgFoggyForest})`, backgroundSize: "cover", backgroundPosition: "center", opacity: 0.18 }} />

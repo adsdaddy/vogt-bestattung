@@ -7,6 +7,7 @@ import { useEffect, useRef } from "react";
 import { Link, useParams } from "wouter";
 import Layout, { C } from "../../components/Layout";
 import { COMPANY, ASSETS } from "../../../../shared/company";
+import SEO, { breadcrumbSchema } from "../../components/SEO";
 
 function useFadeIn(delay = 0) {
   const ref = useRef<HTMLDivElement>(null);
@@ -118,6 +119,15 @@ export default function Ortschaft() {
 
   return (
     <Layout>
+      <SEO
+        title={`Bestatter ${ort.name} | VOGT Bestattungen`}
+        description={`Ihr Bestatter in ${ort.name}: VOGT Bestattungen begleitet Sie persönlich, würdevolle Bestattung & Trauerbegleitung. 24/7 erreichbar. ${ort.km} von Dettingen.`}
+        canonical={`/bestatter/${params.ort}`}
+        jsonLd={breadcrumbSchema([
+          { name: "Startseite", url: "/" },
+          { name: `Bestatter ${ort.name}`, url: `/bestatter/${params.ort}` },
+        ])}
+      />
       {/* Hero */}
       <section className="relative py-24 px-6 md:px-10 overflow-hidden" style={{ background: C.navy, minHeight: "45vh" }}>
         <div className="absolute inset-0" style={{ backgroundImage: `url(${ort.img})`, backgroundSize: "cover", backgroundPosition: "center", opacity: 0.15 }} />
@@ -173,10 +183,10 @@ export default function Ortschaft() {
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {[
-              { icon: "🕊️", title: "Erdbestattung", href: "/im-trauerfall" },
-              { icon: "🔥", title: "Feuerbestattung", href: "/im-trauerfall" },
-              { icon: "🌲", title: "FriedWald®-Bestattung", href: "/vorsorge" },
-              { icon: "🌊", title: "Seebestattung", href: "/vorsorge" },
+              { icon: "🕊️", title: "Erdbestattung", href: "/bestattungsarten/erdbestattung" },
+              { icon: "🔥", title: "Feuerbestattung", href: "/bestattungsarten/feuerbestattung" },
+              { icon: "🌲", title: "Baumbestattung (FriedWald®)", href: "/bestattungsarten/baumbestattung" },
+              { icon: "🌊", title: "Seebestattung", href: "/bestattungsarten/seebestattung" },
               { icon: "💛", title: "Trauerbegleitung Kinder", href: "/trauerbegleitung" },
               { icon: "📋", title: "Bestattungsvorsorge", href: "/vorsorge" },
             ].map((s, i) => {

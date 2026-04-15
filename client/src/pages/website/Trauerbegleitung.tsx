@@ -7,6 +7,7 @@ import { useEffect, useRef } from "react";
 import { Link } from "wouter";
 import Layout, { C } from "../../components/Layout";
 import { COMPANY, ASSETS } from "../../../../shared/company";
+import SEO, { breadcrumbSchema } from "../../components/SEO";
 
 function useFadeIn(delay = 0) {
   const ref = useRef<HTMLDivElement>(null);
@@ -28,6 +29,15 @@ function useFadeIn(delay = 0) {
 export default function Trauerbegleitung() {
   return (
     <Layout>
+      <SEO
+        title="Trauerbegleitung Kinder Kirchheim Teck | VOGT Bestattungen"
+        description="Zertifizierte Trauerbegleitung für Kinder & Erwachsene in Kirchheim unter Teck — einzigartig in der Region. Leonie Vogt begleitet Familien mit Herz. Jetzt Termin anfragen."
+        canonical="/trauerbegleitung"
+        jsonLd={breadcrumbSchema([
+          { name: "Startseite", url: "/" },
+          { name: "Trauerbegleitung", url: "/trauerbegleitung" },
+        ])}
+      />
       {/* Hero */}
       <section className="relative py-24 px-6 md:px-10 overflow-hidden" style={{ background: C.navy, minHeight: "50vh" }}>
         <div className="absolute inset-0" style={{ backgroundImage: `url(${ASSETS.imgWhiteBlossoms})`, backgroundSize: "cover", backgroundPosition: "center", opacity: 0.12 }} />

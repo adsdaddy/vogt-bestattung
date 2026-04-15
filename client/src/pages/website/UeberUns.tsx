@@ -6,6 +6,7 @@ import { useEffect, useRef } from "react";
 import { Link } from "wouter";
 import Layout, { C } from "../../components/Layout";
 import { COMPANY, ASSETS } from "../../../../shared/company";
+import SEO, { breadcrumbSchema } from "../../components/SEO";
 
 function useFadeIn(delay = 0) {
   const ref = useRef<HTMLDivElement>(null);
@@ -55,6 +56,15 @@ const partners = [
 export default function UeberUns() {
   return (
     <Layout>
+      <SEO
+        title="Über uns | VOGT Bestattungen Dettingen unter Teck"
+        description="Leonie Vogt und ihr Team begleiten Familien in der Teck-Region mit Herz und Haltung. Zertifizierte Bestatterin, Trauerbegleiterin für Kinder, FriedWald®-Partnerin."
+        canonical="/ueber-uns"
+        jsonLd={breadcrumbSchema([
+          { name: "Startseite", url: "/" },
+          { name: "Über uns", url: "/ueber-uns" },
+        ])}
+      />
       {/* Hero */}
       <section className="relative py-24 px-6 md:px-10 overflow-hidden" style={{ background: C.navy, minHeight: "45vh" }}>
         <div className="absolute inset-0" style={{ backgroundImage: `url(${ASSETS.imgFoggyForest})`, backgroundSize: "cover", backgroundPosition: "center", opacity: 0.15 }} />

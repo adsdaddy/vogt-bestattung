@@ -8,6 +8,7 @@ import { useEffect, useRef } from "react";
 import { Link, useParams } from "wouter";
 import Layout, { C } from "../../components/Layout";
 import { COMPANY, ASSETS } from "../../../../shared/company";
+import SEO, { breadcrumbSchema, faqSchema } from "../../components/SEO";
 
 function useFadeIn(delay = 0) {
   const ref = useRef<HTMLDivElement>(null);
@@ -275,6 +276,19 @@ export default function Bestattungsart() {
 
   return (
     <Layout>
+      <SEO
+        title={`${art.seoTitle}`}
+        description={`${art.intro.slice(0, 155)}...`}
+        canonical={`/bestattungsarten/${params.art}`}
+        jsonLd={[
+          breadcrumbSchema([
+            { name: "Startseite", url: "/" },
+            { name: "Bestattungsarten", url: "/bestattungsarten" },
+            { name: art.title, url: `/bestattungsarten/${params.art}` },
+          ]),
+          faqSchema(art.faq),
+        ]}
+      />
       {/* ── HERO ─────────────────────────────────────────────────────────── */}
       <section className="relative overflow-hidden" style={{ background: C.navy, minHeight: "50vh" }}>
         <div className="absolute inset-0" style={{ backgroundImage: `url(${art.heroImg})`, backgroundSize: "cover", backgroundPosition: "center", opacity: 0.2 }} />

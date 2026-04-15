@@ -3,9 +3,10 @@
  * Design: "Lebendige Würde" — Organisch-modernes Editorial
  * Navy (#0D1B2A) + Gold (#DDAA2A) + Warmweiß (#FAF8F5) + Anthrazit
  * Playfair Display (headings) + Source Sans 3 (body)
+ * SEO: Skip-to-content, ARIA landmarks, dropdown nav for Bestattungsarten
  */
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "wouter";
 import { COMPANY, ASSETS } from "../../../shared/company";
 
@@ -25,10 +26,20 @@ export const C = {
   greenLight: "#52B788",
 };
 
+const bestattungsartenLinks = [
+  { href: "/bestattungsarten/erdbestattung",      label: "Erdbestattung",       icon: "🕊️" },
+  { href: "/bestattungsarten/feuerbestattung",    label: "Feuerbestattung",     icon: "🔥" },
+  { href: "/bestattungsarten/baumbestattung",     label: "Baumbestattung",      icon: "🌲" },
+  { href: "/bestattungsarten/einaescherung",      label: "Einäscherung",        icon: "✨" },
+  { href: "/bestattungsarten/seebestattung",      label: "Seebestattung",       icon: "🌊" },
+  { href: "/bestattungsarten/anonyme-bestattung", label: "Anonyme Bestattung",  icon: "🌿" },
+  { href: "/bestattungsarten/luftbestattung",     label: "Luftbestattung",      icon: "🕊️" },
+];
+
 const navLinks = [
   { href: "/",                    label: "Startseite" },
   { href: "/im-trauerfall",       label: "Im Trauerfall" },
-  { href: "/bestattungsarten",    label: "Leistungen" },
+  { href: "/bestattungsarten",    label: "Leistungen", hasDropdown: true },
   { href: "/vorsorge",            label: "Vorsorge" },
   { href: "/trauerbegleitung",    label: "Trauerbegleitung" },
   { href: "/ueber-uns",           label: "Über uns" },
@@ -39,6 +50,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   const [location] = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 40);
@@ -46,10 +59,32 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener("scroll", handler);
   }, []);
 
-  useEffect(() => { setMenuOpen(false); }, [location]);
+  useEffect(() => { setMenuOpen(false); setDropdownOpen(false); }, [location]);
+
+  // Close dropdown on outside click
+  useEffect(() => {
+    const handler = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setDropdownOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handler);
+    return () => document.removeEventListener("mousedown", handler);
+  }, []);
+
+  const isLeistungenActive = location.startsWith("/bestattungsarten");
 
   return (
     <div style={{ background: C.warmWhite, minHeight: "100vh", fontFamily: "'Source Sans 3', sans-serif" }}>
+      {/* ── SKIP TO CONTENT (Accessibility + SEO) ───────────────────────── */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:px-4 focus:py-2 focus:rounded focus:text-sm focus:font-semibold"
+        style={{ background: C.gold, color: C.navy }}
+      >
+        Zum Inhalt springen
+      </a>
+
       {/* ── TOP BAR ─────────────────────────────────────────────────────── */}
       <div className="hidden md:flex items-center justify-between px-8 py-2 text-xs" style={{ background: C.navy, color: "rgba(255,255,255,0.5)" }}>
         <span>📍 {COMPANY.address}, {COMPANY.postcode} {COMPANY.city}</span>
@@ -68,6 +103,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
       {/* ── MAIN NAV ────────────────────────────────────────────────────── */}
       <nav
+        role="navigation"
+        aria-label="Hauptnavigation"
         className="sticky top-0 z-50 transition-all duration-300"
         style={{
           background: scrolled ? `rgba(13,27,42,0.97)` : C.navy,
@@ -79,8 +116,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <div className="flex items-center justify-between px-6 md:px-10 py-3">
           {/* Logo */}
           <Link href="/">
-            <span className="flex items-center gap-3 cursor-pointer group">
-              <img src={ASSETS.logoHeartPng} alt="VOGT Logo" className="w-10 h-10 object-contain" />
+            <span className="flex items-center gap-3 cursor-pointer group" aria-label="VOGT Bestattungen – Startseite">
+              <img src={ASSETS.logoHeartPng} alt="VOGT Bestattungen Logo" className="w-10 h-10 object-contain" width={40} height={40} />
               <div>
                 <div className="text-base font-bold leading-tight group-hover:text-yellow-300 transition-colors" style={{ color: C.white, fontFamily: "'Playfair Display', serif", letterSpacing: "0.08em" }}>
                   VOGT
@@ -92,21 +129,74 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
           {/* Desktop links */}
           <div className="hidden lg:flex items-center gap-1">
-            {navLinks.map(l => (
-              <Link key={l.href} href={l.href}>
-                <span
-                  className="px-3 py-2 text-sm font-medium rounded transition-all cursor-pointer"
-                  style={{
-                    fontFamily: "'Source Sans 3', sans-serif",
-                    color: location === l.href ? C.gold : "rgba(255,255,255,0.75)",
-                    background: location === l.href ? C.goldFaint : "transparent",
-                    borderBottom: location === l.href ? `2px solid ${C.gold}` : "2px solid transparent",
-                  }}
-                >
-                  {l.label}
-                </span>
-              </Link>
-            ))}
+            {navLinks.map(l => {
+              if (l.hasDropdown) {
+                return (
+                  <div key={l.href} className="relative" ref={dropdownRef}>
+                    <button
+                      onClick={() => setDropdownOpen(v => !v)}
+                      onMouseEnter={() => setDropdownOpen(true)}
+                      className="flex items-center gap-1 px-3 py-2 text-sm font-medium rounded transition-all cursor-pointer"
+                      style={{
+                        fontFamily: "'Source Sans 3', sans-serif",
+                        color: isLeistungenActive ? C.gold : "rgba(255,255,255,0.75)",
+                        background: isLeistungenActive ? C.goldFaint : "transparent",
+                        borderBottom: isLeistungenActive ? `2px solid ${C.gold}` : "2px solid transparent",
+                        border: "none",
+                      }}
+                      aria-expanded={dropdownOpen}
+                      aria-haspopup="true"
+                    >
+                      {l.label}
+                      <span className="text-xs" style={{ opacity: 0.7 }}>{dropdownOpen ? "▲" : "▼"}</span>
+                    </button>
+                    {dropdownOpen && (
+                      <div
+                        className="absolute top-full left-0 mt-1 rounded-xl overflow-hidden shadow-2xl"
+                        style={{
+                          background: C.navy,
+                          border: `1px solid rgba(221,170,42,0.2)`,
+                          minWidth: "220px",
+                          zIndex: 100,
+                        }}
+                        onMouseLeave={() => setDropdownOpen(false)}
+                      >
+                        <Link href="/bestattungsarten">
+                          <span className="flex items-center gap-2 px-4 py-3 text-xs font-semibold tracking-widest uppercase cursor-pointer hover:bg-white/5 transition-colors" style={{ color: C.gold, borderBottom: `1px solid rgba(221,170,42,0.15)` }}>
+                            Alle Bestattungsarten →
+                          </span>
+                        </Link>
+                        {bestattungsartenLinks.map(b => (
+                          <Link key={b.href} href={b.href}>
+                            <span
+                              className="flex items-center gap-3 px-4 py-2.5 text-sm cursor-pointer hover:bg-white/5 transition-colors"
+                              style={{ color: location === b.href ? C.gold : "rgba(255,255,255,0.75)" }}
+                            >
+                              <span>{b.icon}</span> {b.label}
+                            </span>
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+              return (
+                <Link key={l.href} href={l.href}>
+                  <span
+                    className="px-3 py-2 text-sm font-medium rounded transition-all cursor-pointer"
+                    style={{
+                      fontFamily: "'Source Sans 3', sans-serif",
+                      color: location === l.href ? C.gold : "rgba(255,255,255,0.75)",
+                      background: location === l.href ? C.goldFaint : "transparent",
+                      borderBottom: location === l.href ? `2px solid ${C.gold}` : "2px solid transparent",
+                    }}
+                  >
+                    {l.label}
+                  </span>
+                </Link>
+              );
+            })}
           </div>
 
           {/* CTA + mobile toggle */}
@@ -115,14 +205,16 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               href={`tel:${COMPANY.phoneTel}`}
               className="hidden md:flex items-center gap-2 px-4 py-2 rounded text-sm font-semibold transition-all hover:brightness-110"
               style={{ background: C.gold, color: C.navy, fontFamily: "'Source Sans 3', sans-serif" }}
+              aria-label="Jetzt VOGT Bestattungen anrufen"
             >
-              <span>📞</span> Jetzt anrufen
+              <span aria-hidden="true">📞</span> Jetzt anrufen
             </a>
             <button
               className="lg:hidden p-2 rounded"
               style={{ color: C.white }}
               onClick={() => setMenuOpen(v => !v)}
-              aria-label="Menü"
+              aria-label={menuOpen ? "Menü schließen" : "Menü öffnen"}
+              aria-expanded={menuOpen}
             >
               {menuOpen ? "✕" : "☰"}
             </button>
@@ -133,18 +225,35 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         {menuOpen && (
           <div className="lg:hidden px-6 pb-4 flex flex-col gap-1" style={{ borderTop: `1px solid rgba(221,170,42,0.15)` }}>
             {navLinks.map(l => (
-              <Link key={l.href} href={l.href}>
-                <span
-                  className="block px-4 py-3 rounded text-sm font-medium cursor-pointer"
-                  style={{
-                    color: location === l.href ? C.gold : "rgba(255,255,255,0.8)",
-                    background: location === l.href ? C.goldFaint : "transparent",
-                    fontFamily: "'Source Sans 3', sans-serif",
-                  }}
-                >
-                  {l.label}
-                </span>
-              </Link>
+              <div key={l.href}>
+                <Link href={l.href}>
+                  <span
+                    className="block px-4 py-3 rounded text-sm font-medium cursor-pointer"
+                    style={{
+                      color: location.startsWith(l.href) && l.href !== "/" ? C.gold : location === l.href ? C.gold : "rgba(255,255,255,0.8)",
+                      background: (location.startsWith(l.href) && l.href !== "/") || location === l.href ? C.goldFaint : "transparent",
+                      fontFamily: "'Source Sans 3', sans-serif",
+                    }}
+                  >
+                    {l.label}
+                  </span>
+                </Link>
+                {/* Mobile sub-items for Bestattungsarten */}
+                {l.hasDropdown && (
+                  <div className="ml-4 flex flex-col gap-0.5 mb-1">
+                    {bestattungsartenLinks.map(b => (
+                      <Link key={b.href} href={b.href}>
+                        <span
+                          className="flex items-center gap-2 px-4 py-2 rounded text-xs cursor-pointer"
+                          style={{ color: "rgba(255,255,255,0.55)", fontFamily: "'Source Sans 3', sans-serif" }}
+                        >
+                          {b.icon} {b.label}
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
             ))}
             <a
               href={`tel:${COMPANY.phoneTel}`}
@@ -158,10 +267,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       </nav>
 
       {/* ── PAGE CONTENT ────────────────────────────────────────────────── */}
-      <main>{children}</main>
+      <main id="main-content" role="main">{children}</main>
 
       {/* ── FOOTER ──────────────────────────────────────────────────────── */}
-      <footer style={{ background: C.navy }}>
+      <footer role="contentinfo" style={{ background: C.navy }}>
         {/* Emergency bar */}
         <div className="py-4 px-6 text-center" style={{ background: "#0A1520", borderBottom: `1px solid rgba(221,170,42,0.2)` }}>
           <p className="text-sm" style={{ color: "rgba(255,255,255,0.7)" }}>
@@ -176,7 +285,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           {/* Brand */}
           <div className="md:col-span-1">
             <div className="flex items-center gap-2 mb-4">
-              <img src={ASSETS.logoHeartPng} alt="VOGT Logo" className="w-8 h-8 object-contain" />
+              <img src={ASSETS.logoHeartPng} alt="VOGT Bestattungen" className="w-8 h-8 object-contain" width={32} height={32} loading="lazy" />
               <span className="font-bold" style={{ color: C.white, fontFamily: "'Playfair Display', serif" }}>VOGT BESTATTUNGEN</span>
             </div>
             <p className="text-sm leading-relaxed mb-4" style={{ color: "rgba(255,255,255,0.5)" }}>
@@ -185,7 +294,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <div className="flex flex-col gap-1 text-xs" style={{ color: "rgba(255,255,255,0.4)" }}>
               {COMPANY.certifications.map(c => (
                 <span key={c} className="flex items-center gap-1.5">
-                  <span style={{ color: C.gold }}>✦</span> {c}
+                  <span style={{ color: C.gold }} aria-hidden="true">✦</span> {c}
                 </span>
               ))}
             </div>
@@ -193,11 +302,14 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
           {/* Leistungen */}
           <div>
-            <h4 className="text-sm font-semibold tracking-wider uppercase mb-4" style={{ color: C.gold }}>Leistungen</h4>
+            <h3 className="text-sm font-semibold tracking-wider uppercase mb-4" style={{ color: C.gold }}>Leistungen</h3>
             <ul className="space-y-2">
               {[
                 ["Im Trauerfall", "/im-trauerfall"],
                 ["Bestattungsarten", "/bestattungsarten"],
+                ["Erdbestattung", "/bestattungsarten/erdbestattung"],
+                ["Feuerbestattung", "/bestattungsarten/feuerbestattung"],
+                ["Baumbestattung", "/bestattungsarten/baumbestattung"],
                 ["Vorsorge", "/vorsorge"],
                 ["Trauerbegleitung", "/trauerbegleitung"],
                 ["FAQ", "/faq"],
@@ -213,16 +325,16 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
           {/* Regionen */}
           <div>
-            <h4 className="text-sm font-semibold tracking-wider uppercase mb-4" style={{ color: C.gold }}>Regionen</h4>
+            <h3 className="text-sm font-semibold tracking-wider uppercase mb-4" style={{ color: C.gold }}>Regionen</h3>
             <ul className="space-y-2">
               {[
-                ["Dettingen unter Teck", "/bestatter-dettingen-unter-teck"],
-                ["Kirchheim unter Teck", "/bestatter-kirchheim-teck"],
-                ["Weilheim an der Teck", "/bestatter-weilheim-teck"],
-                ["Bissingen an der Teck", "/bestatter-bissingen-teck"],
-                ["Lenningen", "/bestatter-lenningen"],
-                ["Owen / Teck", "/bestatter-owen-teck"],
-                ["Holzmaden", "/bestatter-holzmaden"],
+                ["Dettingen unter Teck", "/bestatter/dettingen"],
+                ["Kirchheim unter Teck", "/bestatter/kirchheim-teck"],
+                ["Weilheim an der Teck", "/bestatter/weilheim-teck"],
+                ["Bissingen an der Teck", "/bestatter/bissingen"],
+                ["Lenningen", "/bestatter/lenningen"],
+                ["Owen / Teck", "/bestatter/owen"],
+                ["Holzmaden", "/bestatter/holzmaden"],
               ].map(([label, href]) => (
                 <li key={href}>
                   <Link href={href}>
@@ -235,8 +347,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
           {/* Kontakt */}
           <div>
-            <h4 className="text-sm font-semibold tracking-wider uppercase mb-4" style={{ color: C.gold }}>Kontakt</h4>
-            <div className="space-y-3 text-sm" style={{ color: "rgba(255,255,255,0.55)" }}>
+            <h3 className="text-sm font-semibold tracking-wider uppercase mb-4" style={{ color: C.gold }}>Kontakt</h3>
+            <address className="not-italic space-y-3 text-sm" style={{ color: "rgba(255,255,255,0.55)" }}>
               <p>{COMPANY.address}<br />{COMPANY.postcode} {COMPANY.city}</p>
               <p><a href={`tel:${COMPANY.phoneTel}`} className="hover:text-white transition-colors" style={{ color: C.gold }}>{COMPANY.phone}</a></p>
               <p><a href={`mailto:${COMPANY.email}`} className="hover:text-white transition-colors">{COMPANY.email}</a></p>
@@ -244,7 +356,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 Mo 10–11:30 Uhr · Do 16–17:30 Uhr<br />
                 Termine nach Vereinbarung
               </p>
-            </div>
+            </address>
           </div>
         </div>
 

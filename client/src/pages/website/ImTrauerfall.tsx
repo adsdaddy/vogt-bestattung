@@ -6,6 +6,7 @@ import { useEffect, useRef } from "react";
 import { Link } from "wouter";
 import Layout, { C } from "../../components/Layout";
 import { COMPANY, ASSETS } from "../../../../shared/company";
+import SEO, { breadcrumbSchema } from "../../components/SEO";
 
 function useFadeIn(delay = 0) {
   const ref = useRef<HTMLDivElement>(null);
@@ -44,6 +45,15 @@ const checklist = [
 export default function ImTrauerfall() {
   return (
     <Layout>
+      <SEO
+        title="Im Trauerfall — Was tun? | VOGT Bestattungen Kirchheim Teck"
+        description="Was tun wenn jemand stirbt? VOGT Bestattungen begleitet Sie Schritt für Schritt. 24/7 erreichbar in Kirchheim unter Teck, Dettingen und der Teck-Region."
+        canonical="/im-trauerfall"
+        jsonLd={breadcrumbSchema([
+          { name: "Startseite", url: "/" },
+          { name: "Im Trauerfall", url: "/im-trauerfall" },
+        ])}
+      />
       {/* Hero */}
       <section className="relative py-24 px-6 md:px-10 overflow-hidden" style={{ background: C.navy, minHeight: "45vh" }}>
         <div className="absolute inset-0" style={{ backgroundImage: `url(${ASSETS.imgHeartBalloon})`, backgroundSize: "cover", backgroundPosition: "center", opacity: 0.12 }} />

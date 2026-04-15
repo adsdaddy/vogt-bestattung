@@ -6,6 +6,7 @@ import { useEffect, useRef } from "react";
 import { Link } from "wouter";
 import Layout, { C } from "../../components/Layout";
 import { COMPANY, ASSETS } from "../../../../shared/company";
+import SEO, { breadcrumbSchema } from "../../components/SEO";
 
 function useFadeIn(delay = 0) {
   const ref = useRef<HTMLDivElement>(null);
@@ -41,6 +42,15 @@ const types = [
 export default function Vorsorge() {
   return (
     <Layout>
+      <SEO
+        title="Bestattungsvorsorge Kirchheim Teck | VOGT Bestattungen"
+        description="Bestattungsvorsorge in Kirchheim unter Teck: Entlasten Sie Ihre Familie und sichern Sie Ihre Wünsche ab. Vorsorgevertrag mit Bestattungstreuhand. Jetzt beraten lassen."
+        canonical="/vorsorge"
+        jsonLd={breadcrumbSchema([
+          { name: "Startseite", url: "/" },
+          { name: "Vorsorge", url: "/vorsorge" },
+        ])}
+      />
       {/* Hero */}
       <section className="relative py-24 px-6 md:px-10 overflow-hidden" style={{ background: C.navy, minHeight: "45vh" }}>
         <div className="absolute inset-0" style={{ backgroundImage: `url(${ASSETS.imgWoodenUrn})`, backgroundSize: "cover", backgroundPosition: "center", opacity: 0.15 }} />
