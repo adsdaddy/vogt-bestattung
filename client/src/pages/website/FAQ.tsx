@@ -5,7 +5,7 @@
 import { useEffect, useRef, useState } from "react";
 import Layout, { C } from "../../components/Layout";
 import { COMPANY } from "../../../../shared/company";
-import SEO, { breadcrumbSchema } from "../../components/SEO";
+import SEO, { breadcrumbSchema, faqSchema } from "../../components/SEO";
 
 function useFadeIn(delay = 0) {
   const ref = useRef<HTMLDivElement>(null);
@@ -101,6 +101,9 @@ function FAQItem({ q, a }: { q: string; a: string }) {
   );
 }
 
+// Flatten all FAQs from all categories for the FAQPage schema
+const allFaqs = categories.flatMap(cat => cat.faqs);
+
 export default function FAQ() {
   return (
     <Layout>
@@ -108,10 +111,13 @@ export default function FAQ() {
         title="FAQ Bestattung Kirchheim Teck | Häufige Fragen | VOGT Bestattungen"
         description="Antworten auf Ihre Fragen zur Bestattung: Kosten, Ablauf, Bestattungsarten, Vorsorge, Trauerbegleitung. VOGT Bestattungen Kirchheim/Teck — 24/7 erreichbar."
         canonical="/faq"
-        jsonLd={breadcrumbSchema([
-          { name: "Startseite", url: "/" },
-          { name: "FAQ", url: "/faq" },
-        ])}
+        jsonLd={[
+          breadcrumbSchema([
+            { name: "Startseite", url: "/" },
+            { name: "FAQ", url: "/faq" },
+          ]),
+          faqSchema(allFaqs),
+        ]}
       />
       {/* Hero */}
       <section className="relative py-20 px-6 md:px-10 text-center" style={{ background: C.navy }}>
