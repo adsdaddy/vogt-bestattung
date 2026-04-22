@@ -10,6 +10,8 @@ import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "wouter";
 import { COMPANY, ASSETS } from "../../../shared/company";
 import StickyMobileCTA from "./StickyMobileCTA";
+import SocialProofToast from "./SocialProofToast";
+import WhatsAppFloat from "./WhatsAppFloat";
 
 export const C = {
   navy:       "#0D1B2A",
@@ -368,6 +370,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         </div>
       </footer>
       <StickyMobileCTA />
+      <SocialProofToast />
+      <WhatsAppFloat />
     </div>
   );
 }

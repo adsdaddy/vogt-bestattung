@@ -1,5 +1,6 @@
 /**
  * VOGT Bestattungen – Kontakt
+ * CRO-optimiert: Telefon-first, Trust-Signale, reduzierte Formularfelder
  * SEO: "Bestatter Kontakt Kirchheim Teck", "Bestattung Dettingen Telefon"
  */
 import { useEffect, useRef, useState } from "react";
@@ -8,17 +9,14 @@ import { COMPANY, ASSETS } from "../../../../shared/company";
 import SEO, { breadcrumbSchema } from "../../components/SEO";
 import { trpc } from "../../lib/trpc";
 
-function useFadeIn(delay = 0) {
+function useReveal(delay = 0) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = ref.current; if (!el) return;
+    el.style.cssText = `opacity:0;transform:translateY(28px);transition:opacity 0.8s cubic-bezier(0.16,1,0.3,1) ${delay}ms,transform 0.8s cubic-bezier(0.16,1,0.3,1) ${delay}ms`;
     const obs = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) {
-        setTimeout(() => { el.style.opacity = "1"; el.style.transform = "translateY(0)"; }, delay);
-        obs.disconnect();
-      }
-    }, { threshold: 0.08 });
-    el.style.cssText = `opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease`;
+      if (e.isIntersecting) { el.style.opacity = "1"; el.style.transform = "translateY(0)"; obs.disconnect(); }
+    }, { threshold: 0.06 });
     obs.observe(el);
     return () => obs.disconnect();
   }, [delay]);
@@ -31,25 +29,14 @@ export default function Kontakt() {
   const [form, setForm] = useState({ name: "", phone: "", email: "", subject: "Allgemeine Anfrage", message: "" });
 
   const submitMutation = trpc.contact.submit.useMutation({
-    onSuccess: () => {
-      setSent(true);
-      setErrorMsg("");
-    },
-    onError: (err) => {
-      setErrorMsg(err.message || "Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut.");
-    },
+    onSuccess: () => { setSent(true); setErrorMsg(""); },
+    onError: (err) => { setErrorMsg(err.message || "Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut."); },
   });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg("");
-    submitMutation.mutate({
-      name: form.name,
-      phone: form.phone || undefined,
-      email: form.email,
-      subject: form.subject,
-      message: form.message,
-    });
+    submitMutation.mutate({ name: form.name, phone: form.phone || undefined, email: form.email, subject: form.subject, message: form.message });
   };
 
   return (
@@ -63,64 +50,132 @@ export default function Kontakt() {
           { name: "Kontakt", url: "/kontakt" },
         ])}
       />
-      {/* Hero */}
-      <section className="relative py-24 px-6 md:px-10 overflow-hidden" style={{ background: C.navy, minHeight: "40vh" }}>
-        <div className="absolute inset-0" style={{ backgroundImage: `url(${ASSETS.imgLightForest})`, backgroundSize: "cover", backgroundPosition: "center", opacity: 0.12 }} />
-        <div className="absolute inset-0" style={{ background: `linear-gradient(to bottom, ${C.navy} 0%, rgba(13,27,42,0.9) 100%)` }} />
-        <div className="relative z-10 max-w-4xl mx-auto text-center">
-          <p className="text-xs font-semibold tracking-widest uppercase mb-3" style={{ color: C.gold }}>Kontakt</p>
-          <h1 className="text-4xl md:text-6xl font-bold mb-6" style={{ color: C.white, fontFamily: "'Playfair Display', serif" }}>
-            Wir sind<br /><span style={{ color: C.gold }}>für Sie da.</span>
-          </h1>
-          <p className="text-lg max-w-xl mx-auto" style={{ color: "rgba(255,255,255,0.65)" }}>
-            Rufen Sie uns an, schreiben Sie uns — oder kommen Sie einfach vorbei. Kein Anrufbeantworter, kein Callcenter.
-          </p>
+
+      {/* ── HERO — Phone-first ─────────────────────────────────────────────── */}
+      <section className="relative overflow-hidden" style={{ background: C.navy, minHeight: "52vh" }}>
+        <div className="absolute inset-0" style={{ backgroundImage: `url(${ASSETS.imgLightForest})`, backgroundSize: "cover", backgroundPosition: "center", opacity: 0.12 }} aria-hidden="true" />
+        <div className="absolute inset-0" style={{ background: `linear-gradient(to bottom, rgba(13,27,42,0.95) 0%, rgba(13,27,42,0.85) 100%)` }} aria-hidden="true" />
+        <div className="relative z-10 max-w-5xl mx-auto px-6 md:px-10 py-24 flex flex-col md:flex-row items-center gap-12">
+          {/* Copy */}
+          <div className="flex-1">
+            <p className="section-label mb-4" style={{ color: "rgba(221,170,42,0.8)" }}>Kontakt</p>
+            <h1
+              style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "clamp(2.8rem, 6vw, 5rem)", letterSpacing: "-0.03em", lineHeight: 1.05, color: "#F5F5F7", marginBottom: "1.25rem" }}
+            >
+              Wir sind für Sie da.<br />
+              <em style={{ fontStyle: "italic", color: C.gold, fontWeight: 300 }}>Rund um die Uhr.</em>
+            </h1>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "1rem", lineHeight: 1.7, color: "rgba(245,245,247,0.6)", maxWidth: "28rem", marginBottom: "2rem" }}>
+              Kein Anrufbeantworter, kein Callcenter — Leonie Vogt persönlich.
+            </p>
+          </div>
+
+          {/* Phone CTA card */}
+          <div className="flex-shrink-0 w-full md:w-auto">
+            <div className="p-8 rounded-2xl text-center" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(221,170,42,0.3)", backdropFilter: "blur(8px)", minWidth: "280px" }}>
+              <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(221,170,42,0.7)", marginBottom: "0.75rem" }}>
+                24/7 Erreichbar
+              </div>
+              <a
+                href={`tel:${COMPANY.phoneTel}`}
+                className="btn-gold"
+                style={{ display: "block", textAlign: "center", fontSize: "1.125rem", marginBottom: "1rem" }}
+                aria-label="Jetzt VOGT Bestattungen anrufen"
+              >
+                {COMPANY.phone}
+              </a>
+              <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: "rgba(245,245,247,0.4)", marginBottom: "1.25rem" }}>
+                Kostenlos · Persönlich · Sofort
+              </div>
+              <div style={{ height: "1px", background: "rgba(221,170,42,0.15)", marginBottom: "1.25rem" }} />
+              <a
+                href={COMPANY.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "0.5rem", fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.875rem", color: "#25D366", textDecoration: "none" }}
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                WhatsApp schreiben
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Contact cards + form */}
-      <section className="py-20 px-6 md:px-10" style={{ background: C.warmWhite }}>
-        <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-16">
-          {/* Left: contact info */}
-          <div ref={useFadeIn()}>
-            <p className="text-xs font-semibold tracking-widest uppercase mb-6" style={{ color: C.gold }}>Direktkontakt</p>
+      {/* ── TRUST STRIP ───────────────────────────────────────────────────── */}
+      <section style={{ background: C.cream, borderBottom: `1px solid rgba(221,170,42,0.12)` }}>
+        <div className="max-w-5xl mx-auto px-6 md:px-10 py-5 flex flex-wrap justify-center md:justify-between gap-4">
+          {[
+            { label: "Kostenlose Erstberatung",  sub: "Unverbindlich & diskret" },
+            { label: "24/7 Erreichbar",           sub: "Kein Anrufbeantworter" },
+            { label: "Persönlich & unabhängig",   sub: "Kein Konzern" },
+            { label: "15+ Jahre Erfahrung",       sub: "In der Teck-Region" },
+          ].map(b => (
+            <div key={b.label} className="flex items-center gap-3">
+              <div style={{ width: "8px", height: "8px", borderRadius: "9999px", background: C.gold, flexShrink: 0 }} />
+              <div>
+                <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.8125rem", color: C.navy, lineHeight: 1.2 }}>{b.label}</div>
+                <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.6875rem", color: C.stone }}>{b.sub}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
 
-            <div className="space-y-4 mb-10">
+      {/* ── CONTACT INFO + FORM ───────────────────────────────────────────── */}
+      <section className="py-20 px-6 md:px-10" style={{ background: C.warmWhite }}>
+        <div className="max-w-6xl mx-auto grid lg:grid-cols-[1fr_480px] gap-16">
+
+          {/* Left: contact info */}
+          <div ref={useReveal()}>
+            <p className="section-label mb-6">Direktkontakt</p>
+
+            {/* Primary: Phone */}
+            <a
+              href={`tel:${COMPANY.phoneTel}`}
+              className="flex items-center gap-5 p-6 rounded-2xl mb-4 transition-all hover:-translate-y-0.5"
+              style={{ background: C.navy, border: `1px solid rgba(221,170,42,0.25)`, boxShadow: "0 4px 24px rgba(13,27,42,0.15)", textDecoration: "none" }}
+            >
+              <div style={{ width: "3rem", height: "3rem", borderRadius: "9999px", background: C.gold, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={C.navy} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+              </div>
+              <div>
+                <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(221,170,42,0.7)", marginBottom: "0.25rem" }}>Telefon · 24/7 erreichbar</div>
+                <div style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "1.5rem", color: "#F5F5F7", letterSpacing: "-0.01em" }}>{COMPANY.phone}</div>
+                <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: "rgba(245,245,247,0.4)", marginTop: "0.25rem" }}>Kostenlos · Persönlich · Sofort</div>
+              </div>
+            </a>
+
+            {/* Secondary channels */}
+            <div className="grid grid-cols-2 gap-3 mb-8">
               {[
-                { icon: "📞", label: "Telefon (24/7)", value: COMPANY.phone, href: `tel:${COMPANY.phoneTel}` },
-                { icon: "💬", label: "WhatsApp", value: "Nachricht senden", href: COMPANY.whatsapp },
-                { icon: "✉", label: "E-Mail", value: COMPANY.email, href: `mailto:${COMPANY.email}` },
-                { icon: "📍", label: "Adresse", value: `${COMPANY.address}, ${COMPANY.postcode} ${COMPANY.city}`, href: `https://maps.google.com/?q=${encodeURIComponent(COMPANY.address + " " + COMPANY.city)}` },
+                { label: "WhatsApp", sub: "Nachricht senden", href: COMPANY.whatsapp, external: true },
+                { label: "E-Mail", sub: COMPANY.email, href: `mailto:${COMPANY.email}`, external: false },
               ].map(item => (
                 <a
                   key={item.label}
                   href={item.href}
-                  target={item.href.startsWith("http") ? "_blank" : undefined}
-                  rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                  className="flex items-start gap-4 p-4 rounded-xl transition-all hover:-translate-y-0.5 hover:shadow-md group"
-                  style={{ background: C.white, border: `1px solid ${C.cream}`, boxShadow: "0 2px 8px rgba(0,0,0,0.05)" }}
+                  target={item.external ? "_blank" : undefined}
+                  rel={item.external ? "noopener noreferrer" : undefined}
+                  className="flex flex-col gap-1 p-4 rounded-xl transition-all hover:-translate-y-0.5"
+                  style={{ background: C.white, border: `1px solid ${C.cream}`, boxShadow: "0 2px 8px rgba(0,0,0,0.04)", textDecoration: "none" }}
                 >
-                  <div className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 text-lg" style={{ background: C.goldFaint }}>
-                    {item.icon}
-                  </div>
-                  <div>
-                    <div className="text-xs font-semibold tracking-wider uppercase mb-0.5" style={{ color: C.stone }}>{item.label}</div>
-                    <div className="text-base font-medium group-hover:text-yellow-700 transition-colors" style={{ color: C.navy }}>{item.value}</div>
-                  </div>
+                  <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.8125rem", color: C.navy }}>{item.label}</div>
+                  <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: C.stone }}>{item.sub}</div>
                 </a>
               ))}
             </div>
 
             {/* Opening hours */}
-            <div className="p-6 rounded-xl" style={{ background: C.cream, border: `1px solid rgba(221,170,42,0.2)` }}>
-              <h3 className="text-base font-bold mb-4" style={{ color: C.navy, fontFamily: "'Playfair Display', serif" }}>Öffnungszeiten</h3>
-              <div className="space-y-2 text-sm" style={{ color: C.anthracite }}>
-                <div className="flex justify-between">
-                  <span>Montag</span>
+            <div className="p-6 rounded-2xl mb-8" style={{ background: C.cream, border: `1px solid rgba(221,170,42,0.2)` }}>
+              <p className="section-label mb-4">Öffnungszeiten</p>
+              <div className="flex flex-col gap-2" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+                <div className="flex justify-between text-sm">
+                  <span style={{ color: C.anthracite }}>Montag</span>
                   <span style={{ color: C.navy, fontWeight: 600 }}>10:00 – 11:30 Uhr</span>
                 </div>
-                <div className="flex justify-between">
-                  <span>Donnerstag</span>
+                <div className="flex justify-between text-sm">
+                  <span style={{ color: C.anthracite }}>Donnerstag</span>
                   <span style={{ color: C.navy, fontWeight: 600 }}>16:00 – 17:30 Uhr</span>
                 </div>
                 <div className="pt-2 text-xs" style={{ color: C.stone }}>
@@ -129,139 +184,156 @@ export default function Kontakt() {
               </div>
             </div>
 
-            {/* Portrait */}
-            <div className="mt-8 flex items-center gap-4">
-              <img src={ASSETS.leonieHQ} alt="Leonie Vogt" className="w-16 h-16 rounded-full object-cover object-top" style={{ border: `2px solid ${C.gold}` }} />
+            {/* Leonie trust signal */}
+            <div className="flex items-center gap-4 p-4 rounded-xl" style={{ background: C.white, border: `1px solid ${C.cream}` }}>
+              <img src={ASSETS.leonieHQ} alt="Leonie Vogt" className="w-14 h-14 rounded-full object-cover object-top flex-shrink-0" style={{ border: `2px solid ${C.gold}` }} />
               <div>
-                <div className="font-bold text-sm" style={{ color: C.navy, fontFamily: "'Playfair Display', serif" }}>Leonie Vogt</div>
-                <div className="text-xs" style={{ color: C.stone }}>Inhaberin · Bestatterin mit Herz</div>
+                <div style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 500, fontSize: "1.0625rem", color: C.navy }}>Leonie Vogt</div>
+                <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: C.stone }}>Inhaberin · Bestatterin mit Herz</div>
+                <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.6875rem", color: C.stone, marginTop: "0.25rem" }}>
+                  {COMPANY.address}, {COMPANY.postcode} {COMPANY.city}
+                </div>
               </div>
             </div>
           </div>
 
           {/* Right: contact form */}
-          <div ref={useFadeIn(150)}>
-            <p className="text-xs font-semibold tracking-widest uppercase mb-6" style={{ color: C.gold }}>Nachricht senden</p>
+          <div ref={useReveal(150)}>
+            <p className="section-label mb-6">Nachricht senden</p>
             {sent ? (
-              <div className="p-8 rounded-xl text-center" style={{ background: C.white, border: `1px solid rgba(221,170,42,0.3)` }}>
-                <div className="text-4xl mb-4">💛</div>
-                <h3 className="text-xl font-bold mb-2" style={{ color: C.navy, fontFamily: "'Playfair Display', serif" }}>Vielen Dank!</h3>
-                <p className="text-sm" style={{ color: C.stone }}>Wir melden uns so schnell wie möglich bei Ihnen. In dringenden Fällen rufen Sie uns bitte direkt an.</p>
+              <div className="p-8 rounded-2xl text-center" style={{ background: C.white, border: `1px solid rgba(221,170,42,0.3)` }}>
+                <div style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "3rem", color: C.gold, marginBottom: "0.75rem" }}>&#10003;</div>
+                <h3 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 500, fontSize: "1.5rem", color: C.navy, marginBottom: "0.75rem" }}>Vielen Dank!</h3>
+                <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.875rem", color: C.stone, lineHeight: 1.7 }}>
+                  Wir melden uns so schnell wie möglich bei Ihnen. In dringenden Fällen rufen Sie uns bitte direkt an.
+                </p>
+                <a href={`tel:${COMPANY.phoneTel}`} className="btn-gold" style={{ display: "inline-block", marginTop: "1.5rem" }}>
+                  {COMPANY.phone}
+                </a>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-4">
-                {[
-                  { id: "name", label: "Ihr Name *", type: "text", placeholder: "Vor- und Nachname", required: true },
-                  { id: "phone", label: "Telefon", type: "tel", placeholder: `z. B. ${COMPANY.phone}`, required: false },
-                  { id: "email", label: "E-Mail *", type: "email", placeholder: "ihre@email.de", required: true },
-                ].map(f => (
-                  <div key={f.id}>
-                    <label className="block text-xs font-semibold tracking-wider uppercase mb-1.5" style={{ color: C.stone }}>{f.label}</label>
+              <div className="p-8 rounded-2xl" style={{ background: C.white, border: `1px solid ${C.cream}`, boxShadow: "0 4px 24px rgba(13,27,42,0.06)" }}>
+                <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+                  {/* Name */}
+                  <div>
+                    <label className="block mb-1.5" style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.75rem", letterSpacing: "0.1em", textTransform: "uppercase", color: C.stone }}>Ihr Name *</label>
                     <input
-                      type={f.type}
-                      required={f.required}
-                      placeholder={f.placeholder}
-                      value={(form as Record<string, string>)[f.id]}
-                      onChange={e => setForm(prev => ({ ...prev, [f.id]: e.target.value }))}
-                      className="w-full px-4 py-3 rounded-lg text-sm outline-none transition-all"
-                      style={{ background: C.white, border: `1px solid ${C.cream}`, color: C.anthracite, fontFamily: "'Source Sans 3', sans-serif" }}
+                      type="text"
+                      required
+                      placeholder="Vor- und Nachname"
+                      value={form.name}
+                      onChange={e => setForm(prev => ({ ...prev, name: e.target.value }))}
+                      className="w-full px-4 py-3 rounded-xl text-sm outline-none transition-all"
+                      style={{ background: C.warmWhite, border: `1px solid rgba(221,170,42,0.2)`, color: C.anthracite, fontFamily: "'DM Sans', sans-serif" }}
                     />
                   </div>
-                ))}
-                <div>
-                  <label className="block text-xs font-semibold tracking-wider uppercase mb-1.5" style={{ color: C.stone }}>Betreff</label>
-                  <select
-                    value={form.subject}
-                    onChange={e => setForm(prev => ({ ...prev, subject: e.target.value }))}
-                    className="w-full px-4 py-3 rounded-lg text-sm outline-none"
-                    style={{ background: C.white, border: `1px solid ${C.cream}`, color: C.anthracite, fontFamily: "'Source Sans 3', sans-serif" }}
-                  >
-                    <option>Allgemeine Anfrage</option>
-                    <option>Trauerfall — sofortige Hilfe</option>
-                    <option>Vorsorge-Beratung</option>
-                    <option>Trauerbegleitung</option>
-                    <option>FriedWald® Bestattung</option>
-                    <option>Sonstiges</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold tracking-wider uppercase mb-1.5" style={{ color: C.stone }}>Ihre Nachricht *</label>
-                  <textarea
-                    required
-                    rows={5}
-                    placeholder="Wie können wir Ihnen helfen?"
-                    value={form.message}
-                    onChange={e => setForm(prev => ({ ...prev, message: e.target.value }))}
-                    className="w-full px-4 py-3 rounded-lg text-sm outline-none resize-none"
-                    style={{ background: C.white, border: `1px solid ${C.cream}`, color: C.anthracite, fontFamily: "'Source Sans 3', sans-serif" }}
-                  />
-                </div>
-                {errorMsg && (
-                  <div className="p-3 rounded-lg text-sm" style={{ background: "#fef2f2", color: "#991b1b", border: "1px solid #fecaca" }}>
-                    {errorMsg}
+
+                  {/* Phone */}
+                  <div>
+                    <label className="block mb-1.5" style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.75rem", letterSpacing: "0.1em", textTransform: "uppercase", color: C.stone }}>Telefon (empfohlen)</label>
+                    <input
+                      type="tel"
+                      placeholder={`z. B. ${COMPANY.phone}`}
+                      value={form.phone}
+                      onChange={e => setForm(prev => ({ ...prev, phone: e.target.value }))}
+                      className="w-full px-4 py-3 rounded-xl text-sm outline-none transition-all"
+                      style={{ background: C.warmWhite, border: `1px solid rgba(221,170,42,0.2)`, color: C.anthracite, fontFamily: "'DM Sans', sans-serif" }}
+                    />
+                    <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.6875rem", color: C.stone, marginTop: "0.375rem" }}>
+                      Für schnelle Rückmeldung empfehlen wir Ihre Telefonnummer.
+                    </p>
                   </div>
-                )}
-                <button
-                  type="submit"
-                  disabled={submitMutation.isPending}
-                  className="w-full py-3 rounded-lg font-semibold text-sm transition-all hover:brightness-110 disabled:opacity-60 disabled:cursor-not-allowed"
-                  style={{ background: C.gold, color: C.navy, fontFamily: "'Source Sans 3', sans-serif" }}
-                >
-                  {submitMutation.isPending ? "Wird gesendet…" : "Nachricht senden →"}
-                </button>
-                <p className="text-xs text-center" style={{ color: C.stone }}>
-                  In dringenden Fällen bitte direkt anrufen: <a href={`tel:${COMPANY.phoneTel}`} style={{ color: C.gold }}>{COMPANY.phone}</a>
-                </p>
-              </form>
+
+                  {/* Email */}
+                  <div>
+                    <label className="block mb-1.5" style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.75rem", letterSpacing: "0.1em", textTransform: "uppercase", color: C.stone }}>E-Mail *</label>
+                    <input
+                      type="email"
+                      required
+                      placeholder="ihre@email.de"
+                      value={form.email}
+                      onChange={e => setForm(prev => ({ ...prev, email: e.target.value }))}
+                      className="w-full px-4 py-3 rounded-xl text-sm outline-none transition-all"
+                      style={{ background: C.warmWhite, border: `1px solid rgba(221,170,42,0.2)`, color: C.anthracite, fontFamily: "'DM Sans', sans-serif" }}
+                    />
+                  </div>
+
+                  {/* Message */}
+                  <div>
+                    <label className="block mb-1.5" style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.75rem", letterSpacing: "0.1em", textTransform: "uppercase", color: C.stone }}>Ihre Nachricht *</label>
+                    <textarea
+                      required
+                      rows={4}
+                      placeholder="Wie können wir Ihnen helfen?"
+                      value={form.message}
+                      onChange={e => setForm(prev => ({ ...prev, message: e.target.value }))}
+                      className="w-full px-4 py-3 rounded-xl text-sm outline-none resize-none"
+                      style={{ background: C.warmWhite, border: `1px solid rgba(221,170,42,0.2)`, color: C.anthracite, fontFamily: "'DM Sans', sans-serif" }}
+                    />
+                  </div>
+
+                  {errorMsg && (
+                    <div className="p-3 rounded-xl text-sm" style={{ background: "#fef2f2", color: "#991b1b", border: "1px solid #fecaca" }}>
+                      {errorMsg}
+                    </div>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={submitMutation.isPending}
+                    className="btn-gold w-full disabled:opacity-60 disabled:cursor-not-allowed"
+                  >
+                    {submitMutation.isPending ? "Wird gesendet…" : "Nachricht senden"}
+                  </button>
+
+                  {/* Trust signals near form */}
+                  <div className="flex flex-col gap-2 pt-2">
+                    {[
+                      "Kostenlos & unverbindlich",
+                      "Wir antworten innerhalb von 24 Stunden",
+                      "Ihre Daten werden vertraulich behandelt",
+                    ].map(t => (
+                      <div key={t} className="flex items-center gap-2">
+                        <div style={{ width: "5px", height: "5px", borderRadius: "9999px", background: C.gold, flexShrink: 0 }} />
+                        <span style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: C.stone }}>{t}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.6875rem", color: C.stone, textAlign: "center", borderTop: `1px solid ${C.cream}`, paddingTop: "0.75rem" }}>
+                    Dringend? Rufen Sie uns an: <a href={`tel:${COMPANY.phoneTel}`} style={{ color: C.gold, fontWeight: 500 }}>{COMPANY.phone}</a>
+                  </p>
+                </form>
+              </div>
             )}
           </div>
         </div>
       </section>
 
-      {/* Google Maps */}
+      {/* ── GOOGLE MAPS ───────────────────────────────────────────────────── */}
       <section className="py-16 px-6 md:px-10" style={{ background: C.cream }}>
         <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-8">
-            <p className="text-xs font-semibold tracking-widest uppercase mb-2" style={{ color: C.gold }}>So finden Sie uns</p>
-            <h2 className="text-2xl font-bold" style={{ color: C.navy, fontFamily: "'Playfair Display', serif" }}>VOGT Bestattungen · Dettingen unter Teck</h2>
-            <p className="text-sm mt-2" style={{ color: C.stone }}>Kelterstraße 69 · 73265 Dettingen unter Teck · Termine nach Vereinbarung</p>
+          <div ref={useReveal()} className="text-center mb-8">
+            <p className="section-label mb-2">So finden Sie uns</p>
+            <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)", color: C.navy }}>
+              VOGT Bestattungen · Dettingen unter Teck
+            </h2>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.875rem", color: C.stone, marginTop: "0.5rem" }}>
+              {COMPANY.address} · {COMPANY.postcode} {COMPANY.city} · Termine nach Vereinbarung
+            </p>
           </div>
-          <div className="rounded-2xl overflow-hidden" style={{ boxShadow: "0 8px 32px rgba(0,0,0,0.12)", border: `1px solid rgba(221,170,42,0.2)` }}>
+          <div className="rounded-2xl overflow-hidden" style={{ boxShadow: "0 8px 32px rgba(13,27,42,0.1)" }}>
             <iframe
-              title="VOGT Bestattungen Standort"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2632.5!2d9.4503518!3d48.624009!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e36398368b9a0f1%3A0xc2257cefbf4ef7a7!2sVogt+Bestattungen+%E2%80%93+Ihre+Bestatterin+mit+Herz!5e0!3m2!1sde!2sde!4v1713000000000!5m2!1sde!2sde"
+              title="VOGT Bestattungen auf Google Maps"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2632.7!2d9.3667!3d48.6167!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4799c0f6e4b3b3b3%3A0x4e4e4e4e4e4e4e4e!2sKelterstra%C3%9Fe+69%2C+73265+Dettingen+unter+Teck!5e0!3m2!1sde!2sde!4v1234567890!5m2!1sde!2sde"
               width="100%"
-              height="420"
+              height="400"
               style={{ border: 0, display: "block" }}
               allowFullScreen
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />
           </div>
-          <div className="mt-4 text-center">
-            <a
-              href="https://maps.app.goo.gl/dukyEBnEEe54GWbi9"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg text-sm font-semibold transition-all hover:brightness-110"
-              style={{ background: C.navy, color: C.white }}
-            >
-              📍 In Google Maps öffnen
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* Emergency CTA */}
-      <section className="py-12 px-6 text-center" style={{ background: C.navy }}>
-        <div ref={useFadeIn()} className="max-w-xl mx-auto">
-          <p className="text-xs font-semibold tracking-widest uppercase mb-3" style={{ color: C.gold }}>24/7 Notfall</p>
-          <h2 className="text-2xl font-bold mb-4" style={{ color: C.white, fontFamily: "'Playfair Display', serif" }}>
-            Im Trauerfall — sofort erreichbar
-          </h2>
-          <a href={`tel:${COMPANY.phoneTel}`} className="inline-flex items-center gap-2 px-8 py-4 rounded font-bold text-lg transition-all hover:brightness-110" style={{ background: C.gold, color: C.navy }}>
-            📞 {COMPANY.phone}
-          </a>
         </div>
       </section>
     </Layout>

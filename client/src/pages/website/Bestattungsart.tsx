@@ -17,6 +17,7 @@ interface BestattungsartData {
   intro: string;
   description: string[];
   details: { label: string; value: string }[];
+  benefits: string[];
   faq: { q: string; a: string }[];
   relatedArts: string[];
   icon: string;
@@ -51,6 +52,12 @@ const arten: Record<string, BestattungsartData> = {
       { q: "Wer pflegt das Grab?", a: "Bei anonymen Bestattungen übernimmt die Friedhofsverwaltung die Grabpflege. Angehörige müssen sich darum nicht kümmern." },
       { q: "Kann ich eine anonyme Bestattung vorsorgen?", a: "Ja. Im Rahmen unserer Bestattungsvorsorge können Sie eine anonyme Bestattung nach Ihren Wünschen festlegen und finanziell absichern." },
     ],
+    benefits: [
+      "Würdevoller Abschied ohne Grabpflege",
+      "Günstigste Bestattungsform",
+      "Trauerfeier auf Wunsch möglich",
+      "Wir übernehmen alle Formalitäten",
+    ],
     relatedArts: ["erdbestattung", "feuerbestattung", "baumbestattung"],
   },
   "baumbestattung": {
@@ -79,6 +86,12 @@ const arten: Record<string, BestattungsartData> = {
       { q: "Welche Bäume stehen zur Auswahl?", a: "In einem FriedWald® können Sie aus verschiedenen Baumarten wählen — von der Eiche über die Buche bis zur Birke. Wir begleiten Sie bei der Auswahl des passenden Baumes." },
       { q: "Kann ich einen Baum für die ganze Familie wählen?", a: "Ja. Sogenannte Familienbäume ermöglichen es, mehrere Urnen an einem Baum beizusetzen — ideal für Paare oder ganze Familien." },
       { q: "Gibt es eine Grabpflege?", a: "Nein — und das ist das Besondere. Der Wald pflegt sich selbst. Es gibt keine Grabgebühren nach Ablauf und keine Pflichtverpflichtungen für Angehörige." },
+    ],
+    benefits: [
+      "Offizieller FriedWald®-Partner",
+      "Keine Grabpflege — der Wald pflegt sich selbst",
+      "Familienbäume für mehrere Generationen",
+      "Ewiger Gedenkort in der Natur",
     ],
     relatedArts: ["feuerbestattung", "seebestattung", "anonyme-bestattung"],
   },
@@ -109,6 +122,12 @@ const arten: Record<string, BestattungsartData> = {
       { q: "Kann ich die Urne zu Hause aufbewahren?", a: "In Deutschland ist die Aufbewahrung einer Urne zu Hause gesetzlich nicht erlaubt. Die Urne muss an einem genehmigten Ort beigesetzt werden. Wir beraten Sie zu allen Optionen." },
       { q: "Wie lange dauert die Einäscherung?", a: "Die Einäscherung selbst dauert ca. 1–2 Stunden. Bis zur Urnenübergabe vergehen in der Regel 3–7 Tage, je nach Krematorium." },
     ],
+    benefits: [
+      "Maximale Flexibilität beim Beisetzungsort",
+      "Urne auf Friedhof, im Wald oder auf See",
+      "Trauerfeier vor oder nach der Einäscherung",
+      "Wir koordinieren alles — von A bis Z",
+    ],
     relatedArts: ["feuerbestattung", "baumbestattung", "seebestattung"],
   },
   "erdbestattung": {
@@ -137,6 +156,12 @@ const arten: Record<string, BestattungsartData> = {
       { q: "Wie lange bleibt das Grab bestehen?", a: "Die Nutzungszeit eines Grabes beträgt in der Regel 20–25 Jahre. Danach kann sie gegen eine Gebühr verlängert werden." },
       { q: "Wer pflegt das Grab?", a: "Die Grabpflege liegt bei den Angehörigen. Wir können Ihnen lokale Friedhofsgärtner empfehlen, die die Pflege übernehmen." },
       { q: "Kann die Trauerfeier auch ohne Kirche stattfinden?", a: "Ja. Wir gestalten Trauerfeiern in Kapellen, Kirchen, Bestattungshäusern oder an persönlichen Orten — unabhängig von Konfession oder Religion." },
+    ],
+    benefits: [
+      "Klassische Bestattung auf dem Friedhof",
+      "Fester Gedenkort für Angehörige",
+      "Trauerfeier in Kapelle, Kirche oder persönlichem Ort",
+      "Wir übernehmen alle Formalitäten",
     ],
     relatedArts: ["feuerbestattung", "anonyme-bestattung", "baumbestattung"],
   },
@@ -167,6 +192,12 @@ const arten: Record<string, BestattungsartData> = {
       { q: "Wo kann die Urne beigesetzt werden?", a: "Die Urne kann auf dem Friedhof, im FriedWald® an einem Baum, auf See oder in einer Gedenkstätte beigesetzt werden. Wir beraten Sie zu allen Optionen." },
       { q: "Ist eine Feuerbestattung günstiger?", a: "In der Regel ja. Die Feuerbestattung ist oft kostengünstiger als eine Erdbestattung, da keine laufenden Grabgebühren anfallen — je nach gewählter Beisetzungsform." },
     ],
+    benefits: [
+      "Häufigste Bestattungsform in Deutschland",
+      "Flexible Beisetzungsoptionen: Friedhof, Wald, See",
+      "Günstiger als Erdbestattung",
+      "Wir koordinieren alles — von A bis Z",
+    ],
     relatedArts: ["einaescherung", "baumbestattung", "seebestattung"],
   },
   "luftbestattung": {
@@ -195,6 +226,12 @@ const arten: Record<string, BestattungsartData> = {
       { q: "Können Angehörige beim Verstreuen dabei sein?", a: "Ja. Auf Wunsch können Angehörige an Bord des Flugzeugs oder Heißluftballons sein und persönlich Abschied nehmen." },
       { q: "Über welchem Gebiet wird die Asche verstreut?", a: "Das Gebiet kann nach Wunsch gewählt werden — über der Heimatregion, einem Lieblingsort oder einem symbolträchtigen Ort. Wir koordinieren alles mit dem Anbieter." },
       { q: "Was kostet eine Luftbestattung?", a: "Die Kosten variieren je nach Anbieter und Wunschgebiet. Wir beraten Sie transparent zu allen Kosten und finden gemeinsam die passende Lösung." },
+    ],
+    benefits: [
+      "Symbolreicher Abschied in die Weite",
+      "Angehörige können an Bord sein",
+      "Wir übernehmen alle Genehmigungen",
+      "Besonders für Freiheitsliebende geeignet",
     ],
     relatedArts: ["seebestattung", "baumbestattung", "feuerbestattung"],
   },
@@ -225,6 +262,12 @@ const arten: Record<string, BestattungsartData> = {
       { q: "Was ist eine Seeurne?", a: "Eine Seeurne ist eine biologisch abbaubare Urne, die speziell für Seebestattungen entwickelt wurde. Sie löst sich nach der Beisetzung im Wasser auf." },
       { q: "Erhalten wir die genaue Beisetzungsstelle?", a: "Ja. Sie erhalten die GPS-Koordinaten der Beisetzungsstelle — so können Angehörige den Ort auf einer Karte markieren und sich gedanklich dorthin begeben." },
     ],
+    benefits: [
+      "Abschied auf dem Wasser — romantisch und symbolreich",
+      "GPS-Koordinaten der Beisetzungsstelle",
+      "Biologisch abbaubare Seeurne",
+      "Wir koordinieren alles mit zertifizierten Reedereien",
+    ],
     relatedArts: ["feuerbestattung", "luftbestattung", "baumbestattung"],
   },
   "diamantbestattung": {
@@ -254,6 +297,12 @@ const arten: Record<string, BestattungsartData> = {
       { q: "Welche Größen und Farben sind möglich?", a: "Diamanten aus Asche sind in verschiedenen Größen (0,25 bis 1,0 Karat) und Farben erhältlich. Wir beraten Sie gerne zu den Möglichkeiten." },
       { q: "Was ist die QR-Plakette von MemoraTech?", a: "Die Erinnerungsplaketten von MemoraTech ermöglichen per QR-Code und der App \"Seelenspiegel\" Zugang zu Fotos und Videos, die auf einem persönlichen Erinnerungs-Serverplatz hinterlegt werden. Grabbesucher können so spontan per Smartphone auf die Erinnerungen zugreifen." },
       { q: "Wie erfahre ich mehr über Erinnerungsschmuck?", a: "Sprechen Sie uns an. Wir informieren Sie persönlich über alle Möglichkeiten — von Diamanten über Fingerabdruckschmuck bis zur digitalen Erinnerungsplakette." },
+    ],
+    benefits: [
+      "Echter Diamant aus Asche oder Haaren",
+      "Unvergängliches Andenken für Generationen",
+      "Verschiedene Größen und Farben wählbar",
+      "Persönliche Beratung durch Leonie Vogt",
     ],
     relatedArts: ["feuerbestattung", "einaescherung", "anonyme-bestattung"],
   },
@@ -331,9 +380,22 @@ export default function Bestattungsart() {
             <p className="text-xs font-semibold tracking-widest uppercase mb-3" style={{ color: C.gold }}>
               Vogt Bestattungen · {art.title}
             </p>
-            <h2 className="text-2xl md:text-3xl font-bold mb-6" style={{ color: C.navy, fontFamily: "'Playfair Display', serif" }}>
+            <h2 className="text-2xl md:text-3xl font-bold mb-6" style={{ color: C.navy, fontFamily: "'Cormorant Garamond', serif" }}>
               Was Sie wissen sollten
             </h2>
+
+            {/* Benefit bullets — above fold, high conversion */}
+            {art.benefits && (
+              <div className="mb-6 flex flex-col gap-2">
+                {art.benefits.map((b, i) => (
+                  <div key={i} className="flex items-start gap-3">
+                    <div style={{ width: "6px", height: "6px", borderRadius: "9999px", background: C.gold, marginTop: "0.45rem", flexShrink: 0 }} />
+                    <span style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 400, fontSize: "0.9rem", color: C.anthracite, lineHeight: 1.5 }}>{b}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+
             <p className="text-base leading-relaxed mb-6 font-medium" style={{ color: C.anthracite }}>
               {art.intro}
             </p>
@@ -342,6 +404,16 @@ export default function Bestattungsart() {
                 {para}
               </p>
             ))}
+
+            {/* Mid-content CTA */}
+            <div className="mt-8 p-6 rounded-2xl" style={{ background: C.cream, border: `1px solid rgba(221,170,42,0.2)` }}>
+              <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 400, fontSize: "0.875rem", color: C.anthracite, marginBottom: "1rem" }}>
+                Leonie Vogt berät Sie persönlich — kostenlos, unverbindlich und rund um die Uhr.
+              </p>
+              <a href={`tel:${COMPANY.phoneTel}`} className="btn-gold" style={{ display: "inline-block" }}>
+                Jetzt kostenlos beraten lassen
+              </a>
+            </div>
           </div>
           {/* Details card */}
           <div className="md:col-span-2 reveal" style={{ animationDelay: '150ms' }}>

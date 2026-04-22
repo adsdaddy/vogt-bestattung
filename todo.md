@@ -35,3 +35,19 @@
 - [x] Add CSS animations from designer-website-styler skill
 - [x] Redesign Trauerbegleitung.tsx to editorial CSS system
 - [x] Activate contact form with tRPC backend procedure
+
+## CRO Optimization (opticheck-cro-playbook)
+
+- [x] Fix broken Anonyme Bestattung image
+- [x] Outcome-focused CTA text: "Jetzt kostenlos beraten lassen" instead of generic labels
+- [x] Social proof toasts (desktop only, 30-60s interval, 1-2 per visit)
+- [x] WhatsApp floating button (mobile-first, bottom-right)
+- [x] Trust badge strip below hero (24/7, 15+ Jahre, Kostenlos beraten, Diskret & persönlich)
+- [x] Urgency chip on hero: "Kostenlose Erstberatung — 24/7 erreichbar"
+- [x] Kontakt page: phone-first layout, reduce form fields, add trust signals
+- [x] Bestattungsart pages: benefit bullets above fold, CTA after every section
+- [x] Step-by-step "Wie es funktioniert" section on Homepage (4 Schritte)
+- [x] Final full-width CTA section on Homepage (already present, upgraded CTAs)
+- [x] Social proof toasts component (desktop, dismissible)
+- [ ] Comparison section: VOGT vs. anonymous funeral home (optional, deferred)
+- [ ] A/B test hook utility for CTA text (optional, deferred)

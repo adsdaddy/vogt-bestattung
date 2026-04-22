@@ -121,6 +121,14 @@ export default function Home() {
 
         {/* Copy */}
         <div className="relative z-10 flex flex-col justify-center min-h-[94vh] px-8 md:px-16 lg:px-24 max-w-2xl py-28">
+          {/* Urgency chip */}
+          <div className="mb-6">
+            <span style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", padding: "0.375rem 1rem", borderRadius: "9999px", background: "rgba(221,170,42,0.12)", border: "1px solid rgba(221,170,42,0.35)", fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.1em", textTransform: "uppercase", color: "rgba(221,170,42,0.9)" }}>
+              <span style={{ width: "6px", height: "6px", borderRadius: "9999px", background: C.gold, animation: "pulse 2s ease-in-out infinite", flexShrink: 0 }} />
+              Kostenlose Erstberatung — 24/7 erreichbar
+            </span>
+          </div>
+
           {/* Overline */}
           <div className="flex items-center gap-3 mb-8">
             <div style={{ width: "2.5rem", height: "1px", background: C.gold }} />
@@ -150,12 +158,15 @@ export default function Home() {
 
           {/* CTAs */}
           <div className="flex flex-col sm:flex-row gap-3">
-            <a href={`tel:${COMPANY.phoneTel}`} className="btn-gold" aria-label="Jetzt VOGT Bestattungen anrufen">
-              {COMPANY.phone}
+            <a href={`tel:${COMPANY.phoneTel}`} className="btn-gold" aria-label="Jetzt kostenlos beraten lassen">
+              Jetzt kostenlos beraten lassen
             </a>
             <Link href="/im-trauerfall">
               <span className="btn-ghost-light cursor-pointer">Im Trauerfall</span>
             </Link>
+          </div>
+          <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: "rgba(245,245,247,0.4)", marginTop: "0.75rem" }}>
+            {COMPANY.phone} · Kostenlos · Persönlich
           </div>
 
           {/* Trust pills */}
@@ -171,6 +182,28 @@ export default function Home() {
         {/* Scroll line */}
         <div className="absolute bottom-10 left-16 hidden md:flex flex-col items-center gap-2 z-10" aria-hidden="true">
           <div style={{ width: "1px", height: "3.5rem", background: `linear-gradient(to bottom, ${C.gold}, transparent)`, animation: "pulse 2s ease-in-out infinite" }} />
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════════════════
+          TRUST BADGE STRIP — 4 quick trust signals below hero
+      ═══════════════════════════════════════════════════════════════════ */}
+      <section style={{ background: C.cream, borderBottom: `1px solid rgba(221,170,42,0.12)` }}>
+        <div className="max-w-6xl mx-auto px-6 md:px-10 py-5 flex flex-wrap justify-center md:justify-between gap-4">
+          {[
+            { icon: "◎", label: "24/7 Erreichbar",        sub: "Kein Anrufbeantworter" },
+            { icon: "◎", label: "15+ Jahre Erfahrung",    sub: "In der Teck-Region" },
+            { icon: "◎", label: "Kostenlose Beratung",    sub: "Unverbindlich & diskret" },
+            { icon: "◎", label: "Diskret & persönlich", sub: "Kein Konzern" },
+          ].map(b => (
+            <div key={b.label} className="flex items-center gap-3">
+              <div style={{ width: "8px", height: "8px", borderRadius: "9999px", background: C.gold, flexShrink: 0 }} />
+              <div>
+                <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.8125rem", color: C.navy, lineHeight: 1.2 }}>{b.label}</div>
+                <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.6875rem", color: C.stone }}>{b.sub}</div>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -257,6 +290,53 @@ export default function Home() {
                 </div>
               </div>
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════════════════
+          WIE ES FUNKTIONIERT — 4-Schritte Prozess
+      ═══════════════════════════════════════════════════════════════════ */}
+      <section className="py-24 px-6 md:px-10" style={{ background: C.cream }}>
+        <div className="max-w-6xl mx-auto">
+          <div ref={useReveal()} className="mb-14 max-w-xl">
+            <p className="section-label mb-3">Unser Prozess</p>
+            <h2 className="display-heading" style={{ fontSize: "clamp(2.2rem, 4.5vw, 3.5rem)" }}>
+              So begleiten wir Sie —<br /><em style={{ fontStyle: "italic", color: C.gold, fontWeight: 300 }}>Schritt für Schritt.</em>
+            </h2>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              { step: "01", title: "Erster Anruf",      desc: "Sie rufen uns an — rund um die Uhr, persönlich. Kein Anrufbeantworter, keine Warteschleife. Wir sind sofort für Sie da.", cta: null },
+              { step: "02", title: "Persönliche Beratung", desc: "Leonie Vogt kommt zu Ihnen oder wir sprechen in Ruhe am Telefon. Kostenlos, unverbindlich, ohne Druck.", cta: null },
+              { step: "03", title: "Gemeinsame Planung", desc: "Wir gestalten den Abschied ganz nach Ihren Wünschen — von der Bestattungsart bis zu jedem Detail der Feier.", cta: null },
+              { step: "04", title: "Würdevolle Begleitung", desc: "Wir übernehmen alle Formalitäten und begleiten Sie und Ihre Familie durch den gesamten Prozess — einfühlsam und zuverlässig.", cta: null },
+            ].map((s, i) => {
+              const ref = useReveal(i * 80);
+              return (
+                <div key={s.step} ref={ref} className="relative">
+                  {/* Connector line */}
+                  {i < 3 && (
+                    <div className="hidden lg:block absolute top-8 left-full w-6 z-10" style={{ height: "1px", background: `linear-gradient(to right, rgba(221,170,42,0.4), rgba(221,170,42,0.1))` }} />
+                  )}
+                  <div className="luxury-card p-7 h-full flex flex-col">
+                    <div style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "3rem", lineHeight: 1, color: "rgba(221,170,42,0.2)", marginBottom: "1rem" }}>{s.step}</div>
+                    <h3 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 500, fontSize: "1.25rem", color: C.navy, marginBottom: "0.75rem", lineHeight: 1.2 }}>{s.title}</h3>
+                    <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.8125rem", color: C.stone, lineHeight: 1.7, flex: 1 }}>{s.desc}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div ref={useReveal(200)} className="mt-12 text-center">
+            <a href={`tel:${COMPANY.phoneTel}`} className="btn-gold" aria-label="Jetzt kostenlos beraten lassen">
+              Jetzt kostenlos beraten lassen
+            </a>
+            <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: C.stone, marginTop: "0.75rem" }}>
+              {COMPANY.phone} · Kostenlos · Persönlich
+            </div>
           </div>
         </div>
       </section>
@@ -454,9 +534,12 @@ export default function Home() {
             </p>
           </div>
           <div ref={useReveal(150)} className="flex flex-col gap-4 items-start md:items-end">
-            <a href={`tel:${COMPANY.phoneTel}`} className="btn-gold" aria-label="Jetzt VOGT Bestattungen anrufen">
-              {COMPANY.phone}
+            <a href={`tel:${COMPANY.phoneTel}`} className="btn-gold" aria-label="Jetzt kostenlos beraten lassen">
+              Jetzt kostenlos beraten lassen
             </a>
+            <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: "rgba(245,245,247,0.4)", textAlign: "right" }}>
+              {COMPANY.phone}
+            </div>
             <Link href="/kontakt">
               <span className="btn-ghost-light cursor-pointer">Kontaktformular</span>
             </Link>
