@@ -313,6 +313,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 ["Bestattungsvorsorge", "/bestattungsvorsorge"],
                 ["Trauerbegleitung", "/trauerbegleitung"],
                 ["FAQ", "/faq"],
+                ["Presse", "/presse"],
               ].map(([label, href]) => (
                 <li key={href}>
                   <Link href={href}>

@@ -117,7 +117,7 @@ export default function Presse() {
             className="text-xs tracking-widest uppercase cursor-pointer transition-colors hover:opacity-80"
             style={{ color: C.gold, fontFamily: "'Source Sans 3', sans-serif" }}
           >
-            ← Brand Guide
+            ← Zurück zur Website
           </span>
         </Link>
       </nav>

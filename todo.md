@@ -56,3 +56,8 @@
 
 - [x] Fix blank Bestattungsart pages — debug render issue and rebuild with full CRO content
 - [x] Remove duplicate "Vorsorge" nav entry (keep only "Bestattungsvorsorge")
+
+## New Issues
+
+- [x] Fix blank Bestattungsvorsorge page (same .reveal opacity:0 issue)
+- [x] Fix/restore Presse page with article embeds — added to footer, fixed back-link text

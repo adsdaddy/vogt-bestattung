@@ -3,12 +3,40 @@
  * Design: Editorial luxury — Navy + Gold + Warmweiß
  * SEO: "Bestattungsvorsorge Kirchheim Teck", "Vorsorge Bestattung"
  * CRO: Trust via Treuhand partner, cost transparency, personal CTA
+ * Fix: No .reveal CSS class — own useReveal hook with inline styles
  */
+import { useEffect, useRef } from "react";
 import { Link } from "wouter";
 import Layout, { C } from "../../components/Layout";
 import { COMPANY, ASSETS } from "../../../../shared/company";
 import SEO, { breadcrumbSchema } from "../../components/SEO";
 
+// ── Reveal hook (inline styles, no CSS class dependency) ─────────────────────
+function useReveal(delay = 0) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    el.style.opacity = "0";
+    el.style.transform = "translateY(24px)";
+    el.style.transition = `opacity 0.75s cubic-bezier(0.16,1,0.3,1) ${delay}ms, transform 0.75s cubic-bezier(0.16,1,0.3,1) ${delay}ms`;
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          el.style.opacity = "1";
+          el.style.transform = "translateY(0)";
+          obs.disconnect();
+        }
+      },
+      { threshold: 0.05 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [delay]);
+  return ref;
+}
+
+// ── Data ─────────────────────────────────────────────────────────────────────
 const vorteile = [
   {
     icon: "🛡️",
@@ -68,7 +96,17 @@ const faqItems = [
   },
 ];
 
+// ── Component ─────────────────────────────────────────────────────────────────
 export default function Bestattungsvorsorge() {
+  const rHero    = useReveal(0);
+  const rWhy     = useReveal(0);
+  const rCards   = [useReveal(0), useReveal(80), useReveal(160), useReveal(240)];
+  const rLeft    = useReveal(0);
+  const rRight   = useReveal(120);
+  const rKosten  = useReveal(0);
+  const rFaqHead = useReveal(0);
+  const rCta     = useReveal(0);
+
   return (
     <Layout>
       <SEO
@@ -93,29 +131,33 @@ export default function Bestattungsvorsorge() {
       />
 
       {/* ── HERO ─────────────────────────────────────────────────────────── */}
-      <section className="relative py-32 px-6 md:px-10 overflow-hidden" style={{ background: C.navy, minHeight: "52vh" }}>
+      <section style={{ position: "relative", padding: "8rem 1.5rem", overflow: "hidden", background: C.navy, minHeight: "52vh" }}>
         <div
-          className="absolute inset-0"
-          style={{ backgroundImage: `url(${ASSETS.imgFoggyForest})`, backgroundSize: "cover", backgroundPosition: "center", opacity: 0.1 }}
+          style={{ position: "absolute", inset: 0, backgroundImage: `url(${ASSETS.imgFoggyForest})`, backgroundSize: "cover", backgroundPosition: "center", opacity: 0.1 }}
           aria-hidden="true"
         />
-        <div className="absolute inset-0" style={{ background: `linear-gradient(135deg, ${C.navy} 0%, rgba(13,27,42,0.82) 100%)` }} />
-        <div className="relative z-10 max-w-4xl mx-auto reveal">
-          <p className="section-label mb-4" style={{ color: C.gold }}>Bestattungsvorsorge</p>
-          <h1 className="display-heading mb-6" style={{ color: C.white }}>
+        <div style={{ position: "absolute", inset: 0, background: `linear-gradient(135deg, ${C.navy} 0%, rgba(13,27,42,0.82) 100%)` }} />
+        <div ref={rHero} style={{ position: "relative", zIndex: 10, maxWidth: "56rem", margin: "0 auto" }}>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(221,170,42,0.8)", marginBottom: "1rem" }}>
+            Bestattungsvorsorge
+          </p>
+          <h1 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "clamp(3rem, 7vw, 5.5rem)", letterSpacing: "-0.03em", lineHeight: 1.05, color: "#F5F5F7", marginBottom: "1.5rem" }}>
             Gut vorbereitet sein<br />
-            <em style={{ color: C.gold, fontStyle: "italic" }}>schafft Sicherheit.</em>
+            <em style={{ color: "#DDAA2A", fontStyle: "italic" }}>schafft Sicherheit.</em>
           </h1>
-          <p className="text-lg max-w-2xl mb-10" style={{ color: "rgba(255,255,255,0.68)", lineHeight: "1.75" }}>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "1.0625rem", color: "rgba(245,245,247,0.65)", maxWidth: "38rem", marginBottom: "2.5rem", lineHeight: 1.75 }}>
             Treffen Sie heute Ihre Entscheidungen in Ruhe — damit Ihre Familie morgen entlastet ist.
             Wir begleiten Sie persönlich bei der Planung Ihrer Bestattungsvorsorge.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4">
-            <a href={`tel:${COMPANY.phoneTel}`} className="btn-gold">
-              Jetzt beraten lassen
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem" }}>
+            <a
+              href={`tel:${COMPANY.phoneTel}`}
+              style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "#DDAA2A", color: "#0D1B2A", fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.9375rem", padding: "0.875rem 2rem", borderRadius: "9999px", textDecoration: "none" }}
+            >
+              Jetzt kostenlos beraten lassen
             </a>
             <Link href="/kontakt">
-              <span className="btn-ghost-light cursor-pointer">
+              <span style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "transparent", color: "rgba(245,245,247,0.8)", fontFamily: "'DM Sans', sans-serif", fontWeight: 400, fontSize: "0.9375rem", padding: "0.875rem 2rem", borderRadius: "9999px", border: "1px solid rgba(245,245,247,0.2)", cursor: "pointer" }}>
                 Rückruf anfragen →
               </span>
             </Link>
@@ -124,29 +166,31 @@ export default function Bestattungsvorsorge() {
       </section>
 
       {/* ── WARUM VORSORGE ───────────────────────────────────────────────── */}
-      <section className="py-24 px-6 md:px-10" style={{ background: C.warmWhite }}>
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16 reveal">
-            <p className="section-label mb-3" style={{ color: C.gold }}>Warum Vorsorge?</p>
-            <h2 className="editorial-heading mb-4" style={{ color: C.navy }}>
+      <section style={{ padding: "6rem 1.5rem", background: C.warmWhite }}>
+        <div style={{ maxWidth: "72rem", margin: "0 auto" }}>
+          <div ref={rWhy} style={{ textAlign: "center", marginBottom: "4rem" }}>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(221,170,42,0.8)", marginBottom: "0.75rem" }}>
+              Warum Vorsorge?
+            </p>
+            <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(2rem, 4vw, 3rem)", color: C.navy, marginBottom: "1rem", lineHeight: 1.1 }}>
               Ein Geschenk an Ihre Familie
             </h2>
-            <p className="text-base max-w-2xl mx-auto" style={{ color: C.stone, lineHeight: "1.8" }}>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: C.stone, maxWidth: "38rem", margin: "0 auto", lineHeight: 1.8 }}>
               Leider denken die meisten Menschen nicht über den Tod und ihre eigene Bestattung nach.
               Wenn der Tag gekommen ist, stehen die Angehörigen nicht nur vor riesigen Entscheidungen,
               sondern auch vor großen Kosten. Eine gute Vorbereitung kann Ihre Familie stark entlasten.
             </p>
           </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "1.5rem" }}>
             {vorteile.map((v, i) => (
               <div
                 key={v.title}
-                className="luxury-card reveal"
-                style={{ animationDelay: `${i * 80}ms` }}
+                ref={rCards[i]}
+                style={{ background: C.white, borderRadius: "1.25rem", padding: "2rem", border: `1px solid ${C.cream}`, boxShadow: "0 2px 16px rgba(13,27,42,0.05)" }}
               >
-                <div className="text-3xl mb-4">{v.icon}</div>
-                <h3 className="font-semibold mb-2 text-base" style={{ color: C.navy, fontFamily: "'Cormorant Garamond', 'Playfair Display', serif" }}>{v.title}</h3>
-                <p className="text-sm leading-relaxed" style={{ color: C.stone }}>{v.desc}</p>
+                <div style={{ fontSize: "2rem", marginBottom: "1rem" }}>{v.icon}</div>
+                <h3 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 500, fontSize: "1.125rem", color: C.navy, marginBottom: "0.625rem" }}>{v.title}</h3>
+                <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.875rem", color: C.stone, lineHeight: 1.7 }}>{v.desc}</p>
               </div>
             ))}
           </div>
@@ -154,43 +198,47 @@ export default function Bestattungsvorsorge() {
       </section>
 
       {/* ── TREUHAND PARTNER ─────────────────────────────────────────────── */}
-      <section className="py-24 px-6 md:px-10" style={{ background: C.cream }}>
-        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
-          <div className="reveal">
-            <p className="section-label mb-3" style={{ color: C.gold }}>Unser Treuhand-Partner</p>
-            <h2 className="editorial-heading mb-6" style={{ color: C.navy }}>
+      <section style={{ padding: "6rem 1.5rem", background: C.cream }}>
+        <div style={{ maxWidth: "72rem", margin: "0 auto", display: "grid", gridTemplateColumns: "1fr", gap: "4rem" }} className="md:grid-cols-2">
+          <div ref={rLeft}>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(221,170,42,0.8)", marginBottom: "0.75rem" }}>
+              Unser Treuhand-Partner
+            </p>
+            <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)", color: C.navy, marginBottom: "1.5rem", lineHeight: 1.15 }}>
               Ihr Kapital ist sicher —<br />treuhänderisch verwaltet
             </h2>
-            <p className="text-base leading-relaxed mb-4" style={{ color: C.anthracite, lineHeight: "1.8" }}>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 400, fontSize: "0.9375rem", color: C.anthracite, lineHeight: 1.8, marginBottom: "1rem" }}>
               Im Bereich Bestattungsvorsorge haben wir uns mit der Baden-Württembergischen Treuhandstelle
               <strong> WÜRTTEMBERGISCHE FRIEDHOFSGÄRTNER EG</strong> zusammengeschlossen. Sie bietet die
               treuhänderische Verwaltung von anvertrauten Geldern für die persönliche Vorsorge und
               Sicherstellung der im Treuhandvertrag vereinbarten Leistungen.
             </p>
-            <p className="text-base leading-relaxed mb-4" style={{ color: C.stone, lineHeight: "1.8" }}>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: C.stone, lineHeight: 1.8, marginBottom: "1rem" }}>
               Es können alle Leistungen von der Bestattung über die Grabgestaltung und -pflege bis hin
               zum Abräumen der Grabstätte abgeschlossen werden. Auch die <strong>Bestattungs Treuhand</strong> steht
               als Partner für die treuhänderische Verwaltung von Bestattungsvorsorge zur Verfügung.
             </p>
-            <p className="text-base leading-relaxed" style={{ color: C.stone, lineHeight: "1.8" }}>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: C.stone, lineHeight: 1.8 }}>
               Alternativ sind <strong>Sterbegeldversicherungen</strong>, wie sie beispielsweise die BVaG anbietet,
               eine wirksame Vorsorge. Sie nehmen Kostendruck in einer emotional herausfordernden Zeit
               und schaffen damit Entlastung für die Angehörigen.
             </p>
           </div>
-          <div className="reveal" style={{ animationDelay: "150ms" }}>
-            <div className="rounded-2xl p-8" style={{ background: C.navy, boxShadow: "0 20px 60px rgba(0,0,0,0.15)" }}>
-              <p className="section-label mb-5" style={{ color: C.gold }}>Was ist alles absicherbar?</p>
-              <ul className="space-y-3">
+          <div ref={rRight}>
+            <div style={{ borderRadius: "1.25rem", padding: "2rem", background: C.navy, boxShadow: "0 20px 60px rgba(0,0,0,0.15)" }}>
+              <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(221,170,42,0.8)", marginBottom: "1.25rem" }}>
+                Was ist alles absicherbar?
+              </p>
+              <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
                 {leistungen.map((l, i) => (
-                  <li key={i} className="flex items-start gap-3">
-                    <span className="mt-0.5 flex-shrink-0 w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold" style={{ background: C.gold, color: C.navy }}>✓</span>
-                    <span className="text-sm" style={{ color: "rgba(255,255,255,0.82)", lineHeight: "1.6" }}>{l}</span>
-                  </li>
+                  <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: "0.75rem" }}>
+                    <span style={{ marginTop: "0.1rem", flexShrink: 0, width: "1.25rem", height: "1.25rem", borderRadius: "9999px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "0.6875rem", fontWeight: 700, background: "#DDAA2A", color: "#0D1B2A" }}>✓</span>
+                    <span style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.875rem", color: "rgba(245,245,247,0.82)", lineHeight: 1.6 }}>{l}</span>
+                  </div>
                 ))}
-              </ul>
-              <div className="mt-8 pt-6" style={{ borderTop: "1px solid rgba(221,170,42,0.2)" }}>
-                <p className="text-xs" style={{ color: "rgba(255,255,255,0.4)" }}>
+              </div>
+              <div style={{ marginTop: "2rem", paddingTop: "1.5rem", borderTop: "1px solid rgba(221,170,42,0.2)" }}>
+                <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: "rgba(245,245,247,0.4)" }}>
                   Alle Leistungen werden in einem persönlichen Beratungsgespräch individuell festgelegt.
                 </p>
               </div>
@@ -200,32 +248,37 @@ export default function Bestattungsvorsorge() {
       </section>
 
       {/* ── KOSTEN ───────────────────────────────────────────────────────── */}
-      <section className="py-24 px-6 md:px-10" style={{ background: C.warmWhite }}>
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-12 reveal">
-            <p className="section-label mb-3" style={{ color: C.gold }}>Kosten & Transparenz</p>
-            <h2 className="editorial-heading" style={{ color: C.navy }}>
+      <section style={{ padding: "6rem 1.5rem", background: C.warmWhite }}>
+        <div style={{ maxWidth: "48rem", margin: "0 auto" }}>
+          <div ref={rKosten} style={{ textAlign: "center", marginBottom: "3rem" }}>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(221,170,42,0.8)", marginBottom: "0.75rem" }}>
+              Kosten & Transparenz
+            </p>
+            <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)", color: C.navy, lineHeight: 1.15 }}>
               Was kostet eine Bestattung?
             </h2>
           </div>
-          <div className="luxury-card reveal" style={{ animationDelay: "100ms" }}>
-            <p className="text-base leading-relaxed mb-4" style={{ color: C.anthracite, lineHeight: "1.8" }}>
+          <div style={{ background: C.white, borderRadius: "1.25rem", padding: "2.5rem", border: `1px solid ${C.cream}`, boxShadow: "0 2px 16px rgba(13,27,42,0.05)" }}>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 400, fontSize: "0.9375rem", color: C.anthracite, lineHeight: 1.8, marginBottom: "1rem" }}>
               Der endgültige Preis ist schwer im Voraus zu kalkulieren, da eine Bestattung über die
               Bestattungsart hinaus von vielen Faktoren abhängt — Friedhofsverwalter, Ärzte,
               Pfarrämter / Trauerredner, Musiker und weitere Kosten für Dekoration, Grab, Sarg,
               Überführung usw.
             </p>
-            <p className="text-base leading-relaxed mb-8" style={{ color: C.stone, lineHeight: "1.8" }}>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: C.stone, lineHeight: 1.8, marginBottom: "2rem" }}>
               In einem <strong>individuellen Beratungsgespräch</strong> erfahren Sie genau, welche Kosten
               in welcher Höhe für die gewünschten Ausführungen auf Sie zukommen. Wir helfen Ihnen dabei,
               die Bestattung ganz nach Wunsch und Budget zu gestalten — ohne versteckte Kosten.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <a href={`tel:${COMPANY.phoneTel}`} className="btn-gold">
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
+              <a
+                href={`tel:${COMPANY.phoneTel}`}
+                style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "#DDAA2A", color: "#0D1B2A", fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.9375rem", padding: "0.875rem 2rem", borderRadius: "9999px", textDecoration: "none" }}
+              >
                 {COMPANY.phone}
               </a>
               <Link href="/kontakt">
-                <span className="btn-ghost-dark cursor-pointer">
+                <span style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "transparent", color: C.navy, fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.9375rem", padding: "0.875rem 2rem", borderRadius: "9999px", border: `1px solid rgba(13,27,42,0.2)`, cursor: "pointer" }}>
                   Kostenloses Beratungsgespräch →
                 </span>
               </Link>
@@ -235,56 +288,49 @@ export default function Bestattungsvorsorge() {
       </section>
 
       {/* ── FAQ ──────────────────────────────────────────────────────────── */}
-      <section className="py-24 px-6 md:px-10" style={{ background: C.cream }}>
-        <div className="max-w-3xl mx-auto">
-          <div className="text-center mb-12 reveal">
-            <p className="section-label mb-3" style={{ color: C.gold }}>Häufige Fragen</p>
-            <h2 className="editorial-heading" style={{ color: C.navy }}>
+      <section style={{ padding: "6rem 1.5rem", background: C.cream }}>
+        <div style={{ maxWidth: "48rem", margin: "0 auto" }}>
+          <div ref={rFaqHead} style={{ textAlign: "center", marginBottom: "3rem" }}>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(221,170,42,0.8)", marginBottom: "0.75rem" }}>
+              Häufige Fragen
+            </p>
+            <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)", color: C.navy, lineHeight: 1.15 }}>
               Ihre Fragen zur Vorsorge
             </h2>
           </div>
-          <div className="space-y-4">
-            {faqItems.map((item, i) => (
-              <div
-                key={item.q}
-                className="luxury-card reveal"
-                style={{ animationDelay: `${i * 60}ms` }}
-              >
-                <h3 className="font-semibold mb-2 text-base" style={{ color: C.navy, fontFamily: "'Cormorant Garamond', 'Playfair Display', serif" }}>
-                  {item.q}
-                </h3>
-                <p className="text-sm leading-relaxed" style={{ color: C.stone, lineHeight: "1.7" }}>{item.a}</p>
-              </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+            {faqItems.map((item) => (
+              <FaqCard key={item.q} q={item.q} a={item.a} />
             ))}
           </div>
         </div>
       </section>
 
       {/* ── FINAL CTA ────────────────────────────────────────────────────── */}
-      <section className="py-28 px-6 text-center" style={{ background: C.navy }}>
-        <div className="max-w-2xl mx-auto reveal">
+      <section style={{ padding: "7rem 1.5rem", textAlign: "center", background: C.navy }}>
+        <div ref={rCta} style={{ maxWidth: "36rem", margin: "0 auto" }}>
           <img
-            src={ASSETS.logoHeartPng}
-            alt="VOGT Bestattungen"
-            className="w-16 h-16 mx-auto mb-6 object-contain"
-            loading="lazy"
-            width={64}
-            height={64}
+            src={ASSETS.leonieHQ}
+            alt="Leonie Vogt"
+            style={{ width: "4.5rem", height: "4.5rem", borderRadius: "9999px", objectFit: "cover", objectPosition: "top", border: "2px solid #DDAA2A", margin: "0 auto 1.5rem", display: "block" }}
           />
-          <h2 className="editorial-heading mb-4" style={{ color: C.white }}>
+          <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)", color: "#F5F5F7", marginBottom: "1rem", lineHeight: 1.15 }}>
             Sprechen Sie uns an.<br />
-            <em style={{ color: C.gold, fontStyle: "italic" }}>Wir beraten Sie gerne persönlich.</em>
+            <em style={{ color: "#DDAA2A", fontStyle: "italic" }}>Wir beraten Sie gerne persönlich.</em>
           </h2>
-          <p className="text-base mb-10" style={{ color: "rgba(255,255,255,0.58)", lineHeight: "1.75" }}>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: "rgba(245,245,247,0.58)", lineHeight: 1.75, marginBottom: "2.5rem" }}>
             Gerne stehen wir Ihnen bei allen Fragen zur Verfügung und helfen Ihnen bei der Planung.
             Rufen Sie uns an oder senden Sie uns eine Nachricht.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href={`tel:${COMPANY.phoneTel}`} className="btn-gold">
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", justifyContent: "center" }}>
+            <a
+              href={`tel:${COMPANY.phoneTel}`}
+              style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "#DDAA2A", color: "#0D1B2A", fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.9375rem", padding: "0.875rem 2rem", borderRadius: "9999px", textDecoration: "none" }}
+            >
               {COMPANY.phone}
             </a>
             <Link href="/kontakt">
-              <span className="btn-ghost-light cursor-pointer">
+              <span style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "transparent", color: "rgba(245,245,247,0.8)", fontFamily: "'DM Sans', sans-serif", fontWeight: 400, fontSize: "0.9375rem", padding: "0.875rem 2rem", borderRadius: "9999px", border: "1px solid rgba(245,245,247,0.2)", cursor: "pointer" }}>
                 Kontakt aufnehmen →
               </span>
             </Link>
@@ -292,5 +338,19 @@ export default function Bestattungsvorsorge() {
         </div>
       </section>
     </Layout>
+  );
+}
+
+// ── FAQ Card sub-component with own reveal ────────────────────────────────────
+function FaqCard({ q, a }: { q: string; a: string }) {
+  const ref = useReveal(0);
+  return (
+    <div
+      ref={ref}
+      style={{ background: "#FFFFFF", borderRadius: "1rem", padding: "1.5rem", border: "1px solid #F0EBE3", boxShadow: "0 2px 8px rgba(13,27,42,0.04)" }}
+    >
+      <h3 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 500, fontSize: "1.125rem", color: "#0D1B2A", marginBottom: "0.625rem", lineHeight: 1.35 }}>{q}</h3>
+      <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9rem", color: "#8A8580", lineHeight: 1.75 }}>{a}</p>
+    </div>
   );
 }
