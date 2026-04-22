@@ -1,29 +1,12 @@
 /**
  * VOGT Bestattungen – Über uns
- * Design: "Lebendige Würde" — Navy + Gold + Warmweiß
+ * Design: Editorial-Grid (designer-website-styler skill)
+ * No JS useFadeIn — CSS scroll-driven animations only
  */
-import { useEffect, useRef } from "react";
 import { Link } from "wouter";
 import Layout, { C } from "../../components/Layout";
 import { COMPANY, ASSETS } from "../../../../shared/company";
 import SEO, { breadcrumbSchema } from "../../components/SEO";
-
-function useFadeIn(delay = 0) {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = ref.current; if (!el) return;
-    const obs = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) {
-        setTimeout(() => { el.style.opacity = "1"; el.style.transform = "translateY(0)"; }, delay);
-        obs.disconnect();
-      }
-    }, { threshold: 0.08 });
-    el.style.cssText = `opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease`;
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, [delay]);
-  return ref;
-}
 
 const team = [
   {
@@ -83,134 +66,273 @@ export default function UeberUns() {
           { name: "Über uns", url: "/ueber-uns" },
         ])}
       />
-      {/* Hero */}
-      <section className="relative py-24 px-6 md:px-10 overflow-hidden" style={{ background: C.navy, minHeight: "45vh" }}>
-        <div className="absolute inset-0" style={{ backgroundImage: `url(${ASSETS.imgFoggyForest})`, backgroundSize: "cover", backgroundPosition: "center", opacity: 0.15 }} />
-        <div className="absolute inset-0" style={{ background: `linear-gradient(to bottom, ${C.navy} 0%, rgba(13,27,42,0.85) 100%)` }} />
+
+      {/* ── HERO ─────────────────────────────────────────────── */}
+      <section
+        className="relative py-28 px-6 md:px-10 overflow-hidden texture-noise"
+        style={{ background: C.navy, minHeight: "45vh", display: "flex", alignItems: "center" }}
+      >
+        <div
+          className="absolute inset-0"
+          style={{
+            backgroundImage: `url(${ASSETS.imgFoggyForest})`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            opacity: 0.14,
+          }}
+        />
+        <div
+          className="absolute inset-0"
+          style={{ background: `linear-gradient(160deg, ${C.navy} 0%, rgba(13,27,42,0.80) 100%)` }}
+        />
         <div className="relative z-10 max-w-4xl mx-auto text-center">
-          <p className="text-xs font-semibold tracking-widest uppercase mb-3" style={{ color: C.gold }}>Über uns</p>
-          <h1 className="text-4xl md:text-6xl font-bold mb-6" style={{ color: C.white, fontFamily: "'Playfair Display', serif" }}>
-            Bestattungen mit<br /><span style={{ color: C.gold }}>Herz & Haltung</span>
+          <span className="section-label mb-4 block" style={{ color: "rgba(221,170,42,0.7)" }}>
+            Über uns
+          </span>
+          <h1
+            className="display-heading animate-hero"
+            style={{ color: C.white, fontSize: "var(--text-hero)" }}
+          >
+            Bestattungen mit<br />
+            <em style={{ color: C.gold, fontStyle: "italic" }}>Herz & Haltung</em>
           </h1>
-          <p className="text-lg max-w-2xl mx-auto" style={{ color: "rgba(255,255,255,0.65)" }}>
-            Wir sind ein kleines, engagiertes Team aus der Teck-Region — mit dem Anspruch, jeden Abschied so einzigartig zu gestalten wie das Leben, das er beendet.
+          <p
+            className="mt-6 text-lg max-w-2xl mx-auto animate-hero-delay-2"
+            style={{ color: "rgba(255,255,255,0.65)", fontFamily: "'DM Sans', sans-serif" }}
+          >
+            Wir sind ein kleines, engagiertes Team aus der Teck-Region — mit dem Anspruch,
+            jeden Abschied so einzigartig zu gestalten wie das Leben, das er beendet.
           </p>
         </div>
       </section>
 
-      {/* Story */}
-      <section className="py-20 px-6 md:px-10" style={{ background: C.warmWhite }}>
-        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
-          <div ref={useFadeIn()}>
-            <img src={ASSETS.imgLeoniePortrait} alt="Leonie Vogt" className="w-full rounded-2xl object-cover object-top" style={{ maxHeight: "500px", boxShadow: "0 20px 60px rgba(0,0,0,0.12)" }} />
-          </div>
-          <div ref={useFadeIn(150)}>
-            <p className="text-xs font-semibold tracking-widest uppercase mb-3" style={{ color: C.gold }}>Meine Geschichte</p>
-            <h2 className="text-3xl font-bold mb-6" style={{ color: C.navy, fontFamily: "'Playfair Display', serif" }}>
+      {/* ── STORY — Editorial Grid (2fr / 1fr) ───────────────── */}
+      <section className="py-24 px-6 md:px-10" style={{ background: C.warmWhite }}>
+        <div className="max-w-6xl mx-auto editorial-grid">
+          {/* Main content */}
+          <div className="scroll-fade-left">
+            <span className="section-label mb-4 block">Meine Geschichte</span>
+            <h2
+              className="display-heading mb-8"
+              style={{ fontSize: "var(--text-3xl)", color: C.navy }}
+            >
               Warum ich Bestatterin wurde
             </h2>
-            <p className="text-base leading-relaxed mb-4" style={{ color: C.anthracite }}>
-              Der Tod gehört zum Leben — und doch werden wir selten darauf vorbereitet. Als ich das erste Mal erlebte, wie ein Abschied ohne die nötige Würde und Wärme verlief, wusste ich: Das kann und muss besser gehen.
+            <p
+              className="text-base leading-relaxed mb-5"
+              style={{ color: C.anthracite, fontFamily: "'DM Sans', sans-serif" }}
+            >
+              Der Tod gehört zum Leben — und doch werden wir selten darauf vorbereitet. Als ich das
+              erste Mal erlebte, wie ein Abschied ohne die nötige Würde und Wärme verlief, wusste
+              ich: Das kann und muss besser gehen.
             </p>
-            <p className="text-base leading-relaxed mb-4" style={{ color: C.stone }}>
-              Heute begleite ich Familien in Kirchheim unter Teck, Dettingen und der gesamten Teck-Region — mit dem Versprechen, dass jeder Mensch einen Abschied verdient, der seiner Einzigartigkeit gerecht wird.
+            <p
+              className="text-base leading-relaxed mb-5"
+              style={{ color: C.stone, fontFamily: "'DM Sans', sans-serif" }}
+            >
+              Heute begleite ich Familien in Kirchheim unter Teck, Dettingen und der gesamten
+              Teck-Region — mit dem Versprechen, dass jeder Mensch einen Abschied verdient, der
+              seiner Einzigartigkeit gerecht wird.
             </p>
-            <p className="text-base leading-relaxed mb-8" style={{ color: C.stone }}>
-              Als zertifizierte Trauerbegleiterin für Kinder bin ich die einzige spezialisierte Anbieterin im Umkreis — weil auch die Kleinsten Raum für ihre Trauer brauchen.
+            <p
+              className="text-base leading-relaxed mb-10"
+              style={{ color: C.stone, fontFamily: "'DM Sans', sans-serif" }}
+            >
+              Als zertifizierte Trauerbegleiterin für Kinder bin ich die einzige spezialisierte
+              Anbieterin im Umkreis — weil auch die Kleinsten Raum für ihre Trauer brauchen.
             </p>
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-3">
               {COMPANY.certifications.map(cert => (
-                <div key={cert} className="flex items-center gap-2 text-sm" style={{ color: C.anthracite }}>
-                  <span style={{ color: C.gold }}>✦</span> {cert}
+                <div
+                  key={cert}
+                  className="flex items-center gap-3 text-sm"
+                  style={{ color: C.anthracite, fontFamily: "'DM Sans', sans-serif" }}
+                >
+                  <span style={{ color: C.gold, fontSize: "0.75rem" }}>✦</span>
+                  {cert}
                 </div>
               ))}
+            </div>
+          </div>
+
+          {/* Sidebar — sticky portrait */}
+          <div className="sidebar scroll-fade-right">
+            <div className="luxury-card overflow-hidden p-0">
+              <img
+                src={ASSETS.imgLeoniePortrait}
+                alt="Leonie Vogt"
+                className="w-full object-cover object-top"
+                style={{ maxHeight: "520px" }}
+                loading="lazy"
+              />
+              <div className="p-6">
+                <p
+                  className="text-sm font-semibold"
+                  style={{ color: C.navy, fontFamily: "'DM Sans', sans-serif" }}
+                >
+                  Leonie Vogt
+                </p>
+                <p className="section-label mt-1">Inhaberin & Bestatterin</p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Team */}
-      <section className="py-20 px-6 md:px-10" style={{ background: C.cream }}>
+      {/* ── TEAM ─────────────────────────────────────────────── */}
+      <section className="py-24 px-6 md:px-10" style={{ background: C.cream }}>
         <div className="max-w-6xl mx-auto">
-          <div ref={useFadeIn()} className="text-center mb-14">
-            <p className="text-xs font-semibold tracking-widest uppercase mb-2" style={{ color: C.gold }}>Das Team</p>
-            <h2 className="text-3xl md:text-4xl font-bold" style={{ color: C.navy, fontFamily: "'Playfair Display', serif" }}>
+          <div className="text-center mb-16 scroll-fade-up">
+            <span className="section-label mb-3 block">Das Team</span>
+            <h2
+              className="display-heading"
+              style={{ fontSize: "var(--text-3xl)", color: C.navy }}
+            >
               Menschen, die für Sie da sind
             </h2>
           </div>
+
           <div className="grid md:grid-cols-3 gap-8">
-            {team.map((m, i) => {
-              const ref = useFadeIn(i * 100);
-              return (
-                <div key={m.name} ref={ref} className="rounded-2xl overflow-hidden" style={{ background: C.white, boxShadow: "0 4px 20px rgba(0,0,0,0.07)" }}>
-                  <div className="w-full flex items-center justify-center" style={{ aspectRatio: "3/4", overflow: "hidden", background: C.cream }}>
-                    {m.img ? (
-                      <img src={m.img} alt={m.name} className="w-full h-full object-contain object-top" loading="lazy" />
-                    ) : (
-                      <div className="flex flex-col items-center justify-center gap-3" style={{ color: C.stone }}>
-                        <div className="w-20 h-20 rounded-full flex items-center justify-center text-3xl font-bold" style={{ background: C.navy, color: C.gold }}>
-                          {m.name.split(' ').map(n => n[0]).join('').slice(0, 2)}
-                        </div>
-                        <span className="text-xs" style={{ color: C.stone }}>Foto folgt</span>
+            {team.map((m) => (
+              <div key={m.name} className="bento-card scroll-fade-up overflow-hidden p-0">
+                <div
+                  className="w-full flex items-center justify-center"
+                  style={{ aspectRatio: "3/4", overflow: "hidden", background: C.cream }}
+                >
+                  {m.img ? (
+                    <img
+                      src={m.img}
+                      alt={m.name}
+                      className="hover-reveal w-full h-full object-contain object-top"
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div className="flex flex-col items-center justify-center gap-3">
+                      <div
+                        className="w-20 h-20 rounded-full flex items-center justify-center text-2xl font-bold"
+                        style={{ background: C.navy, color: C.gold, fontFamily: "'Cormorant Garamond', serif" }}
+                      >
+                        {m.name.split(' ').map(n => n[0]).join('').slice(0, 2)}
                       </div>
-                    )}
-                  </div>
-                  <div className="p-6">
-                    <h3 className="text-xl font-bold mb-1" style={{ color: C.navy, fontFamily: "'Playfair Display', serif" }}>{m.name}</h3>
-                    <p className="text-xs font-semibold tracking-wider uppercase mb-3" style={{ color: C.gold }}>{m.role}</p>
-                    <p className="text-sm leading-relaxed" style={{ color: C.stone }}>{m.bio}</p>
-                  </div>
+                      <span
+                        className="text-xs"
+                        style={{ color: C.stone, fontFamily: "'DM Sans', sans-serif" }}
+                      >
+                        Foto folgt
+                      </span>
+                    </div>
+                  )}
                 </div>
-              );
-            })}
+                <div className="p-6">
+                  <h3
+                    className="display-heading mb-1"
+                    style={{ fontSize: "var(--text-xl)", color: C.navy }}
+                  >
+                    {m.name}
+                  </h3>
+                  <span className="section-label mb-4 block">{m.role}</span>
+                  <p
+                    className="text-sm leading-relaxed"
+                    style={{ color: C.stone, fontFamily: "'DM Sans', sans-serif" }}
+                  >
+                    {m.bio}
+                  </p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Partners */}
-      <section className="py-20 px-6 md:px-10" style={{ background: C.navy }}>
+      {/* ── PARTNERS ─────────────────────────────────────────── */}
+      <section
+        className="py-24 px-6 md:px-10 texture-noise"
+        style={{ background: C.navy }}
+      >
         <div className="max-w-6xl mx-auto">
-          <div ref={useFadeIn()} className="text-center mb-14">
-            <p className="text-xs font-semibold tracking-widest uppercase mb-2" style={{ color: C.gold }}>Unsere Partner</p>
-            <h2 className="text-3xl md:text-4xl font-bold" style={{ color: C.white, fontFamily: "'Playfair Display', serif" }}>
+          <div className="text-center mb-16 scroll-fade-up">
+            <span className="section-label mb-3 block" style={{ color: "rgba(221,170,42,0.7)" }}>
+              Unsere Partner
+            </span>
+            <h2
+              className="display-heading"
+              style={{ fontSize: "var(--text-3xl)", color: C.white }}
+            >
               Gemeinsam für einen würdevollen Abschied
             </h2>
           </div>
+
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {partners.map((p, i) => {
-              const ref = useFadeIn(i * 80);
-              return (
-                <div key={p.name} ref={ref} className="rounded-xl overflow-hidden" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(221,170,42,0.2)" }}>
-                  <div className="w-full flex items-center justify-center p-4" style={{ aspectRatio: "4/3", background: "rgba(255,255,255,0.03)", overflow: "hidden" }}>
-                    {p.img ? (
-                      <img src={p.img} alt={p.name} className="max-w-full max-h-full object-contain" loading="lazy" />
-                    ) : (
-                      <div className="w-16 h-16 rounded-full flex items-center justify-center text-xl font-bold" style={{ background: "rgba(221,170,42,0.15)", color: C.gold }}>
-                        {(p.name.match(/\b\w/g) || []).slice(0, 2).join('')}
-                      </div>
-                    )}
-                  </div>
-                  <div className="p-5">
-                    <h3 className="text-base font-bold mb-1" style={{ color: C.white, fontFamily: "'Playfair Display', serif" }}>{p.name}</h3>
-                    <p className="text-xs font-semibold tracking-wider uppercase mb-2" style={{ color: C.gold }}>{p.role}</p>
-                    <p className="text-xs leading-relaxed" style={{ color: "rgba(255,255,255,0.5)" }}>{p.desc}</p>
-                  </div>
+            {partners.map((p) => (
+              <div
+                key={p.name}
+                className="scroll-fade-up rounded-xl overflow-hidden hover-lift"
+                style={{
+                  background: "rgba(255,255,255,0.05)",
+                  border: "1px solid rgba(221,170,42,0.2)",
+                }}
+              >
+                <div
+                  className="w-full flex items-center justify-center p-4"
+                  style={{ aspectRatio: "4/3", background: "rgba(255,255,255,0.03)", overflow: "hidden" }}
+                >
+                  {p.img ? (
+                    <img
+                      src={p.img}
+                      alt={p.name}
+                      className="hover-reveal max-w-full max-h-full object-contain"
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div
+                      className="w-16 h-16 rounded-full flex items-center justify-center text-xl font-bold"
+                      style={{ background: "rgba(221,170,42,0.15)", color: C.gold }}
+                    >
+                      {(p.name.match(/\b\w/g) || []).slice(0, 2).join('')}
+                    </div>
+                  )}
                 </div>
-              );
-            })}
+                <div className="p-5">
+                  <h3
+                    className="display-heading mb-1"
+                    style={{ fontSize: "var(--text-lg)", color: C.white }}
+                  >
+                    {p.name}
+                  </h3>
+                  <span className="section-label mb-3 block" style={{ color: "rgba(221,170,42,0.7)" }}>
+                    {p.role}
+                  </span>
+                  <p
+                    className="text-xs leading-relaxed"
+                    style={{ color: "rgba(255,255,255,0.5)", fontFamily: "'DM Sans', sans-serif" }}
+                  >
+                    {p.desc}
+                  </p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="py-16 px-6 text-center" style={{ background: C.warmWhite }}>
-        <div ref={useFadeIn()} className="max-w-xl mx-auto">
-          <h2 className="text-2xl font-bold mb-4" style={{ color: C.navy, fontFamily: "'Playfair Display', serif" }}>Sprechen Sie uns an</h2>
-          <p className="text-base mb-6" style={{ color: C.stone }}>Wir sind für Sie da — persönlich, telefonisch oder per WhatsApp.</p>
+      {/* ── CTA ──────────────────────────────────────────────── */}
+      <section className="py-20 px-6 text-center" style={{ background: C.warmWhite }}>
+        <div className="max-w-xl mx-auto scroll-fade-up">
+          <span className="section-label mb-4 block">Kontakt</span>
+          <h2
+            className="display-heading mb-5"
+            style={{ fontSize: "var(--text-3xl)", color: C.navy }}
+          >
+            Sprechen Sie uns an
+          </h2>
+          <p
+            className="text-base mb-8"
+            style={{ color: C.stone, fontFamily: "'DM Sans', sans-serif" }}
+          >
+            Wir sind für Sie da — persönlich, telefonisch oder per WhatsApp.
+          </p>
           <Link href="/kontakt">
-            <span className="inline-flex items-center gap-2 px-8 py-3 rounded font-semibold text-sm cursor-pointer transition-all hover:brightness-110" style={{ background: C.navy, color: C.white }}>
-              Kontakt aufnehmen →
-            </span>
+            <span className="btn-gold cursor-pointer">Kontakt aufnehmen</span>
           </Link>
         </div>
       </section>

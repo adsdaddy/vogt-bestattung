@@ -2,94 +2,77 @@
  * VOGT Bestattungen – Bestattungsarten Übersicht
  * Route: /bestattungsarten
  * SEO: Alle Bestattungsarten Kirchheim/Teck
+ * Design: Bento-Grid layout (designer-website-styler skill)
  */
-import { useEffect, useRef } from "react";
 import { Link } from "wouter";
 import Layout, { C } from "../../components/Layout";
 import { COMPANY, ASSETS } from "../../../../shared/company";
 import SEO, { breadcrumbSchema } from "../../components/SEO";
 
-function useFadeIn(delay = 0) {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = ref.current; if (!el) return;
-    const obs = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) {
-        setTimeout(() => { el.style.opacity = "1"; el.style.transform = "translateY(0)"; }, delay);
-        obs.disconnect();
-      }
-    }, { threshold: 0.08 });
-    el.style.cssText = `opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease`;
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, [delay]);
-  return ref;
-}
-
 const arten = [
-  {
-    slug: "anonyme-bestattung",
-    title: "Anonyme Bestattung",
-    icon: "🌿",
-    desc: "Würdevoll und diskret — ohne namentliche Kennzeichnung. Für Menschen, die keinen festen Grabort wünschen.",
-    img: ASSETS.bestattungAnonym,
-    tag: "Diskret",
-  },
-  {
-    slug: "baumbestattung",
-    title: "Baumbestattung",
-    icon: "🌲",
-    desc: "Als offizieller FriedWald®-Partner begleiten wir Sie bei der naturnahen Baumbestattung in der Region.",
-    img: ASSETS.bestattungBaum,
-    tag: "FriedWald® Partner",
-  },
-  {
-    slug: "einaescherung",
-    title: "Einäscherung",
-    icon: "🔥",
-    desc: "Kremation mit maximaler Flexibilität bei der Wahl des Beisetzungsortes — Friedhof, Wald oder See.",
-    img: ASSETS.bestattungEinaescherung,
-    tag: "Flexibel",
-  },
   {
     slug: "erdbestattung",
     title: "Erdbestattung",
-    icon: "🕊️",
     desc: "Die klassische, traditionelle Bestattungsform mit einem festen Grabort als Ort der Erinnerung.",
     img: ASSETS.bestattungErd,
     tag: "Klassisch",
+    span: "span-2x1",
   },
   {
     slug: "feuerbestattung",
     title: "Feuerbestattung",
-    icon: "🔥",
     desc: "Die häufigste Bestattungsform in Deutschland — modern, flexibel und mit vielfältigen Beisetzungsoptionen.",
     img: ASSETS.bestattungFeuer,
     tag: "Beliebt",
+    span: "span-1x2",
   },
   {
-    slug: "luftbestattung",
-    title: "Luftbestattung",
-    icon: "🕊️",
-    desc: "Die Asche wird aus einem Flugzeug oder Heißluftballon verstreut — für Menschen, die die Freiheit liebten.",
-    img: ASSETS.bestattungLuft,
-    tag: "Besonders",
+    slug: "baumbestattung",
+    title: "Baumbestattung",
+    desc: "Als offizieller FriedWald®-Partner begleiten wir Sie bei der naturnahen Baumbestattung in der Region.",
+    img: ASSETS.bestattungBaum,
+    tag: "FriedWald® Partner",
+    span: "",
   },
   {
     slug: "seebestattung",
     title: "Seebestattung",
-    icon: "🌊",
     desc: "Ein letzter Abschied auf dem Wasser — in der Nord- oder Ostsee oder auf einem Binnensee.",
     img: ASSETS.bestattungSee,
     tag: "Romantisch",
+    span: "",
+  },
+  {
+    slug: "luftbestattung",
+    title: "Luftbestattung",
+    desc: "Die Asche wird aus einem Flugzeug oder Heißluftballon verstreut — für Menschen, die die Freiheit liebten.",
+    img: ASSETS.bestattungLuft,
+    tag: "Besonders",
+    span: "",
+  },
+  {
+    slug: "anonyme-bestattung",
+    title: "Anonyme Bestattung",
+    desc: "Würdevoll und diskret — ohne namentliche Kennzeichnung. Für Menschen, die keinen festen Grabort wünschen.",
+    img: ASSETS.bestattungAnonym,
+    tag: "Diskret",
+    span: "",
+  },
+  {
+    slug: "einaescherung",
+    title: "Einäscherung",
+    desc: "Kremation mit maximaler Flexibilität bei der Wahl des Beisetzungsortes — Friedhof, Wald oder See.",
+    img: ASSETS.bestattungEinaescherung,
+    tag: "Flexibel",
+    span: "",
   },
   {
     slug: "diamantbestattung",
     title: "Diamantbestattung",
-    icon: "💎",
-    desc: "Aus der Asche oder Haaren Ihres Liebsten wird ein echter Diamant — ein unververgängliches Erinnerungsstück für die Ewigkeit.",
+    desc: "Aus der Asche oder Haaren Ihres Liebsten wird ein echter Diamant — ein unvergängliches Erinnerungsstück.",
     img: ASSETS.bestattungDiamant,
     tag: "Einzigartig",
+    span: "span-2x1",
   },
 ];
 
@@ -105,72 +88,128 @@ export default function Bestattungsarten() {
           { name: "Bestattungsarten", url: "/bestattungsarten" },
         ])}
       />
-      {/* HERO */}
-      <section className="relative overflow-hidden" style={{ background: C.navy, minHeight: "40vh" }}>
-        <div className="absolute inset-0" style={{ backgroundImage: `url(${ASSETS.imgFoggyForest})`, backgroundSize: "cover", backgroundPosition: "center", opacity: 0.18 }} />
-        <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, rgba(13,27,42,0.92), rgba(13,27,42,0.75))" }} />
+
+      {/* ── HERO ─────────────────────────────────────────────── */}
+      <section
+        className="relative overflow-hidden texture-noise"
+        style={{ background: C.navy, minHeight: "44vh", display: "flex", alignItems: "center" }}
+      >
+        <div
+          className="absolute inset-0"
+          style={{
+            backgroundImage: `url(${ASSETS.imgFoggyForest})`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            opacity: 0.15,
+          }}
+        />
+        <div
+          className="absolute inset-0"
+          style={{ background: "linear-gradient(160deg, rgba(13,27,42,0.95) 0%, rgba(13,27,42,0.70) 100%)" }}
+        />
         <div className="relative z-10 max-w-4xl mx-auto px-6 md:px-10 py-24 text-center">
-          <p className="text-xs font-semibold tracking-widest uppercase mb-4" style={{ color: C.gold }}>Vogt Bestattungen</p>
-          <h1 className="text-4xl md:text-5xl font-bold mb-4" style={{ color: C.white, fontFamily: "'Playfair Display', serif" }}>
+          <span className="section-label mb-5 block">Vogt Bestattungen</span>
+          <h1
+            className="display-heading animate-hero"
+            style={{ color: C.white, fontSize: "var(--text-hero)" }}
+          >
             Bestattungsarten
           </h1>
-          <p className="text-lg max-w-2xl mx-auto" style={{ color: "rgba(255,255,255,0.65)" }}>
-            Jeder Mensch ist einzigartig — und so sollte auch der Abschied sein. Wir begleiten Sie bei allen Bestattungsformen, persönlich und mit Herz.
+          <p
+            className="mt-5 text-lg max-w-2xl mx-auto animate-hero-delay-2"
+            style={{ color: "rgba(255,255,255,0.65)", fontFamily: "'DM Sans', sans-serif" }}
+          >
+            Jeder Mensch ist einzigartig — und so sollte auch der Abschied sein.
+            Wir begleiten Sie bei allen Bestattungsformen, persönlich und mit Herz.
           </p>
         </div>
       </section>
 
-      {/* GRID */}
-      <section className="py-16 px-6 md:px-10" style={{ background: C.warmWhite }}>
+      {/* ── BENTO GRID ───────────────────────────────────────── */}
+      <section className="py-20 px-6 md:px-10" style={{ background: C.warmWhite }}>
         <div className="max-w-6xl mx-auto">
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {arten.map((art, i) => {
-              const ref = useFadeIn(i * 80);
-              return (
-                <div key={art.slug} ref={ref}>
-                  <Link href={`/bestattungsarten/${art.slug}`}>
-                    <div className="group rounded-2xl overflow-hidden cursor-pointer transition-all hover:shadow-xl hover:-translate-y-1" style={{ background: C.white, border: "1px solid rgba(0,0,0,0.06)" }}>
-                      <div className="relative overflow-hidden" style={{ height: "200px" }}>
-                        <img src={art.img} alt={art.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
-                        <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(13,27,42,0.6) 0%, transparent 60%)" }} />
-                        <span className="absolute top-3 right-3 text-xs font-bold px-3 py-1 rounded-full" style={{ background: C.gold, color: C.navy }}>
-                          {art.tag}
-                        </span>
-                      </div>
-                      <div className="p-5">
-                        <div className="flex items-center gap-2 mb-2">
-                          <span className="text-xl">{art.icon}</span>
-                          <h2 className="text-lg font-bold" style={{ color: C.navy, fontFamily: "'Playfair Display', serif" }}>{art.title}</h2>
-                        </div>
-                        <p className="text-sm leading-relaxed mb-4" style={{ color: C.stone }}>{art.desc}</p>
-                        <span className="text-xs font-semibold" style={{ color: C.gold }}>Mehr erfahren →</span>
-                      </div>
-                    </div>
-                  </Link>
+          <div className="bento-grid">
+            {arten.map((art) => (
+              <Link key={art.slug} href={`/bestattungsarten/${art.slug}`}>
+                <div className={`bento-card scroll-fade-up group cursor-pointer h-full ${art.span}`}>
+                  {/* Image */}
+                  <div className="relative overflow-hidden rounded-xl mb-5" style={{ height: "180px" }}>
+                    <img
+                      src={art.img}
+                      alt={art.title}
+                      className="hover-reveal w-full h-full object-cover"
+                      loading="lazy"
+                    />
+                    <div
+                      className="absolute inset-0"
+                      style={{ background: "linear-gradient(to top, rgba(13,27,42,0.55) 0%, transparent 55%)" }}
+                    />
+                    <span
+                      className="absolute top-3 right-3 text-xs font-semibold px-3 py-1 rounded-full"
+                      style={{
+                        background: C.gold,
+                        color: C.navy,
+                        fontFamily: "'DM Sans', sans-serif",
+                        letterSpacing: "0.06em",
+                      }}
+                    >
+                      {art.tag}
+                    </span>
+                  </div>
+
+                  {/* Content */}
+                  <h2
+                    className="display-heading mb-3"
+                    style={{ fontSize: "var(--text-xl)", color: C.navy }}
+                  >
+                    {art.title}
+                  </h2>
+                  <p
+                    className="text-sm leading-relaxed mb-5"
+                    style={{ color: C.stone, fontFamily: "'DM Sans', sans-serif" }}
+                  >
+                    {art.desc}
+                  </p>
+                  <span
+                    className="text-xs font-semibold tracking-widest uppercase"
+                    style={{ color: C.gold, fontFamily: "'DM Sans', sans-serif" }}
+                  >
+                    Mehr erfahren →
+                  </span>
                 </div>
-              );
-            })}
+              </Link>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="py-16 px-6 text-center" style={{ background: C.navy }}>
+      {/* ── CTA ──────────────────────────────────────────────── */}
+      <section
+        className="py-20 px-6 text-center texture-noise"
+        style={{ background: C.navy }}
+      >
         <div className="max-w-xl mx-auto">
-          <h2 className="text-2xl font-bold mb-3" style={{ color: C.white, fontFamily: "'Playfair Display', serif" }}>
+          <span className="section-label mb-4 block" style={{ color: "rgba(221,170,42,0.7)" }}>
+            Persönliche Beratung
+          </span>
+          <h2
+            className="display-heading mb-4"
+            style={{ color: C.white, fontSize: "var(--text-3xl)" }}
+          >
             Unsicher, welche Form passt?
           </h2>
-          <p className="text-base mb-6" style={{ color: "rgba(255,255,255,0.65)" }}>
+          <p
+            className="text-base mb-8"
+            style={{ color: "rgba(255,255,255,0.65)", fontFamily: "'DM Sans', sans-serif" }}
+          >
             Leonie Vogt berät Sie persönlich — kostenlos, unverbindlich und 24 Stunden erreichbar.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href={`tel:${COMPANY.phoneTel}`} className="inline-flex items-center gap-2 px-6 py-3 rounded font-semibold text-sm transition-all hover:brightness-110" style={{ background: C.gold, color: C.navy }}>
-              📞 Jetzt anrufen
+            <a href={`tel:${COMPANY.phoneTel}`} className="btn-gold">
+              Jetzt anrufen
             </a>
             <Link href="/kontakt">
-              <span className="inline-flex items-center gap-2 px-6 py-3 rounded font-semibold text-sm cursor-pointer" style={{ background: "rgba(255,255,255,0.1)", color: C.white, border: "1px solid rgba(255,255,255,0.2)" }}>
-                Kontaktformular →
-              </span>
+              <span className="btn-ghost-light cursor-pointer">Kontaktformular</span>
             </Link>
           </div>
         </div>
