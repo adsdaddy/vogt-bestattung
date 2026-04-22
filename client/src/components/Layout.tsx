@@ -77,7 +77,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   const isLeistungenActive = location.startsWith("/bestattungsarten");
 
   return (
-    <div style={{ background: C.warmWhite, minHeight: "100vh", fontFamily: "'Source Sans 3', sans-serif" }}>
+    <div style={{ background: C.warmWhite, minHeight: "100vh", fontFamily: "'DM Sans', sans-serif" }}>
       {/* ── SKIP TO CONTENT (Accessibility + SEO) ───────────────────────── */}
       <a
         href="#main-content"
@@ -88,7 +88,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       </a>
 
       {/* ── TOP BAR ─────────────────────────────────────────────────────── */}
-      <div className="hidden md:flex items-center justify-between px-8 py-2 text-xs" style={{ background: C.navy, color: "rgba(255,255,255,0.5)" }}>
+      <div className="hidden md:flex items-center justify-between px-8 py-2 text-xs" style={{ background: C.navy, color: "rgba(255,255,255,0.55)", fontFamily: "'DM Sans', sans-serif", letterSpacing: "0.02em" }}>
         <span>📍 {COMPANY.address}, {COMPANY.postcode} {COMPANY.city}</span>
         <div className="flex items-center gap-6">
           <a href={`tel:${COMPANY.phoneTel}`} className="hover:text-white transition-colors" style={{ color: C.gold }}>
@@ -107,12 +107,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <nav
         role="navigation"
         aria-label="Hauptnavigation"
-        className="sticky top-0 z-50 transition-all duration-300"
+        className="sticky top-0 z-50 transition-all duration-500"
         style={{
-          background: scrolled ? `rgba(13,27,42,0.97)` : C.navy,
-          backdropFilter: scrolled ? "blur(12px)" : "none",
-          borderBottom: `1px solid rgba(221,170,42,0.2)`,
-          boxShadow: scrolled ? "0 4px 24px rgba(0,0,0,0.3)" : "none",
+          background: scrolled ? "rgba(250,248,245,0.92)" : C.warmWhite,
+          backdropFilter: scrolled ? "blur(24px) saturate(160%)" : "none",
+          WebkitBackdropFilter: scrolled ? "blur(24px) saturate(160%)" : "none",
+          borderBottom: `1px solid rgba(221,170,42,${scrolled ? "0.2" : "0.12"})`,
+          boxShadow: scrolled ? "0 2px 24px rgba(13,27,42,0.08)" : "none",
         }}
       >
         <div className="flex items-center justify-between px-6 md:px-10 py-3">
@@ -121,10 +122,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <span className="flex items-center gap-3 cursor-pointer group" aria-label="VOGT Bestattungen – Startseite">
               <img src={ASSETS.logoHeartPng} alt="VOGT Bestattungen Logo" className="w-10 h-10 object-contain" width={40} height={40} />
               <div>
-                <div className="text-base font-bold leading-tight group-hover:text-yellow-300 transition-colors" style={{ color: C.white, fontFamily: "'Playfair Display', serif", letterSpacing: "0.08em" }}>
+                <div className="text-base font-bold leading-tight transition-colors" style={{ color: C.navy, fontFamily: "'Cormorant Garamond', serif", fontWeight: 600, letterSpacing: "0.06em" }}>
                   VOGT
                 </div>
-                <div className="text-xs tracking-widest uppercase leading-tight" style={{ color: C.gold }}>BESTATTUNGEN</div>
+                <div className="text-xs tracking-widest uppercase leading-tight" style={{ color: C.gold, fontFamily: "'DM Sans', sans-serif", fontWeight: 500, letterSpacing: "0.2em" }}>BESTATTUNGEN</div>
               </div>
             </span>
           </Link>
@@ -140,9 +141,12 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                       onMouseEnter={() => setDropdownOpen(true)}
                       className="flex items-center gap-1 px-3 py-2 text-sm font-medium rounded transition-all cursor-pointer"
                       style={{
-                        fontFamily: "'Source Sans 3', sans-serif",
-                        color: isLeistungenActive ? C.gold : "rgba(255,255,255,0.75)",
-                        background: isLeistungenActive ? C.goldFaint : "transparent",
+                        fontFamily: "'DM Sans', sans-serif",
+                        fontWeight: 400,
+                        fontSize: "0.8125rem",
+                        letterSpacing: "0.01em",
+                        color: isLeistungenActive ? C.gold : C.navy,
+                        background: isLeistungenActive ? "rgba(221,170,42,0.08)" : "transparent",
                         borderBottom: isLeistungenActive ? `2px solid ${C.gold}` : "2px solid transparent",
                         border: "none",
                       }}
@@ -156,23 +160,24 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                       <div
                         className="absolute top-full left-0 mt-1 rounded-xl overflow-hidden shadow-2xl"
                         style={{
-                          background: C.navy,
+                          background: C.warmWhite,
                           border: `1px solid rgba(221,170,42,0.2)`,
+                          boxShadow: "0 8px 32px rgba(13,27,42,0.12)",
                           minWidth: "220px",
                           zIndex: 100,
                         }}
                         onMouseLeave={() => setDropdownOpen(false)}
                       >
                         <Link href="/bestattungsarten">
-                          <span className="flex items-center gap-2 px-4 py-3 text-xs font-semibold tracking-widest uppercase cursor-pointer hover:bg-white/5 transition-colors" style={{ color: C.gold, borderBottom: `1px solid rgba(221,170,42,0.15)` }}>
+                          <span className="flex items-center gap-2 px-4 py-3 text-xs font-semibold tracking-widest uppercase cursor-pointer transition-colors" style={{ color: C.gold, borderBottom: `1px solid rgba(221,170,42,0.15)`, fontFamily: "'DM Sans', sans-serif", letterSpacing: "0.18em" }}>
                             Alle Bestattungsarten →
                           </span>
                         </Link>
                         {bestattungsartenLinks.map(b => (
                           <Link key={b.href} href={b.href}>
                             <span
-                              className="flex items-center gap-3 px-4 py-2.5 text-sm cursor-pointer hover:bg-white/5 transition-colors"
-                              style={{ color: location === b.href ? C.gold : "rgba(255,255,255,0.75)" }}
+                              className="flex items-center gap-3 px-4 py-2.5 text-sm cursor-pointer hover:bg-amber-50 transition-colors"
+                              style={{ color: location === b.href ? C.gold : C.navy, fontFamily: "'DM Sans', sans-serif", fontWeight: 300 }}
                             >
                               <span>{b.icon}</span> {b.label}
                             </span>
@@ -186,11 +191,14 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               return (
                 <Link key={l.href} href={l.href}>
                   <span
-                    className="px-3 py-2 text-sm font-medium rounded transition-all cursor-pointer"
+                    className="px-3 py-2 text-sm rounded transition-all cursor-pointer"
                     style={{
-                      fontFamily: "'Source Sans 3', sans-serif",
-                      color: location === l.href ? C.gold : "rgba(255,255,255,0.75)",
-                      background: location === l.href ? C.goldFaint : "transparent",
+                      fontFamily: "'DM Sans', sans-serif",
+                      fontWeight: 400,
+                      fontSize: "0.8125rem",
+                      letterSpacing: "0.01em",
+                      color: location === l.href ? C.gold : C.navy,
+                      background: location === l.href ? "rgba(221,170,42,0.08)" : "transparent",
                       borderBottom: location === l.href ? `2px solid ${C.gold}` : "2px solid transparent",
                     }}
                   >
@@ -205,8 +213,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <div className="flex items-center gap-3">
             <a
               href={`tel:${COMPANY.phoneTel}`}
-              className="hidden md:flex items-center gap-2 px-4 py-2 rounded text-sm font-semibold transition-all hover:brightness-110"
-              style={{ background: C.gold, color: C.navy, fontFamily: "'Source Sans 3', sans-serif" }}
+              className="hidden md:flex items-center gap-2 px-5 py-2 rounded-full text-sm font-medium transition-all hover:brightness-110 hover:-translate-y-0.5"
+              style={{ background: C.gold, color: C.navy, fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.8125rem", letterSpacing: "0.04em", boxShadow: "0 2px 12px rgba(221,170,42,0.35)" }}
               aria-label="Jetzt VOGT Bestattungen anrufen"
             >
               <span aria-hidden="true">📞</span> Jetzt anrufen
@@ -225,16 +233,17 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
         {/* Mobile menu */}
         {menuOpen && (
-          <div className="lg:hidden px-6 pb-4 flex flex-col gap-1" style={{ borderTop: `1px solid rgba(221,170,42,0.15)` }}>
+          <div className="lg:hidden px-6 pb-4 flex flex-col gap-1" style={{ borderTop: `1px solid rgba(221,170,42,0.15)`, background: C.warmWhite }}>
             {navLinks.map(l => (
               <div key={l.href}>
                 <Link href={l.href}>
                   <span
-                    className="block px-4 py-3 rounded text-sm font-medium cursor-pointer"
+                    className="block px-4 py-3 rounded text-sm cursor-pointer"
                     style={{
-                      color: location.startsWith(l.href) && l.href !== "/" ? C.gold : location === l.href ? C.gold : "rgba(255,255,255,0.8)",
-                      background: (location.startsWith(l.href) && l.href !== "/") || location === l.href ? C.goldFaint : "transparent",
-                      fontFamily: "'Source Sans 3', sans-serif",
+                      color: location.startsWith(l.href) && l.href !== "/" ? C.gold : location === l.href ? C.gold : C.navy,
+                      background: (location.startsWith(l.href) && l.href !== "/") || location === l.href ? "rgba(221,170,42,0.08)" : "transparent",
+                      fontFamily: "'DM Sans', sans-serif",
+                      fontWeight: 400,
                     }}
                   >
                     {l.label}
@@ -247,7 +256,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                       <Link key={b.href} href={b.href}>
                         <span
                           className="flex items-center gap-2 px-4 py-2 rounded text-xs cursor-pointer"
-                          style={{ color: "rgba(255,255,255,0.55)", fontFamily: "'Source Sans 3', sans-serif" }}
+                          style={{ color: "rgba(13,27,42,0.55)", fontFamily: "'DM Sans', sans-serif" }}
                         >
                           {b.icon} {b.label}
                         </span>
@@ -288,7 +297,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <div className="md:col-span-1">
             <div className="flex items-center gap-2 mb-4">
               <img src={ASSETS.logoHeartPng} alt="VOGT Bestattungen" className="w-8 h-8 object-contain" width={32} height={32} loading="lazy" />
-              <span className="font-bold" style={{ color: C.white, fontFamily: "'Playfair Display', serif" }}>VOGT BESTATTUNGEN</span>
+              <span className="font-bold" style={{ color: C.white, fontFamily: "'Cormorant Garamond', serif", letterSpacing: "0.06em", fontWeight: 600 }}>VOGT BESTATTUNGEN</span>
             </div>
             <p className="text-sm leading-relaxed mb-4" style={{ color: "rgba(255,255,255,0.5)" }}>
               {COMPANY.slogan}

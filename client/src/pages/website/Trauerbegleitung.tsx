@@ -113,6 +113,60 @@ export default function Trauerbegleitung() {
         </div>
       </section>
 
+      {/* HERZLICHT-Treff */}
+      <section id="herzlicht" className="py-20 px-6 md:px-10" style={{ background: C.warmWhite }}>
+        <div className="max-w-5xl mx-auto">
+          <div ref={useFadeIn()} className="text-center mb-14">
+            <p className="section-label mb-2">Offene Trauergruppe</p>
+            <h2 className="display-heading mb-4" style={{ fontSize: "clamp(2rem, 4vw, 3rem)" }}>
+              HERZLICHT-Treff
+            </h2>
+            <p className="text-base max-w-2xl mx-auto" style={{ color: C.stone }}>
+              Der HERZLICHT-Treff ist eine offene Trauergruppe für Menschen, die einen geliebten Menschen verloren haben. Kein Anmeldung nötig — einfach kommen.
+            </p>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
+            {[
+              { date: "Do, 08. Mai 2025",    time: "18:00 – 19:30 Uhr", location: "Dettingen unter Teck" },
+              { date: "Do, 05. Juni 2025",   time: "18:00 – 19:30 Uhr", location: "Dettingen unter Teck" },
+              { date: "Do, 03. Juli 2025",   time: "18:00 – 19:30 Uhr", location: "Dettingen unter Teck" },
+              { date: "Do, 07. Aug. 2025",   time: "18:00 – 19:30 Uhr", location: "Dettingen unter Teck" },
+              { date: "Do, 04. Sept. 2025",  time: "18:00 – 19:30 Uhr", location: "Dettingen unter Teck" },
+              { date: "Do, 02. Okt. 2025",   time: "18:00 – 19:30 Uhr", location: "Dettingen unter Teck" },
+            ].map((t, i) => {
+              const ref = useFadeIn(i * 70);
+              return (
+                <div
+                  key={t.date}
+                  ref={ref}
+                  className="luxury-card p-6"
+                >
+                  <div className="text-xs font-semibold tracking-widest uppercase mb-3" style={{ color: C.gold }}>Nächster Termin</div>
+                  <div className="text-lg mb-1" style={{ color: C.navy, fontFamily: "'Cormorant Garamond', serif", fontWeight: 500, fontSize: "1.25rem" }}>{t.date}</div>
+                  <div className="text-sm mb-2" style={{ color: C.anthracite }}>🕕 {t.time}</div>
+                  <div className="text-sm" style={{ color: C.stone }}>📍 {t.location}</div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div ref={useFadeIn()} className="rounded-2xl p-8 text-center" style={{ background: C.cream, border: `1px solid ${C.cream}` }}>
+            <p className="text-base mb-2" style={{ color: C.anthracite }}>
+              <strong>Keine Anmeldung erforderlich.</strong> Der Treff findet monatlich am ersten Donnerstag statt.
+            </p>
+            <p className="text-sm mb-6" style={{ color: C.stone }}>Bei Fragen zum genauen Ort oder für weitere Informationen rufen Sie uns gerne an.</p>
+            <a
+              href={`tel:${COMPANY.phoneTel}`}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-medium text-sm transition-all hover:brightness-110 hover:-translate-y-0.5"
+              style={{ background: C.gold, color: C.navy, fontFamily: "'DM Sans', sans-serif", letterSpacing: "0.04em", boxShadow: "0 4px 16px rgba(221,170,42,0.35)" }}
+            >
+              📞 Mehr Informationen
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* Quote */}
       <section className="py-16 px-6 text-center" style={{ background: C.navy }}>
         <div ref={useFadeIn()} className="max-w-2xl mx-auto">

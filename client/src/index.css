@@ -4,10 +4,11 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ============================================================
-   VOGT BESTATTUNGEN – Design System
-   Philosophy: "Lebendige Würde" — Organisch-modernes Editorial
-   Palette: Warmweiß + Anthrazit + Gold + Terrakotta
-   Typography: Playfair Display (display) + Source Sans 3 (body)
+   VOGT BESTATTUNGEN – Design System v2
+   Philosophy: "Lebendige Würde" — Luxury Editorial, Light & Warm
+   Palette: Porcelain White + Soft Navy + Warm Gold + Blush
+   Typography: Cormorant Garamond (display) + DM Sans (body)
+   Motion: spring cubic-bezier(0.16,1,0.3,1) throughout
    ============================================================ */
 
 @theme inline {
@@ -23,8 +24,8 @@
   --color-brand-dark-stone:  oklch(0.35 0.008 60);   /* #4A4540 dark stone */
 
   /* Typography */
-  --font-family-display: 'Playfair Display', Georgia, serif;
-  --font-family-sans: 'Source Sans 3', system-ui, sans-serif;
+  --font-family-display: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-family-sans: 'DM Sans', system-ui, sans-serif;
 
   /* Radius */
   --radius-sm: calc(var(--radius) - 4px);
@@ -104,15 +105,17 @@
 
   body {
     @apply bg-background text-foreground;
-    font-family: 'Source Sans 3', system-ui, sans-serif;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-weight: 300;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-weight: 600;
+    font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+    font-weight: 400;
     letter-spacing: -0.02em;
+    line-height: 1.08;
   }
 
   button:not(:disabled),
@@ -151,7 +154,73 @@
     }
   }
 
-  /* Gold gradient text utility */
+  /* ── Luxury motion spring ─────────────────────────────────── */
+  :root {
+    --spring: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-out: cubic-bezier(0.0, 0, 0.2, 1);
+  }
+
+  /* ── Frosted glass surface (nav, cards) ───────────────────── */
+  .glass-surface {
+    background: rgba(250, 248, 245, 0.88);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid rgba(221, 170, 42, 0.15);
+    box-shadow: 0 1px 0 0 rgba(255,255,255,0.8) inset, 0 8px 32px rgba(13,27,42,0.08);
+  }
+
+  /* ── Luxury card surface ──────────────────────────────────── */
+  .luxury-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(221, 170, 42, 0.12);
+    border-radius: 1.25rem;
+    box-shadow: 0 2px 16px rgba(13,27,42,0.06), 0 1px 0 rgba(255,255,255,0.9) inset;
+    transition: border-color 0.4s var(--spring), box-shadow 0.4s var(--spring), transform 0.4s var(--spring);
+  }
+  .luxury-card:hover {
+    border-color: rgba(221, 170, 42, 0.35);
+    box-shadow: 0 8px 40px rgba(13,27,42,0.12), 0 1px 0 rgba(255,255,255,0.9) inset;
+    transform: translateY(-3px);
+  }
+
+  /* ── Section overline label ───────────────────────────────── */
+  .section-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.5625rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #DDAA2A;
+    display: block;
+  }
+
+  /* ── Display heading (Cormorant) ──────────────────────────── */
+  .display-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    color: #0D1B2A;
+  }
+
+  /* ── Dual-row marquee ─────────────────────────────────────── */
+  @keyframes marquee { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+  @keyframes marquee-reverse { from { transform:translateX(-50%); } to { transform:translateX(0); } }
+  .marquee-track { animation: marquee 32s linear infinite; }
+  .marquee-track-reverse { animation: marquee-reverse 36s linear infinite; }
+
+  /* ── Reveal animation ─────────────────────────────────────── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.85s var(--spring), transform 0.85s var(--spring);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── Gold gradient text utility */
   .text-gold-gradient {
     background: linear-gradient(135deg, #DDAA2A 0%, #E3BD52 35%, #FBF8ED 55%, #DDAB2A 75%, #9C6229 100%);
     -webkit-background-clip: text;

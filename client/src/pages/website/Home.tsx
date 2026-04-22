@@ -115,32 +115,30 @@ export default function Home() {
 
         {/* Content */}
         <div className="relative z-10 flex flex-col justify-center min-h-screen px-8 md:px-16 max-w-3xl py-24">
-          <p className="text-xs font-semibold tracking-widest uppercase mb-4" style={{ color: C.gold }}>
-            Bestattungsunternehmen · Kirchheim/Teck & Umgebung
-          </p>
+          <p className="section-label mb-4">Bestattungsunternehmen · Kirchheim/Teck & Umgebung</p>
           <h1
-            className="text-5xl md:text-7xl font-bold leading-tight mb-6"
-            style={{ color: C.white, fontFamily: "'Playfair Display', serif" }}
+            className="leading-tight mb-6"
+            style={{ color: C.white, fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "clamp(3.2rem, 7vw, 5.5rem)", letterSpacing: "-0.02em", lineHeight: 1.04 }}
           >
             Ihre Bestatterin<br />
-            <span style={{ color: C.gold }}>mit Herz.</span>
+            <em style={{ fontStyle: "italic", color: C.gold, fontWeight: 300 }}>mit Herz.</em>
           </h1>
-          <p className="text-lg md:text-xl max-w-lg mb-10 leading-relaxed" style={{ color: "rgba(255,255,255,0.7)" }}>
+          <p className="text-lg md:text-xl max-w-lg mb-10 leading-relaxed" style={{ color: "rgba(255,255,255,0.72)", fontFamily: "'DM Sans', sans-serif", fontWeight: 300 }}>
             Leonie Vogt begleitet Familien in Kirchheim unter Teck, Dettingen und der gesamten Teck-Region — persönlich, würdevoll und rund um die Uhr.
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
             <a
               href={`tel:${COMPANY.phoneTel}`}
-              className="inline-flex items-center gap-2 px-8 py-4 rounded font-bold text-base transition-all hover:brightness-110"
-              style={{ background: C.gold, color: C.navy, fontFamily: "'Source Sans 3', sans-serif" }}
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-full font-medium text-sm transition-all hover:brightness-110 hover:-translate-y-0.5"
+              style={{ background: C.gold, color: C.navy, fontFamily: "'DM Sans', sans-serif", letterSpacing: "0.04em", boxShadow: "0 4px 20px rgba(221,170,42,0.4)" }}
               aria-label="Jetzt VOGT Bestattungen anrufen"
             >
               📞 {COMPANY.phone}
             </a>
             <Link href="/im-trauerfall">
               <span
-                className="inline-flex items-center gap-2 px-8 py-4 rounded font-semibold text-base cursor-pointer transition-all hover:bg-white/10"
-                style={{ border: "1px solid rgba(255,255,255,0.3)", color: C.white }}
+                className="inline-flex items-center gap-2 px-8 py-4 rounded-full font-medium text-sm cursor-pointer transition-all hover:bg-white/10"
+                style={{ border: "1px solid rgba(255,255,255,0.35)", color: C.white, fontFamily: "'DM Sans', sans-serif", letterSpacing: "0.04em" }}
               >
                 Im Trauerfall →
               </span>
@@ -172,8 +170,8 @@ export default function Home() {
       <section className="py-20 px-6 md:px-10" style={{ background: C.warmWhite }}>
         <div className="max-w-6xl mx-auto">
           <div ref={useFadeIn()} className="text-center mb-14">
-            <p className="text-xs font-semibold tracking-widest uppercase mb-2" style={{ color: C.gold }}>Bestattungsarten</p>
-            <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ color: C.navy, fontFamily: "'Playfair Display', serif" }}>
+            <p className="section-label mb-2">Bestattungsarten</p>
+            <h2 className="display-heading mb-4" style={{ fontSize: "clamp(2rem, 4vw, 3rem)" }}>
               Jeder Abschied ist einzigartig
             </h2>
             <p className="text-base max-w-xl mx-auto" style={{ color: C.stone }}>
@@ -187,11 +185,10 @@ export default function Home() {
                 <Link key={art.slug} href={`/bestattungsarten/${art.slug}`}>
                   <div
                     ref={ref}
-                    className="p-6 rounded-xl cursor-pointer transition-all hover:-translate-y-1 hover:shadow-lg group"
-                    style={{ background: C.white, border: `1px solid ${C.cream}`, boxShadow: "0 2px 8px rgba(0,0,0,0.05)" }}
+                    className="luxury-card p-6 cursor-pointer group"
                   >
                     <div className="text-3xl mb-3">{art.icon}</div>
-                    <h3 className="text-base font-bold mb-2 group-hover:text-yellow-700 transition-colors" style={{ color: C.navy, fontFamily: "'Playfair Display', serif" }}>
+                    <h3 className="text-base mb-2 group-hover:text-amber-700 transition-colors" style={{ color: C.navy, fontFamily: "'Cormorant Garamond', serif", fontWeight: 500, fontSize: "1.1rem" }}>
                       {art.title}
                     </h3>
                     <p className="text-sm leading-relaxed" style={{ color: C.stone }}>{art.desc}</p>
@@ -204,10 +201,10 @@ export default function Home() {
             <Link href="/bestattungsarten">
               <div
                 className="p-6 rounded-xl cursor-pointer transition-all hover:-translate-y-1 hover:shadow-lg flex flex-col items-center justify-center text-center"
-                style={{ background: C.navy, border: `1px solid ${C.gold}`, minHeight: "160px" }}
+                style={{ background: C.navy, border: `1px solid rgba(221,170,42,0.5)`, minHeight: "160px", borderRadius: "1.25rem" }}
               >
                 <div className="text-3xl mb-3">✦</div>
-                <h3 className="text-base font-bold mb-2" style={{ color: C.white, fontFamily: "'Playfair Display', serif" }}>
+                <h3 className="text-base mb-2" style={{ color: C.white, fontFamily: "'Cormorant Garamond', serif", fontWeight: 500, fontSize: "1.1rem" }}>
                   Alle Bestattungsarten
                 </h3>
                 <span className="text-xs font-semibold" style={{ color: C.gold }}>Übersicht ansehen →</span>
@@ -233,11 +230,9 @@ export default function Home() {
             />
           </div>
           <div ref={useFadeIn(150)}>
-            <p className="text-xs font-semibold tracking-widest uppercase mb-3" style={{ color: C.gold }}>
-              Leonie Vogt — Inhaberin
-            </p>
-            <h2 className="text-3xl md:text-4xl font-bold mb-6" style={{ color: C.navy, fontFamily: "'Playfair Display', serif" }}>
-              Bestatterin aus<br />Berufung & Überzeugung
+            <p className="section-label mb-3">Leonie Vogt — Inhaberin</p>
+            <h2 className="display-heading mb-6" style={{ fontSize: "clamp(2rem, 4vw, 3rem)" }}>
+              Bestatterin aus<br /><em style={{ fontStyle: "italic", fontWeight: 300, color: C.gold }}>Berufung & Überzeugung</em>
             </h2>
             <p className="text-base leading-relaxed mb-4" style={{ color: C.anthracite }}>
               Ich glaube, dass jeder Mensch einen Abschied verdient, der seiner Einzigartigkeit gerecht wird. Als Bestatterin aus Dettingen unter Teck begleite ich Familien mit echtem Einfühlungsvermögen — nicht als Dienstleisterin, sondern als Mensch.
@@ -253,7 +248,7 @@ export default function Home() {
               ))}
             </div>
             <Link href="/ueber-uns">
-              <span className="inline-flex items-center gap-2 px-6 py-3 rounded font-semibold text-sm cursor-pointer transition-all hover:brightness-110" style={{ background: C.navy, color: C.white }}>
+              <span className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-medium text-sm cursor-pointer transition-all hover:brightness-110 hover:-translate-y-0.5" style={{ background: C.navy, color: C.white, fontFamily: "'DM Sans', sans-serif", letterSpacing: "0.04em", boxShadow: "0 4px 16px rgba(13,27,42,0.18)" }}>
                 Mehr über uns →
               </span>
             </Link>
@@ -265,7 +260,7 @@ export default function Home() {
       <section className="py-16 px-6 md:px-10" style={{ background: C.navy }}>
         <div className="max-w-6xl mx-auto">
           <div ref={useFadeIn()} className="text-center mb-12">
-            <h2 className="text-2xl font-bold" style={{ color: C.white, fontFamily: "'Playfair Display', serif" }}>
+            <h2 className="display-heading" style={{ color: C.white, fontSize: "clamp(1.8rem, 3.5vw, 2.5rem)" }}>
               Warum Familien uns vertrauen
             </h2>
           </div>
@@ -321,18 +316,18 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── GOOGLE REVIEWS ───────────────────────────────────────────────── */}
-      <section className="py-20 px-6 md:px-10" style={{ background: C.navy }}>
+      {/* ── GOOGLE REVIEWS ─────────────────────────────────────────────────────── */}
+      <section className="py-20 px-6 md:px-10" style={{ background: C.cream }}>
         <div className="max-w-6xl mx-auto">
           <div ref={useFadeIn()} className="text-center mb-12">
             <p className="text-xs font-semibold tracking-widest uppercase mb-2" style={{ color: C.gold }}>Google Bewertungen</p>
-            <h2 className="text-3xl font-bold mb-3" style={{ color: C.white, fontFamily: "'Playfair Display', serif" }}>
+            <h2 className="display-heading mb-3" style={{ fontSize: "clamp(2rem, 4vw, 3rem)" }}>
               Was unsere Familien sagen
             </h2>
             <div className="flex items-center justify-center gap-2 mb-2">
               <span className="text-2xl font-bold" style={{ color: C.gold }}>5,0</span>
               <span className="text-xl" style={{ color: C.gold }}>★★★★★</span>
-              <span className="text-sm" style={{ color: "rgba(255,255,255,0.55)" }}>· 24 Bewertungen auf Google</span>
+              <span className="text-sm" style={{ color: C.stone }}>· 24 Bewertungen auf Google</span>
             </div>
           </div>
 
@@ -365,8 +360,7 @@ export default function Home() {
                 <div
                   key={review.name}
                   ref={ref}
-                  className="rounded-2xl p-6 flex flex-col gap-4"
-                  style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(221,170,42,0.2)", backdropFilter: "blur(4px)" }}
+                  className="luxury-card p-6 flex flex-col gap-4"
                 >
                   <div className="flex items-center gap-3">
                     <div
@@ -376,8 +370,8 @@ export default function Home() {
                       {review.initials}
                     </div>
                     <div>
-                      <div className="font-semibold text-sm" style={{ color: C.white }}>{review.name}</div>
-                      <div className="text-xs" style={{ color: "rgba(255,255,255,0.45)" }}>{review.date}</div>
+                      <div className="font-medium text-sm" style={{ color: C.navy, fontFamily: "'DM Sans', sans-serif" }}>{review.name}</div>
+                      <div className="text-xs" style={{ color: C.stone }}>{review.date}</div>
                     </div>
                     <div className="ml-auto">
                       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -389,7 +383,7 @@ export default function Home() {
                     </div>
                   </div>
                   <div className="text-yellow-400 text-sm">{'★'.repeat(review.stars)}</div>
-                  <p className="text-sm leading-relaxed" style={{ color: "rgba(255,255,255,0.75)" }}>
+                  <p className="text-sm leading-relaxed" style={{ color: C.anthracite, fontFamily: "'DM Sans', sans-serif", fontWeight: 300 }}>
                     &ldquo;{review.text}&rdquo;
                   </p>
                 </div>
@@ -416,7 +410,7 @@ export default function Home() {
         <div className="max-w-4xl mx-auto text-center">
           <div ref={useFadeIn()}>
             <p className="text-xs font-semibold tracking-widest uppercase mb-4" style={{ color: C.gold }}>Unsere Region</p>
-            <h2 className="text-xl font-bold mb-6" style={{ color: C.navy, fontFamily: "'Playfair Display', serif" }}>
+            <h2 className="display-heading mb-6" style={{ fontSize: "clamp(1.5rem, 3vw, 2rem)" }}>
               Ihr Bestatter im 10km-Umkreis
             </h2>
             <div className="flex flex-wrap justify-center gap-2">
@@ -456,8 +450,8 @@ export default function Home() {
               height={80}
               decoding="async"
             />
-            <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ color: C.white, fontFamily: "'Playfair Display', serif" }}>
-              Wir sind für Sie da.<br /><span style={{ color: C.gold }}>Jetzt und jederzeit.</span>
+            <h2 className="display-heading mb-4" style={{ color: C.white, fontSize: "clamp(2rem, 4vw, 3rem)" }}>
+              Wir sind für Sie da.<br /><em style={{ fontStyle: "italic", color: C.gold, fontWeight: 300 }}>Jetzt und jederzeit.</em>
             </h2>
             <p className="text-base mb-8" style={{ color: "rgba(255,255,255,0.6)" }}>
               Rufen Sie uns an — rund um die Uhr, persönlich, ohne Wartezeit.
@@ -465,15 +459,15 @@ export default function Home() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
                 href={`tel:${COMPANY.phoneTel}`}
-                className="inline-flex items-center gap-2 px-8 py-4 rounded font-bold text-base transition-all hover:brightness-110"
-                style={{ background: C.gold, color: C.navy }}
+                className="inline-flex items-center gap-2 px-8 py-4 rounded-full font-medium text-sm transition-all hover:brightness-110 hover:-translate-y-0.5"
+                style={{ background: C.gold, color: C.navy, fontFamily: "'DM Sans', sans-serif", letterSpacing: "0.04em", boxShadow: "0 4px 20px rgba(221,170,42,0.4)" }}
               >
                 📞 {COMPANY.phone}
               </a>
               <Link href="/kontakt">
                 <span
-                  className="inline-flex items-center gap-2 px-8 py-4 rounded font-semibold text-base cursor-pointer transition-all hover:bg-white/10"
-                  style={{ border: "1px solid rgba(255,255,255,0.3)", color: C.white }}
+                  className="inline-flex items-center gap-2 px-8 py-4 rounded-full font-medium text-sm cursor-pointer transition-all hover:bg-white/10"
+                  style={{ border: "1px solid rgba(255,255,255,0.35)", color: C.white, fontFamily: "'DM Sans', sans-serif", letterSpacing: "0.04em" }}
                 >
                   Kontaktformular →
                 </span>
