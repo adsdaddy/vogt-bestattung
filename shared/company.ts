@@ -64,4 +64,13 @@ export const ASSETS = {
   // New uploads
   regineKueblerProbst: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663451841155/dnTIxaRiKljZtvWc.webp",
   diamantbestattung:   "https://files.manuscdn.com/user_upload_by_module/session_file/310519663451841155/FDEGiLRAuQcXekxe.webp",
+  // Bestattungsart hero images
+  bestattungErd:          "https://d2xsxph8kpxj0f.cloudfront.net/310519663451841155/V2n7PhE4HHx92aTiXbF8Ev/bestattung-erd-SidJJt5C3gEAUAqiMYnUep.webp",
+  bestattungFeuer:        "https://d2xsxph8kpxj0f.cloudfront.net/310519663451841155/V2n7PhE4HHx92aTiXbF8Ev/bestattung-feuer-2FAKjQhhfeLSJ6acYTShiC.webp",
+  bestattungBaum:         "https://d2xsxph8kpxj0f.cloudfront.net/310519663451841155/V2n7PhE4HHx92aTiXbF8Ev/bestattung-baum-C8edGESRURZvRWnt6smoqX.webp",
+  bestattungSee:          "https://d2xsxph8kpxj0f.cloudfront.net/310519663451841155/V2n7PhE4HHx92aTiXbF8Ev/bestattung-see-282pUFzdX3dFRvq2BtgMah.webp",
+  bestattungAnonym:       "https://d2xsxph8kpxj0f.cloudfront.net/310519663451841155/V2n7PhE4HHx92aTiXbF8Ev/bestattung-anonym-UY7FpnRY4R3dqXu4cZy5HS.webp",
+  bestattungEinaescherung:"https://d2xsxph8kpxj0f.cloudfront.net/310519663451841155/V2n7PhE4HHx92aTiXbF8Ev/bestattung-einaescherung-2vnwZzP9pRDuQPDo5YRGsC.webp",
+  bestattungLuft:         "https://d2xsxph8kpxj0f.cloudfront.net/310519663451841155/V2n7PhE4HHx92aTiXbF8Ev/bestattung-luft-nmKCNScriXXxubVduNyAfQ.webp",
+  bestattungDiamant:      "https://d2xsxph8kpxj0f.cloudfront.net/310519663451841155/V2n7PhE4HHx92aTiXbF8Ev/bestattung-diamant-hyL5AhmC5XotQzUqn2k5Ao.webp",
 } as const;

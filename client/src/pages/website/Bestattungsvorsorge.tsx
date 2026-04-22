@@ -1,31 +1,13 @@
-/*
+/**
  * VOGT Bestattungen – Bestattungsvorsorge
- * Design: "Lebendige Würde" — Navy + Gold + Warmweiß
- * SEO: "Bestattungsvorsorge Kirchheim Teck", "Vorsorge Bestattung", "Bestattung planen"
+ * Design: Editorial luxury — Navy + Gold + Warmweiß
+ * SEO: "Bestattungsvorsorge Kirchheim Teck", "Vorsorge Bestattung"
  * CRO: Trust via Treuhand partner, cost transparency, personal CTA
  */
-import { useEffect, useRef } from "react";
 import { Link } from "wouter";
 import Layout, { C } from "../../components/Layout";
 import { COMPANY, ASSETS } from "../../../../shared/company";
 import SEO, { breadcrumbSchema } from "../../components/SEO";
-
-function useFadeIn(delay = 0) {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = ref.current; if (!el) return;
-    const obs = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) {
-        setTimeout(() => { el.style.opacity = "1"; el.style.transform = "translateY(0)"; }, delay);
-        obs.disconnect();
-      }
-    }, { threshold: 0.08 });
-    el.style.cssText = `opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease`;
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, [delay]);
-  return ref;
-}
 
 const vorteile = [
   {
@@ -111,36 +93,29 @@ export default function Bestattungsvorsorge() {
       />
 
       {/* ── HERO ─────────────────────────────────────────────────────────── */}
-      <section className="relative py-28 px-6 md:px-10 overflow-hidden" style={{ background: C.navy, minHeight: "50vh" }}>
+      <section className="relative py-32 px-6 md:px-10 overflow-hidden" style={{ background: C.navy, minHeight: "52vh" }}>
         <div
           className="absolute inset-0"
-          style={{ backgroundImage: `url(${ASSETS.imgFoggyForest})`, backgroundSize: "cover", backgroundPosition: "center", opacity: 0.12 }}
+          style={{ backgroundImage: `url(${ASSETS.imgFoggyForest})`, backgroundSize: "cover", backgroundPosition: "center", opacity: 0.1 }}
           aria-hidden="true"
         />
-        <div className="absolute inset-0" style={{ background: `linear-gradient(135deg, ${C.navy} 0%, rgba(13,27,42,0.8) 100%)` }} />
-        <div className="relative z-10 max-w-4xl mx-auto">
-          <p className="text-xs font-semibold tracking-widest uppercase mb-4" style={{ color: C.gold }}>Bestattungsvorsorge</p>
-          <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight" style={{ color: C.white, fontFamily: "'Playfair Display', serif" }}>
+        <div className="absolute inset-0" style={{ background: `linear-gradient(135deg, ${C.navy} 0%, rgba(13,27,42,0.82) 100%)` }} />
+        <div className="relative z-10 max-w-4xl mx-auto reveal">
+          <p className="section-label mb-4" style={{ color: C.gold }}>Bestattungsvorsorge</p>
+          <h1 className="display-heading mb-6" style={{ color: C.white }}>
             Gut vorbereitet sein<br />
-            <span style={{ color: C.gold }}>schafft Sicherheit.</span>
+            <em style={{ color: C.gold, fontStyle: "italic" }}>schafft Sicherheit.</em>
           </h1>
-          <p className="text-lg max-w-2xl mb-8" style={{ color: "rgba(255,255,255,0.7)" }}>
+          <p className="text-lg max-w-2xl mb-10" style={{ color: "rgba(255,255,255,0.68)", lineHeight: "1.75" }}>
             Treffen Sie heute Ihre Entscheidungen in Ruhe — damit Ihre Familie morgen entlastet ist.
             Wir begleiten Sie persönlich bei der Planung Ihrer Bestattungsvorsorge.
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
-            <a
-              href={`tel:${COMPANY.phoneTel}`}
-              className="inline-flex items-center gap-2 px-8 py-4 rounded font-bold text-base transition-all hover:brightness-110"
-              style={{ background: C.gold, color: C.navy }}
-            >
-              📞 Jetzt beraten lassen
+            <a href={`tel:${COMPANY.phoneTel}`} className="btn-gold">
+              Jetzt beraten lassen
             </a>
             <Link href="/kontakt">
-              <span
-                className="inline-flex items-center gap-2 px-8 py-4 rounded font-semibold text-base cursor-pointer transition-all hover:bg-white/10"
-                style={{ border: `1px solid rgba(255,255,255,0.3)`, color: C.white }}
-              >
+              <span className="btn-ghost-light cursor-pointer">
                 Rückruf anfragen →
               </span>
             </Link>
@@ -149,77 +124,73 @@ export default function Bestattungsvorsorge() {
       </section>
 
       {/* ── WARUM VORSORGE ───────────────────────────────────────────────── */}
-      <section className="py-20 px-6 md:px-10" style={{ background: C.warmWhite }}>
+      <section className="py-24 px-6 md:px-10" style={{ background: C.warmWhite }}>
         <div className="max-w-6xl mx-auto">
-          <div ref={useFadeIn()} className="text-center mb-14">
-            <p className="text-xs font-semibold tracking-widest uppercase mb-2" style={{ color: C.gold }}>Warum Vorsorge?</p>
-            <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ color: C.navy, fontFamily: "'Playfair Display', serif" }}>
+          <div className="text-center mb-16 reveal">
+            <p className="section-label mb-3" style={{ color: C.gold }}>Warum Vorsorge?</p>
+            <h2 className="editorial-heading mb-4" style={{ color: C.navy }}>
               Ein Geschenk an Ihre Familie
             </h2>
-            <p className="text-base max-w-2xl mx-auto" style={{ color: C.stone }}>
+            <p className="text-base max-w-2xl mx-auto" style={{ color: C.stone, lineHeight: "1.8" }}>
               Leider denken die meisten Menschen nicht über den Tod und ihre eigene Bestattung nach.
               Wenn der Tag gekommen ist, stehen die Angehörigen nicht nur vor riesigen Entscheidungen,
               sondern auch vor großen Kosten. Eine gute Vorbereitung kann Ihre Familie stark entlasten.
             </p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {vorteile.map((v, i) => {
-              const ref = useFadeIn(i * 80);
-              return (
-                <div
-                  key={v.title}
-                  ref={ref}
-                  className="rounded-2xl p-6"
-                  style={{ background: C.white, boxShadow: "0 4px 20px rgba(0,0,0,0.06)", border: `1px solid ${C.cream}` }}
-                >
-                  <div className="text-3xl mb-4">{v.icon}</div>
-                  <h3 className="text-base font-bold mb-2" style={{ color: C.navy, fontFamily: "'Playfair Display', serif" }}>{v.title}</h3>
-                  <p className="text-sm leading-relaxed" style={{ color: C.stone }}>{v.desc}</p>
-                </div>
-              );
-            })}
+            {vorteile.map((v, i) => (
+              <div
+                key={v.title}
+                className="luxury-card reveal"
+                style={{ animationDelay: `${i * 80}ms` }}
+              >
+                <div className="text-3xl mb-4">{v.icon}</div>
+                <h3 className="font-semibold mb-2 text-base" style={{ color: C.navy, fontFamily: "'Cormorant Garamond', 'Playfair Display', serif" }}>{v.title}</h3>
+                <p className="text-sm leading-relaxed" style={{ color: C.stone }}>{v.desc}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* ── TREUHAND PARTNER ─────────────────────────────────────────────── */}
-      <section className="py-20 px-6 md:px-10" style={{ background: C.cream }}>
+      <section className="py-24 px-6 md:px-10" style={{ background: C.cream }}>
         <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
-          <div ref={useFadeIn()}>
-            <p className="text-xs font-semibold tracking-widest uppercase mb-3" style={{ color: C.gold }}>Unser Treuhand-Partner</p>
-            <h2 className="text-3xl font-bold mb-6" style={{ color: C.navy, fontFamily: "'Playfair Display', serif" }}>
+          <div className="reveal">
+            <p className="section-label mb-3" style={{ color: C.gold }}>Unser Treuhand-Partner</p>
+            <h2 className="editorial-heading mb-6" style={{ color: C.navy }}>
               Ihr Kapital ist sicher —<br />treuhänderisch verwaltet
             </h2>
-            <p className="text-base leading-relaxed mb-4" style={{ color: C.anthracite }}>
+            <p className="text-base leading-relaxed mb-4" style={{ color: C.anthracite, lineHeight: "1.8" }}>
               Im Bereich Bestattungsvorsorge haben wir uns mit der Baden-Württembergischen Treuhandstelle
               <strong> WÜRTTEMBERGISCHE FRIEDHOFSGÄRTNER EG</strong> zusammengeschlossen. Sie bietet die
               treuhänderische Verwaltung von anvertrauten Geldern für die persönliche Vorsorge und
               Sicherstellung der im Treuhandvertrag vereinbarten Leistungen.
             </p>
-            <p className="text-base leading-relaxed mb-4" style={{ color: C.stone }}>
+            <p className="text-base leading-relaxed mb-4" style={{ color: C.stone, lineHeight: "1.8" }}>
               Es können alle Leistungen von der Bestattung über die Grabgestaltung und -pflege bis hin
               zum Abräumen der Grabstätte abgeschlossen werden. Auch die <strong>Bestattungs Treuhand</strong> steht
               als Partner für die treuhänderische Verwaltung von Bestattungsvorsorge zur Verfügung.
             </p>
-            <p className="text-base leading-relaxed" style={{ color: C.stone }}>
+            <p className="text-base leading-relaxed" style={{ color: C.stone, lineHeight: "1.8" }}>
               Alternativ sind <strong>Sterbegeldversicherungen</strong>, wie sie beispielsweise die BVaG anbietet,
               eine wirksame Vorsorge. Sie nehmen Kostendruck in einer emotional herausfordernden Zeit
               und schaffen damit Entlastung für die Angehörigen.
             </p>
           </div>
-          <div ref={useFadeIn(150)}>
+          <div className="reveal" style={{ animationDelay: "150ms" }}>
             <div className="rounded-2xl p-8" style={{ background: C.navy, boxShadow: "0 20px 60px rgba(0,0,0,0.15)" }}>
-              <p className="text-xs font-semibold tracking-widest uppercase mb-4" style={{ color: C.gold }}>Was ist alles absicherbar?</p>
+              <p className="section-label mb-5" style={{ color: C.gold }}>Was ist alles absicherbar?</p>
               <ul className="space-y-3">
                 {leistungen.map((l, i) => (
                   <li key={i} className="flex items-start gap-3">
                     <span className="mt-0.5 flex-shrink-0 w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold" style={{ background: C.gold, color: C.navy }}>✓</span>
-                    <span className="text-sm" style={{ color: "rgba(255,255,255,0.8)" }}>{l}</span>
+                    <span className="text-sm" style={{ color: "rgba(255,255,255,0.82)", lineHeight: "1.6" }}>{l}</span>
                   </li>
                 ))}
               </ul>
               <div className="mt-8 pt-6" style={{ borderTop: "1px solid rgba(221,170,42,0.2)" }}>
-                <p className="text-xs" style={{ color: "rgba(255,255,255,0.45)" }}>
+                <p className="text-xs" style={{ color: "rgba(255,255,255,0.4)" }}>
                   Alle Leistungen werden in einem persönlichen Beratungsgespräch individuell festgelegt.
                 </p>
               </div>
@@ -229,39 +200,32 @@ export default function Bestattungsvorsorge() {
       </section>
 
       {/* ── KOSTEN ───────────────────────────────────────────────────────── */}
-      <section className="py-20 px-6 md:px-10" style={{ background: C.warmWhite }}>
+      <section className="py-24 px-6 md:px-10" style={{ background: C.warmWhite }}>
         <div className="max-w-4xl mx-auto">
-          <div ref={useFadeIn()} className="text-center mb-12">
-            <p className="text-xs font-semibold tracking-widest uppercase mb-2" style={{ color: C.gold }}>Kosten & Transparenz</p>
-            <h2 className="text-3xl font-bold mb-4" style={{ color: C.navy, fontFamily: "'Playfair Display', serif" }}>
+          <div className="text-center mb-12 reveal">
+            <p className="section-label mb-3" style={{ color: C.gold }}>Kosten & Transparenz</p>
+            <h2 className="editorial-heading" style={{ color: C.navy }}>
               Was kostet eine Bestattung?
             </h2>
           </div>
-          <div ref={useFadeIn(100)} className="rounded-2xl p-8 md:p-12" style={{ background: C.white, boxShadow: "0 8px 32px rgba(0,0,0,0.08)", border: `1px solid ${C.cream}` }}>
-            <p className="text-base leading-relaxed mb-4" style={{ color: C.anthracite }}>
+          <div className="luxury-card reveal" style={{ animationDelay: "100ms" }}>
+            <p className="text-base leading-relaxed mb-4" style={{ color: C.anthracite, lineHeight: "1.8" }}>
               Der endgültige Preis ist schwer im Voraus zu kalkulieren, da eine Bestattung über die
               Bestattungsart hinaus von vielen Faktoren abhängt — Friedhofsverwalter, Ärzte,
               Pfarrämter / Trauerredner, Musiker und weitere Kosten für Dekoration, Grab, Sarg,
               Überführung usw.
             </p>
-            <p className="text-base leading-relaxed mb-8" style={{ color: C.stone }}>
+            <p className="text-base leading-relaxed mb-8" style={{ color: C.stone, lineHeight: "1.8" }}>
               In einem <strong>individuellen Beratungsgespräch</strong> erfahren Sie genau, welche Kosten
               in welcher Höhe für die gewünschten Ausführungen auf Sie zukommen. Wir helfen Ihnen dabei,
               die Bestattung ganz nach Wunsch und Budget zu gestalten — ohne versteckte Kosten.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <a
-                href={`tel:${COMPANY.phoneTel}`}
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded font-bold text-base transition-all hover:brightness-110"
-                style={{ background: C.navy, color: C.white }}
-              >
-                📞 {COMPANY.phone}
+              <a href={`tel:${COMPANY.phoneTel}`} className="btn-gold">
+                {COMPANY.phone}
               </a>
               <Link href="/kontakt">
-                <span
-                  className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded font-semibold text-base cursor-pointer transition-all hover:brightness-110"
-                  style={{ background: C.gold, color: C.navy }}
-                >
+                <span className="btn-ghost-dark cursor-pointer">
                   Kostenloses Beratungsgespräch →
                 </span>
               </Link>
@@ -271,38 +235,34 @@ export default function Bestattungsvorsorge() {
       </section>
 
       {/* ── FAQ ──────────────────────────────────────────────────────────── */}
-      <section className="py-20 px-6 md:px-10" style={{ background: C.cream }}>
+      <section className="py-24 px-6 md:px-10" style={{ background: C.cream }}>
         <div className="max-w-3xl mx-auto">
-          <div ref={useFadeIn()} className="text-center mb-12">
-            <p className="text-xs font-semibold tracking-widest uppercase mb-2" style={{ color: C.gold }}>Häufige Fragen</p>
-            <h2 className="text-3xl font-bold" style={{ color: C.navy, fontFamily: "'Playfair Display', serif" }}>
+          <div className="text-center mb-12 reveal">
+            <p className="section-label mb-3" style={{ color: C.gold }}>Häufige Fragen</p>
+            <h2 className="editorial-heading" style={{ color: C.navy }}>
               Ihre Fragen zur Vorsorge
             </h2>
           </div>
           <div className="space-y-4">
-            {faqItems.map((item, i) => {
-              const ref = useFadeIn(i * 60);
-              return (
-                <div
-                  key={item.q}
-                  ref={ref}
-                  className="rounded-xl p-6"
-                  style={{ background: C.white, boxShadow: "0 2px 12px rgba(0,0,0,0.05)" }}
-                >
-                  <h3 className="font-bold mb-2 text-base" style={{ color: C.navy, fontFamily: "'Playfair Display', serif" }}>
-                    {item.q}
-                  </h3>
-                  <p className="text-sm leading-relaxed" style={{ color: C.stone }}>{item.a}</p>
-                </div>
-              );
-            })}
+            {faqItems.map((item, i) => (
+              <div
+                key={item.q}
+                className="luxury-card reveal"
+                style={{ animationDelay: `${i * 60}ms` }}
+              >
+                <h3 className="font-semibold mb-2 text-base" style={{ color: C.navy, fontFamily: "'Cormorant Garamond', 'Playfair Display', serif" }}>
+                  {item.q}
+                </h3>
+                <p className="text-sm leading-relaxed" style={{ color: C.stone, lineHeight: "1.7" }}>{item.a}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* ── FINAL CTA ────────────────────────────────────────────────────── */}
-      <section className="py-24 px-6 text-center" style={{ background: C.navy }}>
-        <div ref={useFadeIn()} className="max-w-2xl mx-auto">
+      <section className="py-28 px-6 text-center" style={{ background: C.navy }}>
+        <div className="max-w-2xl mx-auto reveal">
           <img
             src={ASSETS.logoHeartPng}
             alt="VOGT Bestattungen"
@@ -311,27 +271,20 @@ export default function Bestattungsvorsorge() {
             width={64}
             height={64}
           />
-          <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ color: C.white, fontFamily: "'Playfair Display', serif" }}>
+          <h2 className="editorial-heading mb-4" style={{ color: C.white }}>
             Sprechen Sie uns an.<br />
-            <span style={{ color: C.gold }}>Wir beraten Sie gerne persönlich.</span>
+            <em style={{ color: C.gold, fontStyle: "italic" }}>Wir beraten Sie gerne persönlich.</em>
           </h2>
-          <p className="text-base mb-8" style={{ color: "rgba(255,255,255,0.6)" }}>
+          <p className="text-base mb-10" style={{ color: "rgba(255,255,255,0.58)", lineHeight: "1.75" }}>
             Gerne stehen wir Ihnen bei allen Fragen zur Verfügung und helfen Ihnen bei der Planung.
             Rufen Sie uns an oder senden Sie uns eine Nachricht.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a
-              href={`tel:${COMPANY.phoneTel}`}
-              className="inline-flex items-center gap-2 px-8 py-4 rounded font-bold text-base transition-all hover:brightness-110"
-              style={{ background: C.gold, color: C.navy }}
-            >
-              📞 {COMPANY.phone}
+            <a href={`tel:${COMPANY.phoneTel}`} className="btn-gold">
+              {COMPANY.phone}
             </a>
             <Link href="/kontakt">
-              <span
-                className="inline-flex items-center gap-2 px-8 py-4 rounded font-semibold text-base cursor-pointer transition-all hover:bg-white/10"
-                style={{ border: `1px solid rgba(255,255,255,0.3)`, color: C.white }}
-              >
+              <span className="btn-ghost-light cursor-pointer">
                 Kontakt aufnehmen →
               </span>
             </Link>

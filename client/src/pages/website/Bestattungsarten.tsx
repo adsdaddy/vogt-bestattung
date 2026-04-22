@@ -32,7 +32,7 @@ const arten = [
     title: "Anonyme Bestattung",
     icon: "🌿",
     desc: "Würdevoll und diskret — ohne namentliche Kennzeichnung. Für Menschen, die keinen festen Grabort wünschen.",
-    img: ASSETS.imgWhiteBlossoms,
+    img: ASSETS.bestattungAnonym,
     tag: "Diskret",
   },
   {
@@ -40,7 +40,7 @@ const arten = [
     title: "Baumbestattung",
     icon: "🌲",
     desc: "Als offizieller FriedWald®-Partner begleiten wir Sie bei der naturnahen Baumbestattung in der Region.",
-    img: ASSETS.imgFoggyForest,
+    img: ASSETS.bestattungBaum,
     tag: "FriedWald® Partner",
   },
   {
@@ -48,7 +48,7 @@ const arten = [
     title: "Einäscherung",
     icon: "🔥",
     desc: "Kremation mit maximaler Flexibilität bei der Wahl des Beisetzungsortes — Friedhof, Wald oder See.",
-    img: ASSETS.imgLightForest,
+    img: ASSETS.bestattungEinaescherung,
     tag: "Flexibel",
   },
   {
@@ -56,7 +56,7 @@ const arten = [
     title: "Erdbestattung",
     icon: "🕊️",
     desc: "Die klassische, traditionelle Bestattungsform mit einem festen Grabort als Ort der Erinnerung.",
-    img: ASSETS.imgLeafRock,
+    img: ASSETS.bestattungErd,
     tag: "Klassisch",
   },
   {
@@ -64,7 +64,7 @@ const arten = [
     title: "Feuerbestattung",
     icon: "🔥",
     desc: "Die häufigste Bestattungsform in Deutschland — modern, flexibel und mit vielfältigen Beisetzungsoptionen.",
-    img: ASSETS.imgDeer,
+    img: ASSETS.bestattungFeuer,
     tag: "Beliebt",
   },
   {
@@ -72,7 +72,7 @@ const arten = [
     title: "Luftbestattung",
     icon: "🕊️",
     desc: "Die Asche wird aus einem Flugzeug oder Heißluftballon verstreut — für Menschen, die die Freiheit liebten.",
-    img: ASSETS.imgSeagull,
+    img: ASSETS.bestattungLuft,
     tag: "Besonders",
   },
   {
@@ -80,7 +80,7 @@ const arten = [
     title: "Seebestattung",
     icon: "🌊",
     desc: "Ein letzter Abschied auf dem Wasser — in der Nord- oder Ostsee oder auf einem Binnensee.",
-    img: ASSETS.imgSeagull,
+    img: ASSETS.bestattungSee,
     tag: "Romantisch",
   },
   {
@@ -88,7 +88,7 @@ const arten = [
     title: "Diamantbestattung",
     icon: "💎",
     desc: "Aus der Asche oder Haaren Ihres Liebsten wird ein echter Diamant — ein unververgängliches Erinnerungsstück für die Ewigkeit.",
-    img: ASSETS.diamantbestattung,
+    img: ASSETS.bestattungDiamant,
     tag: "Einzigartig",
   },
 ];

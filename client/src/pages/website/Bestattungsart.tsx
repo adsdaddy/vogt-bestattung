@@ -4,28 +4,10 @@
  * SEO: Lokale Keywords für jede Bestattungsart + Kirchheim/Teck
  * Design: "Lebendige Würde" — Navy + Gold + Warmweiß
  */
-import { useEffect, useRef } from "react";
 import { Link, useParams } from "wouter";
 import Layout, { C } from "../../components/Layout";
 import { COMPANY, ASSETS } from "../../../../shared/company";
 import SEO, { breadcrumbSchema, faqSchema } from "../../components/SEO";
-
-function useFadeIn(delay = 0) {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = ref.current; if (!el) return;
-    const obs = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) {
-        setTimeout(() => { el.style.opacity = "1"; el.style.transform = "translateY(0)"; }, delay);
-        obs.disconnect();
-      }
-    }, { threshold: 0.08 });
-    el.style.cssText = `opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease`;
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, [delay]);
-  return ref;
-}
 
 interface BestattungsartData {
   title: string;
@@ -45,7 +27,7 @@ const arten: Record<string, BestattungsartData> = {
   "anonyme-bestattung": {
     title: "Anonyme Bestattung",
     subtitle: "Würdevoll und diskret — ohne namentliche Kennzeichnung",
-    heroImg: ASSETS.imgWhiteBlossoms,
+    heroImg: ASSETS.bestattungAnonym,
     seoTitle: "Anonyme Bestattung Kirchheim Teck | Vogt Bestattungen",
     icon: "🌿",
     color: "#2D6A4F",
@@ -74,7 +56,7 @@ const arten: Record<string, BestattungsartData> = {
   "baumbestattung": {
     title: "Baumbestattung",
     subtitle: "FriedWald® — Zurück zur Natur, für immer",
-    heroImg: ASSETS.imgFoggyForest,
+    heroImg: ASSETS.bestattungBaum,
     seoTitle: "Baumbestattung FriedWald Kirchheim Teck | Vogt Bestattungen",
     icon: "🌲",
     color: "#2D6A4F",
@@ -103,7 +85,7 @@ const arten: Record<string, BestattungsartData> = {
   "einaescherung": {
     title: "Einäscherung",
     subtitle: "Feuerbestattung — modern, flexibel, würdevoll",
-    heroImg: ASSETS.imgLightForest,
+    heroImg: ASSETS.bestattungEinaescherung,
     seoTitle: "Einäscherung Kremation Kirchheim Teck | Vogt Bestattungen",
     icon: "🔥",
     color: "#B45309",
@@ -132,7 +114,7 @@ const arten: Record<string, BestattungsartData> = {
   "erdbestattung": {
     title: "Erdbestattung",
     subtitle: "Die klassische Bestattung — traditionell und würdevoll",
-    heroImg: ASSETS.imgLeafRock,
+    heroImg: ASSETS.bestattungErd,
     seoTitle: "Erdbestattung Kirchheim Teck | Vogt Bestattungen",
     icon: "🕊️",
     color: "#0D1B2A",
@@ -161,7 +143,7 @@ const arten: Record<string, BestattungsartData> = {
   "feuerbestattung": {
     title: "Feuerbestattung",
     subtitle: "Modern, flexibel und zunehmend beliebt",
-    heroImg: ASSETS.imgDeer,
+    heroImg: ASSETS.bestattungFeuer,
     seoTitle: "Feuerbestattung Kirchheim Teck | Vogt Bestattungen",
     icon: "🔥",
     color: "#B45309",
@@ -190,7 +172,7 @@ const arten: Record<string, BestattungsartData> = {
   "luftbestattung": {
     title: "Luftbestattung",
     subtitle: "Hoch hinaus — Asche dem Wind übergeben",
-    heroImg: ASSETS.imgSeagull,
+    heroImg: ASSETS.bestattungLuft,
     seoTitle: "Luftbestattung Kirchheim Teck | Vogt Bestattungen",
     icon: "🕊️",
     color: "#1E40AF",
@@ -219,7 +201,7 @@ const arten: Record<string, BestattungsartData> = {
   "seebestattung": {
     title: "Seebestattung",
     subtitle: "Ein letzter Abschied auf dem Wasser",
-    heroImg: ASSETS.imgSeagull,
+    heroImg: ASSETS.bestattungSee,
     seoTitle: "Seebestattung Kirchheim Teck | Vogt Bestattungen",
     icon: "🌊",
     color: "#1E40AF",
@@ -330,15 +312,14 @@ export default function Bestattungsart() {
               ← Alle Bestattungsarten
             </span>
           </Link>
-          <div className="text-5xl mb-4">{art.icon}</div>
-          <h1 className="text-4xl md:text-5xl font-bold mb-4" style={{ color: C.white, fontFamily: "'Playfair Display', serif" }}>
+          <h1 className="display-heading mb-4" style={{ color: C.white }}>
             {art.title}
           </h1>
-          <p className="text-lg max-w-2xl mx-auto mb-8" style={{ color: "rgba(255,255,255,0.65)" }}>
+          <p className="text-lg max-w-2xl mx-auto mb-8" style={{ color: "rgba(255,255,255,0.65)", lineHeight: "1.75" }}>
             {art.subtitle}
           </p>
-          <a href={`tel:${COMPANY.phoneTel}`} className="inline-flex items-center gap-2 px-8 py-4 rounded font-bold text-base transition-all hover:brightness-110" style={{ background: C.gold, color: C.navy }}>
-            📞 Jetzt beraten lassen — 24/7
+          <a href={`tel:${COMPANY.phoneTel}`} className="btn-gold">
+            Jetzt beraten lassen — 24/7
           </a>
         </div>
       </section>
@@ -346,7 +327,7 @@ export default function Bestattungsart() {
       {/* ── INTRO ────────────────────────────────────────────────────────── */}
       <section className="py-16 px-6 md:px-10" style={{ background: C.warmWhite }}>
         <div className="max-w-4xl mx-auto grid md:grid-cols-5 gap-12 items-start">
-          <div ref={useFadeIn()} className="md:col-span-3">
+          <div className="md:col-span-3 reveal">
             <p className="text-xs font-semibold tracking-widest uppercase mb-3" style={{ color: C.gold }}>
               Vogt Bestattungen · {art.title}
             </p>
@@ -363,7 +344,7 @@ export default function Bestattungsart() {
             ))}
           </div>
           {/* Details card */}
-          <div ref={useFadeIn(150)} className="md:col-span-2">
+          <div className="md:col-span-2 reveal" style={{ animationDelay: '150ms' }}>
             <div className="rounded-2xl p-6 sticky top-24" style={{ background: C.cream, border: `1px solid ${C.cream}` }}>
               <h3 className="text-sm font-bold mb-4 tracking-wide uppercase" style={{ color: C.navy }}>Auf einen Blick</h3>
               <div className="flex flex-col gap-3">
@@ -396,22 +377,19 @@ export default function Bestattungsart() {
       {/* ── FAQ ──────────────────────────────────────────────────────────── */}
       <section className="py-16 px-6 md:px-10" style={{ background: C.warmWhite }}>
         <div className="max-w-3xl mx-auto">
-          <div ref={useFadeIn()} className="text-center mb-10">
+          <div className="text-center mb-10 reveal">
             <p className="text-xs font-semibold tracking-widest uppercase mb-2" style={{ color: C.gold }}>Häufige Fragen</p>
             <h2 className="text-2xl font-bold" style={{ color: C.navy, fontFamily: "'Playfair Display', serif" }}>
               Ihre Fragen zur {art.title}
             </h2>
           </div>
           <div className="flex flex-col gap-4">
-            {art.faq.map((item, i) => {
-              const ref = useFadeIn(i * 80);
-              return (
-                <div key={i} ref={ref} className="p-6 rounded-xl" style={{ background: C.cream, border: `1px solid rgba(0,0,0,0.05)` }}>
-                  <h3 className="text-base font-bold mb-2" style={{ color: C.navy }}>{item.q}</h3>
-                  <p className="text-sm leading-relaxed" style={{ color: C.stone }}>{item.a}</p>
-                </div>
-              );
-            })}
+            {art.faq.map((item, i) => (
+              <div key={i} className="luxury-card reveal" style={{ animationDelay: `${i * 80}ms` }}>
+                <h3 className="text-base font-semibold mb-2" style={{ color: C.navy, fontFamily: "'Cormorant Garamond', 'Playfair Display', serif" }}>{item.q}</h3>
+                <p className="text-sm leading-relaxed" style={{ color: C.stone, lineHeight: "1.7" }}>{item.a}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -443,19 +421,19 @@ export default function Bestattungsart() {
       {/* ── CTA ──────────────────────────────────────────────────────────── */}
       <section className="py-16 px-6 text-center" style={{ background: C.warmWhite }}>
         <div className="max-w-xl mx-auto">
-          <div ref={useFadeIn()}>
-            <h2 className="text-2xl font-bold mb-3" style={{ color: C.navy, fontFamily: "'Playfair Display', serif" }}>
+          <div className="reveal">
+            <h2 className="editorial-heading mb-3" style={{ color: C.navy }}>
               Fragen zur {art.title}?
             </h2>
-            <p className="text-base mb-6" style={{ color: C.stone }}>
+            <p className="text-base mb-8" style={{ color: C.stone, lineHeight: "1.75" }}>
               Leonie Vogt berät Sie persönlich — kostenlos, unverbindlich und 24 Stunden erreichbar.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a href={`tel:${COMPANY.phoneTel}`} className="inline-flex items-center gap-2 px-6 py-3 rounded font-semibold text-sm transition-all hover:brightness-110" style={{ background: C.gold, color: C.navy }}>
-                📞 Jetzt anrufen
+              <a href={`tel:${COMPANY.phoneTel}`} className="btn-gold">
+                Jetzt anrufen
               </a>
               <Link href="/kontakt">
-                <span className="inline-flex items-center gap-2 px-6 py-3 rounded font-semibold text-sm cursor-pointer" style={{ background: C.navy, color: C.white }}>
+                <span className="btn-ghost-dark cursor-pointer">
                   Kontaktformular →
                 </span>
               </Link>

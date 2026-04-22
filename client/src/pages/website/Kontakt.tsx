@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import Layout, { C } from "../../components/Layout";
 import { COMPANY, ASSETS } from "../../../../shared/company";
 import SEO, { breadcrumbSchema } from "../../components/SEO";
+import { trpc } from "../../lib/trpc";
 
 function useFadeIn(delay = 0) {
   const ref = useRef<HTMLDivElement>(null);
@@ -26,12 +27,29 @@ function useFadeIn(delay = 0) {
 
 export default function Kontakt() {
   const [sent, setSent] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
   const [form, setForm] = useState({ name: "", phone: "", email: "", subject: "Allgemeine Anfrage", message: "" });
+
+  const submitMutation = trpc.contact.submit.useMutation({
+    onSuccess: () => {
+      setSent(true);
+      setErrorMsg("");
+    },
+    onError: (err) => {
+      setErrorMsg(err.message || "Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut.");
+    },
+  });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // In production: connect to backend or email service
-    setSent(true);
+    setErrorMsg("");
+    submitMutation.mutate({
+      name: form.name,
+      phone: form.phone || undefined,
+      email: form.email,
+      subject: form.subject,
+      message: form.message,
+    });
   };
 
   return (
@@ -178,12 +196,18 @@ export default function Kontakt() {
                     style={{ background: C.white, border: `1px solid ${C.cream}`, color: C.anthracite, fontFamily: "'Source Sans 3', sans-serif" }}
                   />
                 </div>
+                {errorMsg && (
+                  <div className="p-3 rounded-lg text-sm" style={{ background: "#fef2f2", color: "#991b1b", border: "1px solid #fecaca" }}>
+                    {errorMsg}
+                  </div>
+                )}
                 <button
                   type="submit"
-                  className="w-full py-3 rounded-lg font-semibold text-sm transition-all hover:brightness-110"
+                  disabled={submitMutation.isPending}
+                  className="w-full py-3 rounded-lg font-semibold text-sm transition-all hover:brightness-110 disabled:opacity-60 disabled:cursor-not-allowed"
                   style={{ background: C.gold, color: C.navy, fontFamily: "'Source Sans 3', sans-serif" }}
                 >
-                  Nachricht senden →
+                  {submitMutation.isPending ? "Wird gesendet…" : "Nachricht senden →"}
                 </button>
                 <p className="text-xs text-center" style={{ color: C.stone }}>
                   In dringenden Fällen bitte direkt anrufen: <a href={`tel:${COMPANY.phoneTel}`} style={{ color: C.gold }}>{COMPANY.phone}</a>

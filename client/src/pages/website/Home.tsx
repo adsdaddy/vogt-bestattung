@@ -35,14 +35,14 @@ const stats = [
 ];
 
 const bestattungsarten = [
-  { slug: "erdbestattung",       title: "Erdbestattung",       desc: "Klassische Beisetzung auf dem Friedhof — würdevoll und persönlich gestaltet." },
-  { slug: "feuerbestattung",     title: "Feuerbestattung",     desc: "Urnenbeisetzung auf dem Friedhof, im FriedWald® oder auf See." },
-  { slug: "baumbestattung",      title: "Baumbestattung",      desc: "Naturnahe Baumbestattung im FriedWald® — als offizieller Partner." },
-  { slug: "seebestattung",       title: "Seebestattung",       desc: "Ein letzter Abschied auf dem Wasser — wir koordinieren alles." },
-  { slug: "anonyme-bestattung",  title: "Anonyme Bestattung",  desc: "Würdevoll und diskret — ohne namentliche Kennzeichnung." },
-  { slug: "einaescherung",       title: "Einäscherung",        desc: "Kremation mit anschließender Urnenbeisetzung nach Ihren Wünschen." },
-  { slug: "luftbestattung",      title: "Luftbestattung",      desc: "Asche wird aus der Luft verstreut — ein Abschied in die Weite." },
-  { slug: "diamantbestattung",   title: "Diamantbestattung",   desc: "Aus der Asche wird ein echter Diamant — ein unvergängliches Andenken." },
+  { slug: "erdbestattung",       title: "Erdbestattung",       desc: "Klassische Beisetzung auf dem Friedhof — würdevoll und persönlich gestaltet.",   img: ASSETS.bestattungErd },
+  { slug: "feuerbestattung",     title: "Feuerbestattung",     desc: "Urnenbeisetzung auf dem Friedhof, im FriedWald® oder auf See.",                  img: ASSETS.bestattungFeuer },
+  { slug: "baumbestattung",      title: "Baumbestattung",      desc: "Naturnahe Baumbestattung im FriedWald® — als offizieller Partner.",              img: ASSETS.bestattungBaum },
+  { slug: "seebestattung",       title: "Seebestattung",       desc: "Ein letzter Abschied auf dem Wasser — wir koordinieren alles.",                  img: ASSETS.bestattungSee },
+  { slug: "anonyme-bestattung",  title: "Anonyme Bestattung",  desc: "Würdevoll und diskret — ohne namentliche Kennzeichnung.",                        img: ASSETS.bestattungAnonym },
+  { slug: "einaescherung",       title: "Einäscherung",        desc: "Kremation mit anschließender Urnenbeisetzung nach Ihren Wünschen.",               img: ASSETS.bestattungEinaescherung },
+  { slug: "luftbestattung",      title: "Luftbestattung",      desc: "Asche wird aus der Luft verstreut — ein Abschied in die Weite.",                 img: ASSETS.bestattungLuft },
+  { slug: "diamantbestattung",   title: "Diamantbestattung",   desc: "Aus der Asche wird ein echter Diamant — ein unvergängliches Andenken.",          img: ASSETS.bestattungDiamant },
 ];
 
 const reviews = [
@@ -210,17 +210,31 @@ export default function Home() {
               const ref = useReveal(i * 50);
               return (
                 <Link key={art.slug} href={`/bestattungsarten/${art.slug}`}>
-                  <div ref={ref} className="luxury-card p-7 cursor-pointer group h-full flex flex-col">
-                    {/* Ordinal number as design element */}
-                    <div style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "2rem", lineHeight: 1, color: "rgba(221,170,42,0.25)", marginBottom: "1rem" }}>
-                      {String(i + 1).padStart(2, "0")}
-                    </div>
-                    <h3 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 500, fontSize: "1.1875rem", color: C.navy, marginBottom: "0.625rem", lineHeight: 1.2 }}>
-                      {art.title}
-                    </h3>
-                    <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.8125rem", color: C.stone, lineHeight: 1.65, flex: 1 }}>{art.desc}</p>
-                    <div style={{ marginTop: "1.25rem", fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.625rem", letterSpacing: "0.14em", textTransform: "uppercase", color: C.gold }}>
-                      Mehr erfahren &#8594;
+                  <div ref={ref} className="luxury-card cursor-pointer group h-full flex flex-col overflow-hidden">
+                    {/* Hero image */}
+                    {art.img && (
+                      <div style={{ height: "160px", overflow: "hidden" }}>
+                        <img
+                          src={art.img}
+                          alt={art.title}
+                          loading="lazy"
+                          style={{ width: "100%", height: "100%", objectFit: "cover", transition: "transform 0.6s ease", display: "block" }}
+                          className="group-hover:scale-105"
+                        />
+                      </div>
+                    )}
+                    <div className="p-6 flex flex-col flex-1">
+                      {/* Ordinal number as design element */}
+                      <div style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "1.5rem", lineHeight: 1, color: "rgba(221,170,42,0.25)", marginBottom: "0.625rem" }}>
+                        {String(i + 1).padStart(2, "0")}
+                      </div>
+                      <h3 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 500, fontSize: "1.1875rem", color: C.navy, marginBottom: "0.625rem", lineHeight: 1.2 }}>
+                        {art.title}
+                      </h3>
+                      <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.8125rem", color: C.stone, lineHeight: 1.65, flex: 1 }}>{art.desc}</p>
+                      <div style={{ marginTop: "1.25rem", fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.625rem", letterSpacing: "0.14em", textTransform: "uppercase", color: C.gold }}>
+                        Mehr erfahren &#8594;
+                      </div>
                     </div>
                   </div>
                 </Link>

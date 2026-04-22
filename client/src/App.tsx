@@ -23,8 +23,8 @@ import Ortschaft from "./pages/website/Ortschaft";
 import Bestattungsarten from "./pages/website/Bestattungsarten";
 import Bestattungsart from "./pages/website/Bestattungsart";
 import Bestattungsvorsorge from "./pages/website/Bestattungsvorsorge";
-
 function Router() {
+  // make sure to consider if you need authentication for certain routes
   return (
     <Switch>
       {/* ── MAIN WEBSITE ─────────────────────────────────────────── */}
