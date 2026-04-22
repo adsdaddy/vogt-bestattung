@@ -83,3 +83,6 @@
 - [x] Improve meta title, description, OG tags, and canonical URL
 - [x] Add descriptive, keyword-rich alt texts to all images on Presse page
 - [x] Ensure semantic HTML (article, section, header, time, figure, figcaption, address, nav breadcrumb)
+## Google Maps
+
+- [x] Add Google Maps section to Homepage showing VOGT Bestattungen at Kelterstraße 69, 73265 Dettingen unter Teck

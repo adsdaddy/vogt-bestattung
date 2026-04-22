@@ -8,6 +8,7 @@
 import { useEffect, useRef } from "react";
 import { Link } from "wouter";
 import Layout, { C } from "../../components/Layout";
+import { MapView } from "../../components/Map";
 import { COMPANY, ASSETS } from "../../../../shared/company";
 import SEO, { localBusinessSchema, websiteSchema } from "../../components/SEO";
 
@@ -509,6 +510,211 @@ export default function Home() {
                 </Link>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════════════════
+          STANDORT — Google Maps
+      ═══════════════════════════════════════════════════════════════════ */}
+      <section style={{ background: C.warmWhite }} aria-label="Unser Standort">
+        <div className="max-w-6xl mx-auto px-6 md:px-10 py-16">
+          <div className="grid md:grid-cols-2 gap-12 items-center mb-10">
+            {/* Left: address info */}
+            <div ref={useReveal()}>
+              <p className="section-label mb-3">Unser Standort</p>
+              <h2
+                style={{
+                  fontFamily: "'Cormorant Garamond', serif",
+                  fontWeight: 400,
+                  fontSize: "clamp(2rem, 4vw, 3rem)",
+                  letterSpacing: "-0.02em",
+                  lineHeight: 1.1,
+                  color: C.navy,
+                  marginBottom: "1.25rem",
+                }}
+              >
+                Wir sind in<br />
+                <em style={{ fontStyle: "italic", color: C.gold }}>Dettingen unter Teck</em>
+              </h2>
+              <address
+                style={{
+                  fontStyle: "normal",
+                  fontFamily: "'DM Sans', sans-serif",
+                  fontWeight: 300,
+                  fontSize: "1rem",
+                  color: C.stone,
+                  lineHeight: 1.8,
+                  marginBottom: "1.5rem",
+                }}
+              >
+                <strong style={{ color: C.anthracite, fontWeight: 600 }}>VOGT Bestattungen</strong><br />
+                Kelterstraße 69<br />
+                73265 Dettingen unter Teck
+              </address>
+              <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+                <a
+                  href={`tel:${COMPANY.phoneTel}`}
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "0.5rem",
+                    fontFamily: "'DM Sans', sans-serif",
+                    fontWeight: 500,
+                    fontSize: "1rem",
+                    color: C.navy,
+                    textDecoration: "none",
+                  }}
+                  aria-label={`VOGT Bestattungen anrufen: ${COMPANY.phone}`}
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.8a16 16 0 0 0 6.29 6.29l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
+                  {COMPANY.phone}
+                </a>
+                <a
+                  href="https://maps.app.goo.gl/dukyEBnEEe54GWbi9"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "0.5rem",
+                    fontFamily: "'DM Sans', sans-serif",
+                    fontWeight: 500,
+                    fontSize: "0.875rem",
+                    color: C.gold,
+                    textDecoration: "none",
+                    marginTop: "0.25rem",
+                  }}
+                  aria-label="Route zu VOGT Bestattungen in Google Maps öffnen"
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg>
+                  Route in Google Maps öffnen
+                </a>
+              </div>
+            </div>
+            {/* Right: opening hours */}
+            <div ref={useReveal(100)}>
+              <div
+                style={{
+                  padding: "2rem",
+                  borderRadius: "0.75rem",
+                  background: C.cream,
+                  border: `1px solid rgba(221,170,42,0.15)`,
+                }}
+              >
+                <p
+                  style={{
+                    fontFamily: "'DM Sans', sans-serif",
+                    fontWeight: 600,
+                    fontSize: "0.6875rem",
+                    letterSpacing: "0.14em",
+                    textTransform: "uppercase",
+                    color: C.gold,
+                    marginBottom: "1.25rem",
+                  }}
+                >
+                  Öffnungszeiten
+                </p>
+                {[
+                  { day: "Montag",     time: "10:00 – 11:30 Uhr" },
+                  { day: "Donnerstag", time: "16:00 – 17:30 Uhr" },
+                  { day: "Telefonisch",time: "24/7 erreichbar" },
+                ].map(({ day, time }) => (
+                  <div
+                    key={day}
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      padding: "0.625rem 0",
+                      borderBottom: `1px solid rgba(221,170,42,0.1)`,
+                      fontFamily: "'DM Sans', sans-serif",
+                    }}
+                  >
+                    <span style={{ fontWeight: 400, fontSize: "0.875rem", color: C.anthracite }}>{day}</span>
+                    <span style={{ fontWeight: 300, fontSize: "0.875rem", color: C.stone }}>{time}</span>
+                  </div>
+                ))}
+                <p
+                  style={{
+                    fontFamily: "'DM Sans', sans-serif",
+                    fontWeight: 300,
+                    fontSize: "0.75rem",
+                    color: C.stone,
+                    marginTop: "1rem",
+                    lineHeight: 1.6,
+                  }}
+                >
+                  Termine außerhalb der Sprechzeiten sind jederzeit nach Vereinbarung möglich.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Map */}
+          <div
+            style={{
+              borderRadius: "0.75rem",
+              overflow: "hidden",
+              boxShadow: "0 8px 40px rgba(0,0,0,0.1)",
+              border: `1px solid rgba(221,170,42,0.15)`,
+            }}
+          >
+            <MapView
+              initialCenter={{ lat: 48.6167, lng: 9.3833 }}
+              initialZoom={15}
+              className="w-full h-[420px]"
+              onMapReady={(map) => {
+                // Place a precise marker at VOGT Bestattungen
+                const position = { lat: 48.6167, lng: 9.3833 };
+                // Custom marker content
+                const markerContent = document.createElement("div");
+                markerContent.innerHTML = `
+                  <div style="
+                    background: #0D1B2A;
+                    border: 2px solid #DDAA2A;
+                    border-radius: 50% 50% 50% 0;
+                    transform: rotate(-45deg);
+                    width: 40px;
+                    height: 40px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    box-shadow: 0 4px 16px rgba(0,0,0,0.35);
+                  ">
+                    <span style="
+                      transform: rotate(45deg);
+                      font-size: 18px;
+                      line-height: 1;
+                    ">🕊️</span>
+                  </div>
+                `;
+                new window.google.maps.marker.AdvancedMarkerElement({
+                  map,
+                  position,
+                  title: "VOGT Bestattungen – Kelterstraße 69, 73265 Dettingen unter Teck",
+                  content: markerContent,
+                });
+                // Use Geocoder to get the precise position
+                const geocoder = new window.google.maps.Geocoder();
+                geocoder.geocode(
+                  { address: "Kelterstraße 69, 73265 Dettingen unter Teck, Deutschland" },
+                  (results: google.maps.GeocoderResult[] | null, status: google.maps.GeocoderStatus) => {
+                    if (status === "OK" && results && results[0]) {
+                      const loc = results[0].geometry.location;
+                      map.setCenter(loc);
+                      // Update marker to geocoded position
+                      new window.google.maps.marker.AdvancedMarkerElement({
+                        map,
+                        position: loc,
+                        title: "VOGT Bestattungen – Kelterstraße 69, 73265 Dettingen unter Teck",
+                        content: markerContent.cloneNode(true) as HTMLElement,
+                      });
+                    }
+                  }
+                );
+              }}
+            />
           </div>
         </div>
       </section>
