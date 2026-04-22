@@ -47,6 +47,7 @@ const navLinks = [
   { href: "/bestattungsvorsorge",  label: "Bestattungsvorsorge" },
   { href: "/trauerbegleitung",    label: "Trauerbegleitung" },
   { href: "/ueber-uns",           label: "Über uns" },
+  { href: "/presse",              label: "Presse" },
   { href: "/kontakt",             label: "Kontakt" },
 ];
 

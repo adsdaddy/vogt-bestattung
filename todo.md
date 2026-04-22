@@ -66,3 +66,13 @@
 
 - [x] Add testimonial slider to Bestattungsvorsorge page (auto-play, manual nav, VOGT branding)
 - [x] Harden slider: pause on hover/focus, respect prefers-reduced-motion, add focus-visible styles
+
+## Testimonial Slider Redesign
+
+- [ ] Redesign TestimonialSlider to match VOGT editorial luxury aesthetic (cream bg, gold ornaments, same visual language as page)
+
+## Presse Page Fixes
+
+- [x] Add Presse to main navigation menu (header)
+- [x] Replace custom Presse nav/footer with global Layout component (header + footer)
+- [x] Fix black PDF embed on Presse page (replaced iframe with kirchheimFull article image + download button)

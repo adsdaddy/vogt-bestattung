@@ -2,29 +2,16 @@
  * VOGT Bestattungen – Presse / Kirchheimerleben Article Page
  * Design: "Lebendige Würde" — Organisch-modernes Editorial
  * Palette: Warmweiß + Anthrazit + Gold + Navy
- * Typography: Playfair Display (headings) + Source Sans 3 (body)
+ * Typography: Cormorant Garamond (headings) + DM Sans (body)
  *
- * Recreates the Kirchheimerleben magazine interview digitally,
- * in full VOGT brand identity.
+ * Uses global Layout (header + footer) like all other pages.
+ * PDF iframe replaced with image preview + download button.
  */
 
 import { useEffect, useRef } from "react";
-import { Link } from "wouter";
 import { ASSETS, COMPANY } from "../../../shared/company";
-
-// ── Brand tokens ──────────────────────────────────────────────────────────────
-const C = {
-  navy:    "#0D1B2A",
-  gold:    "#DDAA2A",
-  goldLight: "#E8C45A",
-  white:   "#FFFFFF",
-  warmWhite: "#FAF8F5",
-  cream:   "#F0EBE3",
-  anthracite: "#1C1917",
-  stone:   "#8A8580",
-  rose:    "#F5E8E8",
-  roseDeep: "#E8C8C8",
-};
+import Layout, { C } from "../components/Layout";
+import SEO from "../components/SEO";
 
 // ── Fade-in animation hook ────────────────────────────────────────────────────
 function useFadeIn(threshold = 0.15) {
@@ -33,7 +20,13 @@ function useFadeIn(threshold = 0.15) {
     const el = ref.current;
     if (!el) return;
     const obs = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) { el.style.opacity = "1"; el.style.transform = "translateY(0)"; obs.disconnect(); } },
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          el.style.opacity = "1";
+          el.style.transform = "translateY(0)";
+          obs.disconnect();
+        }
+      },
       { threshold }
     );
     el.style.opacity = "0";
@@ -49,16 +42,28 @@ function useFadeIn(threshold = 0.15) {
 function QA({ question, answer }: { question: string; answer: string }) {
   const ref = useFadeIn();
   return (
-    <div ref={ref} className="mb-10">
+    <div ref={ref} style={{ marginBottom: "2.5rem" }}>
       <h3
-        className="text-base font-semibold mb-3 leading-snug"
-        style={{ color: C.gold, fontFamily: "'Source Sans 3', sans-serif", letterSpacing: "0.01em" }}
+        style={{
+          fontFamily: "'DM Sans', sans-serif",
+          fontWeight: 600,
+          fontSize: "0.9375rem",
+          color: C.gold,
+          letterSpacing: "0.01em",
+          marginBottom: "0.75rem",
+          lineHeight: 1.4,
+        }}
       >
         {question}
       </h3>
       <p
-        className="text-base leading-relaxed"
-        style={{ color: C.anthracite, fontFamily: "'Source Sans 3', sans-serif", lineHeight: "1.8" }}
+        style={{
+          fontFamily: "'DM Sans', sans-serif",
+          fontWeight: 300,
+          fontSize: "1rem",
+          color: C.anthracite,
+          lineHeight: 1.8,
+        }}
       >
         {answer}
       </p>
@@ -72,18 +77,40 @@ function PullQuote({ text }: { text: string }) {
   return (
     <div
       ref={ref}
-      className="my-12 py-8 px-8 relative"
-      style={{ borderLeft: `4px solid ${C.gold}`, background: C.cream }}
+      style={{
+        margin: "3rem 0",
+        padding: "2rem 2rem 2rem 2.5rem",
+        borderLeft: `4px solid ${C.gold}`,
+        background: C.cream,
+        borderRadius: "0 0.5rem 0.5rem 0",
+        position: "relative",
+      }}
     >
       <span
-        className="absolute -top-4 left-6 text-6xl leading-none select-none"
-        style={{ color: C.gold, fontFamily: "'Playfair Display', serif", opacity: 0.4 }}
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          top: "-1rem",
+          left: "1.25rem",
+          fontFamily: "'Cormorant Garamond', serif",
+          fontSize: "5rem",
+          lineHeight: 1,
+          color: C.gold,
+          opacity: 0.3,
+          userSelect: "none",
+        }}
       >
         "
       </span>
       <p
-        className="text-xl md:text-2xl font-medium leading-relaxed italic"
-        style={{ color: C.anthracite, fontFamily: "'Playfair Display', serif" }}
+        style={{
+          fontFamily: "'Cormorant Garamond', serif",
+          fontWeight: 400,
+          fontStyle: "italic",
+          fontSize: "clamp(1.125rem, 2vw, 1.375rem)",
+          color: C.anthracite,
+          lineHeight: 1.65,
+        }}
       >
         {text}
       </p>
@@ -94,43 +121,27 @@ function PullQuote({ text }: { text: string }) {
 // ── Main Page ─────────────────────────────────────────────────────────────────
 export default function Presse() {
   return (
-    <div style={{ background: C.warmWhite, minHeight: "100vh" }}>
-
-      {/* ── NAV ─────────────────────────────────────────────────────────────── */}
-      <nav
-        className="sticky top-0 z-50 flex items-center justify-between px-6 md:px-12 py-4"
-        style={{ background: C.navy, borderBottom: `1px solid rgba(221,170,42,0.15)` }}
-      >
-        <Link href="/">
-          <div className="flex items-center gap-3 cursor-pointer">
-            <img src={ASSETS.logoHeartPng} alt="VOGT" className="h-9 w-auto" />
-            <span
-              className="text-sm font-semibold tracking-widest uppercase hidden sm:block"
-              style={{ color: "rgba(255,255,255,0.85)", fontFamily: "'Source Sans 3', sans-serif" }}
-            >
-              VOGT BESTATTUNGEN
-            </span>
-          </div>
-        </Link>
-        <Link href="/">
-          <span
-            className="text-xs tracking-widest uppercase cursor-pointer transition-colors hover:opacity-80"
-            style={{ color: C.gold, fontFamily: "'Source Sans 3', sans-serif" }}
-          >
-            ← Zurück zur Website
-          </span>
-        </Link>
-      </nav>
+    <Layout>
+      <SEO
+        title="Presse | VOGT Bestattungen – Kirchheimerleben Magazin 2024"
+        description="Leonie Vogt im Interview mit dem Kirchheimerleben Magazin — über ihren ungewöhnlichen Weg, ihre Werte und warum Abschied nehmen mehr ist als ein letzter Dienst."
+        canonical="https://vogtbestattung.de/presse"
+      />
 
       {/* ── HERO ────────────────────────────────────────────────────────────── */}
       <header
-        className="relative overflow-hidden"
-        style={{ background: C.navy, minHeight: "520px" }}
+        style={{
+          background: C.navy,
+          minHeight: "520px",
+          position: "relative",
+          overflow: "hidden",
+        }}
       >
         {/* Background forest overlay */}
         <div
-          className="absolute inset-0"
           style={{
+            position: "absolute",
+            inset: 0,
             backgroundImage: `url(${ASSETS.imgLightForest})`,
             backgroundSize: "cover",
             backgroundPosition: "center 30%",
@@ -139,128 +150,213 @@ export default function Presse() {
         />
         {/* Leonie portrait right */}
         <div
-          className="absolute right-0 bottom-0 h-full pointer-events-none hidden md:flex items-end"
-          style={{ width: "38%" }}
+          style={{
+            position: "absolute",
+            right: 0,
+            bottom: 0,
+            height: "100%",
+            width: "38%",
+            pointerEvents: "none",
+            display: "none",
+          }}
+          className="md:flex items-end"
         >
           <img
             src={ASSETS.leonieHQ}
             alt="Leonie Vogt"
-            className="w-full h-full object-cover object-top"
             style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              objectPosition: "top",
               WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 20%, black 80%, transparent 100%)",
               maskImage: "linear-gradient(to right, transparent 0%, black 20%, black 80%, transparent 100%)",
             }}
           />
           <div
-            className="absolute bottom-0 left-0 right-0 h-32"
-            style={{ background: `linear-gradient(to top, ${C.navy}, transparent)` }}
+            style={{
+              position: "absolute",
+              bottom: 0,
+              left: 0,
+              right: 0,
+              height: "8rem",
+              background: `linear-gradient(to top, ${C.navy}, transparent)`,
+            }}
           />
         </div>
 
         {/* Left text content */}
-        <div className="relative z-10 max-w-5xl mx-auto px-8 md:px-16 pt-20 pb-16">
+        <div
+          style={{
+            position: "relative",
+            zIndex: 10,
+            maxWidth: "64rem",
+            margin: "0 auto",
+            padding: "5rem 2rem 4rem",
+          }}
+        >
           {/* Source badge */}
-          <div className="flex items-center gap-3 mb-8">
+          <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", marginBottom: "2rem" }}>
             <span
-              className="px-3 py-1 text-xs font-semibold tracking-widest uppercase rounded-sm"
-              style={{ background: `rgba(221,170,42,0.15)`, color: C.gold, border: `1px solid rgba(221,170,42,0.3)`, fontFamily: "'Source Sans 3', sans-serif" }}
+              style={{
+                padding: "0.25rem 0.75rem",
+                fontSize: "0.6875rem",
+                fontFamily: "'DM Sans', sans-serif",
+                fontWeight: 600,
+                letterSpacing: "0.14em",
+                textTransform: "uppercase",
+                borderRadius: "2px",
+                background: "rgba(221,170,42,0.15)",
+                color: C.gold,
+                border: "1px solid rgba(221,170,42,0.3)",
+              }}
             >
               Presse
             </span>
-            <span className="text-xs" style={{ color: "rgba(255,255,255,0.4)", fontFamily: "'Source Sans 3', sans-serif" }}>
+            <span
+              style={{
+                fontSize: "0.75rem",
+                color: "rgba(255,255,255,0.4)",
+                fontFamily: "'DM Sans', sans-serif",
+              }}
+            >
               Kirchheimerleben Magazin · 2024
             </span>
           </div>
 
           {/* Title */}
           <p
-            className="text-sm tracking-widest uppercase mb-2"
-            style={{ color: C.gold, fontFamily: "'Source Sans 3', sans-serif" }}
+            style={{
+              fontFamily: "'DM Sans', sans-serif",
+              fontWeight: 500,
+              fontSize: "0.6875rem",
+              letterSpacing: "0.14em",
+              textTransform: "uppercase",
+              color: C.gold,
+              marginBottom: "0.5rem",
+            }}
           >
             Ihre
           </p>
           <h1
-            className="text-6xl md:text-8xl font-semibold leading-none mb-4"
-            style={{ color: C.white, fontFamily: "'Playfair Display', serif", letterSpacing: "-0.02em" }}
+            style={{
+              fontFamily: "'Cormorant Garamond', serif",
+              fontWeight: 400,
+              fontSize: "clamp(3.5rem, 8vw, 6rem)",
+              lineHeight: 1,
+              color: C.white,
+              letterSpacing: "-0.02em",
+              marginBottom: "0.5rem",
+            }}
           >
             Bestatterin
           </h1>
           <h2
-            className="text-3xl md:text-4xl font-medium mb-8"
-            style={{ color: C.gold, fontFamily: "'Playfair Display', serif", fontStyle: "italic" }}
+            style={{
+              fontFamily: "'Cormorant Garamond', serif",
+              fontWeight: 400,
+              fontStyle: "italic",
+              fontSize: "clamp(1.75rem, 4vw, 2.5rem)",
+              color: C.gold,
+              marginBottom: "2rem",
+            }}
           >
             mit Herz
           </h2>
           <p
-            className="text-base max-w-md leading-relaxed"
-            style={{ color: "rgba(255,255,255,0.65)", fontFamily: "'Source Sans 3', sans-serif" }}
+            style={{
+              fontFamily: "'DM Sans', sans-serif",
+              fontWeight: 300,
+              fontSize: "1rem",
+              color: "rgba(255,255,255,0.65)",
+              lineHeight: 1.7,
+              maxWidth: "28rem",
+            }}
           >
             Seit 2024 führt Leonie Vogt ihr eigenes Bestattungsunternehmen. Eine Berufung, die sie schon ihr halbes Leben begleitet. Wir haben sie zum Gespräch getroffen.
           </p>
           {/* Decorative line */}
-          <div className="mt-10 w-16 h-px" style={{ background: `linear-gradient(to right, ${C.gold}, transparent)` }} />
+          <div
+            style={{
+              marginTop: "2.5rem",
+              width: "4rem",
+              height: "1px",
+              background: `linear-gradient(to right, ${C.gold}, transparent)`,
+            }}
+          />
         </div>
       </header>
 
       {/* ── ARTICLE BODY ────────────────────────────────────────────────────── */}
-      <main className="max-w-5xl mx-auto px-6 md:px-16 py-16">
-
+      <main
+        id="main-content"
+        style={{
+          maxWidth: "64rem",
+          margin: "0 auto",
+          padding: "4rem 1.5rem 6rem",
+        }}
+      >
         {/* Intro paragraph */}
         <div
-          className="mb-12 pb-12"
-          style={{ borderBottom: `1px solid ${C.cream}` }}
+          style={{
+            marginBottom: "3rem",
+            paddingBottom: "3rem",
+            borderBottom: `1px solid ${C.cream}`,
+          }}
         >
           <p
-            className="text-lg leading-relaxed"
-            style={{ color: C.stone, fontFamily: "'Source Sans 3', sans-serif", fontStyle: "italic" }}
+            style={{
+              fontFamily: "'Cormorant Garamond', serif",
+              fontStyle: "italic",
+              fontSize: "1.25rem",
+              color: C.stone,
+              lineHeight: 1.7,
+            }}
           >
             Ein Interview aus dem Kirchheimerleben Magazin — Leonie Vogt spricht über ihren ungewöhnlichen Weg, ihre Werte und warum Abschied nehmen mehr ist als ein letzter Dienst.
           </p>
         </div>
 
         {/* Two-column layout: Q&A left, images right */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-16">
-
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "1fr",
+            gap: "3rem",
+          }}
+          className="lg:grid-cols-3"
+        >
           {/* Left: Q&A */}
           <div className="lg:col-span-2">
-
             <QA
               question="Frau Vogt, wie kommt man dazu, Bestatterin zu werden?"
               answer="Die ganze Geschichte sprengt den Rahmen. Die Kurzversion: Mit 15 habe ich mein erstes Praktikum bei einem Bestatter absolviert, mit 17 folgte mein FSJ in der Hospizarbeit. Beides hat mich nicht abgeschreckt, sondern bestärkt."
             />
-
             <QA
               question="Warum der Schritt in die Selbständigkeit?"
               answer="Ich wollte meinen eigenen Weg gehen, mit meinen Werten, meiner Handschrift. Nach vielen Jahren in Bestattungsunternehmen wusste ich genau, was mich störte und was ich anders machen möchte. In unserer Branche fängt kaum eine Frau von null an und wagt den großen, mutigen Schritt."
             />
-
             <PullQuote text="Abschied bedeutet, keine Rücksicht darauf zu nehmen, was andere von einem denken." />
-
             <QA
               question="Was macht eine gute Bestatterin aus?"
               answer="Die Fähigkeit, über den Tellerrand hinauszuschauen. Ich bin eine Stimme für diejenigen, die ihre Wünsche nicht mehr laut aussprechen können und gleichzeitig für Menschen, die in tiefer Trauer zu mir kommen."
             />
-
             <QA
               question="Wie individuell ist eine Trauerfeier?"
               answer="So individuell wie jeder von uns, ob als Verstorbene oder Hinterbliebene. Ich erinnere mich gerne an einen Abschied, als wir die Urne des Verstorbenen mit seiner alten Kreidler bis an sein Grab geschoben haben. Oder an das Portrait eines Verstorbenen am Grab, wie er den Stinkefinger zeigend in die Kamera lächelt. Abschied bedeutet, keine Rücksicht darauf zu nehmen, was andere von einem denken."
             />
-
             <QA
               question="Sie haben auch eine Erinnerungsbox entwickelt ..."
               answer="Ich biete eine personalisierte, mit Moos ausgelegte Kondolenzbox an, die später als Erinnerungsbox dient. Da wir immer eine Stunde vorher da sind, um die Gäste zu empfangen, weisen wir darauf hin, dass wir die Kondolenzkarten hier sammeln. Meine Idee ist übrigens so gut, dass sie schon von manchen Kolleg/innen geklaut wurde ;-)"
             />
-
             <QA
-              question="Welche Rolle spielt bei Ihnen das Thema Nachhaltigkeit?"
+              question="Welche Rolle spielt Nachhaltigkeit bei Ihnen?"
               answer="Eine große! Wir arbeiten hauptsächlich mit Kohle-, Papier-, Sand- und Pilzurnen und haben keine große Auswahl an Särgen, um das Thema Prestige in den Hintergrund zu rücken. Es geht um den Menschen an sich und das hängt nicht davon ab, wer den prunkvollsten teuren Sarg hat."
             />
-
             <QA
               question="Begleitung endet nicht mit der Beisetzung ..."
               answer="Das ist uns wichtig. Speziell bieten wir den Herzlicht-Treff an — ein Kreis für Menschen, die Gemeinschaft suchen. Bei unseren Treffen geht es nicht nur um das Thema Trauer. Wir sprechen über Dinge, die uns beschäftigen, sind kreativ, spielen zusammen oder genießen Kaffee und Kuchen."
             />
-
             <QA
               question="Haben Sie Angst vor dem Tod?"
               answer="Vor dem Tod selbst habe ich keine Angst. Ich habe Angst davor, leiden zu müssen. Und ich bin wütend darüber, wie oft der Tod ein schlimmes Schicksal mit sich bringt. Auf das, was nach dem Tod kommt, bin ich gespannt. Und wenn es so weit ist, bin ich bereit, zu gehen. Ich lebe jeden Tag bewusst und habe die Welt sehen dürfen. Und ich lebe meinen Traum, für den ich hart gekämpft habe."
@@ -268,45 +364,52 @@ export default function Presse() {
           </div>
 
           {/* Right: Images & sidebar */}
-          <div className="lg:col-span-1 space-y-8">
-
-            {/* Product images from article */}
+          <div className="lg:col-span-1" style={{ display: "flex", flexDirection: "column", gap: "2rem" }}>
+            {/* Product images */}
             <div
-              className="rounded-lg overflow-hidden shadow-md"
-              style={{ border: `1px solid ${C.cream}` }}
+              style={{
+                borderRadius: "0.75rem",
+                overflow: "hidden",
+                border: `1px solid ${C.cream}`,
+                boxShadow: "0 4px 24px rgba(0,0,0,0.06)",
+              }}
             >
               <img
                 src={ASSETS.kirchheimProducts}
                 alt="Erinnerungsboxen und Kondolenzboxen von Vogt Bestattungen"
-                className="w-full h-auto"
+                style={{ width: "100%", height: "auto", display: "block" }}
                 loading="lazy"
               />
-              <div className="p-4" style={{ background: C.cream }}>
-                <p className="text-xs font-semibold tracking-widest uppercase mb-1" style={{ color: C.gold, fontFamily: "'Source Sans 3', sans-serif" }}>
+              <div style={{ padding: "1rem", background: C.cream }}>
+                <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: C.gold, marginBottom: "0.25rem" }}>
                   Erinnerungsboxen
                 </p>
-                <p className="text-sm leading-relaxed" style={{ color: C.stone, fontFamily: "'Source Sans 3', sans-serif" }}>
+                <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.875rem", color: C.stone, lineHeight: 1.6 }}>
                   Personalisierte, mit Moos ausgelegte Kondolenzboxen — ein Unikat für jeden Abschied.
                 </p>
               </div>
             </div>
 
-            {/* Leonie portrait 2 */}
+            {/* Leonie portrait */}
             <div
-              className="rounded-lg overflow-hidden shadow-md"
-              style={{ border: `1px solid ${C.cream}` }}
+              style={{
+                borderRadius: "0.75rem",
+                overflow: "hidden",
+                border: `1px solid ${C.cream}`,
+                boxShadow: "0 4px 24px rgba(0,0,0,0.06)",
+              }}
             >
               <img
                 src={ASSETS.leoniePortrait2}
                 alt="Leonie Vogt – Bestatterin mit Herz"
-                className="w-full h-auto"
+                style={{ width: "100%", height: "auto", display: "block" }}
                 loading="lazy"
               />
-              <div className="p-4" style={{ background: C.cream }}>
-                <p className="text-xs font-semibold tracking-widest uppercase mb-1" style={{ color: C.gold, fontFamily: "'Source Sans 3', sans-serif" }}>
+              <div style={{ padding: "1rem", background: C.cream }}>
+                <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: C.gold, marginBottom: "0.25rem" }}>
                   Leonie Vogt
                 </p>
-                <p className="text-sm leading-relaxed" style={{ color: C.stone, fontFamily: "'Source Sans 3', sans-serif" }}>
+                <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.875rem", color: C.stone }}>
                   Gründerin & Inhaberin · Vogt Bestattungen
                 </p>
               </div>
@@ -314,32 +417,35 @@ export default function Presse() {
 
             {/* Source info box */}
             <div
-              className="p-5 rounded-lg"
-              style={{ background: C.navy, border: `1px solid rgba(221,170,42,0.2)` }}
+              style={{
+                padding: "1.5rem",
+                borderRadius: "0.75rem",
+                background: C.navy,
+                border: "1px solid rgba(221,170,42,0.2)",
+              }}
             >
-              <p className="text-xs tracking-widest uppercase mb-3" style={{ color: C.gold, fontFamily: "'Source Sans 3', sans-serif" }}>
+              <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: C.gold, marginBottom: "0.75rem" }}>
                 Erschienen in
               </p>
-              <p className="text-sm font-semibold mb-1" style={{ color: C.white, fontFamily: "'Playfair Display', serif" }}>
+              <p style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "1.125rem", color: C.white, marginBottom: "0.25rem" }}>
                 Kirchheimerleben Magazin
               </p>
-              <p className="text-xs mb-4" style={{ color: "rgba(255,255,255,0.5)", fontFamily: "'Source Sans 3', sans-serif" }}>
+              <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: "rgba(255,255,255,0.5)", marginBottom: "1rem" }}>
                 Ausgabe 2024 · Seite 36
               </p>
-              <div className="h-px mb-4" style={{ background: "rgba(221,170,42,0.2)" }} />
-              <p className="text-xs mb-1" style={{ color: "rgba(255,255,255,0.7)", fontFamily: "'Source Sans 3', sans-serif" }}>
+              <div style={{ height: "1px", background: "rgba(221,170,42,0.2)", marginBottom: "1rem" }} />
+              <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: "rgba(255,255,255,0.7)", marginBottom: "0.25rem" }}>
                 Vogt Bestattungen
               </p>
-              <p className="text-xs mb-1" style={{ color: "rgba(255,255,255,0.5)", fontFamily: "'Source Sans 3', sans-serif" }}>
+              <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: "rgba(255,255,255,0.5)", marginBottom: "0.25rem" }}>
                 {COMPANY.address}
               </p>
-              <p className="text-xs mb-1" style={{ color: "rgba(255,255,255,0.5)", fontFamily: "'Source Sans 3', sans-serif" }}>
+              <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: "rgba(255,255,255,0.5)", marginBottom: "0.5rem" }}>
                 {COMPANY.postcode} {COMPANY.city}
               </p>
               <a
                 href={`tel:${COMPANY.phoneTel}`}
-                className="text-xs transition-opacity hover:opacity-80"
-                style={{ color: C.gold, fontFamily: "'Source Sans 3', sans-serif" }}
+                style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.75rem", color: C.gold }}
               >
                 {COMPANY.phone}
               </a>
@@ -348,139 +454,135 @@ export default function Presse() {
         </div>
 
         {/* ── MOPED PHOTO ─────────────────────────────────────────────────── */}
-        <div className="mt-16 rounded-xl overflow-hidden shadow-lg relative">
+        <div
+          style={{
+            marginTop: "4rem",
+            borderRadius: "0.75rem",
+            overflow: "hidden",
+            boxShadow: "0 8px 40px rgba(0,0,0,0.12)",
+            position: "relative",
+          }}
+        >
           <img
             src={ASSETS.kirchheimMoped}
             alt="Abschied mit der alten Kreidler — eine besondere Trauerfeier"
-            className="w-full h-auto"
+            style={{ width: "100%", height: "auto", maxHeight: "480px", objectFit: "cover", objectPosition: "center 40%", display: "block" }}
             loading="lazy"
-            style={{ maxHeight: "480px", objectFit: "cover", objectPosition: "center 40%" }}
           />
           <div
-            className="absolute bottom-0 left-0 right-0 p-6"
-            style={{ background: "linear-gradient(to top, rgba(13,27,42,0.9) 0%, transparent 100%)" }}
+            style={{
+              position: "absolute",
+              bottom: 0,
+              left: 0,
+              right: 0,
+              padding: "1.5rem",
+              background: "linear-gradient(to top, rgba(13,27,42,0.9) 0%, transparent 100%)",
+            }}
           >
             <p
-              className="text-sm italic"
-              style={{ color: "rgba(255,255,255,0.8)", fontFamily: "'Playfair Display', serif" }}
+              style={{
+                fontFamily: "'Cormorant Garamond', serif",
+                fontStyle: "italic",
+                fontSize: "1rem",
+                color: "rgba(255,255,255,0.85)",
+              }}
             >
               „Wir haben die Urne des Verstorbenen mit seiner alten Kreidler bis an sein Grab geschoben."
             </p>
           </div>
         </div>
 
-        {/* ── PDF VIEWER ──────────────────────────────────────────────────── */}
-        <div className="mt-16">
-          <div className="flex items-center gap-4 mb-6">
-            <div className="h-px flex-1" style={{ background: `linear-gradient(to right, ${C.gold}, transparent)` }} />
+        {/* ── ORIGINAL ARTICLE PREVIEW ────────────────────────────────────── */}
+        <div style={{ marginTop: "4rem" }}>
+          {/* Section header */}
+          <div style={{ display: "flex", alignItems: "center", gap: "1rem", marginBottom: "1.5rem" }}>
+            <div style={{ height: "1px", flex: 1, background: `linear-gradient(to right, ${C.gold}, transparent)` }} />
             <h3
-              className="text-sm font-semibold tracking-widest uppercase"
-              style={{ color: C.gold, fontFamily: "'Source Sans 3', sans-serif" }}
+              style={{
+                fontFamily: "'DM Sans', sans-serif",
+                fontWeight: 500,
+                fontSize: "0.6875rem",
+                letterSpacing: "0.14em",
+                textTransform: "uppercase",
+                color: C.gold,
+                whiteSpace: "nowrap",
+              }}
             >
               Original Artikel
             </h3>
-            <div className="h-px flex-1" style={{ background: `linear-gradient(to left, ${C.gold}, transparent)` }} />
+            <div style={{ height: "1px", flex: 1, background: `linear-gradient(to left, ${C.gold}, transparent)` }} />
           </div>
           <p
-            className="text-sm text-center mb-6"
-            style={{ color: C.stone, fontFamily: "'Source Sans 3', sans-serif" }}
+            style={{
+              fontFamily: "'DM Sans', sans-serif",
+              fontWeight: 300,
+              fontSize: "0.875rem",
+              color: C.stone,
+              textAlign: "center",
+              marginBottom: "1.5rem",
+            }}
           >
             Kirchheimerleben Magazin · Ausgabe 2024 · Seite 36
           </p>
-          {/* PDF iframe viewer */}
+
+          {/* Article image preview (replaces unreliable PDF iframe) */}
           <div
-            className="rounded-xl overflow-hidden shadow-xl"
-            style={{ border: `1px solid ${C.cream}`, background: C.anthracite }}
+            style={{
+              borderRadius: "0.75rem",
+              overflow: "hidden",
+              border: `1px solid ${C.cream}`,
+              boxShadow: "0 8px 40px rgba(0,0,0,0.1)",
+            }}
           >
-            <iframe
-              src={`${ASSETS.kirchheimPdf}#toolbar=1&navpanes=0&scrollbar=1&view=FitH`}
-              title="Kirchheimerleben – Vogt Bestattungen"
-              className="w-full"
-              style={{ height: "85vh", minHeight: "600px", border: "none" }}
+            <img
+              src={ASSETS.kirchheimFull}
+              alt="Kirchheimerleben Magazin – Vogt Bestattungen Artikel, Ausgabe 2024 Seite 36"
+              style={{ width: "100%", height: "auto", display: "block" }}
+              loading="lazy"
             />
           </div>
-          {/* Download link */}
-          <div className="flex justify-center mt-4">
+
+          {/* Download button */}
+          <div style={{ display: "flex", justifyContent: "center", marginTop: "1.5rem" }}>
             <a
               href={ASSETS.kirchheimPdf}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-2 text-xs font-semibold tracking-widest uppercase transition-opacity hover:opacity-80"
               style={{
-                border: `1px solid rgba(221,170,42,0.4)`,
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "0.5rem",
+                padding: "0.75rem 2rem",
+                fontFamily: "'DM Sans', sans-serif",
+                fontWeight: 600,
+                fontSize: "0.6875rem",
+                letterSpacing: "0.14em",
+                textTransform: "uppercase",
                 color: C.gold,
-                fontFamily: "'Source Sans 3', sans-serif",
+                border: "1px solid rgba(221,170,42,0.4)",
                 borderRadius: "2px",
+                textDecoration: "none",
+                transition: "background 0.2s, border-color 0.2s",
+              }}
+              onMouseEnter={e => {
+                (e.currentTarget as HTMLAnchorElement).style.background = "rgba(221,170,42,0.08)";
+                (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(221,170,42,0.7)";
+              }}
+              onMouseLeave={e => {
+                (e.currentTarget as HTMLAnchorElement).style.background = "transparent";
+                (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(221,170,42,0.4)";
               }}
             >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
               PDF herunterladen
             </a>
           </div>
         </div>
-
-        {/* ── CLOSING CTA ─────────────────────────────────────────────────── */}
-        <div
-          className="mt-16 p-10 rounded-xl text-center"
-          style={{ background: C.navy }}
-        >
-          <img
-            src={ASSETS.logoHeartPng}
-            alt="VOGT"
-            className="h-14 w-auto mx-auto mb-6"
-          />
-          <h3
-            className="text-2xl md:text-3xl font-semibold mb-4"
-            style={{ color: C.white, fontFamily: "'Playfair Display', serif" }}
-          >
-            Wir sind für Sie da
-          </h3>
-          <p
-            className="text-base mb-8 max-w-md mx-auto leading-relaxed"
-            style={{ color: "rgba(255,255,255,0.65)", fontFamily: "'Source Sans 3', sans-serif" }}
-          >
-            Würdevoll, persönlich, mit Herz — rund um die Uhr erreichbar für Sie und Ihre Familie.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a
-              href={`tel:${COMPANY.phoneTel}`}
-              className="px-8 py-3 text-sm font-semibold tracking-widest uppercase transition-opacity hover:opacity-80"
-              style={{
-                background: C.gold,
-                color: C.anthracite,
-                fontFamily: "'Source Sans 3', sans-serif",
-                borderRadius: "2px",
-              }}
-            >
-              {COMPANY.phone}
-            </a>
-            <a
-              href={COMPANY.whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-8 py-3 text-sm font-semibold tracking-widest uppercase transition-opacity hover:opacity-80"
-              style={{
-                border: `1px solid rgba(221,170,42,0.4)`,
-                color: C.gold,
-                fontFamily: "'Source Sans 3', sans-serif",
-                borderRadius: "2px",
-              }}
-            >
-              WhatsApp
-            </a>
-          </div>
-        </div>
       </main>
-
-      {/* ── FOOTER ──────────────────────────────────────────────────────────── */}
-      <footer
-        className="mt-16 py-10 px-8 text-center"
-        style={{ background: C.anthracite, borderTop: `1px solid rgba(221,170,42,0.1)` }}
-      >
-        <p className="text-xs tracking-widest" style={{ color: "rgba(255,255,255,0.3)", fontFamily: "'Source Sans 3', sans-serif" }}>
-          © {COMPANY.year} {COMPANY.legalName} · {COMPANY.address}, {COMPANY.postcode} {COMPANY.city}
-        </p>
-      </footer>
-
-    </div>
+    </Layout>
   );
 }
