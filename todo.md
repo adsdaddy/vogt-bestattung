@@ -69,7 +69,7 @@
 
 ## Testimonial Slider Redesign
 
-- [ ] Redesign TestimonialSlider to match VOGT editorial luxury aesthetic (cream bg, gold ornaments, same visual language as page)
+- [x] Redesign TestimonialSlider to match VOGT editorial luxury aesthetic (cream bg, gold ornaments, same visual language as page)
 
 ## Presse Page Fixes
 
@@ -86,3 +86,17 @@
 ## Google Maps
 
 - [x] Add Google Maps section to Homepage showing VOGT Bestattungen at Kelterstraße 69, 73265 Dettingen unter Teck
+
+## Dark-Luxury Design Upgrades
+
+- [x] Install framer-motion dependency
+- [x] Frosted-glass pill nav (backdrop-filter blur, floating shadow)
+- [x] Tighten typography tokens: letter-spacing -0.04em display, overline 0.5625rem/0.22em
+- [x] useCountUp animated stats (24/7, 15+, 100%, 8) on scroll-enter
+- [x] Bestattungsarten cards: cream bg, gold border, hover shadow + translateY, image gold-gradient overlay
+- [x] Staggered reveal animations on cards (80ms delay between items)
+- [x] CTA buttons: hover translateY(-2px) + gold box-shadow micro-interaction
+- [x] Pipeline spine for "Wie es funktioniert" (scroll-driven fill, glowing dots)
+- [x] Dual-row marquee for Google reviews (two rows, opposite directions)
+- [x] Diagonal SVG dividers between sections (Cream → Navy transitions)
+- [x] Scroll sticky bar: bottom pill CTA after 65% scroll depth

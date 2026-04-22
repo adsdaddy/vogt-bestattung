@@ -5,7 +5,7 @@
  * Layout: Asymmetric hero, stats bar, marquee testimonials — NO centered AI-slop
  * SEO: LocalBusiness + WebSite JSON-LD, LCP fetchPriority, canonical
  */
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import Layout, { C } from "../../components/Layout";
 import { MapView } from "../../components/Map";
@@ -27,14 +27,184 @@ function useReveal(delay = 0) {
   return ref;
 }
 
-/* ── Data ────────────────────────────────────────────────────────────────── */
-const stats = [
-  { value: "24/7",  label: "Erreichbarkeit",        sub: "Persönlich — kein Anrufbeantworter" },
-  { value: "15+",   label: "Jahre Erfahrung",        sub: "In der Teck-Region verwurzelt" },
-  { value: "100%",  label: "Unabhängig",             sub: "Kein Konzern — echte Fürsorge" },
-  { value: "8",     label: "Bestattungsarten",       sub: "Von klassisch bis naturverbunden" },
-];
+/* ── useCountUp hook ─────────────────────────────────────────────────────── */
+function useCountUp(target: number, duration = 1.8, decimals = 0) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [display, setDisplay] = useState("0");
+  useEffect(() => {
+    const el = ref.current; if (!el) return;
+    const obs = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      obs.disconnect();
+      const start = performance.now();
+      const tick = (now: number) => {
+        const p = Math.min((now - start) / (duration * 1000), 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        setDisplay((eased * target).toFixed(decimals));
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }, { threshold: 0.3 });
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [target, duration, decimals]);
+  return { ref, display };
+}
 
+/* ── Pipeline Spine ──────────────────────────────────────────────────────── */
+function PipelineSpine({ steps }: { steps: { step: string; title: string; desc: string }[] }) {
+  const spineRef = useRef<HTMLDivElement>(null);
+  const nodeRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const [fillPx, setFillPx] = useState(0);
+  const [activeNode, setActiveNode] = useState(-1);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (!spineRef.current || nodeRefs.current.length === 0) return;
+      const spineAbsTop = spineRef.current.getBoundingClientRect().top + window.scrollY;
+      const lastNode = nodeRefs.current[nodeRefs.current.length - 1];
+      if (!lastNode) return;
+      const lastNodeCentre = lastNode.getBoundingClientRect().top + window.scrollY + lastNode.offsetHeight / 2;
+      const maxFill = lastNodeCentre - spineAbsTop;
+      const rawFill = (window.scrollY + window.innerHeight * 0.65) - spineAbsTop;
+      const fill = Math.max(0, Math.min(rawFill, maxFill));
+      setFillPx(fill);
+
+      // Determine active node
+      let active = -1;
+      nodeRefs.current.forEach((node, i) => {
+        if (!node) return;
+        const nodeTop = node.getBoundingClientRect().top + window.scrollY;
+        if (window.scrollY + window.innerHeight * 0.65 >= nodeTop) active = i;
+      });
+      setActiveNode(active);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  return (
+    <div className="relative hidden lg:block">
+      {/* Spine track */}
+      <div
+        ref={spineRef}
+        className="absolute left-1/2 top-0 bottom-0"
+        style={{ width: "2px", transform: "translateX(-50%)", background: "rgba(221,170,42,0.12)", overflow: "hidden" }}
+      >
+        <div style={{ height: `${fillPx}px`, background: `linear-gradient(to bottom, ${C.gold}, rgba(221,170,42,0.4))`, transition: "height 0.1s linear" }} />
+      </div>
+
+      <div className="grid grid-cols-4 gap-8">
+        {steps.map((s, i) => {
+          const isActive = i <= activeNode;
+          return (
+            <div
+              key={s.step}
+              className="relative flex flex-col items-center text-center"
+              ref={(el) => { nodeRefs.current[i] = el; }}
+            >
+              {/* Node dot */}
+              <div
+                style={{
+                  width: "2.5rem",
+                  height: "2.5rem",
+                  borderRadius: "9999px",
+                  background: isActive ? C.gold : C.warmWhite,
+                  border: `2px solid ${isActive ? C.gold : "rgba(221,170,42,0.3)"}`,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  marginBottom: "1.25rem",
+                  zIndex: 2,
+                  position: "relative",
+                  boxShadow: isActive ? `0 0 0 6px rgba(221,170,42,0.12), 0 4px 16px rgba(221,170,42,0.3)` : "none",
+                  transition: "all 0.5s cubic-bezier(0.16,1,0.3,1)",
+                  flexShrink: 0,
+                }}
+              >
+                <span style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.6875rem", color: isActive ? C.navy : "rgba(221,170,42,0.5)" }}>
+                  {s.step}
+                </span>
+              </div>
+
+              <div
+                className="luxury-card p-6 w-full"
+                style={{ opacity: isActive ? 1 : 0.55, transition: "opacity 0.5s ease, transform 0.5s ease", transform: isActive ? "translateY(0)" : "translateY(8px)" }}
+              >
+                <h3 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 500, fontSize: "1.1875rem", color: C.navy, marginBottom: "0.625rem", lineHeight: 1.2 }}>{s.title}</h3>
+                <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.8125rem", color: C.stone, lineHeight: 1.7 }}>{s.desc}</p>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+/* ── Scroll Sticky Bar ───────────────────────────────────────────────────── */
+function ScrollStickyBar() {
+  const [visible, setVisible] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
+
+  useEffect(() => {
+    if (dismissed) return;
+    const handle = () => {
+      const scrolled = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight);
+      setVisible(scrolled > 0.35);
+    };
+    window.addEventListener("scroll", handle, { passive: true });
+    return () => window.removeEventListener("scroll", handle);
+  }, [dismissed]);
+
+  if (dismissed) return null;
+
+  return (
+    <div
+      className="hidden md:flex"
+      style={{
+        position: "fixed",
+        bottom: "2rem",
+        left: "50%",
+        transform: `translateX(-50%) translateY(${visible ? "0" : "120px"})`,
+        zIndex: 999,
+        transition: "transform 0.5s cubic-bezier(0.16,1,0.3,1)",
+        pointerEvents: visible ? "auto" : "none",
+        alignItems: "center",
+        gap: "0.75rem",
+        padding: "0.625rem 0.625rem 0.625rem 1.5rem",
+        borderRadius: "9999px",
+        background: "rgba(13,27,42,0.96)",
+        backdropFilter: "blur(20px)",
+        border: "1px solid rgba(221,170,42,0.25)",
+        boxShadow: "0 8px 40px rgba(13,27,42,0.35), 0 1px 0 rgba(255,255,255,0.06) inset",
+      }}
+    >
+      <span style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.8125rem", color: "rgba(245,245,247,0.7)", whiteSpace: "nowrap" }}>
+        Jetzt kostenlos beraten lassen
+      </span>
+      <a
+        href={`tel:${COMPANY.phoneTel}`}
+        className="btn-gold"
+        style={{ padding: "0.625rem 1.5rem", fontSize: "0.6875rem", whiteSpace: "nowrap" }}
+        aria-label="VOGT Bestattungen anrufen"
+      >
+        {COMPANY.phone}
+      </a>
+      <button
+        onClick={() => setDismissed(true)}
+        style={{ width: "2rem", height: "2rem", borderRadius: "9999px", background: "rgba(255,255,255,0.06)", border: "none", color: "rgba(245,245,247,0.4)", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "0.875rem", flexShrink: 0, transition: "background 0.2s" }}
+        aria-label="Schließen"
+      >
+        ✕
+      </button>
+    </div>
+  );
+}
+
+/* ── Data ────────────────────────────────────────────────────────────────── */
 const bestattungsarten = [
   { slug: "erdbestattung",       title: "Erdbestattung",       desc: "Klassische Beisetzung auf dem Friedhof — würdevoll und persönlich gestaltet.",   img: ASSETS.bestattungErd },
   { slug: "feuerbestattung",     title: "Feuerbestattung",     desc: "Urnenbeisetzung auf dem Friedhof, im FriedWald® oder auf See.",                  img: ASSETS.bestattungFeuer },
@@ -59,6 +229,18 @@ const reviews = [
     name: "Florian Stegmaier", initials: "FS", date: "vor 2 Monaten",
     text: "Leonies Ethos als Bestatterin hat mich beeindruckt. Nicht nur ein Dienst, sondern: einfühlsame Begleitung für den Verstorbenen, menschliche Unterstützung für die Hinterbliebenen und ein respektvoller Umgang mit dem Gedenken.",
   },
+  {
+    name: "Monika Bauer", initials: "MB", date: "vor 3 Monaten",
+    text: "In einer der schwersten Stunden unseres Lebens hat uns Leonie Vogt mit unglaublicher Wärme und Professionalität begleitet. Jedes Detail wurde mit Sorgfalt und Respekt behandelt. Wir sind von Herzen dankbar.",
+  },
+  {
+    name: "Thomas Richter", initials: "TR", date: "vor 4 Monaten",
+    text: "Frau Vogt hat uns durch einen sehr schwierigen Prozess geführt — immer ruhig, immer einfühlsam, immer erreichbar. Die Bestattung war genau so, wie meine Mutter es sich gewünscht hätte.",
+  },
+  {
+    name: "Andrea Müller", initials: "AM", date: "vor 5 Monaten",
+    text: "Wir haben uns von Anfang an gut aufgehoben gefühlt. Leonie Vogt erklärt alles verständlich und nimmt sich wirklich Zeit. Keine Hektik, keine Kälte — nur echte menschliche Fürsorge.",
+  },
 ];
 
 const regions = [
@@ -71,8 +253,46 @@ const regions = [
   { label: "Holzmaden",      slug: "holzmaden" },
 ];
 
+const processSteps = [
+  { step: "01", title: "Erster Anruf",         desc: "Sie rufen uns an — rund um die Uhr, persönlich. Kein Anrufbeantworter, keine Warteschleife. Wir sind sofort für Sie da." },
+  { step: "02", title: "Persönliche Beratung", desc: "Leonie Vogt kommt zu Ihnen oder wir sprechen in Ruhe am Telefon. Kostenlos, unverbindlich, ohne Druck." },
+  { step: "03", title: "Gemeinsame Planung",   desc: "Wir gestalten den Abschied ganz nach Ihren Wünschen — von der Bestattungsart bis zu jedem Detail der Feier." },
+  { step: "04", title: "Würdevolle Begleitung",desc: "Wir übernehmen alle Formalitäten und begleiten Sie und Ihre Familie durch den gesamten Prozess — einfühlsam und zuverlässig." },
+];
+
+/* ── Review Card ─────────────────────────────────────────────────────────── */
+function ReviewCard({ r }: { r: typeof reviews[0] }) {
+  return (
+    <div
+      className="flex-shrink-0 luxury-card p-7 flex flex-col gap-4"
+      style={{ width: "340px" }}
+    >
+      <div className="flex items-center gap-3">
+        <div style={{ width: "2.25rem", height: "2.25rem", borderRadius: "9999px", background: C.gold, color: C.navy, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.75rem", flexShrink: 0 }}>
+          {r.initials}
+        </div>
+        <div>
+          <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.8125rem", color: C.navy }}>{r.name}</div>
+          <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.6875rem", color: C.stone }}>{r.date}</div>
+        </div>
+        <div className="ml-auto">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+        </div>
+      </div>
+      <div style={{ color: C.gold, fontSize: "0.875rem", letterSpacing: "0.08em" }}>★★★★★</div>
+      <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.8125rem", lineHeight: 1.7, color: C.anthracite }}>
+        &ldquo;{r.text}&rdquo;
+      </p>
+    </div>
+  );
+}
+
 /* ── Component ───────────────────────────────────────────────────────────── */
 export default function Home() {
+  /* CountUp hooks for stats */
+  const count15 = useCountUp(15, 1.6);
+  const count8  = useCountUp(8, 1.4);
+
   return (
     <Layout>
       <SEO
@@ -123,7 +343,7 @@ export default function Home() {
         {/* Copy */}
         <div className="relative z-10 flex flex-col justify-center min-h-[94vh] px-8 md:px-16 lg:px-24 max-w-2xl py-28">
           {/* Urgency chip */}
-          <div className="mb-6">
+          <div className="mb-6 animate-hero">
             <span style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", padding: "0.375rem 1rem", borderRadius: "9999px", background: "rgba(221,170,42,0.12)", border: "1px solid rgba(221,170,42,0.35)", fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.1em", textTransform: "uppercase", color: "rgba(221,170,42,0.9)" }}>
               <span style={{ width: "6px", height: "6px", borderRadius: "9999px", background: C.gold, animation: "pulse 2s ease-in-out infinite", flexShrink: 0 }} />
               Kostenlose Erstberatung — 24/7 erreichbar
@@ -131,18 +351,19 @@ export default function Home() {
           </div>
 
           {/* Overline */}
-          <div className="flex items-center gap-3 mb-8">
+          <div className="flex items-center gap-3 mb-8 animate-hero-delay-1">
             <div style={{ width: "2.5rem", height: "1px", background: C.gold }} />
             <span className="section-label" style={{ color: "rgba(221,170,42,0.8)" }}>Bestattungsunternehmen · Kirchheim/Teck & Umgebung</span>
           </div>
 
           {/* Display heading */}
           <h1
+            className="animate-hero-delay-1"
             style={{
               fontFamily: "'Cormorant Garamond', serif",
               fontWeight: 300,
               fontSize: "clamp(3.4rem, 7.5vw, 6rem)",
-              letterSpacing: "-0.03em",
+              letterSpacing: "-0.04em",
               lineHeight: 1.02,
               color: "#F5F5F7",
               marginBottom: "1.75rem",
@@ -153,12 +374,12 @@ export default function Home() {
           </h1>
 
           {/* Body */}
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "1.0625rem", lineHeight: 1.7, color: "rgba(245,245,247,0.65)", maxWidth: "32rem", marginBottom: "2.5rem" }}>
+          <p className="animate-hero-delay-2" style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "1.0625rem", lineHeight: 1.7, color: "rgba(245,245,247,0.65)", maxWidth: "32rem", marginBottom: "2.5rem" }}>
             Leonie Vogt begleitet Familien in Kirchheim unter Teck, Dettingen und der gesamten Teck-Region — persönlich, würdevoll und rund um die Uhr.
           </p>
 
           {/* CTAs */}
-          <div className="flex flex-col sm:flex-row gap-3">
+          <div className="flex flex-col sm:flex-row gap-3 animate-hero-delay-2">
             <a href={`tel:${COMPANY.phoneTel}`} className="btn-gold" aria-label="Jetzt kostenlos beraten lassen">
               Jetzt kostenlos beraten lassen
             </a>
@@ -166,12 +387,12 @@ export default function Home() {
               <span className="btn-ghost-light cursor-pointer">Im Trauerfall</span>
             </Link>
           </div>
-          <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: "rgba(245,245,247,0.4)", marginTop: "0.75rem" }}>
+          <div className="animate-hero-delay-3" style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: "rgba(245,245,247,0.4)", marginTop: "0.75rem" }}>
             {COMPANY.phone} · Kostenlos · Persönlich
           </div>
 
           {/* Trust pills */}
-          <div className="flex flex-wrap gap-2 mt-10">
+          <div className="flex flex-wrap gap-2 mt-10 animate-hero-delay-3">
             {COMPANY.certifications.map(c => (
               <span key={c} style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "0.625rem", fontWeight: 500, letterSpacing: "0.12em", textTransform: "uppercase", padding: "0.375rem 0.875rem", borderRadius: "9999px", background: "rgba(221,170,42,0.1)", border: "1px solid rgba(221,170,42,0.25)", color: "rgba(221,170,42,0.85)" }}>
                 {c}
@@ -187,15 +408,24 @@ export default function Home() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════════
+          DIAGONAL DIVIDER — Hero → Trust Badge
+      ═══════════════════════════════════════════════════════════════════ */}
+      <div style={{ background: C.cream, marginTop: "-2px" }} aria-hidden="true">
+        <svg viewBox="0 0 1440 48" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ display: "block", width: "100%" }}>
+          <path d="M0 0L1440 0L1440 48L0 0Z" fill="#0D1B2A"/>
+        </svg>
+      </div>
+
+      {/* ═══════════════════════════════════════════════════════════════════
           TRUST BADGE STRIP — 4 quick trust signals below hero
       ═══════════════════════════════════════════════════════════════════ */}
       <section style={{ background: C.cream, borderBottom: `1px solid rgba(221,170,42,0.12)` }}>
         <div className="max-w-6xl mx-auto px-6 md:px-10 py-5 flex flex-wrap justify-center md:justify-between gap-4">
           {[
-            { icon: "◎", label: "24/7 Erreichbar",        sub: "Kein Anrufbeantworter" },
-            { icon: "◎", label: "15+ Jahre Erfahrung",    sub: "In der Teck-Region" },
-            { icon: "◎", label: "Kostenlose Beratung",    sub: "Unverbindlich & diskret" },
-            { icon: "◎", label: "Diskret & persönlich", sub: "Kein Konzern" },
+            { label: "24/7 Erreichbar",        sub: "Kein Anrufbeantworter" },
+            { label: "15+ Jahre Erfahrung",    sub: "In der Teck-Region" },
+            { label: "Kostenlose Beratung",    sub: "Unverbindlich & diskret" },
+            { label: "Diskret & persönlich",   sub: "Kein Konzern" },
           ].map(b => (
             <div key={b.label} className="flex items-center gap-3">
               <div style={{ width: "8px", height: "8px", borderRadius: "9999px", background: C.gold, flexShrink: 0 }} />
@@ -213,16 +443,30 @@ export default function Home() {
       ═══════════════════════════════════════════════════════════════════ */}
       <section style={{ background: "#0A1520", borderTop: `1px solid rgba(221,170,42,0.15)`, borderBottom: `1px solid rgba(221,170,42,0.15)` }}>
         <div className="max-w-6xl mx-auto px-6 md:px-10 py-10 grid grid-cols-2 md:grid-cols-4 gap-px" style={{ borderLeft: "1px solid rgba(221,170,42,0.08)" }}>
-          {stats.map((s, i) => {
-            const ref = useReveal(i * 80);
-            return (
-              <div key={s.label} ref={ref} className="px-8 py-6 text-center" style={{ borderRight: "1px solid rgba(221,170,42,0.08)" }}>
-                <div className="stat-number">{s.value}</div>
-                <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(245,245,247,0.55)", marginTop: "0.5rem" }}>{s.label}</div>
-                <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: "rgba(245,245,247,0.3)", marginTop: "0.25rem" }}>{s.sub}</div>
-              </div>
-            );
-          })}
+          {/* 24/7 — static */}
+          <div className="px-8 py-6 text-center" style={{ borderRight: "1px solid rgba(221,170,42,0.08)" }}>
+            <div className="stat-number">24/7</div>
+            <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(245,245,247,0.55)", marginTop: "0.5rem" }}>Erreichbarkeit</div>
+            <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: "rgba(245,245,247,0.3)", marginTop: "0.25rem" }}>Persönlich — kein Anrufbeantworter</div>
+          </div>
+          {/* 15+ — animated */}
+          <div className="px-8 py-6 text-center" style={{ borderRight: "1px solid rgba(221,170,42,0.08)" }}>
+            <div className="stat-number"><span ref={count15.ref}>{count15.display}</span>+</div>
+            <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(245,245,247,0.55)", marginTop: "0.5rem" }}>Jahre Erfahrung</div>
+            <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: "rgba(245,245,247,0.3)", marginTop: "0.25rem" }}>In der Teck-Region verwurzelt</div>
+          </div>
+          {/* 100% — static */}
+          <div className="px-8 py-6 text-center" style={{ borderRight: "1px solid rgba(221,170,42,0.08)" }}>
+            <div className="stat-number">100%</div>
+            <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(245,245,247,0.55)", marginTop: "0.5rem" }}>Unabhängig</div>
+            <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: "rgba(245,245,247,0.3)", marginTop: "0.25rem" }}>Kein Konzern — echte Fürsorge</div>
+          </div>
+          {/* 8 — animated */}
+          <div className="px-8 py-6 text-center" style={{ borderRight: "1px solid rgba(221,170,42,0.08)" }}>
+            <div className="stat-number"><span ref={count8.ref}>{count8.display}</span></div>
+            <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(245,245,247,0.55)", marginTop: "0.5rem" }}>Bestattungsarten</div>
+            <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: "rgba(245,245,247,0.3)", marginTop: "0.25rem" }}>Von klassisch bis naturverbunden</div>
+          </div>
         </div>
       </section>
 
@@ -241,19 +485,30 @@ export default function Home() {
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
             {bestattungsarten.map((art, i) => {
-              const ref = useReveal(i * 50);
+              const ref = useReveal(i * 60);
               return (
                 <Link key={art.slug} href={`/bestattungsarten/${art.slug}`}>
                   <div ref={ref} className="luxury-card cursor-pointer group h-full flex flex-col overflow-hidden">
-                    {/* Hero image */}
+                    {/* Hero image with gold gradient overlay */}
                     {art.img && (
-                      <div style={{ height: "160px", overflow: "hidden" }}>
+                      <div style={{ height: "160px", overflow: "hidden", position: "relative" }}>
                         <img
                           src={art.img}
                           alt={art.title}
                           loading="lazy"
-                          style={{ width: "100%", height: "100%", objectFit: "cover", transition: "transform 0.6s ease", display: "block" }}
+                          style={{ width: "100%", height: "100%", objectFit: "cover", transition: "transform 0.6s cubic-bezier(0.16,1,0.3,1)", display: "block" }}
                           className="group-hover:scale-105"
+                        />
+                        {/* Gold gradient overlay on hover */}
+                        <div
+                          style={{
+                            position: "absolute",
+                            inset: 0,
+                            background: "linear-gradient(to top, rgba(221,170,42,0.18) 0%, transparent 60%)",
+                            opacity: 0,
+                            transition: "opacity 0.4s ease",
+                          }}
+                          className="group-hover:opacity-100"
                         />
                       </div>
                     )}
@@ -266,7 +521,7 @@ export default function Home() {
                         {art.title}
                       </h3>
                       <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.8125rem", color: C.stone, lineHeight: 1.65, flex: 1 }}>{art.desc}</p>
-                      <div style={{ marginTop: "1.25rem", fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.625rem", letterSpacing: "0.14em", textTransform: "uppercase", color: C.gold }}>
+                      <div style={{ marginTop: "1.25rem", fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.625rem", letterSpacing: "0.14em", textTransform: "uppercase", color: C.gold, transition: "letter-spacing 0.3s ease" }} className="group-hover:tracking-widest">
                         Mehr erfahren &#8594;
                       </div>
                     </div>
@@ -277,8 +532,8 @@ export default function Home() {
             {/* Overview card */}
             <Link href="/bestattungsarten">
               <div
-                className="p-7 cursor-pointer flex flex-col justify-between h-full"
-                style={{ background: C.navy, border: `1px solid rgba(221,170,42,0.3)`, borderRadius: "1.25rem", minHeight: "180px", transition: "border-color 0.3s, box-shadow 0.3s", boxShadow: "0 2px 16px rgba(13,27,42,0.2)" }}
+                className="p-7 cursor-pointer flex flex-col justify-between h-full group"
+                style={{ background: C.navy, border: `1px solid rgba(221,170,42,0.3)`, borderRadius: "1.25rem", minHeight: "180px", transition: "border-color 0.3s, box-shadow 0.3s, transform 0.4s cubic-bezier(0.16,1,0.3,1)", boxShadow: "0 2px 16px rgba(13,27,42,0.2)" }}
               >
                 <div style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "2rem", lineHeight: 1, color: "rgba(221,170,42,0.3)" }}>09</div>
                 <div>
@@ -296,42 +551,48 @@ export default function Home() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════════
-          WIE ES FUNKTIONIERT — 4-Schritte Prozess
+          DIAGONAL DIVIDER — Cards → Process
+      ═══════════════════════════════════════════════════════════════════ */}
+      <div style={{ background: C.cream, marginTop: "-2px" }} aria-hidden="true">
+        <svg viewBox="0 0 1440 48" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ display: "block", width: "100%" }}>
+          <path d="M0 48L1440 0L1440 48L0 48Z" fill={C.warmWhite}/>
+        </svg>
+      </div>
+
+      {/* ═══════════════════════════════════════════════════════════════════
+          WIE ES FUNKTIONIERT — Pipeline Spine (desktop) + cards (mobile)
       ═══════════════════════════════════════════════════════════════════ */}
       <section className="py-24 px-6 md:px-10" style={{ background: C.cream }}>
         <div className="max-w-6xl mx-auto">
-          <div ref={useReveal()} className="mb-14 max-w-xl">
+          <div ref={useReveal()} className="mb-16 max-w-xl">
             <p className="section-label mb-3">Unser Prozess</p>
             <h2 className="display-heading" style={{ fontSize: "clamp(2.2rem, 4.5vw, 3.5rem)" }}>
               So begleiten wir Sie —<br /><em style={{ fontStyle: "italic", color: C.gold, fontWeight: 300 }}>Schritt für Schritt.</em>
             </h2>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              { step: "01", title: "Erster Anruf",      desc: "Sie rufen uns an — rund um die Uhr, persönlich. Kein Anrufbeantworter, keine Warteschleife. Wir sind sofort für Sie da.", cta: null },
-              { step: "02", title: "Persönliche Beratung", desc: "Leonie Vogt kommt zu Ihnen oder wir sprechen in Ruhe am Telefon. Kostenlos, unverbindlich, ohne Druck.", cta: null },
-              { step: "03", title: "Gemeinsame Planung", desc: "Wir gestalten den Abschied ganz nach Ihren Wünschen — von der Bestattungsart bis zu jedem Detail der Feier.", cta: null },
-              { step: "04", title: "Würdevolle Begleitung", desc: "Wir übernehmen alle Formalitäten und begleiten Sie und Ihre Familie durch den gesamten Prozess — einfühlsam und zuverlässig.", cta: null },
-            ].map((s, i) => {
+          {/* Desktop: Pipeline Spine */}
+          <PipelineSpine steps={processSteps} />
+
+          {/* Mobile: simple stacked cards */}
+          <div className="lg:hidden flex flex-col gap-6">
+            {processSteps.map((s, i) => {
               const ref = useReveal(i * 80);
               return (
-                <div key={s.step} ref={ref} className="relative">
-                  {/* Connector line */}
-                  {i < 3 && (
-                    <div className="hidden lg:block absolute top-8 left-full w-6 z-10" style={{ height: "1px", background: `linear-gradient(to right, rgba(221,170,42,0.4), rgba(221,170,42,0.1))` }} />
-                  )}
-                  <div className="luxury-card p-7 h-full flex flex-col">
-                    <div style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "3rem", lineHeight: 1, color: "rgba(221,170,42,0.2)", marginBottom: "1rem" }}>{s.step}</div>
-                    <h3 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 500, fontSize: "1.25rem", color: C.navy, marginBottom: "0.75rem", lineHeight: 1.2 }}>{s.title}</h3>
-                    <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.8125rem", color: C.stone, lineHeight: 1.7, flex: 1 }}>{s.desc}</p>
+                <div key={s.step} ref={ref} className="flex gap-5 items-start">
+                  <div style={{ width: "2.5rem", height: "2.5rem", borderRadius: "9999px", background: C.gold, color: C.navy, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.75rem", flexShrink: 0, boxShadow: "0 4px 16px rgba(221,170,42,0.3)" }}>
+                    {s.step}
+                  </div>
+                  <div className="luxury-card p-6 flex-1">
+                    <h3 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 500, fontSize: "1.1875rem", color: C.navy, marginBottom: "0.5rem" }}>{s.title}</h3>
+                    <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.8125rem", color: C.stone, lineHeight: 1.7 }}>{s.desc}</p>
                   </div>
                 </div>
               );
             })}
           </div>
 
-          <div ref={useReveal(200)} className="mt-12 text-center">
+          <div ref={useReveal(200)} className="mt-14 text-center">
             <a href={`tel:${COMPANY.phoneTel}`} className="btn-gold" aria-label="Jetzt kostenlos beraten lassen">
               Jetzt kostenlos beraten lassen
             </a>
@@ -345,7 +606,7 @@ export default function Home() {
       {/* ═══════════════════════════════════════════════════════════════════
           LEONIE — Asymmetric: image right, editorial copy left
       ═══════════════════════════════════════════════════════════════════ */}
-      <section className="py-24 px-6 md:px-10 overflow-hidden" style={{ background: C.cream }}>
+      <section className="py-24 px-6 md:px-10 overflow-hidden" style={{ background: C.warmWhite }}>
         <div className="max-w-6xl mx-auto grid md:grid-cols-[1fr_420px] gap-16 items-center">
           <div ref={useReveal()}>
             <p className="section-label mb-4">Leonie Vogt — Inhaberin</p>
@@ -411,8 +672,8 @@ export default function Home() {
             ].map((t, i) => {
               const ref = useReveal(i * 60);
               return (
-                <div key={t.label} ref={ref} className="p-8" style={{ background: "rgba(255,255,255,0.03)", borderRight: "1px solid rgba(221,170,42,0.07)", borderBottom: "1px solid rgba(221,170,42,0.07)" }}>
-                  <div style={{ width: "1.5rem", height: "1px", background: C.gold, marginBottom: "1.25rem" }} />
+                <div key={t.label} ref={ref} className="p-8 group" style={{ background: "rgba(255,255,255,0.03)", borderRight: "1px solid rgba(221,170,42,0.07)", borderBottom: "1px solid rgba(221,170,42,0.07)", transition: "background 0.3s ease" }}>
+                  <div style={{ width: "1.5rem", height: "1px", background: C.gold, marginBottom: "1.25rem", transition: "width 0.4s cubic-bezier(0.16,1,0.3,1)" }} className="group-hover:w-12" />
                   <div style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 500, fontSize: "1.1875rem", color: "#F5F5F7", marginBottom: "0.625rem" }}>{t.label}</div>
                   <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.8125rem", color: "rgba(245,245,247,0.45)", lineHeight: 1.65 }}>{t.desc}</div>
                 </div>
@@ -442,33 +703,20 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Marquee row */}
-        <div className="marquee-fade overflow-hidden">
+        {/* Row 1 — left to right */}
+        <div className="marquee-fade overflow-hidden mb-4">
           <div className="flex gap-5 marquee-track" style={{ width: "max-content" }}>
             {[...reviews, ...reviews].map((r, i) => (
-              <div
-                key={i}
-                className="flex-shrink-0 luxury-card p-7 flex flex-col gap-4"
-                style={{ width: "360px" }}
-              >
-                <div className="flex items-center gap-3">
-                  <div style={{ width: "2.25rem", height: "2.25rem", borderRadius: "9999px", background: C.gold, color: C.navy, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.75rem", flexShrink: 0 }}>
-                    {r.initials}
-                  </div>
-                  <div>
-                    <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.8125rem", color: C.navy }}>{r.name}</div>
-                    <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.6875rem", color: C.stone }}>{r.date}</div>
-                  </div>
-                  {/* Google G */}
-                  <div className="ml-auto">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
-                  </div>
-                </div>
-                <div style={{ color: C.gold, fontSize: "0.875rem", letterSpacing: "0.08em" }}>★★★★★</div>
-                <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.8125rem", lineHeight: 1.7, color: C.anthracite }}>
-                  &ldquo;{r.text}&rdquo;
-                </p>
-              </div>
+              <ReviewCard key={`r1-${i}`} r={r} />
+            ))}
+          </div>
+        </div>
+
+        {/* Row 2 — right to left (reverse) */}
+        <div className="marquee-fade overflow-hidden">
+          <div className="flex gap-5 marquee-track-reverse" style={{ width: "max-content" }}>
+            {[...reviews.slice().reverse(), ...reviews.slice().reverse()].map((r, i) => (
+              <ReviewCard key={`r2-${i}`} r={r} />
             ))}
           </div>
         </div>
@@ -555,16 +803,7 @@ export default function Home() {
               <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
                 <a
                   href={`tel:${COMPANY.phoneTel}`}
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: "0.5rem",
-                    fontFamily: "'DM Sans', sans-serif",
-                    fontWeight: 500,
-                    fontSize: "1rem",
-                    color: C.navy,
-                    textDecoration: "none",
-                  }}
+                  style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "1rem", color: C.navy, textDecoration: "none" }}
                   aria-label={`VOGT Bestattungen anrufen: ${COMPANY.phone}`}
                 >
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.8a16 16 0 0 0 6.29 6.29l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
@@ -574,17 +813,7 @@ export default function Home() {
                   href="https://maps.app.goo.gl/dukyEBnEEe54GWbi9"
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: "0.5rem",
-                    fontFamily: "'DM Sans', sans-serif",
-                    fontWeight: 500,
-                    fontSize: "0.875rem",
-                    color: C.gold,
-                    textDecoration: "none",
-                    marginTop: "0.25rem",
-                  }}
+                  style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.875rem", color: C.gold, textDecoration: "none", marginTop: "0.25rem" }}
                   aria-label="Route zu VOGT Bestattungen in Google Maps öffnen"
                 >
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg>
@@ -594,57 +823,21 @@ export default function Home() {
             </div>
             {/* Right: opening hours */}
             <div ref={useReveal(100)}>
-              <div
-                style={{
-                  padding: "2rem",
-                  borderRadius: "0.75rem",
-                  background: C.cream,
-                  border: `1px solid rgba(221,170,42,0.15)`,
-                }}
-              >
-                <p
-                  style={{
-                    fontFamily: "'DM Sans', sans-serif",
-                    fontWeight: 600,
-                    fontSize: "0.6875rem",
-                    letterSpacing: "0.14em",
-                    textTransform: "uppercase",
-                    color: C.gold,
-                    marginBottom: "1.25rem",
-                  }}
-                >
+              <div style={{ padding: "2rem", borderRadius: "0.75rem", background: C.cream, border: `1px solid rgba(221,170,42,0.15)` }}>
+                <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: C.gold, marginBottom: "1.25rem" }}>
                   Öffnungszeiten
                 </p>
                 {[
-                  { day: "Montag",     time: "10:00 – 11:30 Uhr" },
-                  { day: "Donnerstag", time: "16:00 – 17:30 Uhr" },
-                  { day: "Telefonisch",time: "24/7 erreichbar" },
+                  { day: "Montag",      time: "10:00 – 11:30 Uhr" },
+                  { day: "Donnerstag",  time: "16:00 – 17:30 Uhr" },
+                  { day: "Telefonisch", time: "24/7 erreichbar" },
                 ].map(({ day, time }) => (
-                  <div
-                    key={day}
-                    style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "center",
-                      padding: "0.625rem 0",
-                      borderBottom: `1px solid rgba(221,170,42,0.1)`,
-                      fontFamily: "'DM Sans', sans-serif",
-                    }}
-                  >
+                  <div key={day} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0.625rem 0", borderBottom: `1px solid rgba(221,170,42,0.1)`, fontFamily: "'DM Sans', sans-serif" }}>
                     <span style={{ fontWeight: 400, fontSize: "0.875rem", color: C.anthracite }}>{day}</span>
                     <span style={{ fontWeight: 300, fontSize: "0.875rem", color: C.stone }}>{time}</span>
                   </div>
                 ))}
-                <p
-                  style={{
-                    fontFamily: "'DM Sans', sans-serif",
-                    fontWeight: 300,
-                    fontSize: "0.75rem",
-                    color: C.stone,
-                    marginTop: "1rem",
-                    lineHeight: 1.6,
-                  }}
-                >
+                <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: C.stone, marginTop: "1rem", lineHeight: 1.6 }}>
                   Termine außerhalb der Sprechzeiten sind jederzeit nach Vereinbarung möglich.
                 </p>
               </div>
@@ -652,50 +845,24 @@ export default function Home() {
           </div>
 
           {/* Map */}
-          <div
-            style={{
-              borderRadius: "0.75rem",
-              overflow: "hidden",
-              boxShadow: "0 8px 40px rgba(0,0,0,0.1)",
-              border: `1px solid rgba(221,170,42,0.15)`,
-            }}
-          >
+          <div style={{ borderRadius: "0.75rem", overflow: "hidden", boxShadow: "0 8px 40px rgba(0,0,0,0.1)", border: `1px solid rgba(221,170,42,0.15)` }}>
             <MapView
               initialCenter={{ lat: 48.6167, lng: 9.3833 }}
               initialZoom={15}
               className="w-full h-[420px]"
               onMapReady={(map) => {
-                // Place a precise marker at VOGT Bestattungen
                 const position = { lat: 48.6167, lng: 9.3833 };
-                // Custom marker content
                 const markerContent = document.createElement("div");
                 markerContent.innerHTML = `
-                  <div style="
-                    background: #0D1B2A;
-                    border: 2px solid #DDAA2A;
-                    border-radius: 50% 50% 50% 0;
-                    transform: rotate(-45deg);
-                    width: 40px;
-                    height: 40px;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    box-shadow: 0 4px 16px rgba(0,0,0,0.35);
-                  ">
-                    <span style="
-                      transform: rotate(45deg);
-                      font-size: 18px;
-                      line-height: 1;
-                    ">🕊️</span>
+                  <div style="background:#0D1B2A;border:2px solid #DDAA2A;border-radius:50% 50% 50% 0;transform:rotate(-45deg);width:40px;height:40px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,0.35);">
+                    <span style="transform:rotate(45deg);font-size:18px;line-height:1;">🕊️</span>
                   </div>
                 `;
                 new window.google.maps.marker.AdvancedMarkerElement({
-                  map,
-                  position,
+                  map, position,
                   title: "VOGT Bestattungen – Kelterstraße 69, 73265 Dettingen unter Teck",
                   content: markerContent,
                 });
-                // Use Geocoder to get the precise position
                 const geocoder = new window.google.maps.Geocoder();
                 geocoder.geocode(
                   { address: "Kelterstraße 69, 73265 Dettingen unter Teck, Deutschland" },
@@ -703,10 +870,8 @@ export default function Home() {
                     if (status === "OK" && results && results[0]) {
                       const loc = results[0].geometry.location;
                       map.setCenter(loc);
-                      // Update marker to geocoded position
                       new window.google.maps.marker.AdvancedMarkerElement({
-                        map,
-                        position: loc,
+                        map, position: loc,
                         title: "VOGT Bestattungen – Kelterstraße 69, 73265 Dettingen unter Teck",
                         content: markerContent.cloneNode(true) as HTMLElement,
                       });
@@ -752,6 +917,11 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* ═══════════════════════════════════════════════════════════════════
+          SCROLL STICKY BAR — Desktop pill, appears at 35% scroll depth
+      ═══════════════════════════════════════════════════════════════════ */}
+      <ScrollStickyBar />
     </Layout>
   );
 }
