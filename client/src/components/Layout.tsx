@@ -44,7 +44,6 @@ const navLinks = [
   { href: "/",                    label: "Startseite" },
   { href: "/im-trauerfall",       label: "Im Trauerfall" },
   { href: "/bestattungsarten",    label: "Leistungen", hasDropdown: true },
-  { href: "/vorsorge",            label: "Vorsorge" },
   { href: "/bestattungsvorsorge",  label: "Bestattungsvorsorge" },
   { href: "/trauerbegleitung",    label: "Trauerbegleitung" },
   { href: "/ueber-uns",           label: "Über uns" },
@@ -311,7 +310,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 ["Erdbestattung", "/bestattungsarten/erdbestattung"],
                 ["Feuerbestattung", "/bestattungsarten/feuerbestattung"],
                 ["Baumbestattung", "/bestattungsarten/baumbestattung"],
-                ["Vorsorge", "/vorsorge"],
+                ["Bestattungsvorsorge", "/bestattungsvorsorge"],
                 ["Trauerbegleitung", "/trauerbegleitung"],
                 ["FAQ", "/faq"],
               ].map(([label, href]) => (

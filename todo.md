@@ -51,3 +51,8 @@
 - [x] Social proof toasts component (desktop, dismissible)
 - [ ] Comparison section: VOGT vs. anonymous funeral home (optional, deferred)
 - [ ] A/B test hook utility for CTA text (optional, deferred)
+
+## Bug Fixes & New Tasks
+
+- [x] Fix blank Bestattungsart pages — debug render issue and rebuild with full CRO content
+- [x] Remove duplicate "Vorsorge" nav entry (keep only "Bestattungsvorsorge")
