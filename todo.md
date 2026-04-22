@@ -76,3 +76,10 @@
 - [x] Add Presse to main navigation menu (header)
 - [x] Replace custom Presse nav/footer with global Layout component (header + footer)
 - [x] Fix black PDF embed on Presse page (replaced iframe with kirchheimFull article image + download button)
+
+## Presse SEO Optimization
+
+- [x] Add JSON-LD structured data (NewsArticle + BreadcrumbList + LocalBusiness) to Presse page
+- [x] Improve meta title, description, OG tags, and canonical URL
+- [x] Add descriptive, keyword-rich alt texts to all images on Presse page
+- [x] Ensure semantic HTML (article, section, header, time, figure, figcaption, address, nav breadcrumb)

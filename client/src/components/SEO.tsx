@@ -15,11 +15,15 @@ interface SEOProps {
   canonical: string;
   jsonLd?: object | object[];
   noindex?: boolean;
+  ogType?: string;
+  ogImage?: string;
 }
 
-export default function SEO({ title, description, canonical, jsonLd, noindex }: SEOProps) {
+export default function SEO({ title, description, canonical, jsonLd, noindex, ogType, ogImage }: SEOProps) {
   const fullUrl = `${SITE_URL}${canonical}`;
   const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+  const resolvedOgImage = ogImage ?? OG_IMAGE;
+  const resolvedOgType = ogType ?? "website";
 
   return (
     <Helmet>
@@ -32,8 +36,8 @@ export default function SEO({ title, description, canonical, jsonLd, noindex }: 
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={fullUrl} />
-      <meta property="og:type" content="website" />
-      <meta property="og:image" content={OG_IMAGE} />
+      <meta property="og:type" content={resolvedOgType} />
+      <meta property="og:image" content={resolvedOgImage} />
       <meta property="og:locale" content="de_DE" />
       <meta property="og:site_name" content="VOGT Bestattungen" />
 
@@ -41,7 +45,7 @@ export default function SEO({ title, description, canonical, jsonLd, noindex }: 
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={OG_IMAGE} />
+      <meta name="twitter:image" content={resolvedOgImage} />
 
       {/* JSON-LD Structured Data */}
       {schemas.map((schema, i) => (
