@@ -103,86 +103,80 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         </div>
       </div>
 
-      {/* ── MAIN NAV ────────────────────────────────────────────────────── */}
+      {/* ── MAIN NAV ──────────────────────────────────────────────────────────────────────── */}
       <nav
         role="navigation"
         aria-label="Hauptnavigation"
         className="sticky top-0 z-50 transition-all duration-500"
         style={{
-          background: scrolled ? "rgba(250,248,245,0.92)" : C.warmWhite,
+          background: scrolled ? "rgba(250,248,245,0.96)" : C.warmWhite,
           backdropFilter: scrolled ? "blur(24px) saturate(160%)" : "none",
           WebkitBackdropFilter: scrolled ? "blur(24px) saturate(160%)" : "none",
-          borderBottom: `1px solid rgba(221,170,42,${scrolled ? "0.2" : "0.12"})`,
-          boxShadow: scrolled ? "0 2px 24px rgba(13,27,42,0.08)" : "none",
+          borderBottom: `1px solid rgba(221,170,42,${scrolled ? "0.18" : "0.1"})`,
+          boxShadow: scrolled ? "0 2px 32px rgba(13,27,42,0.07)" : "none",
         }}
       >
-        <div className="flex items-center justify-between px-6 md:px-10 py-3">
-          {/* Logo */}
+        <div className="flex items-center justify-between px-6 md:px-10" style={{ height: "4rem" }}>
+          {/* Editorial brand mark */}
           <Link href="/">
-            <span className="flex items-center gap-3 cursor-pointer group" aria-label="VOGT Bestattungen – Startseite">
-              <img src={ASSETS.logoHeartPng} alt="VOGT Bestattungen Logo" className="w-10 h-10 object-contain" width={40} height={40} />
-              <div>
-                <div className="text-base font-bold leading-tight transition-colors" style={{ color: C.navy, fontFamily: "'Cormorant Garamond', serif", fontWeight: 600, letterSpacing: "0.06em" }}>
-                  VOGT
-                </div>
-                <div className="text-xs tracking-widest uppercase leading-tight" style={{ color: C.gold, fontFamily: "'DM Sans', sans-serif", fontWeight: 500, letterSpacing: "0.2em" }}>BESTATTUNGEN</div>
+            <span className="flex items-center gap-3 cursor-pointer" aria-label="VOGT Bestattungen – Startseite">
+              <img src={ASSETS.logoHeartPng} alt="" className="w-8 h-8 object-contain" width={32} height={32} aria-hidden="true" />
+              <div style={{ lineHeight: 1 }}>
+                <div style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 500, fontSize: "1.0625rem", letterSpacing: "0.12em", color: C.navy }}>VOGT</div>
+                <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.5rem", letterSpacing: "0.28em", textTransform: "uppercase", color: C.gold, marginTop: "1px" }}>Bestattungen</div>
               </div>
             </span>
           </Link>
 
-          {/* Desktop links */}
-          <div className="hidden lg:flex items-center gap-1">
-            {navLinks.map(l => {
+          {/* Desktop pill nav */}
+          <div className="hidden lg:flex items-center gap-0.5 px-3 py-1.5 pill-nav">
+            {navLinks.filter(l => l.href !== "/").map(l => {
               if (l.hasDropdown) {
                 return (
                   <div key={l.href} className="relative" ref={dropdownRef}>
                     <button
                       onClick={() => setDropdownOpen(v => !v)}
                       onMouseEnter={() => setDropdownOpen(true)}
-                      className="flex items-center gap-1 px-3 py-2 text-sm font-medium rounded transition-all cursor-pointer"
-                      style={{
-                        fontFamily: "'DM Sans', sans-serif",
-                        fontWeight: 400,
-                        fontSize: "0.8125rem",
-                        letterSpacing: "0.01em",
-                        color: isLeistungenActive ? C.gold : C.navy,
-                        background: isLeistungenActive ? "rgba(221,170,42,0.08)" : "transparent",
-                        borderBottom: isLeistungenActive ? `2px solid ${C.gold}` : "2px solid transparent",
-                        border: "none",
-                      }}
+                      className={`nav-link flex items-center gap-1 ${isLeistungenActive ? "active" : ""}`}
                       aria-expanded={dropdownOpen}
                       aria-haspopup="true"
                     >
                       {l.label}
-                      <span className="text-xs" style={{ opacity: 0.7 }}>{dropdownOpen ? "▲" : "▼"}</span>
+                      <svg width="8" height="5" viewBox="0 0 8 5" fill="none" style={{ opacity: 0.5, transition: "transform 0.2s", transform: dropdownOpen ? "rotate(180deg)" : "none" }}>
+                        <path d="M1 1l3 3 3-3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                      </svg>
                     </button>
                     {dropdownOpen && (
                       <div
-                        className="absolute top-full left-0 mt-1 rounded-xl overflow-hidden shadow-2xl"
+                        className="absolute top-full left-1/2 mt-3 rounded-2xl overflow-hidden"
                         style={{
+                          transform: "translateX(-50%)",
                           background: C.warmWhite,
-                          border: `1px solid rgba(221,170,42,0.2)`,
-                          boxShadow: "0 8px 32px rgba(13,27,42,0.12)",
-                          minWidth: "220px",
+                          border: `1px solid rgba(221,170,42,0.18)`,
+                          boxShadow: "0 16px 48px rgba(13,27,42,0.14), 0 1px 0 rgba(255,255,255,0.9) inset",
+                          minWidth: "240px",
                           zIndex: 100,
                         }}
                         onMouseLeave={() => setDropdownOpen(false)}
                       >
                         <Link href="/bestattungsarten">
-                          <span className="flex items-center gap-2 px-4 py-3 text-xs font-semibold tracking-widest uppercase cursor-pointer transition-colors" style={{ color: C.gold, borderBottom: `1px solid rgba(221,170,42,0.15)`, fontFamily: "'DM Sans', sans-serif", letterSpacing: "0.18em" }}>
-                            Alle Bestattungsarten →
+                          <span className="flex items-center justify-between px-5 py-3.5 cursor-pointer hover:bg-amber-50 transition-colors" style={{ borderBottom: `1px solid rgba(221,170,42,0.12)` }}>
+                            <span style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.625rem", letterSpacing: "0.2em", textTransform: "uppercase", color: C.gold }}>Alle Bestattungsarten</span>
+                            <span style={{ color: C.gold, fontSize: "0.75rem" }}>&#8594;</span>
                           </span>
                         </Link>
-                        {bestattungsartenLinks.map(b => (
-                          <Link key={b.href} href={b.href}>
-                            <span
-                              className="flex items-center gap-3 px-4 py-2.5 text-sm cursor-pointer hover:bg-amber-50 transition-colors"
-                              style={{ color: location === b.href ? C.gold : C.navy, fontFamily: "'DM Sans', sans-serif", fontWeight: 300 }}
-                            >
-                              <span>{b.icon}</span> {b.label}
-                            </span>
-                          </Link>
-                        ))}
+                        <div className="py-2">
+                          {bestattungsartenLinks.map(b => (
+                            <Link key={b.href} href={b.href}>
+                              <span
+                                className="flex items-center gap-3 px-5 py-2.5 cursor-pointer hover:bg-amber-50 transition-colors"
+                                style={{ color: location === b.href ? C.gold : "rgba(13,27,42,0.75)", fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.8125rem" }}
+                              >
+                                {b.label}
+                              </span>
+                            </Link>
+                          ))}
+                        </div>
                       </div>
                     )}
                   </div>
@@ -190,18 +184,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               }
               return (
                 <Link key={l.href} href={l.href}>
-                  <span
-                    className="px-3 py-2 text-sm rounded transition-all cursor-pointer"
-                    style={{
-                      fontFamily: "'DM Sans', sans-serif",
-                      fontWeight: 400,
-                      fontSize: "0.8125rem",
-                      letterSpacing: "0.01em",
-                      color: location === l.href ? C.gold : C.navy,
-                      background: location === l.href ? "rgba(221,170,42,0.08)" : "transparent",
-                      borderBottom: location === l.href ? `2px solid ${C.gold}` : "2px solid transparent",
-                    }}
-                  >
+                  <span className={`nav-link ${location === l.href ? "active" : ""}`}>
                     {l.label}
                   </span>
                 </Link>
@@ -213,52 +196,56 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <div className="flex items-center gap-3">
             <a
               href={`tel:${COMPANY.phoneTel}`}
-              className="hidden md:flex items-center gap-2 px-5 py-2 rounded-full text-sm font-medium transition-all hover:brightness-110 hover:-translate-y-0.5"
-              style={{ background: C.gold, color: C.navy, fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.8125rem", letterSpacing: "0.04em", boxShadow: "0 2px 12px rgba(221,170,42,0.35)" }}
+              className="btn-gold hidden md:inline-flex"
+              style={{ padding: "0.625rem 1.5rem", fontSize: "0.625rem" }}
               aria-label="Jetzt VOGT Bestattungen anrufen"
             >
-              <span aria-hidden="true">📞</span> Jetzt anrufen
+              {COMPANY.phone}
             </a>
             <button
-              className="lg:hidden p-2 rounded"
-              style={{ color: C.white }}
+              className="lg:hidden p-2"
+              style={{ color: C.navy }}
               onClick={() => setMenuOpen(v => !v)}
               aria-label={menuOpen ? "Menü schließen" : "Menü öffnen"}
               aria-expanded={menuOpen}
             >
-              {menuOpen ? "✕" : "☰"}
+              {menuOpen
+                ? <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg>
+                : <svg width="20" height="14" viewBox="0 0 20 14" fill="none"><path d="M0 1h20M0 7h20M0 13h20" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg>
+              }
             </button>
           </div>
         </div>
 
-        {/* Mobile menu */}
+        {/* Mobile drawer */}
         {menuOpen && (
-          <div className="lg:hidden px-6 pb-4 flex flex-col gap-1" style={{ borderTop: `1px solid rgba(221,170,42,0.15)`, background: C.warmWhite }}>
+          <div className="lg:hidden px-6 pb-6 pt-2 flex flex-col gap-0.5" style={{ borderTop: `1px solid rgba(221,170,42,0.12)`, background: C.warmWhite }}>
             {navLinks.map(l => (
               <div key={l.href}>
                 <Link href={l.href}>
                   <span
-                    className="block px-4 py-3 rounded text-sm cursor-pointer"
+                    className="block px-4 py-3 rounded-lg text-sm cursor-pointer transition-colors"
                     style={{
-                      color: location.startsWith(l.href) && l.href !== "/" ? C.gold : location === l.href ? C.gold : C.navy,
-                      background: (location.startsWith(l.href) && l.href !== "/") || location === l.href ? "rgba(221,170,42,0.08)" : "transparent",
+                      color: (location.startsWith(l.href) && l.href !== "/") || location === l.href ? C.gold : "rgba(13,27,42,0.7)",
+                      background: (location.startsWith(l.href) && l.href !== "/") || location === l.href ? "rgba(221,170,42,0.07)" : "transparent",
                       fontFamily: "'DM Sans', sans-serif",
                       fontWeight: 400,
+                      fontSize: "0.8125rem",
+                      letterSpacing: "0.03em",
                     }}
                   >
                     {l.label}
                   </span>
                 </Link>
-                {/* Mobile sub-items for Bestattungsarten */}
                 {l.hasDropdown && (
                   <div className="ml-4 flex flex-col gap-0.5 mb-1">
                     {bestattungsartenLinks.map(b => (
                       <Link key={b.href} href={b.href}>
                         <span
-                          className="flex items-center gap-2 px-4 py-2 rounded text-xs cursor-pointer"
-                          style={{ color: "rgba(13,27,42,0.55)", fontFamily: "'DM Sans', sans-serif" }}
+                          className="block px-4 py-2 rounded text-xs cursor-pointer transition-colors"
+                          style={{ color: "rgba(13,27,42,0.45)", fontFamily: "'DM Sans', sans-serif", fontWeight: 300 }}
                         >
-                          {b.icon} {b.label}
+                          {b.label}
                         </span>
                       </Link>
                     ))}
@@ -268,10 +255,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             ))}
             <a
               href={`tel:${COMPANY.phoneTel}`}
-              className="mt-2 flex items-center justify-center gap-2 px-4 py-3 rounded text-sm font-semibold"
-              style={{ background: C.gold, color: C.navy }}
+              className="btn-gold mt-3 justify-center"
+              style={{ fontSize: "0.6875rem" }}
             >
-              📞 {COMPANY.phone}
+              {COMPANY.phone}
             </a>
           </div>
         )}
