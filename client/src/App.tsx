@@ -22,6 +22,7 @@ import FAQ from "./pages/website/FAQ";
 import Ortschaft from "./pages/website/Ortschaft";
 import Bestattungsarten from "./pages/website/Bestattungsarten";
 import Bestattungsart from "./pages/website/Bestattungsart";
+import Bestattungsvorsorge from "./pages/website/Bestattungsvorsorge";
 
 function Router() {
   return (
@@ -31,6 +32,7 @@ function Router() {
       <Route path="/ueber-uns" component={UeberUns} />
       <Route path="/im-trauerfall" component={ImTrauerfall} />
       <Route path="/vorsorge" component={Vorsorge} />
+      <Route path="/bestattungsvorsorge" component={Bestattungsvorsorge} />
       <Route path="/trauerbegleitung" component={Trauerbegleitung} />
       <Route path="/kontakt" component={Kontakt} />
       <Route path="/faq" component={FAQ} />
