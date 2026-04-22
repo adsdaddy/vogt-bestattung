@@ -126,29 +126,16 @@ export default function Trauerbegleitung() {
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
-            {[
-              { date: "Do, 08. Mai 2025",    time: "18:00 – 19:30 Uhr", location: "Dettingen unter Teck" },
-              { date: "Do, 05. Juni 2025",   time: "18:00 – 19:30 Uhr", location: "Dettingen unter Teck" },
-              { date: "Do, 03. Juli 2025",   time: "18:00 – 19:30 Uhr", location: "Dettingen unter Teck" },
-              { date: "Do, 07. Aug. 2025",   time: "18:00 – 19:30 Uhr", location: "Dettingen unter Teck" },
-              { date: "Do, 04. Sept. 2025",  time: "18:00 – 19:30 Uhr", location: "Dettingen unter Teck" },
-              { date: "Do, 02. Okt. 2025",   time: "18:00 – 19:30 Uhr", location: "Dettingen unter Teck" },
-            ].map((t, i) => {
-              const ref = useFadeIn(i * 70);
-              return (
-                <div
-                  key={t.date}
-                  ref={ref}
-                  className="luxury-card p-6"
-                >
-                  <div className="text-xs font-semibold tracking-widest uppercase mb-3" style={{ color: C.gold }}>Nächster Termin</div>
-                  <div className="text-lg mb-1" style={{ color: C.navy, fontFamily: "'Cormorant Garamond', serif", fontWeight: 500, fontSize: "1.25rem" }}>{t.date}</div>
-                  <div className="text-sm mb-2" style={{ color: C.anthracite }}>🕕 {t.time}</div>
-                  <div className="text-sm" style={{ color: C.stone }}>📍 {t.location}</div>
-                </div>
-              );
-            })}
+          <div className="flex justify-center mb-12">
+            <div ref={useFadeIn()} className="luxury-card p-8 max-w-sm w-full text-center">
+              <div className="text-xs font-semibold tracking-widest uppercase mb-4" style={{ color: C.gold }}>Nächster Termin</div>
+              <div className="mb-2" style={{ color: C.navy, fontFamily: "'Cormorant Garamond', serif", fontWeight: 500, fontSize: "1.5rem" }}>Demnächst</div>
+              <div className="text-sm mb-1" style={{ color: C.anthracite }}>🕕 18:00 – 19:30 Uhr</div>
+              <div className="text-sm mb-4" style={{ color: C.stone }}>📍 Dettingen unter Teck</div>
+              <div className="text-xs px-3 py-1 rounded-full inline-block" style={{ background: "rgba(221,170,42,0.12)", border: "1px solid rgba(221,170,42,0.3)", color: C.gold }}>
+                Termin wird noch bekannt gegeben
+              </div>
+            </div>
           </div>
 
           <div ref={useFadeIn()} className="rounded-2xl p-8 text-center" style={{ background: C.cream, border: `1px solid ${C.cream}` }}>
