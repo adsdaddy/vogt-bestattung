@@ -194,6 +194,40 @@ export default function Kontakt() {
         </div>
       </section>
 
+      {/* Google Maps */}
+      <section className="py-16 px-6 md:px-10" style={{ background: C.cream }}>
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-8">
+            <p className="text-xs font-semibold tracking-widest uppercase mb-2" style={{ color: C.gold }}>So finden Sie uns</p>
+            <h2 className="text-2xl font-bold" style={{ color: C.navy, fontFamily: "'Playfair Display', serif" }}>VOGT Bestattungen · Dettingen unter Teck</h2>
+            <p className="text-sm mt-2" style={{ color: C.stone }}>Kelterstraße 69 · 73265 Dettingen unter Teck · Termine nach Vereinbarung</p>
+          </div>
+          <div className="rounded-2xl overflow-hidden" style={{ boxShadow: "0 8px 32px rgba(0,0,0,0.12)", border: `1px solid rgba(221,170,42,0.2)` }}>
+            <iframe
+              title="VOGT Bestattungen Standort"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2632.5!2d9.4503518!3d48.624009!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e36398368b9a0f1%3A0xc2257cefbf4ef7a7!2sVogt+Bestattungen+%E2%80%93+Ihre+Bestatterin+mit+Herz!5e0!3m2!1sde!2sde!4v1713000000000!5m2!1sde!2sde"
+              width="100%"
+              height="420"
+              style={{ border: 0, display: "block" }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
+          <div className="mt-4 text-center">
+            <a
+              href="https://maps.app.goo.gl/dukyEBnEEe54GWbi9"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg text-sm font-semibold transition-all hover:brightness-110"
+              style={{ background: C.navy, color: C.white }}
+            >
+              📍 In Google Maps öffnen
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* Emergency CTA */}
       <section className="py-12 px-6 text-center" style={{ background: C.navy }}>
         <div ref={useFadeIn()} className="max-w-xl mx-auto">

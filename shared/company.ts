@@ -61,4 +61,7 @@ export const ASSETS = {
   kirchheimProducts:`${CDN}/kirchheim-products_1fd14fbe.webp`,
   kirchheimMoped:   `${CDN}/kirchheim-moped_216d9512.webp`,
   kirchheimPdf:     `${CDN}/BerichtKirchheimerleben_VogtBestattungen_740f88e0.pdf`,
+  // New uploads
+  regineKueblerProbst: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663451841155/dnTIxaRiKljZtvWc.webp",
+  diamantbestattung:   "https://files.manuscdn.com/user_upload_by_module/session_file/310519663451841155/FDEGiLRAuQcXekxe.webp",
 } as const;

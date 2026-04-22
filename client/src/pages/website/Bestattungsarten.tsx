@@ -83,6 +83,14 @@ const arten = [
     img: ASSETS.imgSeagull,
     tag: "Romantisch",
   },
+  {
+    slug: "diamantbestattung",
+    title: "Diamantbestattung",
+    icon: "💎",
+    desc: "Aus der Asche oder Haaren Ihres Liebsten wird ein echter Diamant — ein unververgängliches Erinnerungsstück für die Ewigkeit.",
+    img: ASSETS.diamantbestattung,
+    tag: "Einzigartig",
+  },
 ];
 
 export default function Bestattungsarten() {

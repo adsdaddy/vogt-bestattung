@@ -39,6 +39,18 @@ const team = [
     bio: "Vera Hecker unterstützt das Team von Vogt Bestattungen mit großem Einfühlungsvermögen und Fachkompetenz. Ihre warmherzige Art gibt Angehörigen in schweren Stunden Halt und Orientierung.",
   },
   {
+    name: "Andrea Tick-Waider",
+    role: "Buchhaltung",
+    img: "",
+    bio: "Andrea Tick-Waider sorgt im Hintergrund dafür, dass alle kaufmännischen und buchhalterischen Abläufe reibungslos funktionieren — damit sich das Team voll auf die Begleitung der Familien konzentrieren kann.",
+  },
+  {
+    name: "Valentin Steinmann",
+    role: "Bestattungsbegleitung",
+    img: "",
+    bio: "Valentin Steinmann unterstützt das Team bei der Bestattungsbegleitung und ist mit Sorgfalt und Würde an der Seite der Angehörigen.",
+  },
+  {
     name: "Fluxy & Poppy",
     role: "Unsere Seelentröster",
     img: ASSETS.fluxyPoppy,
@@ -46,11 +58,17 @@ const team = [
   },
 ];
 
-const partners = [
+const partners: { name: string; role: string; img: string; desc: string }[] = [
   { name: "Herzklänge", role: "Musik & Gesang", img: ASSETS.herzklange, desc: "Christian Melzer und seine Gesangspartnerin verleihen der Lebensabschiedsfeier mit gefühlvollen Liedern und abgestimmter Gitarrenbegleitung einen ganz besonderen Glanz." },
   { name: "Rüdiger Husemeyer", role: "Ausgebildeter Tenor", img: ASSETS.rudigerHusemeyer, desc: "Begleitet Trauerfeiern mit einfühlsamem Gesang — von traditionellen Kirchenliedern über klassische Arien bis hin zu modernen, persönlich ausgewählten Stücken." },
   { name: "Markus Kaufmann", role: "Freier Prediger & Redner", img: ASSETS.markusKaufmann, desc: "Markus, seine Stimme und sanfte Art schaffen es immer wieder, unseren Kunden einen Abschied mit den richtigen Worten zu begleiten. Sein Herz schlägt für die Region." },
-  { name: "Mein Herzjuwel", role: "Trauerbegleitung & Schmuck", img: ASSETS.meinHerzjuwel, desc: "Anja von Mein Herzjuwel schafft einzigartige Erinnerungsstücke und begleitet Trauernde mit feinfühliger Beratung und persönlichen Andenken." },
+  { name: "Mein Herzjuwel", role: "Trauerbegleitung & Schmuck", img: ASSETS.meinHerzjuwel, desc: "Anja von Mein Herzjuwel schafft einzigartige Erinnerungsstücke und begleitet Trauernde mit feinsinniger Beratung und persönlichen Andenken." },
+  {
+    name: "Regine Kübler-Probst",
+    role: "Freie Trauerrednerin",
+    img: ASSETS.regineKueblerProbst,
+    desc: "Regine Kübler-Probst ist Mutter von drei erwachsenen Kindern und Trauerrednerin mit langjähriger Erfahrung. Sie begleitet Hinterbliebene auf ihrem Weg des Abschieds — einfühlsam, würdevoll und mit dem tiefen Anliegen, die Lebensgeschichte jedes Menschen sichtbar und hörbar zu machen.",
+  },
 ];
 
 export default function UeberUns() {
@@ -125,8 +143,17 @@ export default function UeberUns() {
               const ref = useFadeIn(i * 100);
               return (
                 <div key={m.name} ref={ref} className="rounded-2xl overflow-hidden" style={{ background: C.white, boxShadow: "0 4px 20px rgba(0,0,0,0.07)" }}>
-                  <div className="w-full" style={{ aspectRatio: "3/4", overflow: "hidden", background: C.cream }}>
-                    <img src={m.img} alt={m.name} className="w-full h-full object-contain object-top" loading="lazy" />
+                  <div className="w-full flex items-center justify-center" style={{ aspectRatio: "3/4", overflow: "hidden", background: C.cream }}>
+                    {m.img ? (
+                      <img src={m.img} alt={m.name} className="w-full h-full object-contain object-top" loading="lazy" />
+                    ) : (
+                      <div className="flex flex-col items-center justify-center gap-3" style={{ color: C.stone }}>
+                        <div className="w-20 h-20 rounded-full flex items-center justify-center text-3xl font-bold" style={{ background: C.navy, color: C.gold }}>
+                          {m.name.split(' ').map(n => n[0]).join('').slice(0, 2)}
+                        </div>
+                        <span className="text-xs" style={{ color: C.stone }}>Foto folgt</span>
+                      </div>
+                    )}
                   </div>
                   <div className="p-6">
                     <h3 className="text-xl font-bold mb-1" style={{ color: C.navy, fontFamily: "'Playfair Display', serif" }}>{m.name}</h3>
@@ -149,13 +176,19 @@ export default function UeberUns() {
               Gemeinsam für einen würdevollen Abschied
             </h2>
           </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {partners.map((p, i) => {
               const ref = useFadeIn(i * 80);
               return (
                 <div key={p.name} ref={ref} className="rounded-xl overflow-hidden" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(221,170,42,0.2)" }}>
                   <div className="w-full flex items-center justify-center p-4" style={{ aspectRatio: "4/3", background: "rgba(255,255,255,0.03)", overflow: "hidden" }}>
-                    <img src={p.img} alt={p.name} className="max-w-full max-h-full object-contain" loading="lazy" />
+                    {p.img ? (
+                      <img src={p.img} alt={p.name} className="max-w-full max-h-full object-contain" loading="lazy" />
+                    ) : (
+                      <div className="w-16 h-16 rounded-full flex items-center justify-center text-xl font-bold" style={{ background: "rgba(221,170,42,0.15)", color: C.gold }}>
+                        {(p.name.match(/\b\w/g) || []).slice(0, 2).join('')}
+                      </div>
+                    )}
                   </div>
                   <div className="p-5">
                     <h3 className="text-base font-bold mb-1" style={{ color: C.white, fontFamily: "'Playfair Display', serif" }}>{p.name}</h3>

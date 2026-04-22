@@ -245,6 +245,36 @@ const arten: Record<string, BestattungsartData> = {
     ],
     relatedArts: ["feuerbestattung", "luftbestattung", "baumbestattung"],
   },
+  "diamantbestattung": {
+    title: "Diamantbestattung",
+    subtitle: "Ein unvergängliches Andenken — für die Ewigkeit",
+    heroImg: ASSETS.diamantbestattung,
+    seoTitle: "Diamantbestattung Kirchheim Teck | Vogt Bestattungen",
+    icon: "💎",
+    color: "#1E3A5F",
+    intro: "Bei der Diamantbestattung wird der verbliebene Kohlenstoff der Asche Ihrer Liebsten nach der Einäscherung zu einem echten Diamanten gepresst — ein unvergängliches, einzigartiges Andenken, das Sie immer bei sich tragen können.",
+    description: [
+      "Bei der Diamantbestattung wird der verbliebene Kohlenstoff der Asche nach der Einäscherung im Krematorium unter hohem Druck und hoher Temperatur zu einem Diamanten gepresst. Alternativ kann ein Diamant auch aus Haaren hergestellt werden — eine Feuerbestattung ist dafür nicht zwingend Voraussetzung.",
+      "Den fertigen Diamanten können Sie anschließend in ein Amulett, einen Ring oder ein anderes Schmuckstück einarbeiten lassen. So können Sie das Erinnerungsstück immer bei sich tragen oder es an einem besonderen Ort aufbewahren — als stille, beständige Verbindung zu Ihrem geliebten Menschen.",
+      "Unabhängig von der Diamantbestattung bieten wir auch weiteren Erinnerungsschmuck an: Fingerabdrücke Verstorbener lassen sich in zeitlose Schmuckstücke einarbeiten. Auch digitale Erinnerungen sind möglich — mit der QR-Plakette von MemoraTech und der App \"Seelenspiegel\" können Grabbesucher per Smartphone auf Fotos und Videos des Verstorbenen zugreifen.",
+    ],
+    details: [
+      { label: "Grundlage", value: "Asche (nach Einäscherung) oder Haare" },
+      { label: "Ergebnis", value: "Echter Diamant in Wunschfarbe & -größe" },
+      { label: "Verwendung", value: "Amulett, Ring oder anderes Schmuckstück" },
+      { label: "Erinnerungsschmuck", value: "Fingerabdruck, Haarsträhne, Asche" },
+      { label: "Digitale Erinnerung", value: "QR-Plakette MemoraTech / Seelenspiegel" },
+      { label: "Beratung", value: "Persönlich — wir finden Ihr Erinnerungsstück" },
+    ],
+    faq: [
+      { q: "Wie entsteht ein Diamant aus Asche?", a: "Der verbliebene Kohlenstoff der Asche wird unter extremem Druck und hoher Temperatur zu einem echten Diamanten gepresst. Dieser Prozess dauert mehrere Wochen und wird von spezialisierten Unternehmen durchgeführt." },
+      { q: "Muss eine Feuerbestattung stattgefunden haben?", a: "Nein. Ein Diamant kann auch aus Haaren hergestellt werden — eine Einäscherung ist dafür nicht notwendig." },
+      { q: "Welche Größen und Farben sind möglich?", a: "Diamanten aus Asche sind in verschiedenen Größen (0,25 bis 1,0 Karat) und Farben erhältlich. Wir beraten Sie gerne zu den Möglichkeiten." },
+      { q: "Was ist die QR-Plakette von MemoraTech?", a: "Die Erinnerungsplaketten von MemoraTech ermöglichen per QR-Code und der App \"Seelenspiegel\" Zugang zu Fotos und Videos, die auf einem persönlichen Erinnerungs-Serverplatz hinterlegt werden. Grabbesucher können so spontan per Smartphone auf die Erinnerungen zugreifen." },
+      { q: "Wie erfahre ich mehr über Erinnerungsschmuck?", a: "Sprechen Sie uns an. Wir informieren Sie persönlich über alle Möglichkeiten — von Diamanten über Fingerabdruckschmuck bis zur digitalen Erinnerungsplakette." },
+    ],
+    relatedArts: ["feuerbestattung", "einaescherung", "anonyme-bestattung"],
+  },
 };
 
 const artLabels: Record<string, string> = {
@@ -255,6 +285,7 @@ const artLabels: Record<string, string> = {
   "feuerbestattung": "Feuerbestattung",
   "luftbestattung": "Luftbestattung",
   "seebestattung": "Seebestattung",
+  "diamantbestattung": "Diamantbestattung",
 };
 
 export default function Bestattungsart() {

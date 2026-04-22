@@ -34,6 +34,7 @@ const bestattungsartenLinks = [
   { href: "/bestattungsarten/seebestattung",      label: "Seebestattung",       icon: "🌊" },
   { href: "/bestattungsarten/anonyme-bestattung", label: "Anonyme Bestattung",  icon: "🌿" },
   { href: "/bestattungsarten/luftbestattung",     label: "Luftbestattung",      icon: "🕊️" },
+  { href: "/bestattungsarten/diamantbestattung",   label: "Diamantbestattung",    icon: "💎" },
 ];
 
 const navLinks = [
