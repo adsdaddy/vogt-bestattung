@@ -10,6 +10,7 @@ import { Link } from "wouter";
 import Layout, { C } from "../../components/Layout";
 import { COMPANY, ASSETS } from "../../../../shared/company";
 import SEO, { breadcrumbSchema } from "../../components/SEO";
+import TestimonialSlider from "../../components/TestimonialSlider";
 
 // ── Reveal hook (inline styles, no CSS class dependency) ─────────────────────
 function useReveal(delay = 0) {
@@ -305,6 +306,9 @@ export default function Bestattungsvorsorge() {
           </div>
         </div>
       </section>
+
+      {/* ── TESTIMONIALS ─────────────────────────────────────────────────── */}
+      <TestimonialSlider />
 
       {/* ── FINAL CTA ────────────────────────────────────────────────────── */}
       <section style={{ padding: "7rem 1.5rem", textAlign: "center", background: C.navy }}>

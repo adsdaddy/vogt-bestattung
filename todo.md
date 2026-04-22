@@ -61,3 +61,8 @@
 
 - [x] Fix blank Bestattungsvorsorge page (same .reveal opacity:0 issue)
 - [x] Fix/restore Presse page with article embeds — added to footer, fixed back-link text
+
+## Testimonial Slider
+
+- [x] Add testimonial slider to Bestattungsvorsorge page (auto-play, manual nav, VOGT branding)
+- [x] Harden slider: pause on hover/focus, respect prefers-reduced-motion, add focus-visible styles
