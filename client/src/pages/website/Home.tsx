@@ -5,12 +5,13 @@
  * Layout: Asymmetric hero, stats bar, marquee testimonials — NO centered AI-slop
  * SEO: LocalBusiness + WebSite JSON-LD, LCP fetchPriority, canonical
  */
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 import { Link } from "wouter";
 import Layout, { C } from "../../components/Layout";
 import { MapView } from "../../components/Map";
 import { COMPANY, ASSETS } from "../../../../shared/company";
 import SEO, { localBusinessSchema, websiteSchema } from "../../components/SEO";
+import { Lightbox } from "../../components/Lightbox";
 
 /* ── Reveal hook ─────────────────────────────────────────────────────────── */
 function useReveal(delay = 0) {
@@ -292,6 +293,28 @@ export default function Home() {
   /* CountUp hooks for stats */
   const count15 = useCountUp(15, 1.6);
   const count8  = useCountUp(8, 1.4);
+
+  /* Lightbox state for Einblicke gallery */
+  const [einblickeLb, setEinblickeLb] = useState<number | null>(null);
+  const einblickeImages = [
+    { src: ASSETS.lebensabschied11, alt: "Lebensabschiedsfeier zu Hause — persönlicher Abschied im vertrauten Umfeld" },
+    { src: ASSETS.abschiedKrematorium24, alt: "Abschied am Krematorium — stille Zeremonie mit Blumenschmuck" },
+    { src: ASSETS.vogtOffice, alt: "VOGT Bestattungen — Büro und Beratungsraum in Dettingen unter Teck" },
+    { src: ASSETS.friedhofBegegnung, alt: "Friedhof als Ort der Begegnung und Stille" },
+    { src: ASSETS.abschiedKrematorium1, alt: "Persönlicher Abschied am Krematorium — Blumen und Kerzen" },
+    { src: ASSETS.erinnerungsglas, alt: "Erinnerungsglas — individuelles Gedenkstück von VOGT Bestattungen" },
+    { src: ASSETS.pilzUrne, alt: "Pilzurne — nachhaltige Bestattung in der Natur" },
+  ];
+
+  /* Lightbox state for Oase gallery */
+  const [oaseLb, setOaseLb] = useState<number | null>(null);
+  const oaseImages = [
+    { src: ASSETS.oaseBergwiese, alt: "Bergwiese Schweizer Alpen — Oase der Ewigkeit" },
+    { src: ASSETS.oaseFrauAlpen, alt: "Frau in den Alpen — Oase der Ewigkeit" },
+    { src: ASSETS.oaseSeeAlpen, alt: "Alpensee — Oase der Ewigkeit" },
+    { src: ASSETS.oaseBegraebniswald, alt: "Begräbniswald — Oase der Ewigkeit" },
+    { src: ASSETS.oaseAscheWind, alt: "Asche im Wind — Oase der Ewigkeit" },
+  ];
 
   return (
     <Layout>
@@ -909,8 +932,13 @@ Ich begleite Menschen — nicht nur Familien, nicht nur in der Region. Jeder Abs
           {/* ── Row 1: 3-column editorial ── */}
           {/* Col 1 wide (2/3) + Col 2 narrow (1/3) */}
           <div ref={useReveal(0)} className="grid grid-cols-3 gap-3 mb-3">
-            {/* Large left — spans 2 cols */}
-            <div className="col-span-2 rounded-xl overflow-hidden" style={{ height: "340px" }}>
+            {/* Large left — spans 2 cols, index 0 */}
+            <div
+              className="col-span-2 rounded-xl overflow-hidden cursor-zoom-in"
+              style={{ height: "340px" }}
+              onClick={() => setEinblickeLb(0)}
+              title="Vergrößern"
+            >
               <img
                 src={ASSETS.lebensabschied11}
                 alt="Lebensabschiedsfeier zu Hause — persönlicher Abschied im vertrauten Umfeld"
@@ -920,7 +948,12 @@ Ich begleite Menschen — nicht nur Familien, nicht nur in der Region. Jeder Abs
             </div>
             {/* Right column: two stacked images — same total height as left */}
             <div className="flex flex-col gap-3" style={{ height: "340px" }}>
-              <div className="rounded-xl overflow-hidden" style={{ flex: 1, minHeight: 0 }}>
+              <div
+                className="rounded-xl overflow-hidden cursor-zoom-in"
+                style={{ flex: 1, minHeight: 0 }}
+                onClick={() => setEinblickeLb(1)}
+                title="Vergrößern"
+              >
                 <img
                   src={ASSETS.abschiedKrematorium24}
                   alt="Abschied am Krematorium — stille Zeremonie mit Blumenschmuck"
@@ -928,7 +961,12 @@ Ich begleite Menschen — nicht nur Familien, nicht nur in der Region. Jeder Abs
                   loading="lazy"
                 />
               </div>
-              <div className="rounded-xl overflow-hidden" style={{ flex: 1, minHeight: 0 }}>
+              <div
+                className="rounded-xl overflow-hidden cursor-zoom-in"
+                style={{ flex: 1, minHeight: 0 }}
+                onClick={() => setEinblickeLb(2)}
+                title="Vergrößern"
+              >
                 <img
                   src={ASSETS.vogtOffice}
                   alt="VOGT Bestattungen — Büro und Beratungsraum in Dettingen unter Teck"
@@ -942,12 +980,18 @@ Ich begleite Menschen — nicht nur Familien, nicht nur in der Region. Jeder Abs
           {/* ── Row 2: 4 equal squares ── */}
           <div ref={useReveal(100)} className="grid grid-cols-4 gap-3">
             {[
-              { src: ASSETS.friedhofBegegnung, alt: "Friedhof als Ort der Begegnung und Stille" },
-              { src: ASSETS.abschiedKrematorium1, alt: "Persönlicher Abschied am Krematorium — Blumen und Kerzen" },
-              { src: ASSETS.erinnerungsglas, alt: "Erinnerungsglas — individuelles Gedenkstück von VOGT Bestattungen" },
-              { src: ASSETS.pilzUrne, alt: "Pilzurne — nachhaltige Bestattung in der Natur" },
-            ].map(({ src, alt }, i) => (
-              <div key={i} className="rounded-xl overflow-hidden" style={{ height: "180px" }}>
+              { src: ASSETS.friedhofBegegnung, alt: "Friedhof als Ort der Begegnung und Stille", idx: 3 },
+              { src: ASSETS.abschiedKrematorium1, alt: "Persönlicher Abschied am Krematorium — Blumen und Kerzen", idx: 4 },
+              { src: ASSETS.erinnerungsglas, alt: "Erinnerungsglas — individuelles Gedenkstück von VOGT Bestattungen", idx: 5 },
+              { src: ASSETS.pilzUrne, alt: "Pilzurne — nachhaltige Bestattung in der Natur", idx: 6 },
+            ].map(({ src, alt, idx }) => (
+              <div
+                key={idx}
+                className="rounded-xl overflow-hidden cursor-zoom-in"
+                style={{ height: "180px" }}
+                onClick={() => setEinblickeLb(idx)}
+                title="Vergrößern"
+              >
                 <img
                   src={src}
                   alt={alt}
@@ -995,21 +1039,31 @@ Ich begleite Menschen — nicht nur Familien, nicht nur in der Region. Jeder Abs
             ref={useReveal(100)}
             className="grid grid-cols-3 gap-2 mb-2"
           >
-            {/* Wide landscape hero — spans 2 of 3 columns */}
-            <div className="col-span-2 rounded-xl overflow-hidden" style={{ height: "320px" }}>
+            {/* Wide landscape hero — spans 2 of 3 columns, index 0 */}
+            <div
+              className="col-span-2 rounded-xl overflow-hidden cursor-zoom-in"
+              style={{ height: "320px" }}
+              onClick={() => setOaseLb(0)}
+              title="Vergrößern"
+            >
               <img
                 src={ASSETS.oaseBergwiese}
                 alt="Bergwiese Schweizer Alpen — Oase der Ewigkeit"
-                className="w-full h-full object-cover block"
+                className="w-full h-full object-cover block transition-transform duration-500 hover:scale-105"
                 loading="lazy"
               />
             </div>
-            {/* Portrait: frau in den alpen */}
-            <div className="rounded-xl overflow-hidden" style={{ height: "320px" }}>
+            {/* Portrait: frau in den alpen, index 1 */}
+            <div
+              className="rounded-xl overflow-hidden cursor-zoom-in"
+              style={{ height: "320px" }}
+              onClick={() => setOaseLb(1)}
+              title="Vergrößern"
+            >
               <img
                 src={ASSETS.oaseFrauAlpen}
                 alt="Frau in den Alpen — Oase der Ewigkeit"
-                className="w-full h-full object-cover block"
+                className="w-full h-full object-cover block transition-transform duration-500 hover:scale-105"
                 style={{ objectPosition: "top center" }}
                 loading="lazy"
               />
@@ -1021,27 +1075,42 @@ Ich begleite Menschen — nicht nur Familien, nicht nur in der Region. Jeder Abs
             ref={useReveal(150)}
             className="grid grid-cols-3 gap-2 mb-8"
           >
-            <div className="rounded-xl overflow-hidden" style={{ height: "200px" }}>
+            <div
+              className="rounded-xl overflow-hidden cursor-zoom-in"
+              style={{ height: "200px" }}
+              onClick={() => setOaseLb(2)}
+              title="Vergrößern"
+            >
               <img
                 src={ASSETS.oaseSeeAlpen}
                 alt="Alpensee — Oase der Ewigkeit"
-                className="w-full h-full object-cover block"
+                className="w-full h-full object-cover block transition-transform duration-500 hover:scale-105"
                 loading="lazy"
               />
             </div>
-            <div className="rounded-xl overflow-hidden" style={{ height: "200px" }}>
+            <div
+              className="rounded-xl overflow-hidden cursor-zoom-in"
+              style={{ height: "200px" }}
+              onClick={() => setOaseLb(3)}
+              title="Vergrößern"
+            >
               <img
                 src={ASSETS.oaseBegraebniswald}
                 alt="Begräbniswald — Oase der Ewigkeit"
-                className="w-full h-full object-cover block"
+                className="w-full h-full object-cover block transition-transform duration-500 hover:scale-105"
                 loading="lazy"
               />
             </div>
-            <div className="rounded-xl overflow-hidden" style={{ height: "200px" }}>
+            <div
+              className="rounded-xl overflow-hidden cursor-zoom-in"
+              style={{ height: "200px" }}
+              onClick={() => setOaseLb(4)}
+              title="Vergrößern"
+            >
               <img
                 src={ASSETS.oaseAscheWind}
                 alt="Asche im Wind — Oase der Ewigkeit"
-                className="w-full h-full object-cover block"
+                className="w-full h-full object-cover block transition-transform duration-500 hover:scale-105"
                 loading="lazy"
               />
             </div>
@@ -1100,6 +1169,30 @@ Ich begleite Menschen — nicht nur Familien, nicht nur in der Region. Jeder Abs
           SCROLL STICKY BAR — Desktop pill, appears at 35% scroll depth
       ═══════════════════════════════════════════════════════════════════ */}
       <ScrollStickyBar />
+
+      {/* Lightbox for Einblicke gallery */}
+      {einblickeLb !== null && (
+        <Lightbox
+          images={einblickeImages}
+          currentIndex={einblickeLb}
+          onClose={() => setEinblickeLb(null)}
+          onPrev={() => setEinblickeLb(i => (i! - 1 + einblickeImages.length) % einblickeImages.length)}
+          onNext={() => setEinblickeLb(i => (i! + 1) % einblickeImages.length)}
+          onGoTo={(idx) => setEinblickeLb(idx)}
+        />
+      )}
+
+      {/* Lightbox for Oase gallery */}
+      {oaseLb !== null && (
+        <Lightbox
+          images={oaseImages}
+          currentIndex={oaseLb}
+          onClose={() => setOaseLb(null)}
+          onPrev={() => setOaseLb(i => (i! - 1 + oaseImages.length) % oaseImages.length)}
+          onNext={() => setOaseLb(i => (i! + 1) % oaseImages.length)}
+          onGoTo={(idx) => setOaseLb(idx)}
+        />
+      )}
     </Layout>
   );
 }

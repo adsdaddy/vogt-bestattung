@@ -144,3 +144,9 @@
 - [x] Add Oase der Ewigkeit section/teaser to Homepage with all 6 images
 - [x] Add Oase der Ewigkeit to nav and footer
 - [ ] Add Oase der Ewigkeit badge to Homepage partner badges strip
+
+## Visual Editor Recommendations
+
+- [x] Consistent gallery layout on homepage (Würdevolle Abschiede + Oase sections)
+- [x] Add hover zoom effect to all gallery images (Würdevolle Abschiede + Oase sections)
+- [x] Implement Lightbox component for enlarged image viewing on click
