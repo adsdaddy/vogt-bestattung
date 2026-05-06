@@ -13,13 +13,14 @@ interface SEOProps {
   title: string;
   description: string;
   canonical: string;
+  keywords?: string;
   jsonLd?: object | object[];
   noindex?: boolean;
   ogType?: string;
   ogImage?: string;
 }
 
-export default function SEO({ title, description, canonical, jsonLd, noindex, ogType, ogImage }: SEOProps) {
+export default function SEO({ title, description, canonical, keywords, jsonLd, noindex, ogType, ogImage }: SEOProps) {
   const fullUrl = `${SITE_URL}${canonical}`;
   const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   const resolvedOgImage = ogImage ?? OG_IMAGE;
@@ -29,6 +30,7 @@ export default function SEO({ title, description, canonical, jsonLd, noindex, og
     <Helmet>
       <title>{title}</title>
       <meta name="description" content={description} />
+      {keywords && <meta name="keywords" content={keywords} />}
       <link rel="canonical" href={fullUrl} />
       <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow"} />
 

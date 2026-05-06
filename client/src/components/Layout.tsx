@@ -124,7 +124,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           {/* Editorial brand mark */}
           <Link href="/">
             <span className="flex items-center gap-3 cursor-pointer" aria-label="VOGT Bestattungen – Startseite">
-              <img src={ASSETS.logoHeartPng} alt="" className="w-8 h-8 object-contain" width={32} height={32} aria-hidden="true" />
+              <img src={ASSETS.logoHeartPng} alt="VOGT Bestattungen Logo" className="w-8 h-8 object-contain" width={32} height={32} />
               <div style={{ lineHeight: 1 }}>
                 <div style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 500, fontSize: "1.0625rem", letterSpacing: "0.12em", color: C.navy }}>VOGT</div>
                 <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.5rem", letterSpacing: "0.28em", textTransform: "uppercase", color: C.gold, marginTop: "1px" }}>Bestattungen</div>

@@ -150,3 +150,9 @@
 - [x] Consistent gallery layout on homepage (Würdevolle Abschiede + Oase sections)
 - [x] Add hover zoom effect to all gallery images (Würdevolle Abschiede + Oase sections)
 - [x] Implement Lightbox component for enlarged image viewing on click
+
+## SEO Fixes – Homepage (/)
+
+- [x] Shorten meta description to max 160 characters (currently 165 → now 136)
+- [x] Add keywords meta tag to homepage SEO component
+- [x] Find and fix 2 images with missing alt text on homepage (hero portrait + nav logo)
