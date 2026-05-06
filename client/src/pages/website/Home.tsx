@@ -708,52 +708,121 @@ Ich begleite Menschen — nicht nur Familien, nicht nur in der Region. Jeder Abs
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════════
-          TESTIMONIALS — Dual-row CSS marquee
+          KUNDENSTIMMEN — Premium editorial testimonials
       ═══════════════════════════════════════════════════════════════════ */}
       <section className="py-24 overflow-hidden" style={{ background: C.warmWhite }}>
-        <div className="max-w-6xl mx-auto px-6 md:px-10 mb-12">
-          <div ref={useReveal()} className="flex items-end justify-between gap-6 flex-wrap">
+        <div className="max-w-6xl mx-auto px-6 md:px-10">
+
+          {/* ── Section header ── */}
+          <div ref={useReveal()} className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
             <div>
-              <p className="section-label mb-3">Google Bewertungen</p>
+              <p className="section-label mb-3">Kundenstimmen</p>
               <h2 className="display-heading" style={{ fontSize: "clamp(2.2rem, 4.5vw, 3.5rem)" }}>
-                Was Familien<br /><em style={{ fontStyle: "italic", color: C.gold, fontWeight: 300 }}>über uns sagen.</em>
+                Was Familien<br /><em style={{ fontStyle: "italic", color: C.gold, fontWeight: 300 }}>wirklich sagen.</em>
               </h2>
+              <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", lineHeight: 1.8, color: C.stone, marginTop: "1rem", maxWidth: "38ch" }}>
+                Echte Erfahrungen von Familien, die wir in ihrer schwersten Zeit begleiten durften.
+              </p>
             </div>
-            <div className="flex flex-col items-end gap-1">
-              <div style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "3.5rem", lineHeight: 1, color: C.gold, letterSpacing: "-0.04em" }}>5,0</div>
-              <div style={{ color: C.gold, fontSize: "1rem", letterSpacing: "0.1em" }}>★★★★★</div>
-              <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: C.stone }}>24 Bewertungen auf Google</div>
-            </div>
+            {/* Google Rating Badge */}
+            <a
+              href="https://maps.app.goo.gl/dukyEBnEEe54GWbi9"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-shrink-0 flex flex-col items-center gap-2 luxury-card px-8 py-6 cursor-pointer hover:shadow-lg transition-shadow"
+              style={{ textDecoration: "none", minWidth: "160px" }}
+              aria-label="VOGT Bestattungen auf Google bewerten"
+            >
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+              <div style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "2.5rem", lineHeight: 1, color: C.gold, letterSpacing: "-0.04em" }}>5,0</div>
+              <div style={{ color: C.gold, fontSize: "0.9rem", letterSpacing: "0.1em" }}>★★★★★</div>
+              <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 400, fontSize: "0.6875rem", color: C.stone, textAlign: "center", letterSpacing: "0.05em", textTransform: "uppercase" }}>24 Google-Bewertungen</div>
+            </a>
           </div>
-        </div>
 
-        {/* Row 1 — left to right */}
-        <div className="marquee-fade overflow-hidden mb-4">
-          <div className="flex gap-5 marquee-track" style={{ width: "max-content" }}>
-            {[...reviews, ...reviews].map((r, i) => (
-              <ReviewCard key={`r1-${i}`} r={r} />
-            ))}
-          </div>
-        </div>
-
-        {/* Row 2 — right to left (reverse) */}
-        <div className="marquee-fade overflow-hidden">
-          <div className="flex gap-5 marquee-track-reverse" style={{ width: "max-content" }}>
-            {[...reviews.slice().reverse(), ...reviews.slice().reverse()].map((r, i) => (
-              <ReviewCard key={`r2-${i}`} r={r} />
-            ))}
-          </div>
-        </div>
-
-        <div className="text-center mt-10 px-6">
-          <a
-            href="https://maps.app.goo.gl/dukyEBnEEe54GWbi9"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-ghost-dark"
+          {/* ── Featured quote — hero testimonial ── */}
+          <div
+            ref={useReveal(80)}
+            className="relative rounded-2xl mb-10 px-8 md:px-14 py-12"
+            style={{ background: C.navy, overflow: "hidden" }}
           >
-            Alle 24 Bewertungen auf Google lesen
-          </a>
+            {/* Decorative quotation mark */}
+            <div
+              aria-hidden="true"
+              style={{ position: "absolute", top: "-0.5rem", left: "2rem", fontFamily: "'Cormorant Garamond', serif", fontSize: "12rem", lineHeight: 1, color: C.gold, opacity: 0.08, pointerEvents: "none", userSelect: "none" }}
+            >
+              &ldquo;
+            </div>
+            <div className="relative z-10 flex flex-col md:flex-row gap-8 md:gap-14 items-start">
+              <div className="flex-1">
+                <p style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(1.25rem, 2.5vw, 1.625rem)", lineHeight: 1.6, color: "#f5f0e8", fontStyle: "italic" }}>
+                  &ldquo;In einer der schwersten Stunden unseres Lebens hat uns Leonie Vogt mit unglaublicher Wärme und Professionalität begleitet. Jedes Detail wurde mit Sorgfalt und Respekt behandelt. Wir sind von Herzen dankbar.&rdquo;
+                </p>
+                <div className="flex items-center gap-4 mt-6">
+                  <div style={{ width: "2.75rem", height: "2.75rem", borderRadius: "9999px", background: C.gold, color: C.navy, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'DM Sans', sans-serif", fontWeight: 700, fontSize: "0.8125rem", flexShrink: 0 }}>MB</div>
+                  <div>
+                    <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.875rem", color: "#f5f0e8" }}>Monika Bauer</div>
+                    <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: C.gold }}>vor 3 Monaten · Google-Bewertung</div>
+                  </div>
+                  <div style={{ color: C.gold, fontSize: "0.875rem", letterSpacing: "0.1em", marginLeft: "auto" }}>★★★★★</div>
+                </div>
+              </div>
+              {/* Trust metrics column */}
+              <div className="flex-shrink-0 flex flex-col gap-5 md:border-l md:pl-10" style={{ borderColor: "rgba(221,170,42,0.2)" }}>
+                {[
+                  { value: "5,0", label: "Durchschnitt" },
+                  { value: "24", label: "Bewertungen" },
+                  { value: "100%", label: "Empfehlen uns" },
+                ].map(({ value, label }) => (
+                  <div key={label} className="text-center">
+                    <div style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "2rem", lineHeight: 1, color: C.gold }}>{value}</div>
+                    <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.6875rem", color: C.stone, textTransform: "uppercase", letterSpacing: "0.1em", marginTop: "2px" }}>{label}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* ── 3-column card grid ── */}
+          <div ref={useReveal(120)} className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
+            {[reviews[0], reviews[1], reviews[2], reviews[4], reviews[3], reviews[5]].map((r, i) => (
+              <div
+                key={i}
+                className="luxury-card p-7 flex flex-col gap-4 group hover:shadow-xl transition-shadow duration-300"
+              >
+                {/* Header */}
+                <div className="flex items-center gap-3">
+                  <div style={{ width: "2.25rem", height: "2.25rem", borderRadius: "9999px", background: C.gold, color: C.navy, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'DM Sans', sans-serif", fontWeight: 700, fontSize: "0.75rem", flexShrink: 0 }}>
+                    {r.initials}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.8125rem", color: C.navy }}>{r.name}</div>
+                    <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.6875rem", color: C.stone }}>{r.date}</div>
+                  </div>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="flex-shrink-0"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+                </div>
+                {/* Stars */}
+                <div style={{ color: C.gold, fontSize: "0.8125rem", letterSpacing: "0.08em" }}>★★★★★</div>
+                {/* Quote */}
+                <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.8125rem", lineHeight: 1.75, color: C.anthracite, flexGrow: 1 }}>
+                  &ldquo;{r.text}&rdquo;
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {/* ── CTA ── */}
+          <div ref={useReveal(160)} className="text-center">
+            <a
+              href="https://maps.app.goo.gl/dukyEBnEEe54GWbi9"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-ghost-dark"
+            >
+              Alle 24 Bewertungen auf Google lesen
+            </a>
+          </div>
+
         </div>
       </section>
 
