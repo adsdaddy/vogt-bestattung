@@ -906,95 +906,53 @@ Ich begleite Menschen — nicht nur Familien, nicht nur in der Region. Jeder Abs
             </h2>
           </div>
 
-          {/* Masonry-style photo grid */}
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(3, 1fr)",
-              gridTemplateRows: "auto",
-              gap: "0.75rem",
-            }}
-          >
-            {/* Large left — ceremony */}
-            <div ref={useReveal(0)} style={{ gridColumn: "1", gridRow: "1 / 3", borderRadius: "0.75rem", overflow: "hidden", aspectRatio: "3/4" }}>
+          {/* ── Row 1: 3-column editorial ── */}
+          {/* Col 1 wide (2/3) + Col 2 narrow (1/3) */}
+          <div ref={useReveal(0)} className="grid grid-cols-3 gap-3 mb-3">
+            {/* Large left — spans 2 cols */}
+            <div className="col-span-2 rounded-xl overflow-hidden" style={{ height: "340px" }}>
               <img
                 src={ASSETS.lebensabschied11}
                 alt="Lebensabschiedsfeier zu Hause — persönlicher Abschied im vertrauten Umfeld"
-                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform 0.6s ease" }}
+                className="w-full h-full object-cover block transition-transform duration-500 hover:scale-105"
                 loading="lazy"
-                onMouseEnter={e => (e.currentTarget.style.transform = "scale(1.03)")}
-                onMouseLeave={e => (e.currentTarget.style.transform = "scale(1)")}
               />
             </div>
-            {/* Top center — Krematorium */}
-            <div ref={useReveal(80)} style={{ borderRadius: "0.75rem", overflow: "hidden", aspectRatio: "4/3" }}>
-              <img
-                src={ASSETS.abschiedKrematorium24}
-                alt="Abschied am Krematorium — stille Zeremonie mit Blumenschmuck"
-                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform 0.6s ease" }}
-                loading="lazy"
-                onMouseEnter={e => (e.currentTarget.style.transform = "scale(1.03)")}
-                onMouseLeave={e => (e.currentTarget.style.transform = "scale(1)")}
-              />
-            </div>
-            {/* Top right — office/workspace */}
-            <div ref={useReveal(160)} style={{ borderRadius: "0.75rem", overflow: "hidden", aspectRatio: "4/3" }}>
-              <img
-                src={ASSETS.vogtOffice}
-                alt="VOGT Bestattungen — Büro und Beratungsraum in Dettingen unter Teck"
-                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform 0.6s ease" }}
-                loading="lazy"
-                onMouseEnter={e => (e.currentTarget.style.transform = "scale(1.03)")}
-                onMouseLeave={e => (e.currentTarget.style.transform = "scale(1)")}
-              />
-            </div>
-            {/* Bottom center — Friedhof */}
-            <div ref={useReveal(120)} style={{ borderRadius: "0.75rem", overflow: "hidden", aspectRatio: "4/3" }}>
-              <img
-                src={ASSETS.friedhofBegegnung}
-                alt="Friedhof als Ort der Begegnung und Stille — Trauerbegleitung VOGT Bestattungen"
-                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform 0.6s ease" }}
-                loading="lazy"
-                onMouseEnter={e => (e.currentTarget.style.transform = "scale(1.03)")}
-                onMouseLeave={e => (e.currentTarget.style.transform = "scale(1)")}
-              />
-            </div>
-            {/* Bottom right — Abschied Krematorium */}
-            <div ref={useReveal(200)} style={{ borderRadius: "0.75rem", overflow: "hidden", aspectRatio: "4/3" }}>
-              <img
-                src={ASSETS.abschiedKrematorium1}
-                alt="Persönlicher Abschied am Krematorium — Blumen und Kerzen"
-                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform 0.6s ease" }}
-                loading="lazy"
-                onMouseEnter={e => (e.currentTarget.style.transform = "scale(1.03)")}
-                onMouseLeave={e => (e.currentTarget.style.transform = "scale(1)")}
-              />
+            {/* Right column: two stacked images — same total height as left */}
+            <div className="flex flex-col gap-3" style={{ height: "340px" }}>
+              <div className="rounded-xl overflow-hidden" style={{ flex: 1, minHeight: 0 }}>
+                <img
+                  src={ASSETS.abschiedKrematorium24}
+                  alt="Abschied am Krematorium — stille Zeremonie mit Blumenschmuck"
+                  className="w-full h-full object-cover block transition-transform duration-500 hover:scale-105"
+                  loading="lazy"
+                />
+              </div>
+              <div className="rounded-xl overflow-hidden" style={{ flex: 1, minHeight: 0 }}>
+                <img
+                  src={ASSETS.vogtOffice}
+                  alt="VOGT Bestattungen — Büro und Beratungsraum in Dettingen unter Teck"
+                  className="w-full h-full object-cover block transition-transform duration-500 hover:scale-105"
+                  loading="lazy"
+                />
+              </div>
             </div>
           </div>
 
-          {/* Second row */}
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(4, 1fr)",
-              gap: "0.75rem",
-              marginTop: "0.75rem",
-            }}
-          >
+          {/* ── Row 2: 4 equal squares ── */}
+          <div ref={useReveal(100)} className="grid grid-cols-4 gap-3">
             {[
+              { src: ASSETS.friedhofBegegnung, alt: "Friedhof als Ort der Begegnung und Stille" },
+              { src: ASSETS.abschiedKrematorium1, alt: "Persönlicher Abschied am Krematorium — Blumen und Kerzen" },
               { src: ASSETS.erinnerungsglas, alt: "Erinnerungsglas — individuelles Gedenkstück von VOGT Bestattungen" },
               { src: ASSETS.pilzUrne, alt: "Pilzurne — nachhaltige Bestattung in der Natur" },
-              { src: ASSETS.lebensabschied28, alt: "Lebensabschiedsfeier zu Hause — Kerzen und persönliche Dekoration" },
-              { src: ASSETS.dsc03883, alt: "Trauerfeier — würdevoller Abschied mit VOGT Bestattungen" },
             ].map(({ src, alt }, i) => (
-              <div key={i} ref={useReveal(i * 60)} style={{ borderRadius: "0.75rem", overflow: "hidden", aspectRatio: "1/1" }}>
+              <div key={i} className="rounded-xl overflow-hidden" style={{ height: "180px" }}>
                 <img
                   src={src}
                   alt={alt}
-                  style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform 0.6s ease" }}
+                  className="w-full h-full object-cover block transition-transform duration-500 hover:scale-105"
                   loading="lazy"
-                  onMouseEnter={e => (e.currentTarget.style.transform = "scale(1.05)")}
-                  onMouseLeave={e => (e.currentTarget.style.transform = "scale(1)")}
                 />
               </div>
             ))}
