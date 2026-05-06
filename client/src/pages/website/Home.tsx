@@ -250,14 +250,15 @@ const regions = [
   { label: "Weilheim",       slug: "weilheim-teck" },
   { label: "Bissingen",      slug: "bissingen" },
   { label: "Lenningen",      slug: "lenningen" },
-  { label: "Owen",           slug: "owen" },
+  { label: "Owen / Teck",    slug: "owen" },
   { label: "Holzmaden",      slug: "holzmaden" },
+  { label: "Neidlingen",     slug: "neidlingen" },
 ];
 
 const processSteps = [
   { step: "01", title: "Erster Anruf",         desc: "Sie rufen uns an — rund um die Uhr, persönlich. Kein Anrufbeantworter, keine Warteschleife. Wir sind sofort für Sie da." },
   { step: "02", title: "Persönliche Beratung", desc: "Leonie Vogt kommt zu Ihnen oder wir sprechen in Ruhe am Telefon. Kostenlos, unverbindlich, ohne Druck." },
-  { step: "03", title: "Gemeinsame Planung",   desc: "Wir gestalten den Abschied ganz nach Ihren Wünschen — von der Bestattungsart bis zu jedem Detail der Feier." },
+  { step: "03", title: "Gemeinsame Planung",   desc: "Wir gestalten den Abschied ganz nach Ihren Wünschen — von der Bestattungsart bis zu jedem Detail der Abschiednahme." },
   { step: "04", title: "Würdevolle Begleitung",desc: "Wir übernehmen alle Formalitäten und begleiten Sie und Ihre Familie durch den gesamten Prozess — einfühlsam und zuverlässig." },
 ];
 
@@ -294,17 +295,35 @@ export default function Home() {
   const count15 = useCountUp(15, 1.6);
   const count8  = useCountUp(8, 1.4);
 
-  /* Lightbox state for Einblicke gallery */
+  /* Lightbox + Slideshow state for Einblicke gallery */
   const [einblickeLb, setEinblickeLb] = useState<number | null>(null);
+  const [slideIndex, setSlideIndex] = useState(0);
   const einblickeImages = [
-    { src: ASSETS.lebensabschied11, alt: "Lebensabschiedsfeier zu Hause — persönlicher Abschied im vertrauten Umfeld" },
+    { src: ASSETS.lebensabschied11,      alt: "Lebensabschiedsfeier zu Hause — persönlicher Abschied im vertrauten Umfeld" },
     { src: ASSETS.abschiedKrematorium24, alt: "Abschied am Krematorium — stille Zeremonie mit Blumenschmuck" },
-    { src: ASSETS.vogtOffice, alt: "VOGT Bestattungen — Büro und Beratungsraum in Dettingen unter Teck" },
-    { src: ASSETS.friedhofBegegnung, alt: "Friedhof als Ort der Begegnung und Stille" },
-    { src: ASSETS.abschiedKrematorium1, alt: "Persönlicher Abschied am Krematorium — Blumen und Kerzen" },
-    { src: ASSETS.erinnerungsglas, alt: "Erinnerungsglas — individuelles Gedenkstück von VOGT Bestattungen" },
-    { src: ASSETS.pilzUrne, alt: "Pilzurne — nachhaltige Bestattung in der Natur" },
+    { src: ASSETS.vogtOffice,            alt: "VOGT Bestattungen — Büro und Beratungsraum in Dettingen unter Teck" },
+    { src: ASSETS.friedhofBegegnung,     alt: "Friedhof als Ort der Begegnung und Stille" },
+    { src: ASSETS.abschiedKrematorium1,  alt: "Persönlicher Abschied am Krematorium — Blumen und Kerzen" },
+    { src: ASSETS.erinnerungsglas,       alt: "Erinnerungsglas — individuelles Gedenkstück von VOGT Bestattungen" },
+    { src: ASSETS.pilzUrne,              alt: "Pilzurne — nachhaltige Bestattung in der Natur" },
+    { src: ASSETS.urnenKreativ,          alt: "Kreative Urnen — individuelle Bestattungsmöglichkeiten" },
+    { src: ASSETS.dsc03883,              alt: "Trauerfeier — persönliche Gestaltung" },
+    { src: ASSETS.dsc03902,              alt: "Abschied — Blumenschmuck und Kerzen" },
+    { src: ASSETS.dsc04303,              alt: "Trauerfeier — stille Momente" },
+    { src: ASSETS.dsc04308,              alt: "Abschiedsfeier — Würde und Wärme" },
+    { src: ASSETS.dsc04314,              alt: "Trauerbegleitung — Leonie Vogt" },
+    { src: ASSETS.dsc04367,              alt: "Bestattung — naturverbunden und würdevoll" },
+    { src: ASSETS.dsc07361,              alt: "Abschied — persönliche Handschrift" },
+    { src: ASSETS.arbeit,                alt: "Leonie Vogt bei der Arbeit — Vorbereitung einer Trauerfeier" },
+    { src: ASSETS.abschiedsrituale,      alt: "Persönliche Abschiedsrituale an der Trauerfeier" },
+    { src: ASSETS.lebensabschied28,      alt: "Lebensabschied — würdevoller Abschied" },
+    { src: ASSETS.erinnerungen,          alt: "Erinnerungen — Gedenkstücke und Andenken" },
   ];
+  const SLIDES_PER_VIEW = 3; // number of images visible at once — 3 cols, ~7 pages for 19 images
+  const maxSlide = Math.max(0, einblickeImages.length - SLIDES_PER_VIEW);
+  const prevSlide = () => setSlideIndex(i => Math.max(0, i - 1));
+  const nextSlide = () => setSlideIndex(i => Math.min(maxSlide, i + 1));
+  const visibleImages = einblickeImages.slice(slideIndex, slideIndex + SLIDES_PER_VIEW);
 
   /* Lightbox state for Oase gallery */
   const [oaseLb, setOaseLb] = useState<number | null>(null);
@@ -377,7 +396,7 @@ export default function Home() {
           {/* Overline */}
           <div className="flex items-center gap-3 mb-8 animate-hero-delay-1">
             <div style={{ width: "2.5rem", height: "1px", background: C.gold }} />
-            <span className="section-label" style={{ color: "rgba(221,170,42,0.8)" }}>Bestattungsunternehmen · Kirchheim/Teck & Umgebung</span>
+            <span className="section-label" style={{ color: "rgba(221,170,42,0.8)" }}>Bestattungsunternehmen · Dettingen unter Teck & Umgebung</span>
           </div>
 
           {/* Display heading */}
@@ -447,7 +466,7 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
         <div className="max-w-6xl mx-auto px-6 md:px-10 py-5 flex flex-wrap justify-center md:justify-between gap-4">
           {[
             { label: "24/7 Erreichbar",        sub: "Kein Anrufbeantworter" },
-            { label: "15+ Jahre Erfahrung",    sub: "In der Teck-Region" },
+            { label: "15+ Jahre Erfahrung",    sub: "Überregional tätig" },
             { label: "Kostenlose Beratung",    sub: "Unverbindlich & diskret" },
             { label: "Diskret & persönlich",   sub: "Kein Konzern" },
           ].map(b => (
@@ -477,7 +496,7 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
           <div className="px-8 py-6 text-center" style={{ borderRight: "1px solid rgba(221,170,42,0.08)" }}>
             <div className="stat-number"><span ref={count15.ref}>{count15.display}</span>+</div>
             <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(245,245,247,0.55)", marginTop: "0.5rem" }}>Jahre Erfahrung</div>
-            <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: "rgba(245,245,247,0.3)", marginTop: "0.25rem" }}>In der Teck-Region verwurzelt</div>
+            <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: "rgba(245,245,247,0.3)", marginTop: "0.25rem" }}>Überregional tätig</div>
           </div>
           {/* 100% — static */}
           <div className="px-8 py-6 text-center" style={{ borderRight: "1px solid rgba(221,170,42,0.08)" }}>
@@ -489,7 +508,7 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
           <div className="px-8 py-6 text-center" style={{ borderRight: "1px solid rgba(221,170,42,0.08)" }}>
             <div className="stat-number"><span ref={count8.ref}>{count8.display}</span></div>
             <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(245,245,247,0.55)", marginTop: "0.5rem" }}>Bestattungsarten</div>
-            <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: "rgba(245,245,247,0.3)", marginTop: "0.25rem" }}>Von klassisch bis naturverbunden</div>
+            <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: "rgba(245,245,247,0.3)", marginTop: "0.25rem" }}>9 weitere auf Anfrage</div>
           </div>
         </div>
       </section>
@@ -638,10 +657,10 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
               Bestatterin aus<br /><em style={{ fontStyle: "italic", color: C.gold, fontWeight: 300 }}>Berufung & Überzeugung</em>
             </h2>
             <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", lineHeight: 1.75, color: C.anthracite, marginBottom: "1rem" }}>
-              Ich glaube, dass jeder Mensch einen Abschied verdient, der seiner Einzigartigkeit gerecht wird. Als Bestatterin aus Dettingen unter Teck begleite ich Familien mit echtem Einfühlungsvermögen — nicht als Dienstleisterin, sondern als Mensch.
+              Ich glaube, dass jeder Mensch einen Abschied verdient, der seiner Einzigartigkeit gerecht wird. Als Bestatterin aus Dettingen unter Teck begleite ich mit echtem Einfühlungsvermögen — nicht als Dienstleisterin, sondern als Mensch.
             </p>
             <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", lineHeight: 1.75, color: C.stone, marginBottom: "2.5rem" }}>
-Ich begleite Menschen — nicht nur Familien, nicht nur in der Region. Jeder Abschied verdient Würde, Wärme und eine persönliche Handschrift.
+"Bestatter in der Nähe" sind nicht zwangsläufig Bestatter, die Ihnen auch nahe sind. Ich bin nicht ortsgebunden und komme auch zu Ihnen — weit über die Region hinaus.
             </p>
 
             {/* Certifications as horizontal rule items */}
@@ -690,6 +709,8 @@ Ich begleite Menschen — nicht nur Familien, nicht nur in der Region. Jeder Abs
               { label: "24/7 erreichbar",             desc: "Kein Anrufbeantworter — immer persönlich, immer für Sie da." },
               { label: "Bestatterin mit Herz",         desc: "Leonie Vogt begleitet Sie persönlich — nicht anonym, nicht als Konzern." },
               { label: "FriedWald®-Partner",           desc: "Naturnahe Bestattungen im Wald — offiziell zertifiziert." },
+              { label: "Ruheforst-Partner",             desc: "Naturnahe Waldbestattungen im Ruheforst — offiziell zertifiziert." },
+              { label: "Oase der Ewigkeit",             desc: "Einzigartiger Bestattungsort in den Schweizer Alpen." },
               { label: "VuB-Mitglied",                 desc: "Verband unabhängiger Bestatter — für Qualität und Transparenz." },
               { label: "Bestattungstreuhand",          desc: "Ihr Vorsorgekapital ist sicher und gesetzlich geschützt." },
               { label: "Trauerbegleitung für Kinder",  desc: "Zertifizierte Trauerbegleitung für Kinder — einfühlsam und professionell." },
@@ -833,9 +854,12 @@ Ich begleite Menschen — nicht nur Familien, nicht nur in der Region. Jeder Abs
           <div ref={useReveal()} className="flex flex-col md:flex-row items-start md:items-center gap-6">
             <div className="flex-shrink-0">
               <p className="section-label mb-1">Unsere Region</p>
-              <div style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "1.375rem", color: C.navy }}>
-                Ihr Bestatter im Teck-Umkreis
+              <div style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "1.375rem", color: C.navy, marginBottom: "0.5rem" }}>
+                Ihr Bestatter — überregional für Sie da
               </div>
+              <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.8125rem", color: C.stone, maxWidth: "22rem", lineHeight: 1.6 }}>
+                Bestatter in der Nähe sind nicht immer wirklich nah. Wir sind es — persönlich und ohne Umwege, auch weit über die Teck-Region hinaus.
+              </p>
             </div>
             <div style={{ width: "1px", height: "3rem", background: "rgba(221,170,42,0.3)", flexShrink: 0 }} className="hidden md:block" />
             <div className="flex flex-wrap gap-2">
@@ -849,6 +873,11 @@ Ich begleite Menschen — nicht nur Familien, nicht nur in der Region. Jeder Abs
                   </span>
                 </Link>
               ))}
+              <span
+                style={{ display: "inline-block", padding: "0.375rem 1rem", borderRadius: "9999px", fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.8125rem", color: C.gold, background: "rgba(221,170,42,0.1)", border: "1px solid rgba(221,170,42,0.4)", boxShadow: "0 1px 4px rgba(0,0,0,0.04)" }}
+              >
+                + überregional tätig
+              </span>
             </div>
           </div>
         </div>
@@ -919,10 +948,18 @@ Ich begleite Menschen — nicht nur Familien, nicht nur in der Region. Jeder Abs
                 <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: C.gold, marginBottom: "1.25rem" }}>
                   Öffnungszeiten
                 </p>
+                {/* 24/7 highlight */}
+                <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", padding: "0.875rem", borderRadius: "0.5rem", background: "rgba(221,170,42,0.08)", border: "1px solid rgba(221,170,42,0.2)", marginBottom: "1.25rem" }}>
+                  <span style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 600, fontSize: "1.75rem", color: C.gold, lineHeight: 1 }}>24/7</span>
+                  <div>
+                    <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.8125rem", color: C.navy, margin: 0 }}>Telefonisch erreichbar</p>
+                    <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: C.stone, margin: 0 }}>Kein Anrufbeantworter</p>
+                  </div>
+                </div>
                 {[
-                  { day: "Montag",      time: "10:00 – 11:30 Uhr" },
-                  { day: "Donnerstag",  time: "16:00 – 17:30 Uhr" },
-                  { day: "Telefonisch", time: "24/7 erreichbar" },
+                  { day: "Infostunde Montag",    time: "10:00 – 11:30 Uhr" },
+                  { day: "Infostunde Donnerstag",time: "16:00 – 17:30 Uhr" },
+                  { day: "Termine",              time: "nach Vereinbarung" },
                 ].map(({ day, time }) => (
                   <div key={day} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0.625rem 0", borderBottom: `1px solid rgba(221,170,42,0.1)`, fontFamily: "'DM Sans', sans-serif" }}>
                     <span style={{ fontWeight: 400, fontSize: "0.875rem", color: C.anthracite }}>{day}</span>
@@ -930,7 +967,7 @@ Ich begleite Menschen — nicht nur Familien, nicht nur in der Region. Jeder Abs
                   </div>
                 ))}
                 <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: C.stone, marginTop: "1rem", lineHeight: 1.6 }}>
-                  Termine außerhalb der Sprechzeiten sind jederzeit nach Vereinbarung möglich.
+                  Auch überregional tätig — wir kommen zu Ihnen, wo immer Sie uns brauchen.
                 </p>
               </div>
             </div>
@@ -998,77 +1035,88 @@ Ich begleite Menschen — nicht nur Familien, nicht nur in der Region. Jeder Abs
             </h2>
           </div>
 
-          {/* ── Row 1: 3-column editorial ── */}
-          {/* Col 1 wide (2/3) + Col 2 narrow (1/3) */}
-          <div ref={useReveal(0)} className="grid grid-cols-3 gap-3 mb-3">
-            {/* Large left — spans 2 cols, index 0 */}
-            <div
-              className="col-span-2 rounded-xl overflow-hidden cursor-zoom-in"
-              style={{ height: "340px" }}
-              onClick={() => setEinblickeLb(0)}
-              title="Vergrößern"
-            >
-              <img
-                src={ASSETS.lebensabschied11}
-                alt="Lebensabschiedsfeier zu Hause — persönlicher Abschied im vertrauten Umfeld"
-                className="w-full h-full object-cover block transition-transform duration-500 hover:scale-105"
-                loading="lazy"
-              />
+          {/* ── Slideshow with navigation ── */}
+          <div ref={useReveal(0)}>
+            {/* Main slideshow grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
+              {visibleImages.map(({ src, alt }, i) => (
+                <div
+                  key={slideIndex + i}
+                  className="rounded-xl overflow-hidden cursor-zoom-in"
+                  style={{ height: "260px" }}
+                  onClick={() => setEinblickeLb(slideIndex + i)}
+                  title="Vergrößern"
+                >
+                  <img
+                    src={src}
+                    alt={alt}
+                    className="w-full h-full object-cover block transition-transform duration-500 hover:scale-105"
+                    loading="lazy"
+                  />
+                </div>
+              ))}
             </div>
-            {/* Right column: two stacked images — same total height as left */}
-            <div className="flex flex-col gap-3" style={{ height: "340px" }}>
-              <div
-                className="rounded-xl overflow-hidden cursor-zoom-in"
-                style={{ flex: 1, minHeight: 0 }}
-                onClick={() => setEinblickeLb(1)}
-                title="Vergrößern"
-              >
-                <img
-                  src={ASSETS.abschiedKrematorium24}
-                  alt="Abschied am Krematorium — stille Zeremonie mit Blumenschmuck"
-                  className="w-full h-full object-cover block transition-transform duration-500 hover:scale-105"
-                  loading="lazy"
-                />
-              </div>
-              <div
-                className="rounded-xl overflow-hidden cursor-zoom-in"
-                style={{ flex: 1, minHeight: 0 }}
-                onClick={() => setEinblickeLb(2)}
-                title="Vergrößern"
-              >
-                <img
-                  src={ASSETS.vogtOffice}
-                  alt="VOGT Bestattungen — Büro und Beratungsraum in Dettingen unter Teck"
-                  className="w-full h-full object-cover block transition-transform duration-500 hover:scale-105"
-                  loading="lazy"
-                />
-              </div>
-            </div>
-          </div>
 
-          {/* ── Row 2: 4 equal squares ── */}
-          <div ref={useReveal(100)} className="grid grid-cols-4 gap-3">
-            {[
-              { src: ASSETS.friedhofBegegnung, alt: "Friedhof als Ort der Begegnung und Stille", idx: 3 },
-              { src: ASSETS.abschiedKrematorium1, alt: "Persönlicher Abschied am Krematorium — Blumen und Kerzen", idx: 4 },
-              { src: ASSETS.erinnerungsglas, alt: "Erinnerungsglas — individuelles Gedenkstück von VOGT Bestattungen", idx: 5 },
-              { src: ASSETS.pilzUrne, alt: "Pilzurne — nachhaltige Bestattung in der Natur", idx: 6 },
-            ].map(({ src, alt, idx }) => (
-              <div
-                key={idx}
-                className="rounded-xl overflow-hidden cursor-zoom-in"
-                style={{ height: "180px" }}
-                onClick={() => setEinblickeLb(idx)}
-                title="Vergrößern"
+            {/* Navigation row */}
+            <div className="flex items-center justify-between mt-4">
+              {/* Prev / Next arrows */}
+              <button
+                onClick={prevSlide}
+                disabled={slideIndex === 0}
+                aria-label="Vorherige Bilder"
+                style={{
+                  display: "flex", alignItems: "center", justifyContent: "center",
+                  width: "2.5rem", height: "2.5rem", borderRadius: "50%",
+                  border: `1px solid rgba(221,170,42,${slideIndex === 0 ? "0.15" : "0.4"})`,
+                  background: "transparent", cursor: slideIndex === 0 ? "not-allowed" : "pointer",
+                  color: slideIndex === 0 ? "rgba(13,27,42,0.25)" : C.navy,
+                  transition: "all 0.2s",
+                }}
               >
-                <img
-                  src={src}
-                  alt={alt}
-                  className="w-full h-full object-cover block transition-transform duration-500 hover:scale-105"
-                  loading="lazy"
-                />
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
+              </button>
+
+              {/* Dot indicators */}
+              <div className="flex gap-2 items-center">
+                {Array.from({ length: maxSlide + 1 }).map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setSlideIndex(i)}
+                    aria-label={`Seite ${i + 1}`}
+                    style={{
+                      width: i === slideIndex ? "1.5rem" : "0.5rem",
+                      height: "0.5rem",
+                      borderRadius: "9999px",
+                      background: i === slideIndex ? C.gold : "rgba(221,170,42,0.25)",
+                      border: "none", cursor: "pointer",
+                      transition: "all 0.3s ease",
+                      padding: 0,
+                    }}
+                  />
+                ))}
               </div>
-            ))}
+
+              <button
+                onClick={nextSlide}
+                disabled={slideIndex === maxSlide}
+                aria-label="Nächste Bilder"
+                style={{
+                  display: "flex", alignItems: "center", justifyContent: "center",
+                  width: "2.5rem", height: "2.5rem", borderRadius: "50%",
+                  border: `1px solid rgba(221,170,42,${slideIndex === maxSlide ? "0.15" : "0.4"})`,
+                  background: "transparent", cursor: slideIndex === maxSlide ? "not-allowed" : "pointer",
+                  color: slideIndex === maxSlide ? "rgba(13,27,42,0.25)" : C.navy,
+                  transition: "all 0.2s",
+                }}
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
+              </button>
+            </div>
+
+            {/* Counter */}
+            <p style={{ textAlign: "center", fontFamily: "'DM Sans', sans-serif", fontSize: "0.75rem", color: C.stone, marginTop: "0.75rem" }}>
+              {slideIndex + 1}–{Math.min(slideIndex + SLIDES_PER_VIEW, einblickeImages.length)} von {einblickeImages.length} Bildern
+            </p>
           </div>
         </div>
       </section>

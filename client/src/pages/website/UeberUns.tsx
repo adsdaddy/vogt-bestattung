@@ -42,16 +42,19 @@ const team = [
 ];
 
 const partners: { name: string; role: string; img: string; desc: string }[] = [
-  { name: "Herzklänge", role: "Musik & Gesang", img: ASSETS.herzklange, desc: "Christian Melzer und seine Gesangspartnerin verleihen der Lebensabschiedsfeier mit gefühlvollen Liedern und abgestimmter Gitarrenbegleitung einen ganz besonderen Glanz." },
-  { name: "Rüdiger Husemeyer", role: "Ausgebildeter Tenor", img: ASSETS.rudigerHusemeyer, desc: "Begleitet Trauerfeiern mit einfühlsamem Gesang — von traditionellen Kirchenliedern über klassische Arien bis hin zu modernen, persönlich ausgewählten Stücken." },
+  // Redner
   { name: "Markus Kaufmann", role: "Freier Prediger & Redner", img: ASSETS.markusKaufmann, desc: "Markus, seine Stimme und sanfte Art schaffen es immer wieder, unseren Kunden einen Abschied mit den richtigen Worten zu begleiten. Sein Herz schlägt für die Region." },
-  { name: "Mein Herzjuwel", role: "Trauerbegleitung & Schmuck", img: ASSETS.meinHerzjuwel, desc: "Anja von Mein Herzjuwel schafft einzigartige Erinnerungsstücke und begleitet Trauernde mit feinsinniger Beratung und persönlichen Andenken." },
   {
     name: "Regine Kübler-Probst",
     role: "Freie Trauerrednerin",
     img: ASSETS.regineKueblerProbst,
     desc: "Regine Kübler-Probst ist Mutter von drei erwachsenen Kindern und Trauerrednerin mit langjähriger Erfahrung. Sie begleitet Hinterbliebene auf ihrem Weg des Abschieds — einfühlsam, würdevoll und mit dem tiefen Anliegen, die Lebensgeschichte jedes Menschen sichtbar und hörbar zu machen.",
   },
+  // Musiker
+  { name: "Herzklänge", role: "Musik & Gesang", img: ASSETS.herzklange, desc: "Christian Melzer und seine Gesangspartnerin verleihen der Lebensabschiedsfeier mit gefühlvollen Liedern und abgestimmter Gitarrenbegleitung einen ganz besonderen Glanz." },
+  { name: "Rüdiger Husemeyer", role: "Ausgebildeter Tenor", img: ASSETS.rudigerHusemeyer, desc: "Begleitet Trauerfeiern mit einfühlsamem Gesang — von traditionellen Kirchenliedern über klassische Arien bis hin zu modernen, persönlich ausgewählten Stücken." },
+  // Schmuck & Trauerbegleitung
+  { name: "Mein Herzjuwel", role: "Trauerbegleitung & Schmuck", img: ASSETS.meinHerzjuwel, desc: "Anja von Mein Herzjuwel schafft einzigartige Erinnerungsstücke und begleitet Trauernde mit feinsinniger Beratung und persönlichen Andenken." },
 ];
 
 export default function UeberUns() {
@@ -122,23 +125,25 @@ export default function UeberUns() {
               className="text-base leading-relaxed mb-5"
               style={{ color: C.anthracite, fontFamily: "'DM Sans', sans-serif" }}
             >
-              Der Tod gehört zum Leben — und doch werden wir selten darauf vorbereitet. Als ich das
-              erste Mal erlebte, wie ein Abschied ohne die nötige Würde und Wärme verlief, wusste
-              ich: Das kann und muss besser gehen.
+              „Ihre Bestatterin mit Herz“ ist mein Herzensprojekt. Ich verfolge es, seit ich mit 15 Jahren das erste Mal ein Praktikum in einem Bestattungsunternehmen machte. Damals merkte ich, wie viel das Leben eigentlich wert ist und, dass mit dem Tod nicht einfach alles vorbei ist.
             </p>
             <p
               className="text-base leading-relaxed mb-5"
               style={{ color: C.stone, fontFamily: "'DM Sans', sans-serif" }}
             >
-              Heute begleite ich Familien in Kirchheim unter Teck, Dettingen und der gesamten
-              Teck-Region — mit dem Versprechen, dass jeder Mensch einen Abschied verdient, der
-              seiner Einzigartigkeit gerecht wird.
+              Der richtige Abschied ist wichtig – denn bereits bei der Abholung des Verstorbenen bis hin zur Trauerfeier beginnen wir mit dem Prozess der Trauerverarbeitung. Auch in meinem freiwilligen sozialen Jahr (FSJ) war der Kreislauf von Leben und Sterben bereits mein Thema: Als erste FSJ-Mitarbeiterin durfte ich meinen sozialen Dienst im Hospiz in Bietigheim-Bissingen leisten.
+            </p>
+            <p
+              className="text-base leading-relaxed mb-5"
+              style={{ color: C.stone, fontFamily: "'DM Sans', sans-serif" }}
+            >
+              Meinen Wunsch, Bestatterin und Trauerbegleiterin zu werden, habe ich auch neben meiner Ausbildung zur Zahnmedizinischen Fachangestellten weiterverfolgt. In der Arbeit bei verschiedenen Bestattungsunternehmen habe ich schließlich die Grundlagen geschaffen, meine Berufung auch als eingetragene Bestatterin bei der Handwerkskammer zum Beruf zu machen.
             </p>
             <p
               className="text-base leading-relaxed mb-10"
               style={{ color: C.stone, fontFamily: "'DM Sans', sans-serif" }}
             >
-              Als zertifizierte Trauerbegleiterin für Kinder begleite ich auch die Kleinsten einfühlsam durch ihre Trauer — weil jeder Mensch, unabhängig vom Alter, Raum für seine Gefühle braucht.
+              Gerne möchte ich auch Sie begleiten und mit meinem Anspruch an Trauerarbeit und Bestattungskultur überzeugen: Mit einem Verhältnis der Nähe. Mit Verständnis und der Zeit füreinander, die man dann braucht. Mit dem großen Vertrauen, das die Weitergabe eines geliebten Menschen für den letzten Weg erst möglich macht. Mit dem Herz am rechten Fleck.
             </p>
             <div className="flex flex-col gap-3">
               {COMPANY.certifications.map(cert => (
@@ -202,7 +207,7 @@ export default function UeberUns() {
                     <img
                       src={m.img}
                       alt={m.name}
-                      className="hover-reveal w-full h-full object-contain object-top"
+                      className="hover-reveal w-full h-full object-cover object-top"
                       loading="lazy"
                     />
                   ) : (

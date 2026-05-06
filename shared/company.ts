@@ -22,7 +22,7 @@ export const COMPANY = {
     thursday: "16:00 – 17:30 Uhr",
     note: "Termine nach Vereinbarung",
   },
-  certifications: ["VuB – Verband unabhängiger Bestatter", "FriedWald®-Partner", "Zertifizierte Trauerbegleitung für Kinder"],
+  certifications: ["VuB – Verband unabhängiger Bestatter", "FriedWald®-Partner", "Zertifizierte Trauerbegleitung für Kinder", "Ruheforst-Partner", "Oase der Ewigkeit", "und viele mehr"],
 } as const;
 
 export const CDN = "https://d2xsxph8kpxj0f.cloudfront.net/310519663451841155/V2n7PhE4HHx92aTiXbF8Ev";
