@@ -286,9 +286,34 @@ export default function Bestattungsvorsorge() {
             </div>
           </div>
         </div>
+      </section>      {/* ── ERINNERUNGS-GALERIE ────────────────────────────────── */}
+      <section style={{ padding: "4rem 1.5rem", background: C.cream }}>
+        <div style={{ maxWidth: "72rem", margin: "0 auto" }}>
+          <p style={{ textAlign: "center", fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(221,170,42,0.8)", marginBottom: "2.5rem" }}>
+            Individuelle Erinnerungsstücke
+          </p>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "1rem" }}>
+            {[
+              { src: ASSETS.erinnerungsglas, alt: "Erinnerungsglas — individuelles Andenken von VOGT Bestattungen" },
+              { src: ASSETS.urnenKreativ, alt: "Kreativ gestaltete Urne — individuelle Bestattungsvorsorge" },
+              { src: ASSETS.pilzUrne, alt: "Pilzurne — ökologische Bestattungsmöglichkeit" },
+              { src: ASSETS.erinnerungen, alt: "Erinnerungen — persönliche Gegenstände als Abschiedsbegleitung" },
+            ].map(({ src, alt }, i) => (
+              <div key={i} style={{ borderRadius: "0.875rem", overflow: "hidden", aspectRatio: "1", border: "1px solid rgba(221,170,42,0.15)" }}>
+                <img
+                  src={src}
+                  alt={alt}
+                  style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform 0.5s ease" }}
+                  loading="lazy"
+                  onMouseEnter={e => (e.currentTarget.style.transform = "scale(1.04)")}
+                  onMouseLeave={e => (e.currentTarget.style.transform = "scale(1)")}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
-
-      {/* ── FAQ ──────────────────────────────────────────────────────────── */}
+      {/* ── FAQ ──────────────────────────────────────────── */}
       <section style={{ padding: "6rem 1.5rem", background: C.cream }}>
         <div style={{ maxWidth: "48rem", margin: "0 auto" }}>
           <div ref={rFaqHead} style={{ textAlign: "center", marginBottom: "3rem" }}>

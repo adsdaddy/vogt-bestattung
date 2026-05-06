@@ -885,6 +885,124 @@ export default function Home() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════════
+          EINBLICKE — Real photo gallery
+      ═══════════════════════════════════════════════════════════════════ */}
+      <section style={{ background: C.cream }} aria-label="Einblicke in unsere Arbeit">
+        <div className="max-w-6xl mx-auto px-6 md:px-10 py-20">
+          <div ref={useReveal()} className="text-center mb-14">
+            <p className="section-label mb-3">Einblicke</p>
+            <h2
+              style={{
+                fontFamily: "'Cormorant Garamond', serif",
+                fontWeight: 400,
+                fontSize: "clamp(2rem, 4vw, 3rem)",
+                letterSpacing: "-0.03em",
+                lineHeight: 1.1,
+                color: C.navy,
+              }}
+            >
+              Würdevolle Abschiede —
+              <br /><em style={{ fontStyle: "italic", color: C.gold }}>mit Herz gestaltet</em>
+            </h2>
+          </div>
+
+          {/* Masonry-style photo grid */}
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(3, 1fr)",
+              gridTemplateRows: "auto",
+              gap: "0.75rem",
+            }}
+          >
+            {/* Large left — ceremony */}
+            <div ref={useReveal(0)} style={{ gridColumn: "1", gridRow: "1 / 3", borderRadius: "0.75rem", overflow: "hidden", aspectRatio: "3/4" }}>
+              <img
+                src={ASSETS.lebensabschied11}
+                alt="Lebensabschiedsfeier zu Hause — persönlicher Abschied im vertrauten Umfeld"
+                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform 0.6s ease" }}
+                loading="lazy"
+                onMouseEnter={e => (e.currentTarget.style.transform = "scale(1.03)")}
+                onMouseLeave={e => (e.currentTarget.style.transform = "scale(1)")}
+              />
+            </div>
+            {/* Top center — Krematorium */}
+            <div ref={useReveal(80)} style={{ borderRadius: "0.75rem", overflow: "hidden", aspectRatio: "4/3" }}>
+              <img
+                src={ASSETS.abschiedKrematorium24}
+                alt="Abschied am Krematorium — stille Zeremonie mit Blumenschmuck"
+                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform 0.6s ease" }}
+                loading="lazy"
+                onMouseEnter={e => (e.currentTarget.style.transform = "scale(1.03)")}
+                onMouseLeave={e => (e.currentTarget.style.transform = "scale(1)")}
+              />
+            </div>
+            {/* Top right — office/workspace */}
+            <div ref={useReveal(160)} style={{ borderRadius: "0.75rem", overflow: "hidden", aspectRatio: "4/3" }}>
+              <img
+                src={ASSETS.vogtOffice}
+                alt="VOGT Bestattungen — Büro und Beratungsraum in Dettingen unter Teck"
+                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform 0.6s ease" }}
+                loading="lazy"
+                onMouseEnter={e => (e.currentTarget.style.transform = "scale(1.03)")}
+                onMouseLeave={e => (e.currentTarget.style.transform = "scale(1)")}
+              />
+            </div>
+            {/* Bottom center — Friedhof */}
+            <div ref={useReveal(120)} style={{ borderRadius: "0.75rem", overflow: "hidden", aspectRatio: "4/3" }}>
+              <img
+                src={ASSETS.friedhofBegegnung}
+                alt="Friedhof als Ort der Begegnung und Stille — Trauerbegleitung VOGT Bestattungen"
+                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform 0.6s ease" }}
+                loading="lazy"
+                onMouseEnter={e => (e.currentTarget.style.transform = "scale(1.03)")}
+                onMouseLeave={e => (e.currentTarget.style.transform = "scale(1)")}
+              />
+            </div>
+            {/* Bottom right — Abschied Krematorium */}
+            <div ref={useReveal(200)} style={{ borderRadius: "0.75rem", overflow: "hidden", aspectRatio: "4/3" }}>
+              <img
+                src={ASSETS.abschiedKrematorium1}
+                alt="Persönlicher Abschied am Krematorium — Blumen und Kerzen"
+                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform 0.6s ease" }}
+                loading="lazy"
+                onMouseEnter={e => (e.currentTarget.style.transform = "scale(1.03)")}
+                onMouseLeave={e => (e.currentTarget.style.transform = "scale(1)")}
+              />
+            </div>
+          </div>
+
+          {/* Second row */}
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(4, 1fr)",
+              gap: "0.75rem",
+              marginTop: "0.75rem",
+            }}
+          >
+            {[
+              { src: ASSETS.erinnerungsglas, alt: "Erinnerungsglas — individuelles Gedenkstück von VOGT Bestattungen" },
+              { src: ASSETS.pilzUrne, alt: "Pilzurne — nachhaltige Bestattung in der Natur" },
+              { src: ASSETS.lebensabschied28, alt: "Lebensabschiedsfeier zu Hause — Kerzen und persönliche Dekoration" },
+              { src: ASSETS.dsc03883, alt: "Trauerfeier — würdevoller Abschied mit VOGT Bestattungen" },
+            ].map(({ src, alt }, i) => (
+              <div key={i} ref={useReveal(i * 60)} style={{ borderRadius: "0.75rem", overflow: "hidden", aspectRatio: "1/1" }}>
+                <img
+                  src={src}
+                  alt={alt}
+                  style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform 0.6s ease" }}
+                  loading="lazy"
+                  onMouseEnter={e => (e.currentTarget.style.transform = "scale(1.05)")}
+                  onMouseLeave={e => (e.currentTarget.style.transform = "scale(1)")}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════════════════
           FINAL CTA — Dark, editorial
       ═══════════════════════════════════════════════════════════════════ */}
       <section className="relative py-28 px-6 overflow-hidden" style={{ background: C.navy }}>

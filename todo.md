@@ -100,3 +100,11 @@
 - [x] Dual-row marquee for Google reviews (two rows, opposite directions)
 - [x] Diagonal SVG dividers between sections (Cream → Navy transitions)
 - [x] Scroll sticky bar: bottom pill CTA after 65% scroll depth
+
+## Fresh Images Integration
+
+- [ ] Upload all suitable images to CDN (manus-upload-file --webdev)
+- [ ] Integrate images into Homepage (photo gallery section with real VOGT photos)
+- [ ] Integrate Vera portrait + workspace/ceremony photos into Über uns page
+- [ ] Integrate ceremony/farewell photos into Bestattungsarten pages
+- [ ] Integrate Trosttiger + Herzlicht + Urnen photos into Bestattungsvorsorge page

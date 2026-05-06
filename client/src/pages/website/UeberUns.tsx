@@ -18,7 +18,7 @@ const team = [
   {
     name: "Vera Hecker",
     role: "Bestatterin & Trauerbegleiterin",
-    img: ASSETS.veraHecker,
+    img: ASSETS.veraPortrait,
     bio: "Vera Hecker unterstützt das Team von Vogt Bestattungen mit großem Einfühlungsvermögen und Fachkompetenz. Ihre warmherzige Art gibt Angehörigen in schweren Stunden Halt und Orientierung.",
   },
   {
@@ -244,7 +244,81 @@ export default function UeberUns() {
         </div>
       </section>
 
-      {/* ── PARTNERS ─────────────────────────────────────────── */}
+      {/* ── EINBLICKE GALLERY ────────────────────────────────────── */}
+      <section className="py-20 px-6 md:px-10" style={{ background: C.warmWhite }}>
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-12 scroll-fade-up">
+            <span className="section-label mb-3 block">Einblicke</span>
+            <h2
+              className="display-heading"
+              style={{ fontSize: "var(--text-3xl)", color: C.navy }}
+            >
+              Unsere Arbeit —
+              <em style={{ fontStyle: "italic", color: C.gold }}> in Bildern</em>
+            </h2>
+          </div>
+
+          {/* 5-column photo strip */}
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-3 scroll-fade-up">
+            {[
+              { src: ASSETS.arbeit, alt: "Leonie Vogt bei der Arbeit — Vorbereitung einer Trauerfeier" },
+              { src: ASSETS.vogtOffice, alt: "VOGT Bestattungen Büro in Dettingen unter Teck" },
+              { src: ASSETS.dsc03902, alt: "Trauerfeier — Blumenschmuck und Kerzen" },
+              { src: ASSETS.dsc04303, alt: "Abschiedsfeier — persönliche Gestaltung" },
+              { src: ASSETS.dsc04308, alt: "Trauerbegleitung — stille Momente" },
+            ].map(({ src, alt }, i) => (
+              <div
+                key={i}
+                style={{
+                  borderRadius: "0.75rem",
+                  overflow: "hidden",
+                  aspectRatio: "3/4",
+                  border: `1px solid rgba(221,170,42,0.12)`,
+                }}
+              >
+                <img
+                  src={src}
+                  alt={alt}
+                  style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform 0.6s ease" }}
+                  loading="lazy"
+                  onMouseEnter={e => (e.currentTarget.style.transform = "scale(1.05)")}
+                  onMouseLeave={e => (e.currentTarget.style.transform = "scale(1)")}
+                />
+              </div>
+            ))}
+          </div>
+
+          {/* Second row — wider landscape */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mt-3 scroll-fade-up">
+            {[
+              { src: ASSETS.lebensabschied11, alt: "Lebensabschiedsfeier zu Hause — persönlicher Abschied im vertrauten Umfeld", ratio: "16/9" },
+              { src: ASSETS.abschiedKrematorium24, alt: "Abschied am Krematorium — stille Zeremonie", ratio: "16/9" },
+              { src: ASSETS.friedhofBegegnung, alt: "Friedhof als Ort der Begegnung und Stille", ratio: "16/9" },
+            ].map(({ src, alt, ratio }, i) => (
+              <div
+                key={i}
+                style={{
+                  borderRadius: "0.75rem",
+                  overflow: "hidden",
+                  aspectRatio: ratio,
+                  border: `1px solid rgba(221,170,42,0.12)`,
+                }}
+              >
+                <img
+                  src={src}
+                  alt={alt}
+                  style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform 0.6s ease" }}
+                  loading="lazy"
+                  onMouseEnter={e => (e.currentTarget.style.transform = "scale(1.03)")}
+                  onMouseLeave={e => (e.currentTarget.style.transform = "scale(1)")}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── PARTNERS ───────────────────────────────────────────────── */}
       <section
         className="py-24 px-6 md:px-10 texture-noise"
         style={{ background: C.navy }}

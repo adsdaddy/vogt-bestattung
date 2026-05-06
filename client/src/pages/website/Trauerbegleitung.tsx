@@ -97,8 +97,8 @@ export default function Trauerbegleitung() {
           </div>
           <div className="scroll-fade-right">
             <img
-              src={ASSETS.imgWhiteBlossoms}
-              alt="Trauerbegleitung für Kinder in Kirchheim unter Teck"
+              src={ASSETS.trosttiger}
+              alt="Trosttiger — individuelles Trauerbegleitungs-Angebot für Kinder von VOGT Bestattungen"
               className="w-full rounded-2xl object-cover hover-reveal"
               style={{ maxHeight: "480px", boxShadow: "0 20px 60px rgba(0,0,0,0.1)" }}
               loading="lazy"
@@ -115,8 +115,8 @@ export default function Trauerbegleitung() {
         <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
           <div className="scroll-fade-left">
             <img
-              src={ASSETS.imgPoppyField}
-              alt="Trauerbegleitung für Erwachsene"
+              src={ASSETS.treffTrauermutige}
+              alt="Treffen für Trauermutige — offene Trauergruppe von VOGT Bestattungen in Dettingen unter Teck"
               className="w-full rounded-2xl object-cover hover-reveal"
               style={{ maxHeight: "420px", boxShadow: "0 20px 60px rgba(0,0,0,0.08)" }}
               loading="lazy"
