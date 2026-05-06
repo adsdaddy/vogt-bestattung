@@ -340,7 +340,7 @@ export default function Presse() {
               maxWidth: "28rem",
             }}
           >
-            Seit 2024 führt Leonie Vogt ihr eigenes Bestattungsunternehmen in Kirchheim unter Teck. Eine Berufung, die sie schon ihr halbes Leben begleitet. Wir haben sie zum Gespräch getroffen.
+            Seit 2024 führt Leonie Vogt ihr eigenes Bestattungsunternehmen in Dettingen unter Teck. Eine Berufung, die sie schon ihr halbes Leben begleitet. Wir haben sie zum Gespräch getroffen.
           </p>
           {/* Decorative line */}
           <div

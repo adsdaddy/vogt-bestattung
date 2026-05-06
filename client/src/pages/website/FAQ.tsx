@@ -71,7 +71,7 @@ const categories = [
     icon: "💛",
     faqs: [
       { q: "Was ist Trauerbegleitung?", a: "Trauerbegleitung ist eine professionelle Unterstützung für Menschen, die einen Verlust erlebt haben. Sie hilft dabei, die Trauer zu verarbeiten und einen Weg zurück ins Leben zu finden — ohne Zeitdruck." },
-      { q: "Bieten Sie auch Trauerbegleitung für Kinder an?", a: "Ja — und das ist unser besonderes Alleinstellungsmerkmal: Leonie Vogt ist zertifizierte Trauerbegleiterin für Kinder und die einzige spezialisierte Fachkraft im Umkreis von Kirchheim unter Teck." },
+      { q: "Bieten Sie auch Trauerbegleitung für Kinder an?", a: "Ja — Leonie Vogt ist zertifizierte Trauerbegleiterin für Kinder und begleitet Kinder ab dem Vorschulalter einfühlsam und fachkundig durch ihre Trauer." },
       { q: "Muss ich für Trauerbegleitung zahlen?", a: "Das erste Gespräch ist immer kostenlos. Die weiteren Kosten besprechen wir individuell — je nach Umfang und Bedarf." },
     ],
   },

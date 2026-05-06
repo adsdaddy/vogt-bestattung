@@ -103,4 +103,11 @@ export const ASSETS = {
   bestattungEinaescherung:"https://d2xsxph8kpxj0f.cloudfront.net/310519663451841155/V2n7PhE4HHx92aTiXbF8Ev/bestattung-einaescherung-2vnwZzP9pRDuQPDo5YRGsC.webp",
   bestattungLuft:         "https://d2xsxph8kpxj0f.cloudfront.net/310519663451841155/V2n7PhE4HHx92aTiXbF8Ev/bestattung-luft-nmKCNScriXXxubVduNyAfQ.webp",
   bestattungDiamant:      "https://d2xsxph8kpxj0f.cloudfront.net/310519663451841155/V2n7PhE4HHx92aTiXbF8Ev/bestattung-diamant-hyL5AhmC5XotQzUqn2k5Ao.webp",
+  // Oase der Ewigkeit
+  oaseAscheWind:          `${CDN}/oase-asche-wind_51cd109d.jpg`,
+  oaseBegraebniswald:     `${CDN}/oase-begraebniswald_adfdc904.jpg`,
+  oaseBergwiese:          `${CDN}/oase-bergwiese_bbed5d82.jpg`,
+  oaseFrauAlpen:          `${CDN}/oase-frau-alpen_4c82c8ba.jpg`,
+  oaseLogo:               `${CDN}/oase-logo_3cfc1087.jpg`,
+  oaseSeeAlpen:           `${CDN}/oase-see-alpen_1c209d32.jpg`,
 } as const;

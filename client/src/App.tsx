@@ -23,6 +23,7 @@ import Ortschaft from "./pages/website/Ortschaft";
 import Bestattungsarten from "./pages/website/Bestattungsarten";
 import Bestattungsart from "./pages/website/Bestattungsart";
 import Bestattungsvorsorge from "./pages/website/Bestattungsvorsorge";
+import OaseDerEwigkeit from "./pages/website/OaseDerEwigkeit";
 function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
@@ -33,6 +34,7 @@ function Router() {
       <Route path="/im-trauerfall" component={ImTrauerfall} />
       <Route path="/vorsorge" component={Vorsorge} />
       <Route path="/bestattungsvorsorge" component={Bestattungsvorsorge} />
+      <Route path="/oase-der-ewigkeit" component={OaseDerEwigkeit} />
       <Route path="/trauerbegleitung" component={Trauerbegleitung} />
       <Route path="/kontakt" component={Kontakt} />
       <Route path="/faq" component={FAQ} />

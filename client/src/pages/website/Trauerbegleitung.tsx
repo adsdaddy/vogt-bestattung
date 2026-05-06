@@ -13,7 +13,7 @@ export default function Trauerbegleitung() {
     <Layout>
       <SEO
         title="Trauerbegleitung Kinder Kirchheim Teck | VOGT Bestattungen"
-        description="Zertifizierte Trauerbegleitung für Kinder & Erwachsene in Kirchheim unter Teck — einzigartig in der Region. Leonie Vogt begleitet Familien mit Herz. Jetzt Termin anfragen."
+        description="Zertifizierte Trauerbegleitung für Kinder & Erwachsene in Dettingen unter Teck und der Teck-Region. Leonie Vogt begleitet Familien einfühlsam und fachkundig. Jetzt Termin anfragen."
         canonical="/trauerbegleitung"
         jsonLd={breadcrumbSchema([
           { name: "Startseite", url: "/" },
@@ -49,8 +49,7 @@ export default function Trauerbegleitung() {
             className="text-lg max-w-2xl mx-auto mb-10 animate-hero-delay-2"
             style={{ color: "rgba(255,255,255,0.65)", fontFamily: "'DM Sans', sans-serif" }}
           >
-            Als einzige zertifizierte Trauerbegleiterin für Kinder im Umkreis von Kirchheim unter Teck
-            begleite ich Familien durch den Verlust — mit Einfühlungsvermögen und Fachkompetenz.
+Als zertifizierte Trauerbegleiterin für Kinder begleite ich Familien durch den Verlust — einfühlsam, fachkundig und mit offenem Herzen.
           </p>
           <a
             href={`tel:${COMPANY.phoneTel}`}
@@ -74,9 +73,7 @@ export default function Trauerbegleitung() {
               altersgerechte Begleitung, die ihnen hilft, den Verlust zu verstehen und zu verarbeiten.
             </p>
             <p className="text-base leading-relaxed mb-4" style={{ color: C.stone, fontFamily: "'DM Sans', sans-serif" }}>
-              Als zertifizierte Trauerbegleiterin für Kinder bin ich die einzige spezialisierte Fachkraft
-              im Umkreis von Kirchheim unter Teck. Ich begleite Kinder ab dem Vorschulalter mit kreativen,
-              spielerischen und einfühlsamen Methoden.
+              Als zertifizierte Trauerbegleiterin für Kinder begleite ich Kinder ab dem Vorschulalter mit kreativen, spielerischen und einfühlsamen Methoden.
             </p>
             <p className="text-base leading-relaxed mb-8" style={{ color: C.stone, fontFamily: "'DM Sans', sans-serif" }}>
               Gemeinsam mit den Eltern oder Bezugspersonen schaffe ich einen sicheren Raum, in dem Trauer

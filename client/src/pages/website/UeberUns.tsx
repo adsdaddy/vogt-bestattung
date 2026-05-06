@@ -13,7 +13,7 @@ const team = [
     name: "Leonie Vogt",
     role: "Inhaberin & Bestatterin",
     img: ASSETS.leonieHQ,
-    bio: "Leonie Vogt ist Bestatterin aus Berufung. Mit Einfühlungsvermögen, Würde und einem offenen Herzen begleitet sie Familien durch den schwersten Moment ihres Lebens. Als zertifizierte Trauerbegleiterin für Kinder ist sie die einzige Anbieterin dieser Spezialisierung im gesamten Umkreis.",
+    bio: "Leonie Vogt ist Bestatterin aus Berufung. Mit Einfühlungsvermögen, Würde und einem offenen Herzen begleitet sie Familien durch den schwersten Moment ihres Lebens. Als zertifizierte Trauerbegleiterin für Kinder begleitet sie auch die Kleinsten einfühlsam durch ihre Trauer.",
   },
   {
     name: "Vera Hecker",
@@ -138,8 +138,7 @@ export default function UeberUns() {
               className="text-base leading-relaxed mb-10"
               style={{ color: C.stone, fontFamily: "'DM Sans', sans-serif" }}
             >
-              Als zertifizierte Trauerbegleiterin für Kinder bin ich die einzige spezialisierte
-              Anbieterin im Umkreis — weil auch die Kleinsten Raum für ihre Trauer brauchen.
+              Als zertifizierte Trauerbegleiterin für Kinder begleite ich auch die Kleinsten einfühlsam durch ihre Trauer — weil jeder Mensch, unabhängig vom Alter, Raum für seine Gefühle braucht.
             </p>
             <div className="flex flex-col gap-3">
               {COMPANY.certifications.map(cert => (

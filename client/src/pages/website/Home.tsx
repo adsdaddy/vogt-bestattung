@@ -375,7 +375,7 @@ export default function Home() {
 
           {/* Body */}
           <p className="animate-hero-delay-2" style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "1.0625rem", lineHeight: 1.7, color: "rgba(245,245,247,0.65)", maxWidth: "32rem", marginBottom: "2.5rem" }}>
-            Leonie Vogt begleitet Familien in Kirchheim unter Teck, Dettingen und der gesamten Teck-Region — persönlich, würdevoll und rund um die Uhr.
+Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich, würdevoll und rund um die Uhr — für Sie da, wo immer Sie uns brauchen.
           </p>
 
           {/* CTAs */}
@@ -617,7 +617,7 @@ export default function Home() {
               Ich glaube, dass jeder Mensch einen Abschied verdient, der seiner Einzigartigkeit gerecht wird. Als Bestatterin aus Dettingen unter Teck begleite ich Familien mit echtem Einfühlungsvermögen — nicht als Dienstleisterin, sondern als Mensch.
             </p>
             <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", lineHeight: 1.75, color: C.stone, marginBottom: "2.5rem" }}>
-              Als einzige zertifizierte Trauerbegleiterin für Kinder im Umkreis von Kirchheim unter Teck biete ich eine Begleitung an, die es so in der Region nicht gibt.
+Ich begleite Menschen — nicht nur Familien, nicht nur in der Region. Jeder Abschied verdient Würde, Wärme und eine persönliche Handschrift.
             </p>
 
             {/* Certifications as horizontal rule items */}
@@ -655,9 +655,9 @@ export default function Home() {
       <section className="py-24 px-6 md:px-10" style={{ background: C.navy }}>
         <div className="max-w-6xl mx-auto">
           <div ref={useReveal()} className="mb-14 max-w-xl">
-            <p className="section-label mb-3" style={{ color: "rgba(221,170,42,0.7)" }}>Warum VOGT</p>
+            <p className="section-label mb-3" style={{ color: "rgba(221,170,42,0.7)" }}>Warum Vogt Bestattungen — Ihre Bestatterin mit Herz</p>
             <h2 className="display-heading" style={{ color: "#F5F5F7", fontSize: "clamp(2.2rem, 4.5vw, 3.5rem)" }}>
-              Was uns von anderen<br /><em style={{ fontStyle: "italic", color: C.gold, fontWeight: 300 }}>unterscheidet.</em>
+              Persönlich.<br /><em style={{ fontStyle: "italic", color: C.gold, fontWeight: 300 }}>Nicht anonym.</em>
             </h2>
           </div>
 
@@ -668,7 +668,7 @@ export default function Home() {
               { label: "FriedWald®-Partner",           desc: "Naturnahe Bestattungen im Wald — offiziell zertifiziert." },
               { label: "VuB-Mitglied",                 desc: "Verband unabhängiger Bestatter — für Qualität und Transparenz." },
               { label: "Bestattungstreuhand",          desc: "Ihr Vorsorgekapital ist sicher und gesetzlich geschützt." },
-              { label: "Trauerbegleitung für Kinder",  desc: "Zertifiziert — einzigartig im Umkreis von Kirchheim unter Teck." },
+              { label: "Trauerbegleitung für Kinder",  desc: "Zertifizierte Trauerbegleitung für Kinder — einfühlsam und professionell." },
             ].map((t, i) => {
               const ref = useReveal(i * 60);
               return (
@@ -998,6 +998,116 @@ export default function Home() {
                 />
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════════════════
+          OASE DER EWIGKEIT — Naturnahe Bestattungen in der Schweiz
+      ═══════════════════════════════════════════════════════════════════ */}
+      <section className="py-24 px-6 md:px-10" style={{ background: C.cream }}>
+        <div className="max-w-6xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-16 items-center">
+            {/* Left: text + logo */}
+            <div ref={useReveal()}>
+              <div className="mb-6">
+                <img
+                  src={ASSETS.oaseLogo}
+                  alt="Oase der Ewigkeit"
+                  style={{ height: "72px", width: "auto", objectFit: "contain" }}
+                  loading="lazy"
+                />
+              </div>
+              <p className="section-label mb-3">Unser Partner</p>
+              <h2
+                className="display-heading mb-5"
+                style={{ fontSize: "clamp(2rem, 4vw, 3rem)" }}
+              >
+                Oase der Ewigkeit —<br />
+                <em style={{ fontStyle: "italic", color: C.gold, fontWeight: 300 }}>Abschied in den Alpen.</em>
+              </h2>
+              <p
+                style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", lineHeight: 1.8, color: C.anthracite, marginBottom: "1.25rem" }}
+              >
+                Ein einzigartiger Bestattungsort in den Schweizer Alpen — für Menschen, die die Natur liebten und in ihr aufgehen möchten. Naturverbunden, würdevoll und unvergesslich.
+              </p>
+              <p
+                style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", lineHeight: 1.8, color: C.stone, marginBottom: "2rem" }}
+              >
+                VOGT Bestattungen begleitet Sie auf diesem besonderen Weg — von der ersten Beratung bis zur Beisetzung in den Alpen.
+              </p>
+              <Link href="/oase-der-ewigkeit">
+                <span className="btn-gold cursor-pointer">Mehr erfahren</span>
+              </Link>
+            </div>
+
+            {/* Right: image grid */}
+            <div ref={useReveal(150)} style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gridTemplateRows: "auto auto", gap: "0.625rem" }}>
+              {/* Large top-left */}
+              <div style={{ gridColumn: "1", gridRow: "1 / 3", borderRadius: "0.75rem", overflow: "hidden", aspectRatio: "3/4" }}>
+                <img
+                  src={ASSETS.oaseBergwiese}
+                  alt="Bergwiese Schweizer Alpen — Oase der Ewigkeit"
+                  style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+                  loading="lazy"
+                />
+              </div>
+              {/* Top right */}
+              <div style={{ borderRadius: "0.75rem", overflow: "hidden", aspectRatio: "4/3" }}>
+                <img
+                  src={ASSETS.oaseSeeAlpen}
+                  alt="Alpensee — Oase der Ewigkeit"
+                  style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+                  loading="lazy"
+                />
+              </div>
+              {/* Bottom right */}
+              <div style={{ borderRadius: "0.75rem", overflow: "hidden", aspectRatio: "4/3" }}>
+                <img
+                  src={ASSETS.oaseFrauAlpen}
+                  alt="Frau in den Alpen — Oase der Ewigkeit"
+                  style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top", display: "block" }}
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom row: 3 more images */}
+          <div ref={useReveal(200)} style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "0.625rem", marginTop: "0.625rem" }}>
+            <div style={{ borderRadius: "0.75rem", overflow: "hidden", aspectRatio: "16/9" }}>
+              <img
+                src={ASSETS.oaseBegraebniswald}
+                alt="Begräbniswald — Oase der Ewigkeit"
+                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+                loading="lazy"
+              />
+            </div>
+            <div style={{ borderRadius: "0.75rem", overflow: "hidden", aspectRatio: "16/9" }}>
+              <img
+                src={ASSETS.oaseAscheWind}
+                alt="Asche im Wind — Oase der Ewigkeit"
+                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+                loading="lazy"
+              />
+            </div>
+            <div style={{ borderRadius: "0.75rem", overflow: "hidden", aspectRatio: "16/9", display: "flex", alignItems: "center", justifyContent: "center" }} className="bg-amber-50">
+              <div className="text-center p-6">
+                <img
+                  src={ASSETS.oaseLogo}
+                  alt="Oase der Ewigkeit Logo"
+                  style={{ height: "60px", width: "auto", objectFit: "contain", marginBottom: "0.75rem" }}
+                  loading="lazy"
+                />
+                <Link href="/oase-der-ewigkeit">
+                  <span
+                    style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.75rem", letterSpacing: "0.12em", textTransform: "uppercase", color: C.navy, cursor: "pointer" }}
+                  >
+                    Zur Seite &rarr;
+                  </span>
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
       </section>

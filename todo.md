@@ -108,3 +108,39 @@
 - [ ] Integrate Vera portrait + workspace/ceremony photos into Über uns page
 - [ ] Integrate ceremony/farewell photos into Bestattungsarten pages
 - [ ] Integrate Trosttiger + Herzlicht + Urnen photos into Bestattungsvorsorge page
+
+## User Feedback Corrections (pasted_content.txt)
+
+### Homepage
+- [x] Hero: Fix subtext — she accompanies everyone (not just families), everywhere (not just region); add old tagline "Bestatter die Ihnen nah sind"
+- [ ] Hero: Fix inconsistent person (3rd vs 1st) throughout homepage text
+- [ ] Partner badges: Add Ruheforst, Oase der Ewigkeit, "und viele mehr"
+- [ ] Bestattungsarten count: Change "8" to "9 ... weitere Beisetzungsmöglichkeiten in einem persönlichen Gespräch"
+- [ ] Replace "Feier" with "Abschiedsnahme" in homepage text
+- [x] Warum VOGT: Rename to "Warum Vogt Bestattungen – Ihre Bestatterin mit Herz"
+- [x] Warum VOGT: Replace generic reasons with specific USPs (24/7 persönlich, FriedWald, VuB, Bestattungstreuhand, Trauerbegleitung Kinder, Bestatterin mit Herz)
+- [ ] Standort: Add "VOGT Bestattungen – Ihre Bestatterin mit Herz" before address
+- [ ] Standort: Öffnungszeiten → 24/7 (not fixed hours)
+- [ ] Regionen: Add all 7 regions + "und Region übergreifend" with note about region-spanning work
+- [ ] Partner section: Sort by Redner – Musiker – Schmuck categories
+
+### Über uns
+- [ ] Restore old "Über mich" text from old site
+- [x] REMOVE claim "Als einzige zertifizierte Trauerbegleiterin für Kinder im Umkreis..." — MUST be removed
+- [ ] Fix Vera Hecker photo — not properly embedded
+
+### Presse
+- [x] Fix location: "in Kirchheim unter Teck" → "in Dettingen unter Teck" (appears multiple times)
+
+### Legal Pages
+- [ ] Create Impressum page with correct legal info for Leonie Vogt / VOGT Bestattungen
+- [ ] Create Datenschutz page (DSGVO compliant)
+- [ ] Add Impressum and Datenschutz links to footer
+
+## Oase der Ewigkeit
+
+- [x] Upload all 6 Oase der Ewigkeit images to CDN (Logo, Asche verstreuen, Frau mit Alpen, Bergwiese, Begräbniswald, Alpensee)
+- [x] Create dedicated /oase-der-ewigkeit page with all 6 images, full content, CTA
+- [x] Add Oase der Ewigkeit section/teaser to Homepage with all 6 images
+- [x] Add Oase der Ewigkeit to nav and footer
+- [ ] Add Oase der Ewigkeit badge to Homepage partner badges strip
