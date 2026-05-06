@@ -104,10 +104,10 @@ export const ASSETS = {
   bestattungLuft:         "https://d2xsxph8kpxj0f.cloudfront.net/310519663451841155/V2n7PhE4HHx92aTiXbF8Ev/bestattung-luft-nmKCNScriXXxubVduNyAfQ.webp",
   bestattungDiamant:      "https://d2xsxph8kpxj0f.cloudfront.net/310519663451841155/V2n7PhE4HHx92aTiXbF8Ev/bestattung-diamant-hyL5AhmC5XotQzUqn2k5Ao.webp",
   // Oase der Ewigkeit
-  oaseAscheWind:          `${CDN}/oase-asche-wind_51cd109d.jpg`,
-  oaseBegraebniswald:     `${CDN}/oase-begraebniswald_adfdc904.jpg`,
-  oaseBergwiese:          `${CDN}/oase-bergwiese_bbed5d82.jpg`,
-  oaseFrauAlpen:          `${CDN}/oase-frau-alpen_4c82c8ba.jpg`,
-  oaseLogo:               `${CDN}/oase-logo_3cfc1087.jpg`,
-  oaseSeeAlpen:           `${CDN}/oase-see-alpen_1c209d32.jpg`,
+  oaseAscheWind:          "/manus-storage/oase-asche-wind_a74143ab.jpg",
+  oaseBegraebniswald:     "/manus-storage/oase-begraebniswald_8fd95475.jpg",
+  oaseBergwiese:          "/manus-storage/oase-bergwiese_9ca3c3fc.jpg",
+  oaseFrauAlpen:          "/manus-storage/oase-frau-alpen_e18a1008.jpg",
+  oaseLogo:               "/manus-storage/oase-logo_080c7fef.jpg",
+  oaseSeeAlpen:           "/manus-storage/oase-see-alpen_c6964a77.jpg",
 } as const;
