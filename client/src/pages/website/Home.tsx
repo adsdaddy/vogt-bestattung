@@ -1007,108 +1007,100 @@ Ich begleite Menschen — nicht nur Familien, nicht nur in der Region. Jeder Abs
       ═══════════════════════════════════════════════════════════════════ */}
       <section className="py-24 px-6 md:px-10" style={{ background: C.cream }}>
         <div className="max-w-6xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-16 items-center">
-            {/* Left: text + logo */}
-            <div ref={useReveal()}>
-              <div className="mb-6">
-                <img
-                  src={ASSETS.oaseLogo}
-                  alt="Oase der Ewigkeit"
-                  style={{ height: "72px", width: "auto", objectFit: "contain" }}
-                  loading="lazy"
-                />
-              </div>
-              <p className="section-label mb-3">Unser Partner</p>
-              <h2
-                className="display-heading mb-5"
-                style={{ fontSize: "clamp(2rem, 4vw, 3rem)" }}
-              >
-                Oase der Ewigkeit —<br />
-                <em style={{ fontStyle: "italic", color: C.gold, fontWeight: 300 }}>Abschied in den Alpen.</em>
-              </h2>
-              <p
-                style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", lineHeight: 1.8, color: C.anthracite, marginBottom: "1.25rem" }}
-              >
-                Ein einzigartiger Bestattungsort in den Schweizer Alpen — für Menschen, die die Natur liebten und in ihr aufgehen möchten. Naturverbunden, würdevoll und unvergesslich.
-              </p>
-              <p
-                style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", lineHeight: 1.8, color: C.stone, marginBottom: "2rem" }}
-              >
-                VOGT Bestattungen begleitet Sie auf diesem besonderen Weg — von der ersten Beratung bis zur Beisetzung in den Alpen.
-              </p>
-              <Link href="/oase-der-ewigkeit">
-                <span className="btn-gold cursor-pointer">Mehr erfahren</span>
-              </Link>
-            </div>
 
-            {/* Right: image grid */}
-            <div ref={useReveal(150)} style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gridTemplateRows: "auto auto", gap: "0.625rem" }}>
-              {/* Large top-left */}
-              <div style={{ gridColumn: "1", gridRow: "1 / 3", borderRadius: "0.75rem", overflow: "hidden", aspectRatio: "3/4" }}>
-                <img
-                  src={ASSETS.oaseBergwiese}
-                  alt="Bergwiese Schweizer Alpen — Oase der Ewigkeit"
-                  style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
-                  loading="lazy"
-                />
-              </div>
-              {/* Top right */}
-              <div style={{ borderRadius: "0.75rem", overflow: "hidden", aspectRatio: "4/3" }}>
-                <img
-                  src={ASSETS.oaseSeeAlpen}
-                  alt="Alpensee — Oase der Ewigkeit"
-                  style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
-                  loading="lazy"
-                />
-              </div>
-              {/* Bottom right */}
-              <div style={{ borderRadius: "0.75rem", overflow: "hidden", aspectRatio: "4/3" }}>
-                <img
-                  src={ASSETS.oaseFrauAlpen}
-                  alt="Frau in den Alpen — Oase der Ewigkeit"
-                  style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top", display: "block" }}
-                  loading="lazy"
-                />
-              </div>
+          {/* Header row: logo + label + headline */}
+          <div ref={useReveal()} className="mb-12 text-center">
+            <img
+              src={ASSETS.oaseLogo}
+              alt="Oase der Ewigkeit"
+              style={{ height: "64px", width: "auto", objectFit: "contain", margin: "0 auto 1rem" }}
+              loading="lazy"
+            />
+            <p className="section-label mb-3">Unser Partner</p>
+            <h2
+              className="display-heading mb-4"
+              style={{ fontSize: "clamp(2rem, 4vw, 3rem)" }}
+            >
+              Oase der Ewigkeit —{" "}
+              <em style={{ fontStyle: "italic", color: C.gold, fontWeight: 300 }}>Abschied in den Alpen.</em>
+            </h2>
+            <p
+              style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "1rem", lineHeight: 1.8, color: C.stone, maxWidth: "600px", margin: "0 auto" }}
+            >
+              Ein einzigartiger Bestattungsort in den Schweizer Alpen — naturverbunden, würdevoll und unvergesslich.
+            </p>
+          </div>
+
+          {/* ── Editorial image grid ── */}
+          {/* Row 1: hero wide (bergwiese) + portrait (frau-alpen) */}
+          <div
+            ref={useReveal(100)}
+            className="grid grid-cols-3 gap-2 mb-2"
+          >
+            {/* Wide landscape hero — spans 2 of 3 columns */}
+            <div className="col-span-2 rounded-xl overflow-hidden" style={{ height: "320px" }}>
+              <img
+                src={ASSETS.oaseBergwiese}
+                alt="Bergwiese Schweizer Alpen — Oase der Ewigkeit"
+                className="w-full h-full object-cover block"
+                loading="lazy"
+              />
+            </div>
+            {/* Portrait: frau in den alpen */}
+            <div className="rounded-xl overflow-hidden" style={{ height: "320px" }}>
+              <img
+                src={ASSETS.oaseFrauAlpen}
+                alt="Frau in den Alpen — Oase der Ewigkeit"
+                className="w-full h-full object-cover block"
+                style={{ objectPosition: "top center" }}
+                loading="lazy"
+              />
             </div>
           </div>
 
-          {/* Bottom row: 3 more images */}
-          <div ref={useReveal(200)} style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "0.625rem", marginTop: "0.625rem" }}>
-            <div style={{ borderRadius: "0.75rem", overflow: "hidden", aspectRatio: "16/9" }}>
+          {/* Row 2: three equal columns */}
+          <div
+            ref={useReveal(150)}
+            className="grid grid-cols-3 gap-2 mb-8"
+          >
+            <div className="rounded-xl overflow-hidden" style={{ height: "200px" }}>
+              <img
+                src={ASSETS.oaseSeeAlpen}
+                alt="Alpensee — Oase der Ewigkeit"
+                className="w-full h-full object-cover block"
+                loading="lazy"
+              />
+            </div>
+            <div className="rounded-xl overflow-hidden" style={{ height: "200px" }}>
               <img
                 src={ASSETS.oaseBegraebniswald}
                 alt="Begräbniswald — Oase der Ewigkeit"
-                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+                className="w-full h-full object-cover block"
                 loading="lazy"
               />
             </div>
-            <div style={{ borderRadius: "0.75rem", overflow: "hidden", aspectRatio: "16/9" }}>
+            <div className="rounded-xl overflow-hidden" style={{ height: "200px" }}>
               <img
                 src={ASSETS.oaseAscheWind}
                 alt="Asche im Wind — Oase der Ewigkeit"
-                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+                className="w-full h-full object-cover block"
                 loading="lazy"
               />
             </div>
-            <div style={{ borderRadius: "0.75rem", overflow: "hidden", aspectRatio: "16/9", display: "flex", alignItems: "center", justifyContent: "center" }} className="bg-amber-50">
-              <div className="text-center p-6">
-                <img
-                  src={ASSETS.oaseLogo}
-                  alt="Oase der Ewigkeit Logo"
-                  style={{ height: "60px", width: "auto", objectFit: "contain", marginBottom: "0.75rem" }}
-                  loading="lazy"
-                />
-                <Link href="/oase-der-ewigkeit">
-                  <span
-                    style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.75rem", letterSpacing: "0.12em", textTransform: "uppercase", color: C.navy, cursor: "pointer" }}
-                  >
-                    Zur Seite &rarr;
-                  </span>
-                </Link>
-              </div>
-            </div>
           </div>
+
+          {/* CTA row */}
+          <div ref={useReveal(200)} className="text-center">
+            <p
+              style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", lineHeight: 1.8, color: C.stone, marginBottom: "1.5rem" }}
+            >
+              VOGT Bestattungen begleitet Sie auf diesem besonderen Weg — von der ersten Beratung bis zur Beisetzung in den Alpen.
+            </p>
+            <Link href="/oase-der-ewigkeit">
+              <span className="btn-gold cursor-pointer">Mehr erfahren</span>
+            </Link>
+          </div>
+
         </div>
       </section>
 
