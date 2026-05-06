@@ -742,7 +742,6 @@ Ich begleite Menschen — nicht nur Familien, nicht nur in der Region. Jeder Abs
 
           {/* ── Featured quote — hero testimonial ── */}
           <div
-            ref={useReveal(80)}
             className="relative rounded-2xl mb-10 px-8 md:px-14 py-12"
             style={{ background: C.navy, overflow: "hidden" }}
           >
@@ -776,7 +775,7 @@ Ich begleite Menschen — nicht nur Familien, nicht nur in der Region. Jeder Abs
                 ].map(({ value, label }) => (
                   <div key={label} className="text-center">
                     <div style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "2rem", lineHeight: 1, color: C.gold }}>{value}</div>
-                    <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.6875rem", color: C.stone, textTransform: "uppercase", letterSpacing: "0.1em", marginTop: "2px" }}>{label}</div>
+                    <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.6875rem", color: "rgba(250,248,245,0.5)", textTransform: "uppercase", letterSpacing: "0.1em", marginTop: "2px" }}>{label}</div>
                   </div>
                 ))}
               </div>
