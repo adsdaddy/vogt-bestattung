@@ -54,6 +54,55 @@ const reviews = [
     stars: 5,
     text: "Wir haben uns von Anfang an gut aufgehoben gefühlt. Leonie Vogt erklärt alles verständlich und nimmt sich wirklich Zeit. Keine Hektik, keine Kälte, nur echte menschliche Fürsorge.",
   },
+  {
+    name: "Melanie Izyk",
+    initials: "MI",
+    date: "vor 8 Monaten",
+    stars: 5,
+    text: "Ich bin froh, die Dienste von Vogt Bestattungen noch nicht in Anspruch nehmen zu müssen. Aber wenn die Zeit kommt, weiß ich, an wen ich mich wenden kann. Die Räumlichkeiten sind sehr schön gestaltet, und es gibt auch viele Kinderbücher zu den Themen Trauer und Tod. Kinder werden von Anfang an einbezogen, denn auch sie brauchen einen Ort, um Trauer zu erleben. Danke dafür. ❤️",
+  },
+  {
+    name: "Juergen Zaiser",
+    initials: "JZ",
+    date: "vor 9 Monaten",
+    stars: 5,
+    text: "Wir haben uns bei Leonie Vogt und ihrem Team sehr gut aufgehoben gefühlt. Die relevanten Themen wurden in Ruhe und in einer freundlichen, einfühlsamen und herzlichen Atmosphäre besprochen. Alle weiteren notwendigen Schritte wurden professionell durchgeführt. Wir sind sehr dankbar für die Begleitung in dieser schweren Zeit.",
+  },
+  {
+    name: "Ute S.",
+    initials: "US",
+    date: "vor einem Jahr",
+    stars: 5,
+    text: "Ich hatte das Privileg, der Trauerrede von Frau Vogt bei der Beerdigung unseres Freundes beizuwohnen, und bin ihr zutiefst dankbar für die schöne, persönliche und einfühlsame Art, wie sie diese gehalten hat. Ihre Worte haben dem Verstorbenen und der trauernden Familie gerecht. Vielen herzlichen Dank!",
+  },
+  {
+    name: "Dagmar D.",
+    initials: "DD",
+    date: "vor 11 Monaten",
+    stars: 5,
+    text: "Herzlichen Glückwunsch zu den neuen Räumlichkeiten! Alles ist wunderschön, einladend und hell. Es ist perfekt! Ich empfehle Vogt Bestattungen von ganzem Herzen jedem, der die Dienste eines Bestatters in Anspruch nehmen muss. Ihr Motto \"Ihre Bestatterin mit Herz\" trifft es auf den Punkt.",
+  },
+  {
+    name: "Gaetano M.",
+    initials: "GM",
+    date: "vor einem Jahr",
+    stars: 5,
+    text: "Ich möchte mich bei Frau Vogt für ihre professionelle und mitfühlende Unterstützung bedanken. Sie hat uns in jeder Hinsicht begleitet und stand uns in den schweren Tagen zur Seite. Ihre positive Haltung hat uns geholfen, mit dem Verlust umzugehen. Ich empfehle sie wärmstens.",
+  },
+  {
+    name: "Rainer Lang",
+    initials: "RL",
+    date: "vor 9 Monaten",
+    stars: 5,
+    text: "Herzlichen Dank an die wahrscheinlich beste Bestatterin der Welt. Frau Vogt hat uns bei der Beerdigung unserer Mutter begleitet und macht die Dinge anders als andere. Aber, und das ist das Wichtigste, viel besser.",
+  },
+  {
+    name: "Silvia S.",
+    initials: "SS",
+    date: "vor 10 Monaten",
+    stars: 5,
+    text: "Es sind schon einige Monate vergangen, seit wir mit Leonie die Beerdigung unserer Mutter organisiert haben, aber wir erinnern uns noch immer gerne an diese Begegnungen. Sie hat uns genau dort abgeholt, wo wir waren, und die perfekte Balance zwischen Ernst und Wärme gefunden. Eine außergewöhnliche Begleiterin in einer der schwersten Zeiten des Lebens.",
+  },
 ];
 
 function Stars({ count = 5 }: { count?: number }) {

@@ -319,3 +319,7 @@
 - [x] Add @keyframes field-error-in (fade + slide down) to index.css
 - [x] Apply animation to all 3 error message paragraphs in Kontakt.tsx
 - [x] Add transition on field border/shadow color changes for smooth state switching
+
+## Bewertungen Seite – Echte Google Reviews (Mai 2026)
+- [x] Add 7 new real Google reviews to Bewertungen.tsx (Melanie Izyk, Juergen Zaiser, Ute S., Dagmar D., Gaetano M, Rainer Lang, Silvia S)
+- [x] Fix footer Impressum/Datenschutz links (proper anchor tags, visually distinct)
