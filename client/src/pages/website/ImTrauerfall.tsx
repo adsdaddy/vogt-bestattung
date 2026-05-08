@@ -6,6 +6,7 @@ import { useEffect, useRef } from "react";
 import { Link } from "wouter";
 import Layout, { C } from "../../components/Layout";
 import { COMPANY, ASSETS } from "../../../../shared/company";
+import { LazyImg } from "../../components/LazyImg";
 import SEO, { breadcrumbSchema } from "../../components/SEO";
 
 function useFadeIn(delay = 0) {
@@ -132,7 +133,7 @@ export default function ImTrauerfall() {
       <section className="py-20 px-6 md:px-10" style={{ background: C.navy }}>
         <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-12 items-center">
           <div ref={useFadeIn()}>
-            <img src={ASSETS.imgLeafRock} alt="Natur und Stille" className="w-full rounded-2xl object-cover" style={{ maxHeight: "380px", boxShadow: "0 20px 60px rgba(0,0,0,0.3)" }} loading="lazy" />
+            <LazyImg src={ASSETS.imgLeafRock} alt="Natur und Stille" className="w-full rounded-2xl object-cover" style={{ maxHeight: "380px", boxShadow: "0 20px 60px rgba(0,0,0,0.3)" }} />
           </div>
           <div ref={useFadeIn(150)}>
             <blockquote className="text-2xl font-bold italic mb-6" style={{ color: C.white, fontFamily: "'Playfair Display', serif", borderLeft: `3px solid ${C.gold}`, paddingLeft: "1.5rem" }}>

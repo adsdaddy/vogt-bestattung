@@ -9,6 +9,7 @@ import { Link, useParams } from "wouter";
 import Layout, { C } from "../../components/Layout";
 import { COMPANY, ASSETS } from "../../../../shared/company";
 import SEO, { breadcrumbSchema, faqSchema } from "../../components/SEO";
+import { LazyImg } from "../../components/LazyImg";
 
 // -- Reveal hook (Inline-Styles, kein CSS-Klassen-System) ---------------------
 function useReveal(delay = 0) {
@@ -293,7 +294,7 @@ const arten: Record<string, BestattungsartData> = {
       { label: "Besonderheit", value: "Sehr persönlich und symbolreich" },
     ],
     faq: [
-      { q: "Ist eine Luftbestattung in Deutschland erlaubt?", a: "Ja, unter bestimmten Bedingungen. Die Luftbestattung ist genehmigungspflichtig und muss über zertifizierte Anbieter durchgeführt werden. Wir übernehmen alle Formalitäten." },
+      { q: "Ist eine Luftbestattung in Deutschland erlaubt?", a: "Ja, unter bestimmten Bedingungen. Sie muss über zertifizierte Anbieter durchgeführt werden. Wir übernehmen alle Formalitäten." },
       { q: "Können Angehörige beim Verstreuen dabei sein?", a: "Ja. Auf Wunsch können Angehörige an Bord des Flugzeugs oder Heißluftballons sein und persönlich Abschied nehmen." },
       { q: "Über welchem Gebiet wird die Asche verstreut?", a: "Das Gebiet kann nach Wunsch gewählt werden — über der Heimatregion, einem Lieblingsort oder einem symbolträchtigen Ort. Wir koordinieren alles mit dem Anbieter." },
       { q: "Was kostet eine Luftbestattung?", a: "Die Kosten variieren je nach Anbieter und Wunschgebiet. Wir beraten Sie transparent zu allen Kosten und finden gemeinsam die passende Lösung." },
@@ -582,7 +583,7 @@ export default function Bestattungsart() {
         <div style={{ maxWidth: "72rem", margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "0.75rem" }}>
           {[art.heroImg, ASSETS.imgHeartBalloon, ASSETS.imgWhiteBlossoms].map((img, i) => (
             <div key={i} style={{ borderRadius: "0.75rem", overflow: "hidden", aspectRatio: "16/9" }}>
-              <img src={img} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} loading="lazy" />
+              <LazyImg src={img} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
             </div>
           ))}
         </div>
@@ -603,7 +604,7 @@ export default function Bestattungsart() {
                 <a key={alt} href={href} target="_blank" rel="noopener noreferrer"
                   style={{ display: "flex", alignItems: "center", justifyContent: "center", background: C.white, borderRadius: "0.875rem", padding: "1.25rem", border: `1px solid ${C.cream}`, boxShadow: "0 2px 8px rgba(13,27,42,0.04)", textDecoration: "none", minHeight: "80px" }}
                 >
-                  <img src={src} alt={alt} style={{ maxHeight: "48px", maxWidth: "100%", objectFit: "contain", display: "block" }} loading="lazy" />
+                  <LazyImg src={src} alt={alt} style={{ maxHeight: "48px", maxWidth: "100%", objectFit: "contain", display: "block" }} />
                 </a>
               ))}
             </div>
@@ -688,7 +689,7 @@ export default function Bestattungsart() {
       {/* -- FINAL CTA ------------------------------------------------------ */}
       <section style={{ padding: "5rem 1.5rem", background: C.warmWhite, textAlign: "center" }}>
         <div ref={r5} style={{ maxWidth: "36rem", margin: "0 auto" }}>
-          <img
+          <LazyImg
             src={ASSETS.leonieHQ}
             alt="Leonie Vogt"
             style={{ width: "4.5rem", height: "4.5rem", borderRadius: "9999px", objectFit: "cover", objectPosition: "top", border: `2px solid #DDAA2A`, margin: "0 auto 1.25rem", display: "block" }}

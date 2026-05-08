@@ -194,7 +194,7 @@ export default function OaseDerEwigkeit() {
           </div>
 
           <div ref={useReveal(150)}>
-            <img
+            <LazyImg
               src={ASSETS.oaseFrauAlpen}
               alt="Frau verstreut Asche in den Schweizer Alpen — Oase der Ewigkeit"
               className="w-full object-cover"
@@ -204,8 +204,7 @@ export default function OaseDerEwigkeit() {
                 objectPosition: "center",
                 boxShadow: "0 24px 64px rgba(13,27,42,0.16)",
               }}
-              loading="lazy"
-              width={1200}
+                            width={1200}
               height={800}
             />
           </div>
@@ -502,11 +501,10 @@ export default function OaseDerEwigkeit() {
                 className="luxury-card p-10 flex flex-col items-center text-center gap-6"
                 style={{ background: C.cream }}
               >
-                <img
+                <LazyImg
                   src={ASSETS.oaseLogo}
                   alt="Oase der Ewigkeit — Partner von VOGT Bestattungen"
                   style={{ height: "100px", width: "auto", objectFit: "contain" }}
-                  loading="lazy"
                   width={320}
                   height={100}
                 />

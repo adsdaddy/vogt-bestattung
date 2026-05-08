@@ -9,6 +9,7 @@ import { useEffect, useRef } from "react";
 import { Link } from "wouter";
 import Layout, { C } from "../../components/Layout";
 import { COMPANY, ASSETS } from "../../../../shared/company";
+import { LazyImg } from "../../components/LazyImg";
 import SEO, { breadcrumbSchema } from "../../components/SEO";
 import TestimonialSlider from "../../components/TestimonialSlider";
 
@@ -239,7 +240,7 @@ export default function Bestattungsvorsorge() {
                   onMouseEnter={e => (e.currentTarget.style.boxShadow = "0 8px 24px rgba(13,27,42,0.1)")}
                   onMouseLeave={e => (e.currentTarget.style.boxShadow = "0 2px 8px rgba(13,27,42,0.04)")}
                 >
-                  <img src={src} alt={alt} style={{ maxHeight: "56px", maxWidth: "100%", objectFit: "contain", display: "block" }} loading="lazy" />
+                  <LazyImg src={src} alt={alt} style={{ maxHeight: "56px", maxWidth: "100%", objectFit: "contain", display: "block" }} />
                 </a>
               ))}
             </div>
@@ -319,11 +320,10 @@ export default function Bestattungsvorsorge() {
               { src: ASSETS.erinnerungen, alt: "Erinnerungen — persönliche Gegenstände als Abschiedsbegleitung" },
             ].map(({ src, alt }, i) => (
               <div key={i} style={{ borderRadius: "0.875rem", overflow: "hidden", aspectRatio: "1", border: "1px solid rgba(221,170,42,0.15)" }}>
-                <img
+                <LazyImg
                   src={src}
                   alt={alt}
                   style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform 0.5s ease" }}
-                  loading="lazy"
                   onMouseEnter={e => (e.currentTarget.style.transform = "scale(1.04)")}
                   onMouseLeave={e => (e.currentTarget.style.transform = "scale(1)")}
                 />
@@ -357,7 +357,7 @@ export default function Bestattungsvorsorge() {
       {/* -- FINAL CTA ------------------------------------------------------ */}
       <section style={{ padding: "7rem 1.5rem", textAlign: "center", background: C.navy }}>
         <div ref={rCta} style={{ maxWidth: "36rem", margin: "0 auto" }}>
-          <img
+          <LazyImg
             src={ASSETS.leonieHQ}
             alt="Leonie Vogt"
             style={{ width: "4.5rem", height: "4.5rem", borderRadius: "9999px", objectFit: "cover", objectPosition: "top", border: "2px solid #DDAA2A", margin: "0 auto 1.5rem", display: "block" }}

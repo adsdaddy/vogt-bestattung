@@ -7,6 +7,7 @@ import { useEffect, useRef } from "react";
 import { Link, useParams } from "wouter";
 import Layout, { C } from "../../components/Layout";
 import { COMPANY, ASSETS } from "../../../../shared/company";
+import { LazyImg } from "../../components/LazyImg";
 import SEO, { breadcrumbSchema } from "../../components/SEO";
 
 function useFadeIn(delay = 0) {
@@ -168,7 +169,7 @@ export default function Ortschaft() {
             </div>
           </div>
           <div ref={useFadeIn(150)}>
-            <img src={ort.img} alt={`Bestatter ${ort.name}`} className="w-full rounded-2xl object-cover" style={{ maxHeight: "400px", boxShadow: "0 20px 60px rgba(0,0,0,0.1)" }} loading="lazy" />
+            <LazyImg src={ort.img} alt={`Bestatter ${ort.name}`} className="w-full rounded-2xl object-cover" style={{ maxHeight: "400px", boxShadow: "0 20px 60px rgba(0,0,0,0.1)" }} />
           </div>
         </div>
       </section>

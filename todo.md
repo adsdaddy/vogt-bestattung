@@ -262,8 +262,8 @@
 - [x] Apply animation to Home.tsx gallery images (Einblicke + Oase sections)
 - [x] Apply animation to Bestattungsarten.tsx card images
 - [x] Apply animation to OaseDerEwigkeit.tsx gallery images
-- [ ] Apply animation to Bestattungsart.tsx hero images
-- [ ] Apply animation to partner logo images across all pages
+- [x] Apply animation to Bestattungsart.tsx hero images
+- [x] Apply animation to partner logo images across all pages
 - [x] TypeScript: 0 errors confirmed
 - [x] Save checkpoint
 
@@ -274,16 +274,16 @@
 - [x] Save checkpoint
 
 ## Postmark Email Integration (May 2026)
-- [ ] Install postmark, resend, nodemailer dependencies
-- [ ] Copy email.ts template with VOGT constants (info@vogtbestattung.de)
-- [ ] Add POSTMARK_API_TOKEN secret
-- [ ] Wire sendFormEmail into contact form tRPC mutation
-- [ ] Update email.test.ts with VOGT-specific values
-- [ ] Run integration test to verify delivery
-- [ ] Save checkpoint
+- [x] Install postmark, resend, nodemailer dependencies
+- [x] Copy email.ts template with VOGT constants (info@vogtbestattung.de)
+- [x] Add POSTMARK_API_TOKEN secret
+- [x] Wire sendFormEmail into contact form tRPC mutation
+- [x] Update email.test.ts with VOGT-specific values
+- [x] Run integration test to verify delivery
+- [x] Save checkpoint
 
 ## Logo + Bewertungen (May 2026)
-- [ ] Fix logo-heart distortion everywhere (nav, footer, all pages) - use object-contain + auto width
-- [ ] Remove genehmigungspflichtig text from Luftbestattung page
-- [ ] Create dedicated /bewertungen page with all reviews, star ratings, Google Maps review link
-- [ ] Add Bewertungen to navigation menu
+- [x] Fix logo-heart distortion everywhere (nav, footer, all pages) - use object-contain + auto width
+- [x] Remove genehmigungspflichtig text from Luftbestattung page
+- [x] Create dedicated /bewertungen page with all reviews, star ratings, Google Maps review link
+- [x] Add Bewertungen to navigation menu

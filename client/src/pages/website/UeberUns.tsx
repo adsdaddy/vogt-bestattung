@@ -6,6 +6,7 @@
 import { Link } from "wouter";
 import Layout, { C } from "../../components/Layout";
 import { COMPANY, ASSETS } from "../../../../shared/company";
+import { LazyImg } from "../../components/LazyImg";
 import SEO, { breadcrumbSchema } from "../../components/SEO";
 
 const team = [
@@ -162,12 +163,11 @@ export default function UeberUns() {
           {/* Sidebar — sticky portrait */}
           <div className="sidebar scroll-fade-right">
             <div className="luxury-card overflow-hidden p-0">
-              <img
+              <LazyImg
                 src={ASSETS.imgLeoniePortrait}
                 alt="Leonie Vogt"
                 className="w-full object-cover object-top"
                 style={{ maxHeight: "520px" }}
-                loading="lazy"
               />
               <div className="p-6">
                 <p
@@ -204,11 +204,10 @@ export default function UeberUns() {
                   style={{ aspectRatio: "3/4", overflow: "hidden", background: C.cream }}
                 >
                   {m.img ? (
-                    <img
+                    <LazyImg
                       src={m.img}
                       alt={m.name}
                       className="hover-reveal w-full h-full object-cover object-top"
-                      loading="lazy"
                     />
                   ) : (
                     <div className="flex flex-col items-center justify-center gap-3">
@@ -280,12 +279,11 @@ export default function UeberUns() {
                   border: `1px solid rgba(221,170,42,0.12)`,
                 }}
               >
-                <img
+                <LazyImg
                   src={src}
                   alt={alt}
                   style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform 0.6s ease" }}
-                  loading="lazy"
-                  onMouseEnter={e => (e.currentTarget.style.transform = "scale(1.05)")}
+                                    onMouseEnter={e => (e.currentTarget.style.transform = "scale(1.05)")}
                   onMouseLeave={e => (e.currentTarget.style.transform = "scale(1)")}
                 />
               </div>
@@ -308,11 +306,10 @@ export default function UeberUns() {
                   border: `1px solid rgba(221,170,42,0.12)`,
                 }}
               >
-                <img
+                <LazyImg
                   src={src}
                   alt={alt}
                   style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform 0.6s ease" }}
-                  loading="lazy"
                   onMouseEnter={e => (e.currentTarget.style.transform = "scale(1.03)")}
                   onMouseLeave={e => (e.currentTarget.style.transform = "scale(1)")}
                 />
@@ -355,11 +352,10 @@ export default function UeberUns() {
                   style={{ aspectRatio: "4/3", background: "rgba(255,255,255,0.03)", overflow: "hidden" }}
                 >
                   {p.img ? (
-                    <img
+                    <LazyImg
                       src={p.img}
                       alt={p.name}
                       className="hover-reveal max-w-full max-h-full object-contain"
-                      loading="lazy"
                     />
                   ) : (
                     <div
@@ -443,11 +439,10 @@ export default function UeberUns() {
                   border: `1px solid rgba(221,170,42,0.15)`,
                 }}
               >
-                <img
+                <LazyImg
                   src={ASSETS.jonaBuch}
                   alt="JONA – Johanniter Akademie Ausbildungsbuch"
                   style={{ width: "100%", display: "block", objectFit: "cover" }}
-                  loading="lazy"
                 />
               </div>
             </div>

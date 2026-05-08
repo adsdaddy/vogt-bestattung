@@ -6,6 +6,7 @@
 import { Link } from "wouter";
 import Layout, { C } from "../../components/Layout";
 import { COMPANY, ASSETS } from "../../../../shared/company";
+import { LazyImg } from "../../components/LazyImg";
 import SEO, { breadcrumbSchema } from "../../components/SEO";
 
 export default function Trauerbegleitung() {
@@ -93,15 +94,13 @@ Als zertifizierte Trauerbegleiterin für Kinder begleite ich Familien durch den 
             </div>
           </div>
           <div className="scroll-fade-right">
-            <img
+            <LazyImg
               src={ASSETS.trosttiger}
               alt="Trosttiger — individuelles Trauerbegleitungs-Angebot für Kinder von VOGT Bestattungen"
               className="w-full rounded-2xl object-cover hover-reveal"
               style={{ maxHeight: "480px", boxShadow: "0 20px 60px rgba(0,0,0,0.1)" }}
-              loading="lazy"
               width="600"
               height="480"
-              decoding="async"
             />
           </div>
         </div>
@@ -111,15 +110,13 @@ Als zertifizierte Trauerbegleiterin für Kinder begleite ich Familien durch den 
       <section className="py-24 px-6 md:px-10" style={{ background: C.cream }}>
         <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
           <div className="scroll-fade-left">
-            <img
+            <LazyImg
               src={ASSETS.treffTrauermutige}
               alt="Treffen für Trauermutige — offene Trauergruppe von VOGT Bestattungen in Dettingen unter Teck"
               className="w-full rounded-2xl object-cover hover-reveal"
               style={{ maxHeight: "420px", boxShadow: "0 20px 60px rgba(0,0,0,0.08)" }}
-              loading="lazy"
               width="600"
               height="420"
-              decoding="async"
             />
           </div>
           <div className="scroll-fade-right">
@@ -223,11 +220,10 @@ Als zertifizierte Trauerbegleiterin für Kinder begleite ich Familien durch den 
               <a href="https://www.hospiz-kirchheim.de" target="_blank" rel="noopener noreferrer"
                 style={{ display: "block", background: C.white, borderRadius: "1.25rem", padding: "2.5rem 2rem", boxShadow: "0 8px 32px rgba(13,27,42,0.08)", border: `1px solid ${C.cream}`, textDecoration: "none", maxWidth: "320px", width: "100%" }}
               >
-                <img
+                <LazyImg
                   src={ASSETS.hospizdienstLogoSmall}
                   alt="Hospizdienst Kirchheim Teck"
                   style={{ width: "100%", maxWidth: "240px", display: "block", margin: "0 auto", objectFit: "contain" }}
-                  loading="lazy"
                 />
               </a>
             </div>

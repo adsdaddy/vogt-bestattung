@@ -542,10 +542,9 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
                     {/* Hero image with gold gradient overlay */}
                     {art.img && (
                       <div style={{ height: "160px", overflow: "hidden", position: "relative" }}>
-                        <img
+                        <LazyImg
                           src={art.img}
                           alt={art.title}
-                          loading="lazy"
                           width={600}
                           height={400}
                           style={{ width: "100%", height: "100%", objectFit: "cover", transition: "transform 0.6s cubic-bezier(0.16,1,0.3,1)", display: "block" }}
@@ -687,15 +686,13 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
           </div>
 
           <div ref={useReveal(150)}>
-            <img
+            <LazyImg
               src={ASSETS.imgLeoniePortrait}
               alt="Leonie Vogt — Inhaberin VOGT Bestattungen, Dettingen unter Teck"
               className="w-full object-cover object-top"
               style={{ borderRadius: "1.5rem", maxHeight: "560px", boxShadow: "0 24px 64px rgba(13,27,42,0.16)" }}
-              loading="lazy"
               width={600}
               height={560}
-              decoding="async"
             />
           </div>
         </div>
@@ -1116,11 +1113,10 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
 
           {/* Header row: logo + label + headline */}
           <div ref={useReveal()} className="mb-12 text-center">
-            <img
+            <LazyImg
               src={ASSETS.oaseLogo}
               alt="Oase der Ewigkeit"
               style={{ height: "64px", width: "auto", objectFit: "contain", margin: "0 auto 1rem" }}
-              loading="lazy"
               width={320}
               height={64}
             />

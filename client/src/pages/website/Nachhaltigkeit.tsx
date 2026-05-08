@@ -8,6 +8,7 @@ import { useEffect, useRef } from "react";
 import { Link } from "wouter";
 import Layout from "../../components/Layout";
 import { ASSETS } from "../../../../shared/company";
+import { LazyImg } from "../../components/LazyImg";
 import SEO from "../../components/SEO";
 
 /* -- Reveal hook ----------------------------------------------------------- */
@@ -72,11 +73,11 @@ export default function Nachhaltigkeit() {
       {/* -- Group photo ---------------------------------------------------- */}
       <section style={{ background: "#FAF8F5" }}>
         <div ref={imgRef}>
-          <img
+          <LazyImg
             src={ASSETS.nachhaltigkeitGroup}
             alt="VOGT Bestattungen – Engagement für Nachhaltigkeit"
             style={{ width: "100%", maxHeight: "520px", objectFit: "cover", display: "block" }}
-           loading="lazy" decoding="async" />
+           />
         </div>
       </section>
 
@@ -104,11 +105,11 @@ export default function Nachhaltigkeit() {
                 </p>
               </div>
               <div style={{ marginTop: "2rem" }}>
-                <img
+                <LazyImg
                   src={ASSETS.clickatreeLogoSmall}
                   alt="Click-A-Tree – zertifizierter Aufforstungspartner"
                   style={{ height: "60px", objectFit: "contain" }}
-                 loading="lazy" decoding="async" />
+                 />
               </div>
             </div>
 
@@ -149,11 +150,11 @@ export default function Nachhaltigkeit() {
       <section style={{ background: "#F0EBE3", padding: "clamp(3rem, 8vw, 5rem) 0" }}>
         <div className="max-w-5xl mx-auto px-6 md:px-10">
           <div ref={img2Ref}>
-            <img
+            <LazyImg
               src={ASSETS.nachhaltigkeit3Bilder}
               alt="Nachhaltigkeit bei VOGT Bestattungen – Natur, Aufforstung, Verantwortung"
               style={{ width: "100%", borderRadius: "1rem", objectFit: "cover", display: "block" }}
-             loading="lazy" decoding="async" />
+             />
           </div>
         </div>
       </section>
