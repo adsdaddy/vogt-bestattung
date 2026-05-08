@@ -716,6 +716,20 @@ export default function Bestattungsart() {
           <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: C.stone, marginTop: "1.25rem" }}>
             Kostenlose Erstberatung · Kein Anrufbeantworter · Persönlich
           </p>
+          {/* Trust badges */}
+          <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0.75rem", marginTop: "1.5rem" }}>
+            {[
+              { icon: "🔒", label: "SSL-gesichert" },
+              { icon: "🛡️", label: "DSGVO-konform" },
+              { icon: "⭐", label: "5,0 / 24 Bewertungen" },
+              { icon: "♥️", label: "24/7 persönlich erreichbar" },
+            ].map(b => (
+              <div key={b.label} style={{ display: "flex", alignItems: "center", gap: "0.375rem", padding: "0.375rem 0.875rem", borderRadius: "9999px", border: "1px solid rgba(13,27,42,0.12)", background: "rgba(13,27,42,0.03)" }}>
+                <span style={{ fontSize: "0.8125rem" }}>{b.icon}</span>
+                <span style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 400, fontSize: "0.6875rem", letterSpacing: "0.05em", color: "#6B7280" }}>{b.label}</span>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
     </Layout>

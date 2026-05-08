@@ -76,7 +76,7 @@ export default function Nachhaltigkeit() {
             src={ASSETS.nachhaltigkeitGroup}
             alt="VOGT Bestattungen – Engagement für Nachhaltigkeit"
             style={{ width: "100%", maxHeight: "520px", objectFit: "cover", display: "block" }}
-          />
+           loading="lazy" decoding="async" />
         </div>
       </section>
 
@@ -108,7 +108,7 @@ export default function Nachhaltigkeit() {
                   src={ASSETS.clickatreeLogo}
                   alt="Click-A-Tree – zertifizierter Aufforstungspartner"
                   style={{ height: "60px", objectFit: "contain" }}
-                />
+                 loading="lazy" decoding="async" />
               </div>
             </div>
 
@@ -153,7 +153,7 @@ export default function Nachhaltigkeit() {
               src={ASSETS.nachhaltigkeit3Bilder}
               alt="Nachhaltigkeit bei VOGT Bestattungen – Natur, Aufforstung, Verantwortung"
               style={{ width: "100%", borderRadius: "1rem", objectFit: "cover", display: "block" }}
-            />
+             loading="lazy" decoding="async" />
           </div>
         </div>
       </section>
