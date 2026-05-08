@@ -314,3 +314,8 @@
 - [x] Show inline error messages below each invalid field
 - [x] Show green checkmark icon on valid fields
 - [x] Disable submit button when form is invalid
+
+## Validierungs-Fehlermeldungen Animation (Mai 2026)
+- [x] Add @keyframes field-error-in (fade + slide down) to index.css
+- [x] Apply animation to all 3 error message paragraphs in Kontakt.tsx
+- [x] Add transition on field border/shadow color changes for smooth state switching

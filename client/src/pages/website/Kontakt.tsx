@@ -439,14 +439,14 @@ export default function Kontakt() {
                         aria-invalid={touched.name && !!errors.name}
                       />
                       {touched.name && !errors.name && (
-                        <span style={{ position: "absolute", right: "0.875rem", top: "50%", transform: "translateY(-50%)", color: "#4caf7d", lineHeight: 1 }} aria-hidden="true">
+                        <span style={{ position: "absolute", right: "0.875rem", top: "50%", transform: "translateY(-50%)", color: "#4caf7d", lineHeight: 1, animation: "field-valid-in 0.35s cubic-bezier(0.16,1,0.3,1) both" }} aria-hidden="true">
                           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
                         </span>
                       )}
                     </div>
                     {touched.name && errors.name && (
-                      <p id="error-name" role="alert" style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 400, fontSize: "0.75rem", color: "#e05252", marginTop: "0.375rem", display: "flex", alignItems: "center", gap: "0.25rem" }}>
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" /></svg>
+                      <p id="error-name" role="alert" style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 400, fontSize: "0.75rem", color: "#e05252", marginTop: "0.375rem", display: "flex", alignItems: "center", gap: "0.25rem", animation: "field-error-in 0.3s cubic-bezier(0.16,1,0.3,1) both", overflow: "hidden" }}>
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0 }}><circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" /></svg>
                         {errors.name}
                       </p>
                     )}
@@ -483,14 +483,14 @@ export default function Kontakt() {
                         aria-invalid={touched.email && !!errors.email}
                       />
                       {touched.email && !errors.email && (
-                        <span style={{ position: "absolute", right: "0.875rem", top: "50%", transform: "translateY(-50%)", color: "#4caf7d", lineHeight: 1 }} aria-hidden="true">
+                        <span style={{ position: "absolute", right: "0.875rem", top: "50%", transform: "translateY(-50%)", color: "#4caf7d", lineHeight: 1, animation: "field-valid-in 0.35s cubic-bezier(0.16,1,0.3,1) both" }} aria-hidden="true">
                           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
                         </span>
                       )}
                     </div>
                     {touched.email && errors.email && (
-                      <p id="error-email" role="alert" style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 400, fontSize: "0.75rem", color: "#e05252", marginTop: "0.375rem", display: "flex", alignItems: "center", gap: "0.25rem" }}>
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" /></svg>
+                      <p id="error-email" role="alert" style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 400, fontSize: "0.75rem", color: "#e05252", marginTop: "0.375rem", display: "flex", alignItems: "center", gap: "0.25rem", animation: "field-error-in 0.3s cubic-bezier(0.16,1,0.3,1) both", overflow: "hidden" }}>
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0 }}><circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" /></svg>
                         {errors.email}
                       </p>
                     )}
@@ -512,14 +512,14 @@ export default function Kontakt() {
                         aria-invalid={touched.message && !!errors.message}
                       />
                       {touched.message && !errors.message && (
-                        <span style={{ position: "absolute", right: "0.875rem", top: "0.875rem", color: "#4caf7d", lineHeight: 1 }} aria-hidden="true">
+                        <span style={{ position: "absolute", right: "0.875rem", top: "0.875rem", color: "#4caf7d", lineHeight: 1, animation: "field-valid-in 0.35s cubic-bezier(0.16,1,0.3,1) both" }} aria-hidden="true">
                           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
                         </span>
                       )}
                     </div>
                     {touched.message && errors.message && (
-                      <p id="error-message" role="alert" style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 400, fontSize: "0.75rem", color: "#e05252", marginTop: "0.375rem", display: "flex", alignItems: "center", gap: "0.25rem" }}>
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" /></svg>
+                      <p id="error-message" role="alert" style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 400, fontSize: "0.75rem", color: "#e05252", marginTop: "0.375rem", display: "flex", alignItems: "center", gap: "0.25rem", animation: "field-error-in 0.3s cubic-bezier(0.16,1,0.3,1) both", overflow: "hidden" }}>
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0 }}><circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" /></svg>
                         {errors.message}
                       </p>
                     )}
