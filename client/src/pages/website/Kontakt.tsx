@@ -91,6 +91,114 @@ function ConsentGatedMap() {
   );
 }
 
+function SuccessMessage({ phone, phoneTel }: { phone: string; phoneTel: string }) {
+  return (
+    <div
+      style={{
+        background: C.white,
+        border: `1px solid rgba(221,170,42,0.35)`,
+        borderRadius: "1rem",
+        padding: "2.5rem 2rem",
+        textAlign: "center",
+        animation: "success-pop 0.55s cubic-bezier(0.16,1,0.3,1) both",
+        boxShadow: "0 8px 40px rgba(13,27,42,0.08)",
+      }}
+      role="status"
+      aria-live="polite"
+    >
+      {/* Animated checkmark circle */}
+      <div style={{ display: "flex", justifyContent: "center", marginBottom: "1.5rem" }}>
+        <div
+          style={{
+            width: "72px",
+            height: "72px",
+            borderRadius: "9999px",
+            background: "rgba(221,170,42,0.1)",
+            border: `2px solid ${C.gold}`,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          <svg
+            width="36" height="36" viewBox="0 0 24 24" fill="none"
+            stroke={C.gold} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <polyline
+              points="20 6 9 17 4 12"
+              style={{
+                strokeDasharray: 60,
+                strokeDashoffset: 0,
+                animation: "check-draw 0.45s cubic-bezier(0.16,1,0.3,1) 0.25s both",
+              }}
+            />
+          </svg>
+        </div>
+      </div>
+
+      {/* Heading */}
+      <h3
+        style={{
+          fontFamily: "'Cormorant Garamond', serif",
+          fontWeight: 500,
+          fontSize: "clamp(1.5rem, 3vw, 2rem)",
+          color: C.navy,
+          marginBottom: "0.75rem",
+          letterSpacing: "-0.02em",
+        }}
+      >
+        Vielen Dank für Ihre Nachricht!
+      </h3>
+
+      {/* Body */}
+      <p
+        style={{
+          fontFamily: "'DM Sans', sans-serif",
+          fontWeight: 300,
+          fontSize: "0.9375rem",
+          color: C.stone,
+          lineHeight: 1.75,
+          maxWidth: "22rem",
+          margin: "0 auto 1.75rem",
+        }}
+      >
+        Wir haben Ihre Anfrage erhalten und melden uns so schnell wie möglich bei Ihnen.
+        In dringenden Fällen stehen wir Ihnen jederzeit telefonisch zur Verfügung.
+      </p>
+
+      {/* Divider */}
+      <div style={{ height: "1px", background: "rgba(221,170,42,0.15)", marginBottom: "1.75rem" }} />
+
+      {/* Phone CTA */}
+      <p
+        style={{
+          fontFamily: "'DM Sans', sans-serif",
+          fontWeight: 300,
+          fontSize: "0.75rem",
+          letterSpacing: "0.1em",
+          textTransform: "uppercase",
+          color: C.stone,
+          marginBottom: "0.875rem",
+        }}
+      >
+        Dringende Anfrage?
+      </p>
+      <a
+        href={`tel:${phoneTel}`}
+        className="btn-gold"
+        style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}
+        aria-label="VOGT Bestattungen anrufen"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.07 1.18 2 2 0 012.06 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
+        </svg>
+        {phone}
+      </a>
+    </div>
+  );
+}
+
 export default function Kontakt() {
   const [sent, setSent] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
@@ -291,16 +399,7 @@ export default function Kontakt() {
           <div ref={useReveal(150)}>
             <p className="section-label mb-6">Nachricht senden</p>
             {sent ? (
-              <div className="p-8 rounded-2xl text-center" style={{ background: C.white, border: `1px solid rgba(221,170,42,0.3)` }}>
-                <div style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "3rem", color: C.gold, marginBottom: "0.75rem" }}>&#10003;</div>
-                <h3 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 500, fontSize: "1.5rem", color: C.navy, marginBottom: "0.75rem" }}>Vielen Dank!</h3>
-                <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.875rem", color: C.stone, lineHeight: 1.7 }}>
-                  Wir melden uns so schnell wie möglich bei Ihnen. In dringenden Fällen rufen Sie uns bitte direkt an.
-                </p>
-                <a href={`tel:${COMPANY.phoneTel}`} className="btn-gold" style={{ display: "inline-block", marginTop: "1.5rem" }}>
-                  {COMPANY.phone}
-                </a>
-              </div>
+              <SuccessMessage phone={COMPANY.phone} phoneTel={COMPANY.phoneTel} />
             ) : (
               <div className="p-8 rounded-2xl" style={{ background: C.white, border: `1px solid ${C.cream}`, boxShadow: "0 4px 24px rgba(13,27,42,0.06)" }}>
                 <form onSubmit={handleSubmit} className="flex flex-col gap-4">
@@ -387,9 +486,34 @@ export default function Kontakt() {
                   <button
                     type="submit"
                     disabled={submitMutation.isPending || !privacyAccepted}
-                    className="btn-gold w-full disabled:opacity-60 disabled:cursor-not-allowed"
+                    className="btn-gold w-full disabled:cursor-not-allowed"
+                    style={{
+                      position: "relative",
+                      overflow: "hidden",
+                      opacity: submitMutation.isPending ? 1 : (!privacyAccepted ? 0.6 : 1),
+                      transition: "opacity 0.2s",
+                    }}
                   >
-                    {submitMutation.isPending ? "Wird gesendet…" : "Nachricht senden"}
+                    {submitMutation.isPending ? (
+                      <span style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "0.625rem" }}>
+                        <svg
+                          width="18" height="18" viewBox="0 0 24 24" fill="none"
+                          stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
+                          style={{ animation: "spin 0.8s linear infinite", flexShrink: 0 }}
+                          aria-hidden="true"
+                        >
+                          <path d="M21 12a9 9 0 1 1-6.219-8.56" />
+                        </svg>
+                        Wird gesendet…
+                      </span>
+                    ) : (
+                      <span style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "0.5rem" }}>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <line x1="22" y1="2" x2="11" y2="13" /><polygon points="22 2 15 22 11 13 2 9 22 2" />
+                        </svg>
+                        Nachricht senden
+                      </span>
+                    )}
                   </button>
 
                   {/* Trust signals near form */}

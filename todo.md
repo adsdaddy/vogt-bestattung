@@ -297,3 +297,8 @@
 - [x] Add EU OS-Plattform link to Impressum (https://ec.europa.eu/consumers/odr)
 - [x] Update Datenschutzerklaerung: add Umami analytics section, cookie table, hosting provider (Manus/Google Cloud), update Stand date
 - [x] Add "Cookie-Einstellungen" link in footer for revoking consent
+
+## Kontaktformular UX (Mai 2026)
+- [x] Add animated loading state to submit button (spinner + "Wird gesendet..." text)
+- [x] Add animated success message after form submission (checkmark animation, thank-you text, phone CTA)
+- [x] Ensure smooth transition between form and success state

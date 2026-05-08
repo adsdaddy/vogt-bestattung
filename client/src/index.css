@@ -521,6 +521,19 @@ html { scroll-behavior: smooth; }
   0%, 100% { opacity: 1; transform: scale(1); }
   50% { opacity: 0.5; transform: scale(1.4); }
 }
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes success-pop {
+  0%   { opacity: 0; transform: scale(0.7) translateY(16px); }
+  60%  { opacity: 1; transform: scale(1.04) translateY(-4px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes check-draw {
+  from { stroke-dashoffset: 60; }
+  to   { stroke-dashoffset: 0; }
+}
 .sticky-mobile-cta.visible { transform: translateY(0); }
 .sticky-mobile-cta-btn {
   flex: 1;
