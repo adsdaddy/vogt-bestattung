@@ -212,3 +212,30 @@
 - [x] SEO: Fix meta description (165 → 142 chars)
 - [x] SEO: Reduce keywords (9 → 6)
 - [x] DNS: A-Records and CNAME set to Proxied (Cloudflare CDN active)
+
+## Lead-Gen Website Optimizer Skill
+
+### SEO Layer
+- [ ] Add Schema.org LocalBusiness structured data to index.html (static, not React-dependent)
+- [ ] Add Schema.org FAQPage structured data to FAQ page
+- [ ] Create sitemap.xml with all routes
+- [ ] Create robots.txt
+- [ ] Add per-page Open Graph meta tags (Bestattungsarten, Kontakt, etc.)
+- [ ] Add canonical URL meta tag to all pages
+
+### Trust Layer
+- [ ] Add SSL/Datenschutz trust badge to Kontakt form
+- [ ] Add "Geprüfter Bestattungsbetrieb" / "Mitglied im Bestatterverband" badge to footer
+- [ ] Strengthen social proof: add "Über X glückliche Familien begleitet" stat
+- [ ] Add trust badge strip to Bestattungsart pages
+
+### Conversion Layer
+- [ ] Add Rückruf-Formular (minimal 3 fields: Name, Telefon, Wunschzeit) to Kontakt page
+- [ ] Add floating "Kostenlose Erstberatung anfordern" CTA to Bestattungsart pages
+- [ ] Improve sticky mobile CTA: add phone icon + WhatsApp in one bar
+
+### Speed Layer
+- [ ] Add static header shell in index.html for instant LCP
+- [ ] Add loading="lazy" + decoding="async" to all below-fold images
+- [ ] Defer Umami analytics script loading
+- [ ] Add dns-prefetch for all external domains

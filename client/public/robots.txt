@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /api/trpc/
 
 Sitemap: https://www.vogtbestattung.de/sitemap.xml

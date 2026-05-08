@@ -10,6 +10,13 @@
 
     <!-- Canonical & robots (overridden per page) -->
     <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://www.vogtbestattung.de/" />
+
+    <!-- DNS prefetch for external services -->
+    <link rel="dns-prefetch" href="//fonts.googleapis.com" />
+    <link rel="dns-prefetch" href="//fonts.gstatic.com" />
+    <link rel="dns-prefetch" href="//maps.googleapis.com" />
+    <link rel="dns-prefetch" href="//d2xsxph8kpxj0f.cloudfront.net" />
 
     <!-- Theme color for mobile browsers -->
     <meta name="theme-color" content="#0D1B2A" />
@@ -21,6 +28,76 @@
 
     <!-- Sitemap -->
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+
+    <!-- Schema.org LocalBusiness (static, not React-dependent, crawled immediately) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FuneralHome",
+      "name": "VOGT Bestattungen",
+      "alternateName": "Bestattungen Vogt Leonie",
+      "description": "VOGT Bestattungen – Ihre persoenliche Bestatterin mit Herz in Dettingen unter Teck und Kirchheim unter Teck. Leonie Vogt begleitet Sie wuerdevolll, persoenlich und 24/7 erreichbar.",
+      "url": "https://www.vogtbestattung.de",
+      "telephone": "+4915566866603",
+      "email": "info@vogtbestattung.de",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Kelterstrasse 69",
+        "addressLocality": "Dettingen unter Teck",
+        "postalCode": "73265",
+        "addressCountry": "DE"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 48.5778,
+        "longitude": 9.4056
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+        "opens": "00:00",
+        "closes": "23:59"
+      },
+      "priceRange": "€€",
+      "currenciesAccepted": "EUR",
+      "paymentAccepted": "Cash, Credit Card, Bank Transfer",
+      "areaServed": [
+        "Dettingen unter Teck",
+        "Kirchheim unter Teck",
+        "Nurtingen",
+        "Esslingen",
+        "Goeppingen",
+        "Filderstadt",
+        "Leinfelden-Echterdingen",
+        "Wendlingen",
+        "Owen",
+        "Lenningen"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Bestattungsleistungen",
+        "itemListElement": [
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Erdbestattung"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Feuerbestattung"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Baumbestattung"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Seebestattung"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Diamantbestattung"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Trauerbegleitung fuer Kinder"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Bestattungsvorsorge"}}
+        ]
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5.0",
+        "reviewCount": "24",
+        "bestRating": "5",
+        "worstRating": "1"
+      },
+      "sameAs": [
+        "https://www.google.com/maps?cid=vogtbestattung"
+      ]
+    }
+    </script>
 
     <!-- Preconnect for font performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -39,6 +116,29 @@
     />
   </head>
   <body>
+    <!-- Static header shell: renders instantly before React mounts, hides once React header appears -->
+    <header id="static-header-shell" style="position:sticky;top:0;z-index:9999;background-color:#0D1B2A;height:4rem;display:flex;align-items:center;padding:0 1rem">
+      <div style="display:flex;align-items:center;gap:0.5rem">
+        <span style="font-family:serif;font-size:1rem;font-weight:600;color:#C9A84C;letter-spacing:0.05em">VOGT</span>
+        <span style="font-family:sans-serif;font-size:0.6rem;font-weight:400;color:#C9A84C;letter-spacing:0.15em;text-transform:uppercase;line-height:1.2">BESTATTUNG</span>
+      </div>
+    </header>
+    <script>
+      // Hide static shell once React nav mounts
+      (function() {
+        var raf = window.requestAnimationFrame || function(cb){ setTimeout(cb, 16); };
+        function check() {
+          var reactNav = document.querySelector('[data-react-header]');
+          if (reactNav) {
+            var shell = document.getElementById('static-header-shell');
+            if (shell) shell.style.display = 'none';
+          } else {
+            raf(check);
+          }
+        }
+        raf(check);
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
     <script
