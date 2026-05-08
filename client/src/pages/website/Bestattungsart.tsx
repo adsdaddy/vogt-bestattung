@@ -270,8 +270,7 @@ const arten: Record<string, BestattungsartData> = {
     intro: "Die Luftbestattung ist eine besondere, symbolreiche Abschiedsform: Die Asche des Verstorbenen wird aus einem Flugzeug oder Heißluftballon über einer bestimmten Region verstreut.",
     description: [
       "Bei einer Luftbestattung wird die Asche des Verstorbenen aus einem Flugzeug oder Heißluftballon in die Luft verstreut. Diese Bestattungsform ist besonders für Menschen geeignet, die das Fliegen, die Weite des Himmels oder die Freiheit liebten.",
-      "Vogt Bestattungen koordiniert die Luftbestattung mit zertifizierten Partnern. Wir kümmern uns um alle Genehmigungen, die Überführung der Urne und die Koordination des Fluges. Angehörige können auf Wunsch an Bord sein.",
-      "Die Luftbestattung ist in Deutschland genehmigungspflichtig und nur über zertifizierte Anbieter möglich. Wir haben langjährige Erfahrung mit dieser besonderen Bestattungsform und begleiten Sie persönlich durch den gesamten Prozess.",
+      "Vogt Bestattungen koordiniert die Luftbestattung mit zertifizierten Partnern. Wir kümmern uns um alle Formalitäten, die Überführung der Urne und die Koordination des Fluges. Angehörige können auf Wunsch an Bord sein.",
     ],
     benefits: [
       "Symbolreicher Abschied in die Weite des Himmels",

@@ -281,3 +281,9 @@
 - [ ] Update email.test.ts with VOGT-specific values
 - [ ] Run integration test to verify delivery
 - [ ] Save checkpoint
+
+## Logo + Bewertungen (May 2026)
+- [ ] Fix logo-heart distortion everywhere (nav, footer, all pages) - use object-contain + auto width
+- [ ] Remove genehmigungspflichtig text from Luftbestattung page
+- [ ] Create dedicated /bewertungen page with all reviews, star ratings, Google Maps review link
+- [ ] Add Bewertungen to navigation menu

@@ -23,6 +23,7 @@ const Bestattungsart = lazy(() => import("./pages/website/Bestattungsart"));
 const Bestattungsvorsorge = lazy(() => import("./pages/website/Bestattungsvorsorge"));
 const OaseDerEwigkeit = lazy(() => import("./pages/website/OaseDerEwigkeit"));
 const Nachhaltigkeit = lazy(() => import("./pages/website/Nachhaltigkeit"));
+const Bewertungen = lazy(() => import("./pages/website/Bewertungen"));
 const Impressum = lazy(() => import("./pages/Impressum"));
 const Datenschutz = lazy(() => import("./pages/Datenschutz"));
 
@@ -58,6 +59,7 @@ function Router() {
         <Route path="/trauerbegleitung" component={Trauerbegleitung} />
         <Route path="/kontakt" component={Kontakt} />
         <Route path="/faq" component={FAQ} />
+        <Route path="/bewertungen" component={Bewertungen} />
 
         {/* -- BESTATTUNGSARTEN ---------------------------------------- */}
         <Route path="/bestattungsarten" component={Bestattungsarten} />
