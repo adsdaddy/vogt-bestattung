@@ -182,14 +182,14 @@
 
 ## Mobile Optimization Audit
 
-- [ ] Audit Layout.tsx nav: hamburger menu, overflow-x, pill nav on small screens
-- [ ] Audit Home.tsx: hero layout, stats bar, processSteps, gallery, Kundenstimmen on mobile
-- [ ] Audit Bestattungsart.tsx: hero, details table, partner logos on mobile
-- [ ] Audit Bestattungsvorsorge.tsx: partner logos, gallery, testimonial slider on mobile
-- [ ] Audit Trauerbegleitung.tsx: Hospizdienst section, Trosttiger image on mobile
-- [ ] Audit UeberUns.tsx: team grid, JONA section on mobile
-- [ ] Audit Kontakt.tsx: phone cards, form layout on mobile
-- [ ] Fix all identified mobile issues
+- [x] Audit Layout.tsx nav: hamburger menu, overflow-x, pill nav on small screens
+- [x] Audit Home.tsx: hero layout, stats bar, processSteps, gallery, Kundenstimmen on mobile
+- [x] Audit Bestattungsart.tsx: hero, details table, partner logos on mobile
+- [x] Audit Bestattungsvorsorge.tsx: partner logos, gallery, testimonial slider on mobile
+- [x] Audit Trauerbegleitung.tsx: Hospizdienst section, Trosttiger image on mobile
+- [x] Audit UeberUns.tsx: team grid, JONA section on mobile
+- [x] Audit Kontakt.tsx: phone cards, form layout on mobile
+- [x] Fix all identified mobile issues
 
 ## Mobile Optimization Audit -- COMPLETED
 - [x] Fix WhatsApp button overlap with sticky CTA (bottom-24 md:bottom-8)
@@ -201,3 +201,14 @@
 - [x] Add overflow-x:hidden to html/body
 - [x] Add safe-area-inset-bottom to sticky mobile CTA
 - [x] Fix box-drawing chars in JSX comments (15 files)
+
+## Speed Optimiser Skill
+- [x] Merge 3 Google Fonts requests into 1 combined request
+- [x] Add code splitting (lazy imports) for all routes in App.tsx
+- [x] Add Vite rollup manualChunks for vendor splitting
+- [x] Create service worker with cache-first strategy
+- [x] Register service worker in main.tsx
+- [x] Add web-vitals monitoring
+- [x] SEO: Fix meta description (165 → 142 chars)
+- [x] SEO: Reduce keywords (9 → 6)
+- [x] DNS: A-Records and CNAME set to Proxied (Cloudflare CDN active)

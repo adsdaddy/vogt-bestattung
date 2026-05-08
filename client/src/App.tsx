@@ -4,62 +4,78 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
+import { lazy, Suspense } from "react";
 
-// Internal tools
-import BrandGuide from "./pages/BrandGuide";
-import Presse from "./pages/Presse";
-import Strategie from "./pages/Strategie";
+// Eagerly loaded: Home is the most critical page (LCP)
+import Home from "./pages/website/Home";
 import NotFound from "./pages/NotFound";
 
-// Main website pages
-import Home from "./pages/website/Home";
-import UeberUns from "./pages/website/UeberUns";
-import ImTrauerfall from "./pages/website/ImTrauerfall";
-import Vorsorge from "./pages/website/Vorsorge";
-import Trauerbegleitung from "./pages/website/Trauerbegleitung";
-import Kontakt from "./pages/website/Kontakt";
-import FAQ from "./pages/website/FAQ";
-import Ortschaft from "./pages/website/Ortschaft";
-import Bestattungsarten from "./pages/website/Bestattungsarten";
-import Bestattungsart from "./pages/website/Bestattungsart";
-import Bestattungsvorsorge from "./pages/website/Bestattungsvorsorge";
-import OaseDerEwigkeit from "./pages/website/OaseDerEwigkeit";
-import Nachhaltigkeit from "./pages/website/Nachhaltigkeit";
-import Impressum from "./pages/Impressum";
-import Datenschutz from "./pages/Datenschutz";
+// Lazy-loaded: all other pages split into separate chunks
+const UeberUns = lazy(() => import("./pages/website/UeberUns"));
+const ImTrauerfall = lazy(() => import("./pages/website/ImTrauerfall"));
+const Vorsorge = lazy(() => import("./pages/website/Vorsorge"));
+const Trauerbegleitung = lazy(() => import("./pages/website/Trauerbegleitung"));
+const Kontakt = lazy(() => import("./pages/website/Kontakt"));
+const FAQ = lazy(() => import("./pages/website/FAQ"));
+const Ortschaft = lazy(() => import("./pages/website/Ortschaft"));
+const Bestattungsarten = lazy(() => import("./pages/website/Bestattungsarten"));
+const Bestattungsart = lazy(() => import("./pages/website/Bestattungsart"));
+const Bestattungsvorsorge = lazy(() => import("./pages/website/Bestattungsvorsorge"));
+const OaseDerEwigkeit = lazy(() => import("./pages/website/OaseDerEwigkeit"));
+const Nachhaltigkeit = lazy(() => import("./pages/website/Nachhaltigkeit"));
+const Impressum = lazy(() => import("./pages/Impressum"));
+const Datenschutz = lazy(() => import("./pages/Datenschutz"));
+
+// Internal tools — lazy loaded (not public-facing)
+const BrandGuide = lazy(() => import("./pages/BrandGuide"));
+const Presse = lazy(() => import("./pages/Presse"));
+const Strategie = lazy(() => import("./pages/Strategie"));
+
+// Minimal loading fallback — invisible spinner to avoid layout shift
+function PageLoader() {
+  return (
+    <div className="min-h-screen bg-background flex items-center justify-center">
+      <div className="w-8 h-8 rounded-full border-2 border-[#C9A84C] border-t-transparent animate-spin" />
+    </div>
+  );
+}
+
 function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
-    <Switch>
-      {/* -- MAIN WEBSITE ------------------------------------------- */}
-      <Route path="/" component={Home} />
-      <Route path="/ueber-uns" component={UeberUns} />
-      <Route path="/im-trauerfall" component={ImTrauerfall} />
-      <Route path="/vorsorge" component={Vorsorge} />
-      <Route path="/bestattungsvorsorge" component={Bestattungsvorsorge} />
-      <Route path="/oase-der-ewigkeit" component={OaseDerEwigkeit} />
-      <Route path="/nachhaltigkeit" component={Nachhaltigkeit} />
-      <Route path="/impressum" component={Impressum} />
-      <Route path="/datenschutz" component={Datenschutz} />
-      <Route path="/trauerbegleitung" component={Trauerbegleitung} />
-      <Route path="/kontakt" component={Kontakt} />
-      <Route path="/faq" component={FAQ} />
+    <Suspense fallback={<PageLoader />}>
+      <Switch>
+        {/* -- MAIN WEBSITE ------------------------------------------- */}
+        <Route path="/" component={Home} />
+        <Route path="/ueber-uns" component={UeberUns} />
+        <Route path="/im-trauerfall" component={ImTrauerfall} />
+        <Route path="/vorsorge" component={Vorsorge} />
+        <Route path="/bestattungsvorsorge" component={Bestattungsvorsorge} />
+        <Route path="/oase-der-ewigkeit" component={OaseDerEwigkeit} />
+        <Route path="/nachhaltigkeit" component={Nachhaltigkeit} />
+        <Route path="/impressum" component={Impressum} />
+        <Route path="/datenschutz" component={Datenschutz} />
+        <Route path="/trauerbegleitung" component={Trauerbegleitung} />
+        <Route path="/kontakt" component={Kontakt} />
+        <Route path="/faq" component={FAQ} />
 
-      {/* -- BESTATTUNGSARTEN ---------------------------------------- */}
-      <Route path="/bestattungsarten" component={Bestattungsarten} />
-      <Route path="/bestattungsarten/:art" component={Bestattungsart} />
-      {/* -- LOCAL LANDING PAGES ------------------------------------ */}
-      <Route path="/bestatter/:ort" component={Ortschaft} />
+        {/* -- BESTATTUNGSARTEN ---------------------------------------- */}
+        <Route path="/bestattungsarten" component={Bestattungsarten} />
+        <Route path="/bestattungsarten/:art" component={Bestattungsart} />
 
-      {/* -- INTERNAL TOOLS ----------------------------------------- */}
-      <Route path="/brand-guide" component={BrandGuide} />
-      <Route path="/presse" component={Presse} />
-      <Route path="/presse/kirchheimerleben" component={Presse} />
-      <Route path="/strategie" component={Strategie} />
+        {/* -- LOCAL LANDING PAGES ------------------------------------ */}
+        <Route path="/bestatter/:ort" component={Ortschaft} />
 
-      {/* -- 404 ---------------------------------------------------- */}
-      <Route component={NotFound} />
-    </Switch>
+        {/* -- INTERNAL TOOLS ----------------------------------------- */}
+        <Route path="/brand-guide" component={BrandGuide} />
+        <Route path="/presse" component={Presse} />
+        <Route path="/presse/kirchheimerleben" component={Presse} />
+        <Route path="/strategie" component={Strategie} />
+
+        {/* -- 404 ---------------------------------------------------- */}
+        <Route component={NotFound} />
+      </Switch>
+    </Suspense>
   );
 }
 

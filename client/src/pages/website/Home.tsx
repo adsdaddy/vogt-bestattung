@@ -340,7 +340,7 @@ export default function Home() {
       <SEO
         title="Bestatter Kirchheim Teck & Dettingen | VOGT Bestattungen"
         description="Bestattungsunternehmen in Dettingen & Kirchheim/Teck. Leonie Vogt — persönlich, würdevoll, 24/7 erreichbar. Kostenlose Erstberatung."
-        keywords="Bestatter Kirchheim Teck, Bestattungsunternehmen Dettingen, Bestatterin Leonie Vogt, Trauerbegleitung Kinder, FriedWald Partner, Bestattungsvorsorge, Erdbestattung, Feuerbestattung, Baumbestattung"
+        keywords="Bestatter Kirchheim Teck, Bestattungsunternehmen Dettingen, Bestatterin Leonie Vogt, Trauerbegleitung Kinder, Bestattungsvorsorge, Baumbestattung"
         canonical="/"
         jsonLd={[localBusinessSchema, websiteSchema]}
       />

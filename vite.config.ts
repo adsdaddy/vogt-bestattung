@@ -167,6 +167,22 @@ export default defineConfig({
   build: {
     outDir: path.resolve(import.meta.dirname, "dist/public"),
     emptyOutDir: true,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          // React core — changes rarely, long-lived cache
+          "vendor-react": ["react", "react-dom"],
+          // Routing + head management
+          "vendor-router": ["wouter", "react-helmet-async"],
+          // tRPC + data fetching
+          "vendor-trpc": ["@trpc/client", "@trpc/react-query", "@tanstack/react-query", "superjson"],
+          // UI component library (shadcn/radix)
+          "vendor-ui": ["@radix-ui/react-tooltip", "@radix-ui/react-dialog", "@radix-ui/react-select", "@radix-ui/react-accordion", "@radix-ui/react-tabs"],
+          // Icons
+          "vendor-icons": ["lucide-react"],
+        },
+      },
+    },
   },
   server: {
     host: true,

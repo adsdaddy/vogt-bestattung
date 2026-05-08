@@ -59,3 +59,27 @@ createRoot(document.getElementById("root")!).render(
     </QueryClientProvider>
   </trpc.Provider>
 );
+
+// Register service worker for caching CDN images and fonts
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {
+      // SW registration failed silently — app works without it
+    });
+  });
+}
+
+// Web Vitals monitoring — logs to console in dev, can be sent to analytics in prod
+import('web-vitals').then(({ onCLS, onINP, onFCP, onLCP, onTTFB }) => {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const report = (metric: any) => {
+    if (import.meta.env.DEV) {
+      console.log(`[Web Vital] ${metric.name}: ${Math.round(metric.value)}ms (${metric.rating})`);
+    }
+  };
+  onCLS(report);
+  onINP(report);
+  onFCP(report);
+  onLCP(report);
+  onTTFB(report);
+});
