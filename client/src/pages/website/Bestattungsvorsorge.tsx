@@ -230,9 +230,9 @@ export default function Bestattungsvorsorge() {
             <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
               <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(221,170,42,0.8)", marginBottom: "0.5rem" }}>Unsere Vorsorge-Partner</p>
               {[
-                { src: ASSETS.wfgLogo, alt: "Württembergische Friedhofsgärtner EG", href: "https://www.wfg-eg.de" },
-                { src: ASSETS.bestattungsTreuhandLogo, alt: "Bestattungs-Treuhand", href: "https://www.bestattungs-treuhand.de" },
-                { src: ASSETS.bvagLogo, alt: "BVaG – Einfach alles geregelt", href: "https://www.bvag.de" },
+                { src: ASSETS.wfgLogoSmall, alt: "Württembergische Friedhofsgärtner EG", href: "https://www.wfg-eg.de" },
+                { src: ASSETS.bestattungsTreuhandLogoSmall, alt: "Bestattungs-Treuhand", href: "https://www.bestattungs-treuhand.de" },
+                { src: ASSETS.bvagLogoSmall, alt: "BVaG – Einfach alles geregelt", href: "https://www.bvag.de" },
               ].map(({ src, alt, href }) => (
                 <a key={alt} href={href} target="_blank" rel="noopener noreferrer"
                   style={{ display: "block", background: C.white, borderRadius: "0.875rem", padding: "1.25rem 1.75rem", border: `1px solid ${C.cream}`, boxShadow: "0 2px 8px rgba(13,27,42,0.04)", textDecoration: "none", transition: "box-shadow 0.2s" }}

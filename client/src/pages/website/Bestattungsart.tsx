@@ -596,10 +596,10 @@ export default function Bestattungsart() {
             <p style={{ textAlign: "center", fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(221,170,42,0.8)", marginBottom: "1.5rem" }}>Unsere Partner</p>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: "1rem" }}>
               {[
-                { src: ASSETS.friedwaldLogo, alt: "FriedWald", href: "https://www.friedwald.de" },
-                { src: ASSETS.ruheforstLogo, alt: "RuheForst", href: "https://www.ruheforst.de" },
-                { src: ASSETS.baumfriedenLogo, alt: "BaumFrieden", href: "https://www.baumfrieden.de" },
-                { src: ASSETS.naturfriedenLogo, alt: "Naturfrieden", href: "https://www.naturfrieden.de" },
+                { src: ASSETS.friedwaldLogoSmall, alt: "FriedWald", href: "https://www.friedwald.de" },
+                { src: ASSETS.ruheforstLogoSmall, alt: "RuheForst", href: "https://www.ruheforst.de" },
+                { src: ASSETS.baumfriedenLogoSmall, alt: "BaumFrieden", href: "https://www.baumfrieden.de" },
+                { src: ASSETS.naturfriedenLogoSmall, alt: "Naturfrieden", href: "https://www.naturfrieden.de" },
               ].map(({ src, alt, href }) => (
                 <a key={alt} href={href} target="_blank" rel="noopener noreferrer"
                   style={{ display: "flex", alignItems: "center", justifyContent: "center", background: C.white, borderRadius: "0.875rem", padding: "1.25rem", border: `1px solid ${C.cream}`, boxShadow: "0 2px 8px rgba(13,27,42,0.04)", textDecoration: "none", minHeight: "80px" }}

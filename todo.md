@@ -239,3 +239,19 @@
 - [x] Added loading=lazy + decoding=async to below-fold images in Nachhaltigkeit.tsx and Layout.tsx
 - [x] Defer Umami analytics script loading
 - [x] Add dns-prefetch for all external domains
+
+## Lighthouse Mobile Optimization (May 2026)
+- [x] Resize partner logos to 400px wide (60-88% smaller)
+- [x] Upload optimized small logo variants to CDN
+- [x] Update all pages to use small logo variants (Bestattungsart, Bestattungsvorsorge, Trauerbegleitung, Nachhaltigkeit)
+- [x] Add Cache-Control headers for static assets in production
+- [x] Fix logo-heart PNG: resize from 939x419 to 64x64 (deployed version used 63KB for 32px display)
+- [x] Update Layout.tsx nav + footer to use small logo-heart
+- [x] Fix contrast: stats bar sub-labels rgba(245,245,247,0.65) → 0.78
+- [x] Fix contrast: trust badge sub-text stone → rgba(13,27,42,0.72)
+- [x] Fix contrast: footer text rgba(255,255,255,0.6-0.65) → 0.72-0.78
+- [x] Bestattungsarten cards: switch from full-size hero images to small card images (1920px → 600px)
+- [x] Add width/height to all OaseDerEwigkeit.tsx images (CLS fix)
+- [x] Add width/height to Home.tsx gallery and Oase section images (CLS fix)
+- [x] Add width/height to Bestattungsarten card images (CLS fix)
+- [x] TypeScript: 0 errors confirmed

@@ -224,7 +224,7 @@ Als zertifizierte Trauerbegleiterin für Kinder begleite ich Familien durch den 
                 style={{ display: "block", background: C.white, borderRadius: "1.25rem", padding: "2.5rem 2rem", boxShadow: "0 8px 32px rgba(13,27,42,0.08)", border: `1px solid ${C.cream}`, textDecoration: "none", maxWidth: "320px", width: "100%" }}
               >
                 <img
-                  src={ASSETS.hospizdienstLogo}
+                  src={ASSETS.hospizdienstLogoSmall}
                   alt="Hospizdienst Kirchheim Teck"
                   style={{ width: "100%", maxWidth: "240px", display: "block", margin: "0 auto", objectFit: "contain" }}
                   loading="lazy"

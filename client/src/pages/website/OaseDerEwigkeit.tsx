@@ -78,6 +78,8 @@ export default function OaseDerEwigkeit() {
                 alt="Oase der Ewigkeit Logo"
                 style={{ height: "80px", width: "auto", objectFit: "contain" }}
                 loading="eager"
+                width={320}
+                height={80}
               />
             </div>
 
@@ -202,6 +204,8 @@ export default function OaseDerEwigkeit() {
                 boxShadow: "0 24px 64px rgba(13,27,42,0.16)",
               }}
               loading="lazy"
+              width={1200}
+              height={800}
             />
           </div>
         </div>
@@ -249,6 +253,8 @@ export default function OaseDerEwigkeit() {
                 alt="Bergwiese mit Alpenblick — Oase der Ewigkeit Schweiz"
                 style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform 0.6s ease" }}
                 loading="lazy"
+                width={800}
+                height={1067}
                 onMouseEnter={e => (e.currentTarget.style.transform = "scale(1.03)")}
                 onMouseLeave={e => (e.currentTarget.style.transform = "scale(1)")}
               />
@@ -263,6 +269,8 @@ export default function OaseDerEwigkeit() {
                 alt="Alpensee mit Bergpanorama — Oase der Ewigkeit"
                 style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform 0.6s ease" }}
                 loading="lazy"
+                width={800}
+                height={600}
                 onMouseEnter={e => (e.currentTarget.style.transform = "scale(1.03)")}
                 onMouseLeave={e => (e.currentTarget.style.transform = "scale(1)")}
               />
@@ -277,6 +285,8 @@ export default function OaseDerEwigkeit() {
                 alt="Frau in den Alpen — Abschied in der Natur, Oase der Ewigkeit"
                 style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top", display: "block", transition: "transform 0.6s ease" }}
                 loading="lazy"
+                width={800}
+                height={600}
                 onMouseEnter={e => (e.currentTarget.style.transform = "scale(1.03)")}
                 onMouseLeave={e => (e.currentTarget.style.transform = "scale(1)")}
               />
@@ -291,6 +301,8 @@ export default function OaseDerEwigkeit() {
                 alt="Begräbniswald — naturnahe Bestattung in der Oase der Ewigkeit"
                 style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform 0.6s ease" }}
                 loading="lazy"
+                width={800}
+                height={600}
                 onMouseEnter={e => (e.currentTarget.style.transform = "scale(1.03)")}
                 onMouseLeave={e => (e.currentTarget.style.transform = "scale(1)")}
               />
@@ -305,6 +317,8 @@ export default function OaseDerEwigkeit() {
                 alt="Asche im Wind — Verstreuung in der Natur, Oase der Ewigkeit"
                 style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform 0.6s ease" }}
                 loading="lazy"
+                width={800}
+                height={600}
                 onMouseEnter={e => (e.currentTarget.style.transform = "scale(1.03)")}
                 onMouseLeave={e => (e.currentTarget.style.transform = "scale(1)")}
               />
@@ -497,6 +511,8 @@ export default function OaseDerEwigkeit() {
                   alt="Oase der Ewigkeit — Partner von VOGT Bestattungen"
                   style={{ height: "100px", width: "auto", objectFit: "contain" }}
                   loading="lazy"
+                  width={320}
+                  height={100}
                 />
                 <div>
                   <h3

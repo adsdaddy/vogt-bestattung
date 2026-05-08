@@ -105,7 +105,7 @@ export default function Nachhaltigkeit() {
               </div>
               <div style={{ marginTop: "2rem" }}>
                 <img
-                  src={ASSETS.clickatreeLogo}
+                  src={ASSETS.clickatreeLogoSmall}
                   alt="Click-A-Tree – zertifizierter Aufforstungspartner"
                   style={{ height: "60px", objectFit: "contain" }}
                  loading="lazy" decoding="async" />

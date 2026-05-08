@@ -8,7 +8,7 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import { Link } from "wouter";
 import Layout, { C } from "../../components/Layout";
-import { MapView } from "../../components/Map";
+// MapView removed from homepage for performance - only used on Kontakt page
 import { COMPANY, ASSETS } from "../../../../shared/company";
 import SEO, { localBusinessSchema, websiteSchema } from "../../components/SEO";
 import { Lightbox } from "../../components/Lightbox";
@@ -196,7 +196,7 @@ function ScrollStickyBar() {
       </a>
       <button
         onClick={() => setDismissed(true)}
-        style={{ width: "2rem", height: "2rem", borderRadius: "9999px", background: "rgba(255,255,255,0.06)", border: "none", color: "rgba(245,245,247,0.4)", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "0.875rem", flexShrink: 0, transition: "background 0.2s" }}
+        style={{ width: "2rem", height: "2rem", borderRadius: "9999px", background: "rgba(255,255,255,0.06)", border: "none", color: "rgba(245,245,247,0.65)", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "0.875rem", flexShrink: 0, transition: "background 0.2s" }}
         aria-label="Schließen"
       >
         ✕
@@ -207,14 +207,14 @@ function ScrollStickyBar() {
 
 /* -- Data ------------------------------------------------------------------ */
 const bestattungsarten = [
-  { slug: "erdbestattung",       title: "Erdbestattung",       desc: "Klassische Beisetzung auf dem Friedhof — würdevoll und persönlich gestaltet.",   img: ASSETS.bestattungErd },
-  { slug: "feuerbestattung",     title: "Feuerbestattung",     desc: "Urnenbeisetzung auf dem Friedhof, im FriedWald® oder auf See.",                  img: ASSETS.bestattungFeuer },
-  { slug: "baumbestattung",      title: "Baumbestattung",      desc: "Naturnahe Baumbestattung im FriedWald® — als offizieller Partner.",              img: ASSETS.bestattungBaum },
-  { slug: "seebestattung",       title: "Seebestattung",       desc: "Ein letzter Abschied auf dem Wasser — wir koordinieren alles.",                  img: ASSETS.bestattungSee },
-  { slug: "anonyme-bestattung",  title: "Anonyme Bestattung",  desc: "Würdevoll und diskret — ohne namentliche Kennzeichnung.",                        img: ASSETS.bestattungAnonym },
-  { slug: "einaescherung",       title: "Einäscherung",        desc: "Kremation mit anschließender Urnenbeisetzung nach Ihren Wünschen.",               img: ASSETS.bestattungEinaescherung },
-  { slug: "luftbestattung",      title: "Luftbestattung",      desc: "Asche wird aus der Luft verstreut — ein Abschied in die Weite.",                 img: ASSETS.bestattungLuft },
-  { slug: "diamantbestattung",   title: "Diamantbestattung",   desc: "Aus der Asche wird ein echter Diamant — ein unvergängliches Andenken.",          img: ASSETS.bestattungDiamant },
+  { slug: "erdbestattung",       title: "Erdbestattung",       desc: "Klassische Beisetzung auf dem Friedhof — würdevoll und persönlich gestaltet.",   img: ASSETS.bestattungErdSm },
+  { slug: "feuerbestattung",     title: "Feuerbestattung",     desc: "Urnenbeisetzung auf dem Friedhof, im FriedWald® oder auf See.",                  img: ASSETS.bestattungFeuerSm },
+  { slug: "baumbestattung",      title: "Baumbestattung",      desc: "Naturnahe Baumbestattung im FriedWald® — als offizieller Partner.",              img: ASSETS.bestattungBaumSm },
+  { slug: "seebestattung",       title: "Seebestattung",       desc: "Ein letzter Abschied auf dem Wasser — wir koordinieren alles.",                  img: ASSETS.bestattungSeeSm },
+  { slug: "anonyme-bestattung",  title: "Anonyme Bestattung",  desc: "Würdevoll und diskret — ohne namentliche Kennzeichnung.",                        img: ASSETS.bestattungAnonymSm },
+  { slug: "einaescherung",       title: "Einäscherung",        desc: "Kremation mit anschließender Urnenbeisetzung nach Ihren Wünschen.",               img: ASSETS.bestattungEinaescherungSm },
+  { slug: "luftbestattung",      title: "Luftbestattung",      desc: "Asche wird aus der Luft verstreut — ein Abschied in die Weite.",                 img: ASSETS.bestattungLuftSm },
+  { slug: "diamantbestattung",   title: "Diamantbestattung",   desc: "Aus der Asche wird ein echter Diamant — ein unvergängliches Andenken.",          img: ASSETS.bestattungDiamantSm },
 ];
 
 const reviews = [
@@ -353,11 +353,16 @@ export default function Home() {
         style={{ background: C.navy, minHeight: "94vh" }}
         aria-label="Hero"
       >
-        {/* Subtle texture */}
-        <div
-          className="absolute inset-0"
-          style={{ backgroundImage: `url(${ASSETS.imgFoggyForest})`, backgroundSize: "cover", backgroundPosition: "center", opacity: 0.14 }}
+        {/* Subtle texture - real img for LCP discoverability */}
+        <img
+          src={ASSETS.imgFoggyForest}
+          alt=""
           aria-hidden="true"
+          fetchPriority="high"
+          width={1920}
+          height={1080}
+          className="absolute inset-0 w-full h-full object-cover"
+          style={{ opacity: 0.14, pointerEvents: "none" }}
         />
         {/* Left gradient — keeps text readable */}
         <div
@@ -430,7 +435,7 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
               <span className="btn-ghost-light cursor-pointer">Im Trauerfall</span>
             </Link>
           </div>
-          <div className="animate-hero-delay-3" style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: "rgba(245,245,247,0.4)", marginTop: "0.75rem" }}>
+          <div className="animate-hero-delay-3" style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: "rgba(245,245,247,0.65)", marginTop: "0.75rem" }}>
             {COMPANY.phone} · Kostenlos · Persönlich
           </div>
 
@@ -474,7 +479,7 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
               <div style={{ width: "8px", height: "8px", borderRadius: "9999px", background: C.gold, flexShrink: 0 }} />
               <div>
                 <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.8125rem", color: C.navy, lineHeight: 1.2 }}>{b.label}</div>
-                <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.6875rem", color: C.stone }}>{b.sub}</div>
+                <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 400, fontSize: "0.6875rem", color: "rgba(13,27,42,0.72)" }}>{b.sub}</div>
               </div>
             </div>
           ))}
@@ -489,26 +494,26 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
           {/* 24/7 — static */}
           <div className="px-4 md:px-8 py-6 text-center" style={{ borderRight: "1px solid rgba(221,170,42,0.08)" }}>
             <div className="stat-number">24/7</div>
-            <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(245,245,247,0.55)", marginTop: "0.5rem" }}>Erreichbarkeit</div>
-            <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: "rgba(245,245,247,0.3)", marginTop: "0.25rem" }}>Persönlich — kein Anrufbeantworter</div>
+            <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(245,245,247,0.78)", marginTop: "0.5rem" }}>Erreichbarkeit</div>
+            <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: "rgba(245,245,247,0.78)", marginTop: "0.25rem" }}>Persönlich — kein Anrufbeantworter</div>
           </div>
           {/* 15+ — animated */}
           <div className="px-4 md:px-8 py-6 text-center" style={{ borderRight: "1px solid rgba(221,170,42,0.08)" }}>
             <div className="stat-number"><span ref={count15.ref}>{count15.display}</span>+</div>
-            <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(245,245,247,0.55)", marginTop: "0.5rem" }}>Jahre Erfahrung</div>
-            <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: "rgba(245,245,247,0.3)", marginTop: "0.25rem" }}>Überregional tätig</div>
+            <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(245,245,247,0.78)", marginTop: "0.5rem" }}>Jahre Erfahrung</div>
+            <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: "rgba(245,245,247,0.78)", marginTop: "0.25rem" }}>Überregional tätig</div>
           </div>
           {/* 100% — static */}
           <div className="px-4 md:px-8 py-6 text-center" style={{ borderRight: "1px solid rgba(221,170,42,0.08)" }}>
             <div className="stat-number">100%</div>
-            <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(245,245,247,0.55)", marginTop: "0.5rem" }}>Unabhängig</div>
-            <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: "rgba(245,245,247,0.3)", marginTop: "0.25rem" }}>Kein Konzern — echte Fürsorge</div>
+            <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(245,245,247,0.78)", marginTop: "0.5rem" }}>Unabhängig</div>
+            <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: "rgba(245,245,247,0.78)", marginTop: "0.25rem" }}>Kein Konzern — echte Fürsorge</div>
           </div>
           {/* 8 — animated */}
           <div className="px-4 md:px-8 py-6 text-center" style={{ borderRight: "1px solid rgba(221,170,42,0.08)" }}>
             <div className="stat-number"><span ref={count8.ref}>{count8.display}</span></div>
-            <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(245,245,247,0.55)", marginTop: "0.5rem" }}>Bestattungsarten</div>
-            <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: "rgba(245,245,247,0.3)", marginTop: "0.25rem" }}>9 weitere auf Anfrage</div>
+            <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(245,245,247,0.78)", marginTop: "0.5rem" }}>Bestattungsarten</div>
+            <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: "rgba(245,245,247,0.78)", marginTop: "0.25rem" }}>9 weitere auf Anfrage</div>
           </div>
         </div>
       </section>
@@ -539,6 +544,8 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
                           src={art.img}
                           alt={art.title}
                           loading="lazy"
+                          width={600}
+                          height={400}
                           style={{ width: "100%", height: "100%", objectFit: "cover", transition: "transform 0.6s cubic-bezier(0.16,1,0.3,1)", display: "block" }}
                           className="group-hover:scale-105"
                         />
@@ -974,41 +981,17 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
             </div>
           </div>
 
-          {/* Map */}
+          {/* Map - static embed for performance (Maps JS API only loaded on /kontakt) */}
           <div style={{ borderRadius: "0.75rem", overflow: "hidden", boxShadow: "0 8px 40px rgba(0,0,0,0.1)", border: `1px solid rgba(221,170,42,0.15)` }}>
-            <MapView
-              initialCenter={{ lat: 48.6167, lng: 9.3833 }}
-              initialZoom={15}
-              className="w-full h-[420px]"
-              onMapReady={(map) => {
-                const position = { lat: 48.6167, lng: 9.3833 };
-                const markerContent = document.createElement("div");
-                markerContent.innerHTML = `
-                  <div style="background:#0D1B2A;border:2px solid #DDAA2A;border-radius:50% 50% 50% 0;transform:rotate(-45deg);width:40px;height:40px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,0.35);">
-                    <span style="transform:rotate(45deg);font-size:18px;line-height:1;">🕊️</span>
-                  </div>
-                `;
-                new window.google.maps.marker.AdvancedMarkerElement({
-                  map, position,
-                  title: "VOGT Bestattungen – Kelterstraße 69, 73265 Dettingen unter Teck",
-                  content: markerContent,
-                });
-                const geocoder = new window.google.maps.Geocoder();
-                geocoder.geocode(
-                  { address: "Kelterstraße 69, 73265 Dettingen unter Teck, Deutschland" },
-                  (results: google.maps.GeocoderResult[] | null, status: google.maps.GeocoderStatus) => {
-                    if (status === "OK" && results && results[0]) {
-                      const loc = results[0].geometry.location;
-                      map.setCenter(loc);
-                      new window.google.maps.marker.AdvancedMarkerElement({
-                        map, position: loc,
-                        title: "VOGT Bestattungen – Kelterstraße 69, 73265 Dettingen unter Teck",
-                        content: markerContent.cloneNode(true) as HTMLElement,
-                      });
-                    }
-                  }
-                );
-              }}
+            <iframe
+              title="VOGT Bestattungen auf Google Maps"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2632.7!2d9.3667!3d48.6167!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4799c0f6e4b3b3b3%3A0x4e4e4e4e4e4e4e4e!2sKelterstra%C3%9Fe+69%2C+73265+Dettingen+unter+Teck!5e0!3m2!1sde!2sde!4v1234567890!5m2!1sde!2sde"
+              width="100%"
+              height="420"
+              style={{ border: 0, display: "block" }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
             />
           </div>
         </div>
@@ -1053,6 +1036,8 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
                     alt={alt}
                     className="w-full h-full object-cover block transition-transform duration-500 hover:scale-105"
                     loading="lazy"
+                    width={800}
+                    height={600}
                   />
                 </div>
               ))}
@@ -1135,6 +1120,8 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
               alt="Oase der Ewigkeit"
               style={{ height: "64px", width: "auto", objectFit: "contain", margin: "0 auto 1rem" }}
               loading="lazy"
+              width={320}
+              height={64}
             />
             <p className="section-label mb-3">Unser Partner</p>
             <h2
@@ -1169,6 +1156,8 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
                 alt="Bergwiese Schweizer Alpen — Oase der Ewigkeit"
                 className="w-full h-full object-cover block transition-transform duration-500 hover:scale-105"
                 loading="lazy"
+                width={800}
+                height={600}
               />
             </div>
             {/* Portrait: frau in den alpen, index 1 */}
@@ -1184,6 +1173,8 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
                 className="w-full h-full object-cover block transition-transform duration-500 hover:scale-105"
                 style={{ objectPosition: "top center" }}
                 loading="lazy"
+                width={800}
+                height={1067}
               />
             </div>
           </div>
@@ -1204,6 +1195,8 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
                 alt="Alpensee — Oase der Ewigkeit"
                 className="w-full h-full object-cover block transition-transform duration-500 hover:scale-105"
                 loading="lazy"
+                width={800}
+                height={600}
               />
             </div>
             <div
@@ -1217,6 +1210,8 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
                 alt="Begräbniswald — Oase der Ewigkeit"
                 className="w-full h-full object-cover block transition-transform duration-500 hover:scale-105"
                 loading="lazy"
+                width={800}
+                height={600}
               />
             </div>
             <div
@@ -1230,6 +1225,8 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
                 alt="Asche im Wind — Oase der Ewigkeit"
                 className="w-full h-full object-cover block transition-transform duration-500 hover:scale-105"
                 loading="lazy"
+                width={800}
+                height={600}
               />
             </div>
           </div>
@@ -1273,7 +1270,7 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
             <a href={`tel:${COMPANY.phoneTel}`} className="btn-gold" aria-label="Jetzt kostenlos beraten lassen">
               Jetzt kostenlos beraten lassen
             </a>
-            <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: "rgba(245,245,247,0.4)", textAlign: "right" }}>
+            <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: "rgba(245,245,247,0.65)", textAlign: "right" }}>
               {COMPANY.phone}
             </div>
             <Link href="/kontakt">

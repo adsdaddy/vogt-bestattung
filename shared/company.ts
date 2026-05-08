@@ -103,6 +103,15 @@ export const ASSETS = {
   bestattungEinaescherung:"https://d2xsxph8kpxj0f.cloudfront.net/310519663451841155/V2n7PhE4HHx92aTiXbF8Ev/bestattung-einaescherung-2vnwZzP9pRDuQPDo5YRGsC.webp",
   bestattungLuft:         "https://d2xsxph8kpxj0f.cloudfront.net/310519663451841155/V2n7PhE4HHx92aTiXbF8Ev/bestattung-luft-nmKCNScriXXxubVduNyAfQ.webp",
   bestattungDiamant:      "https://d2xsxph8kpxj0f.cloudfront.net/310519663451841155/V2n7PhE4HHx92aTiXbF8Ev/bestattung-diamant-hyL5AhmC5XotQzUqn2k5Ao.webp",
+  // Bestattungsart card images — optimized small (600x400, ~20-80KB)
+  bestattungErdSm:          "https://d2xsxph8kpxj0f.cloudfront.net/manus-storage/erd-sm_03b4d1ed.webp",
+  bestattungFeuerSm:        "https://d2xsxph8kpxj0f.cloudfront.net/manus-storage/feuer-sm_c5d340dc.webp",
+  bestattungBaumSm:         "https://d2xsxph8kpxj0f.cloudfront.net/manus-storage/baum-sm_aa711366.webp",
+  bestattungSeeSm:          "https://d2xsxph8kpxj0f.cloudfront.net/manus-storage/see-sm_06056a56.webp",
+  bestattungAnonymSm:       "https://d2xsxph8kpxj0f.cloudfront.net/manus-storage/anonym-sm_d49d2cd8.webp",
+  bestattungEinaescherungSm:"https://d2xsxph8kpxj0f.cloudfront.net/manus-storage/einaescherung-sm_61df8271.webp",
+  bestattungLuftSm:         "https://d2xsxph8kpxj0f.cloudfront.net/manus-storage/luft-sm_260101ed.webp",
+  bestattungDiamantSm:      "https://d2xsxph8kpxj0f.cloudfront.net/manus-storage/diamant-sm_9b4bce92.webp",
   // Oase der Ewigkeit
   oaseAscheWind:          "/manus-storage/oase-asche-wind_a74143ab.jpg",
   oaseBegraebniswald:     "/manus-storage/oase-begraebniswald_8fd95475.jpg",
@@ -127,4 +136,15 @@ export const ASSETS = {
   nachhaltigkeitGroup:    "/manus-storage/nachhaltigkeit-group_5461a387.webp",
   nachhaltigkeit3Bilder:  "/manus-storage/nachhaltigkeit-3bilder_27084f33.png",
   clickatreeLogo:         "/manus-storage/clickatree-logo_8ae0d6d8.png",
+  logoHeartSmall:              "/manus-storage/logo-heart-small_97e9cd6d.png",
+  // Optimized small logos (400px wide, 60-88% smaller)
+  friedwaldLogoSmall:          "/manus-storage/friedwald-logo-small_5c5a90e5.png",
+  ruheforstLogoSmall:          "/manus-storage/ruheforst-logo-small_6a180739.png",
+  naturfriedenLogoSmall:       "/manus-storage/naturfrieden-logo-small_4b5d9f00.png",
+  baumfriedenLogoSmall:        "/manus-storage/baumfrieden-logo-small_b8e85131.png",
+  wfgLogoSmall:                "/manus-storage/wfg-logo-small_dba893f6.png",
+  bvagLogoSmall:               "/manus-storage/bvag-logo-small_437e3ad3.png",
+  bestattungsTreuhandLogoSmall:"/manus-storage/bestattungs-treuhand-logo-small_5875e887.png",
+  hospizdienstLogoSmall:       "/manus-storage/hospizdienst-logo-small_40093665.png",
+  clickatreeLogoSmall:         "/manus-storage/clickatree-logo-small_5a443484.png",
 } as const;

@@ -125,7 +125,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           {/* Editorial brand mark */}
           <Link href="/">
             <span className="flex items-center gap-3 cursor-pointer" aria-label="VOGT Bestattungen – Startseite">
-              <img src={ASSETS.logoHeartPng} alt="VOGT Bestattungen Logo" className="w-8 h-8 object-contain" width={32} height={32}  loading="lazy" decoding="async" />
+              <img src={ASSETS.logoHeartSmall} alt="VOGT Bestattungen Logo" className="w-8 h-8 object-contain" width={32} height={32} loading="eager" decoding="async" />
               <div style={{ lineHeight: 1 }}>
                 <div style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 500, fontSize: "1.0625rem", letterSpacing: "0.12em", color: C.navy }}>VOGT</div>
                 <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.5rem", letterSpacing: "0.28em", textTransform: "uppercase", color: C.gold, marginTop: "1px" }}>Bestattungen</div>
@@ -288,13 +288,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           {/* Brand */}
           <div className="md:col-span-1">
             <div className="flex items-center gap-2 mb-4">
-              <img src={ASSETS.logoHeartPng} alt="VOGT Bestattungen" className="w-8 h-8 object-contain" width={32} height={32} loading="lazy" />
+              <img src={ASSETS.logoHeartSmall} alt="VOGT Bestattungen" className="w-8 h-8 object-contain" width={32} height={32} loading="lazy" />
               <span className="font-bold" style={{ color: C.white, fontFamily: "'Cormorant Garamond', serif", letterSpacing: "0.06em", fontWeight: 600 }}>VOGT BESTATTUNGEN</span>
             </div>
-            <p className="text-sm leading-relaxed mb-4" style={{ color: "rgba(255,255,255,0.5)" }}>
+            <p className="text-sm leading-relaxed mb-4" style={{ color: "rgba(255,255,255,0.7)" }}>
               {COMPANY.slogan}
             </p>
-            <div className="flex flex-col gap-1 text-xs" style={{ color: "rgba(255,255,255,0.4)" }}>
+            <div className="flex flex-col gap-1 text-xs" style={{ color: "rgba(255,255,255,0.78)" }}>
               {COMPANY.certifications.map(c => (
                 <span key={c} className="flex items-center gap-1.5">
                   <span style={{ color: C.gold }} aria-hidden="true">✦</span> {c}
@@ -322,7 +322,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               ].map(([label, href]) => (
                 <li key={href}>
                   <Link href={href}>
-                    <span className="text-sm hover:text-white transition-colors cursor-pointer" style={{ color: "rgba(255,255,255,0.55)" }}>{label}</span>
+                    <span className="text-sm hover:text-white transition-colors cursor-pointer" style={{ color: "rgba(255,255,255,0.72)" }}>{label}</span>
                   </Link>
                 </li>
               ))}
@@ -344,7 +344,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               ].map(([label, href]) => (
                 <li key={href}>
                   <Link href={href}>
-                    <span className="text-sm hover:text-white transition-colors cursor-pointer" style={{ color: "rgba(255,255,255,0.55)" }}>{label}</span>
+                    <span className="text-sm hover:text-white transition-colors cursor-pointer" style={{ color: "rgba(255,255,255,0.72)" }}>{label}</span>
                   </Link>
                 </li>
               ))}
@@ -354,11 +354,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           {/* Kontakt */}
           <div>
             <h3 className="text-sm font-semibold tracking-wider uppercase mb-4" style={{ color: C.gold }}>Kontakt</h3>
-            <address className="not-italic space-y-3 text-sm" style={{ color: "rgba(255,255,255,0.55)" }}>
+            <address className="not-italic space-y-3 text-sm" style={{ color: "rgba(255,255,255,0.72)" }}>
               <p>{COMPANY.address}<br />{COMPANY.postcode} {COMPANY.city}</p>
               <p><a href={`tel:${COMPANY.phoneTel}`} className="hover:text-white transition-colors" style={{ color: C.gold }}>{COMPANY.phone}</a></p>
               <p><a href={`mailto:${COMPANY.email}`} className="hover:text-white transition-colors">{COMPANY.email}</a></p>
-              <p className="text-xs pt-2" style={{ color: "rgba(255,255,255,0.3)" }}>
+              <p className="text-xs pt-2" style={{ color: "rgba(255,255,255,0.72)" }}>
                 Mo 10–11:30 Uhr · Do 16–17:30 Uhr<br />
                 Termine nach Vereinbarung
               </p>
@@ -367,7 +367,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         </div>
 
         {/* Trust badge strip */}
-        <div className="px-6 py-3 flex flex-wrap items-center justify-center gap-4 text-xs" style={{ borderTop: `1px solid rgba(255,255,255,0.06)`, color: "rgba(255,255,255,0.4)" }}>
+        <div className="px-6 py-3 flex flex-wrap items-center justify-center gap-4 text-xs" style={{ borderTop: `1px solid rgba(255,255,255,0.06)`, color: "rgba(255,255,255,0.78)" }}>
           <span className="flex items-center gap-1.5">
             <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: '#52B788' }}><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
             SSL-verschlüsselt
@@ -386,7 +386,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </span>
         </div>
 
-        <div className="px-6 py-4 flex flex-col md:flex-row items-center justify-between gap-2 text-xs" style={{ borderTop: `1px solid rgba(255,255,255,0.08)`, color: "rgba(255,255,255,0.3)" }}>
+        <div className="px-6 py-4 flex flex-col md:flex-row items-center justify-between gap-2 text-xs" style={{ borderTop: `1px solid rgba(255,255,255,0.08)`, color: "rgba(255,255,255,0.72)" }}>
           <span>© {COMPANY.year} {COMPANY.legalName} · Alle Rechte vorbehalten</span>
           <div className="flex gap-4">
             <Link href="/impressum"><span className="hover:text-white transition-colors cursor-pointer">Impressum</span></Link>
