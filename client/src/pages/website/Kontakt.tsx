@@ -204,6 +204,27 @@ export default function Kontakt() {
   const [errorMsg, setErrorMsg] = useState("");
   const [privacyAccepted, setPrivacyAccepted] = useState(false);
   const [form, setForm] = useState({ name: "", phone: "", email: "", subject: "Allgemeine Anfrage", message: "" });
+  // touched: track which fields have been blurred at least once
+  const [touched, setTouched] = useState<Record<string, boolean>>({});
+
+  // Validation rules
+  const validate = (f: typeof form) => ({
+    name:    f.name.trim().length < 2    ? "Bitte geben Sie Ihren Namen ein (mind. 2 Zeichen)." : "",
+    email:   !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim()) ? "Bitte geben Sie eine gültige E-Mail-Adresse ein." : "",
+    message: f.message.trim().length < 10 ? "Bitte beschreiben Sie Ihr Anliegen (mind. 10 Zeichen)." : "",
+  });
+
+  const errors = validate(form);
+  const isFormValid = !errors.name && !errors.email && !errors.message && privacyAccepted;
+
+  const handleBlur = (field: string) =>
+    setTouched(prev => ({ ...prev, [field]: true }));
+
+  // Helper: CSS class for a field
+  const fieldClass = (field: keyof typeof errors) => {
+    if (!touched[field]) return "form-field";
+    return errors[field] ? "form-field form-field--error" : "form-field form-field--valid";
+  };
 
   const submitMutation = trpc.contact.submit.useMutation({
     onSuccess: () => { setSent(true); setErrorMsg(""); },
@@ -213,10 +234,9 @@ export default function Kontakt() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg("");
-    if (!privacyAccepted) {
-      setErrorMsg("Bitte stimmen Sie der Datenschutzerklärung zu, um das Formular abzusenden.");
-      return;
-    }
+    // Mark all fields as touched on submit attempt
+    setTouched({ name: true, email: true, message: true });
+    if (!isFormValid) return;
     submitMutation.mutate({ name: form.name, phone: form.phone || undefined, email: form.email, subject: form.subject, message: form.message });
   };
 
@@ -406,14 +426,30 @@ export default function Kontakt() {
                   {/* Name */}
                   <div>
                     <label className="block mb-1.5" style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.75rem", letterSpacing: "0.1em", textTransform: "uppercase", color: C.stone }}>Ihr Name *</label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="Vor- und Nachname"
-                      value={form.name}
-                      onChange={e => setForm(prev => ({ ...prev, name: e.target.value }))}
-                      className="form-field"
-                    />
+                    <div style={{ position: "relative" }}>
+                      <input
+                        type="text"
+                        required
+                        placeholder="Vor- und Nachname"
+                        value={form.name}
+                        onChange={e => setForm(prev => ({ ...prev, name: e.target.value }))}
+                        onBlur={() => handleBlur("name")}
+                        className={fieldClass("name")}
+                        aria-describedby={touched.name && errors.name ? "error-name" : undefined}
+                        aria-invalid={touched.name && !!errors.name}
+                      />
+                      {touched.name && !errors.name && (
+                        <span style={{ position: "absolute", right: "0.875rem", top: "50%", transform: "translateY(-50%)", color: "#4caf7d", lineHeight: 1 }} aria-hidden="true">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                        </span>
+                      )}
+                    </div>
+                    {touched.name && errors.name && (
+                      <p id="error-name" role="alert" style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 400, fontSize: "0.75rem", color: "#e05252", marginTop: "0.375rem", display: "flex", alignItems: "center", gap: "0.25rem" }}>
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" /></svg>
+                        {errors.name}
+                      </p>
+                    )}
                   </div>
 
                   {/* Phone */}
@@ -434,27 +470,59 @@ export default function Kontakt() {
                   {/* Email */}
                   <div>
                     <label className="block mb-1.5" style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.75rem", letterSpacing: "0.1em", textTransform: "uppercase", color: C.stone }}>E-Mail *</label>
-                    <input
-                      type="email"
-                      required
-                      placeholder="ihre@email.de"
-                      value={form.email}
-                      onChange={e => setForm(prev => ({ ...prev, email: e.target.value }))}
-                      className="form-field"
-                    />
+                    <div style={{ position: "relative" }}>
+                      <input
+                        type="email"
+                        required
+                        placeholder="ihre@email.de"
+                        value={form.email}
+                        onChange={e => setForm(prev => ({ ...prev, email: e.target.value }))}
+                        onBlur={() => handleBlur("email")}
+                        className={fieldClass("email")}
+                        aria-describedby={touched.email && errors.email ? "error-email" : undefined}
+                        aria-invalid={touched.email && !!errors.email}
+                      />
+                      {touched.email && !errors.email && (
+                        <span style={{ position: "absolute", right: "0.875rem", top: "50%", transform: "translateY(-50%)", color: "#4caf7d", lineHeight: 1 }} aria-hidden="true">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                        </span>
+                      )}
+                    </div>
+                    {touched.email && errors.email && (
+                      <p id="error-email" role="alert" style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 400, fontSize: "0.75rem", color: "#e05252", marginTop: "0.375rem", display: "flex", alignItems: "center", gap: "0.25rem" }}>
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" /></svg>
+                        {errors.email}
+                      </p>
+                    )}
                   </div>
 
                   {/* Message */}
                   <div>
                     <label className="block mb-1.5" style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.75rem", letterSpacing: "0.1em", textTransform: "uppercase", color: C.stone }}>Ihre Nachricht *</label>
-                    <textarea
-                      required
-                      rows={4}
-                      placeholder="Wie können wir Ihnen helfen?"
-                      value={form.message}
-                      onChange={e => setForm(prev => ({ ...prev, message: e.target.value }))}
-                      className="form-field"
-                    />
+                    <div style={{ position: "relative" }}>
+                      <textarea
+                        required
+                        rows={4}
+                        placeholder="Wie können wir Ihnen helfen?"
+                        value={form.message}
+                        onChange={e => setForm(prev => ({ ...prev, message: e.target.value }))}
+                        onBlur={() => handleBlur("message")}
+                        className={fieldClass("message")}
+                        aria-describedby={touched.message && errors.message ? "error-message" : undefined}
+                        aria-invalid={touched.message && !!errors.message}
+                      />
+                      {touched.message && !errors.message && (
+                        <span style={{ position: "absolute", right: "0.875rem", top: "0.875rem", color: "#4caf7d", lineHeight: 1 }} aria-hidden="true">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                        </span>
+                      )}
+                    </div>
+                    {touched.message && errors.message && (
+                      <p id="error-message" role="alert" style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 400, fontSize: "0.75rem", color: "#e05252", marginTop: "0.375rem", display: "flex", alignItems: "center", gap: "0.25rem" }}>
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" /></svg>
+                        {errors.message}
+                      </p>
+                    )}
                   </div>
 
                   {/* DSGVO: Pflicht-Datenschutz-Checkbox */}
@@ -481,12 +549,12 @@ export default function Kontakt() {
 
                   <button
                     type="submit"
-                    disabled={submitMutation.isPending || !privacyAccepted}
+                    disabled={submitMutation.isPending || !isFormValid}
                     className="btn-gold w-full disabled:cursor-not-allowed"
                     style={{
                       position: "relative",
                       overflow: "hidden",
-                      opacity: submitMutation.isPending ? 1 : (!privacyAccepted ? 0.6 : 1),
+                      opacity: submitMutation.isPending ? 1 : (!isFormValid ? 0.6 : 1),
                       transition: "opacity 0.2s",
                     }}
                   >

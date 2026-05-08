@@ -306,3 +306,11 @@
 ## Kontaktformular Hover/Fokus-Effekte (Mai 2026)
 - [x] Add .form-field CSS class with hover border glow and focus gold border + shadow
 - [x] Apply .form-field class to all inputs and textarea in Kontakt.tsx
+
+## Kontaktformular Echtzeit-Validierung (Mai 2026)
+- [x] Add per-field touched state (validate only after first blur)
+- [x] Add validation rules: name (min 2 chars), email (valid format), message (min 10 chars)
+- [x] Add .form-field--error and .form-field--valid CSS variants
+- [x] Show inline error messages below each invalid field
+- [x] Show green checkmark icon on valid fields
+- [x] Disable submit button when form is invalid
