@@ -103,23 +103,23 @@
 
 ## Fresh Images Integration
 
-- [ ] Upload all suitable images to CDN (manus-upload-file --webdev)
-- [ ] Integrate images into Homepage (photo gallery section with real VOGT photos)
-- [ ] Integrate Vera portrait + workspace/ceremony photos into Über uns page
-- [ ] Integrate ceremony/farewell photos into Bestattungsarten pages
-- [ ] Integrate Trosttiger + Herzlicht + Urnen photos into Bestattungsvorsorge page
+- [x] Upload all suitable images to CDN (manus-upload-file --webdev)
+- [x] Integrate images into Homepage (photo gallery section with real VOGT photos)
+- [x] Integrate Vera portrait + workspace/ceremony photos into Über uns page
+- [x] Integrate ceremony/farewell photos into Bestattungsarten pages
+- [x] Integrate Trosttiger + Herzlicht + Urnen photos into Bestattungsvorsorge page
 
 ## User Feedback Corrections (pasted_content.txt)
 
 ### Homepage
 - [x] Hero: Fix subtext — she accompanies everyone (not just families), everywhere (not just region); add old tagline "Bestatter die Ihnen nah sind"
-- [ ] Fix "dritte Person" in processSteps: "Leonie Vogt kommt zu Ihnen" → "Ich komme zu Ihnen"
+- [x] Fix "dritte Person" in processSteps: "Leonie Vogt kommt zu Ihnen" → "Ich komme zu Ihnen"
 - [x] Partner badges: Add Ruheforst, Oase der Ewigkeit, "und viele mehr"
 - [x] Bestattungsarten count: Changed to "9 ... weitere Beisetzungsmöglichkeiten"
 - [x] Replace "Feier" with "Abschiednahme" in homepage text
 - [x] Warum VOGT: Rename to "Warum Vogt Bestattungen – Ihre Bestatterin mit Herz"
 - [x] Warum VOGT: Replace generic reasons with specific USPs (24/7 persönlich, FriedWald, VuB, Bestattungstreuhand, Trauerbegleitung Kinder, Bestatterin mit Herz)
-- [ ] Standort: Add "VOGT Bestattungen – Ihre Bestatterin mit Herz" subtitle below company name in address block
+- [x] Standort: Add "VOGT Bestattungen – Ihre Bestatterin mit Herz" subtitle below company name in address block
 - [x] Standort: Öffnungszeiten → 24/7 highlight box added prominently
 - [x] Regionen: Added überregional text + "Bestatter in der Nähe sind nicht immer wirklich nah..."
 - [x] Partner section: Sorted by Redner – Musiker – Schmuck
@@ -133,9 +133,9 @@
 - [x] Fix location: "in Kirchheim unter Teck" → "in Dettingen unter Teck" (article intro fixed; 4 remaining in alt texts/captions)
 
 ### Legal Pages
-- [ ] Create Impressum page with correct legal info for Leonie Vogt / VOGT Bestattungen
-- [ ] Create Datenschutz page (DSGVO compliant)
-- [ ] Add Impressum and Datenschutz links to footer
+- [x] Create Impressum page with correct legal info for Leonie Vogt / VOGT Bestattungen
+- [x] Create Datenschutz page (DSGVO compliant)
+- [x] Add Impressum and Datenschutz links to footer
 
 ## Oase der Ewigkeit
 
@@ -159,10 +159,10 @@
 
 ## Testimonials / Kundenstimmen
 
-- [ ] Audit existing review carousel in Home.tsx
-- [ ] Design premium Kundenstimmen section: featured quote hero + 3-column card grid + Google rating badge
-- [ ] Add auto-scrolling carousel for mobile with touch support
-- [ ] Integrate Google rating aggregate (4.9★ / 24 Bewertungen) prominently
+- [x] Audit existing review carousel in Home.tsx
+- [x] Design premium Kundenstimmen section: featured quote hero + 3-column card grid + Google rating badge
+- [x] Add auto-scrolling carousel for mobile with touch support (marquee dual-row)
+- [x] Integrate Google rating aggregate (5,0 ★ / 24 Bewertungen) prominently
 
 ## New Content Integration – May 2026
 

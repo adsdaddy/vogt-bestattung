@@ -314,6 +314,8 @@ export default function Bestattungsvorsorge() {
               { src: ASSETS.erinnerungsglas, alt: "Erinnerungsglas — individuelles Andenken von VOGT Bestattungen" },
               { src: ASSETS.urnenKreativ, alt: "Kreativ gestaltete Urne — individuelle Bestattungsvorsorge" },
               { src: ASSETS.pilzUrne, alt: "Pilzurne — ökologische Bestattungsmöglichkeit" },
+              { src: ASSETS.trosttiger, alt: "Trosttiger — Trauerbegleitung für Kinder bei VOGT Bestattungen" },
+              { src: ASSETS.treffTrauermutige, alt: "HERZLICHT-Treff — Trauergruppe für Mutige bei VOGT Bestattungen" },
               { src: ASSETS.erinnerungen, alt: "Erinnerungen — persönliche Gegenstände als Abschiedsbegleitung" },
             ].map(({ src, alt }, i) => (
               <div key={i} style={{ borderRadius: "0.875rem", overflow: "hidden", aspectRatio: "1", border: "1px solid rgba(221,170,42,0.15)" }}>
