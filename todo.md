@@ -272,3 +272,12 @@
 - [x] Generate PNG favicon in 16x16, 32x32, 180x180 (Apple Touch Icon) sizes
 - [x] Integrate favicon into index.html
 - [x] Save checkpoint
+
+## Postmark Email Integration (May 2026)
+- [ ] Install postmark, resend, nodemailer dependencies
+- [ ] Copy email.ts template with VOGT constants (info@vogtbestattung.de)
+- [ ] Add POSTMARK_API_TOKEN secret
+- [ ] Wire sendFormEmail into contact form tRPC mutation
+- [ ] Update email.test.ts with VOGT-specific values
+- [ ] Run integration test to verify delivery
+- [ ] Save checkpoint

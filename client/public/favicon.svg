@@ -1,4 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-  <rect width="32" height="32" rx="5.8" fill="#0D1B2A"/>
-  <path d="M16.0 25.0 C3.8 17.6 1.6 11.2 5.8 8.3 C9.0 5.8 13.4 7.0 16.0 10.9 C18.6 7.0 23.0 5.8 26.2 8.3 C30.4 11.2 28.2 17.6 16.0 25.0 Z" fill="#DDAA2A"/>
+  <!-- Navy background with rounded corners -->
+  <rect width="32" height="32" rx="6" fill="#0D1B2A"/>
+  <!-- Gold gradient: light top, dark bottom like the VOGT logo -->
+  <defs>
+    <linearGradient id="goldGrad" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#F0C350"/>
+      <stop offset="100%" stop-color="#B8860B"/>
+    </linearGradient>
+  </defs>
+  <!-- Open heart outline — thin stroke, no fill, matching VOGT logo style -->
+  <path
+    d="M16 24.5 C8.5 18, 4.5 14, 4.5 10.2 C4.5 7, 7 4.5, 10.2 4.5 C12.2 4.5, 14.2 5.5, 16 7.5 C17.8 5.5, 19.8 4.5, 21.8 4.5 C25 4.5, 27.5 7, 27.5 10.2 C27.5 14, 23.5 18, 16 24.5 Z"
+    fill="none"
+    stroke="url(#goldGrad)"
+    stroke-width="2.4"
+    stroke-linejoin="round"
+    stroke-linecap="round"
+  />
 </svg>
