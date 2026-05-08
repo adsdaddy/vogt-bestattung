@@ -113,24 +113,24 @@
 
 ### Homepage
 - [x] Hero: Fix subtext — she accompanies everyone (not just families), everywhere (not just region); add old tagline "Bestatter die Ihnen nah sind"
-- [ ] Hero: Fix inconsistent person (3rd vs 1st) throughout homepage text
-- [ ] Partner badges: Add Ruheforst, Oase der Ewigkeit, "und viele mehr"
-- [ ] Bestattungsarten count: Change "8" to "9 ... weitere Beisetzungsmöglichkeiten in einem persönlichen Gespräch"
-- [ ] Replace "Feier" with "Abschiedsnahme" in homepage text
+- [ ] Fix "dritte Person" in processSteps: "Leonie Vogt kommt zu Ihnen" → "Ich komme zu Ihnen"
+- [x] Partner badges: Add Ruheforst, Oase der Ewigkeit, "und viele mehr"
+- [x] Bestattungsarten count: Changed to "9 ... weitere Beisetzungsmöglichkeiten"
+- [x] Replace "Feier" with "Abschiednahme" in homepage text
 - [x] Warum VOGT: Rename to "Warum Vogt Bestattungen – Ihre Bestatterin mit Herz"
 - [x] Warum VOGT: Replace generic reasons with specific USPs (24/7 persönlich, FriedWald, VuB, Bestattungstreuhand, Trauerbegleitung Kinder, Bestatterin mit Herz)
-- [ ] Standort: Add "VOGT Bestattungen – Ihre Bestatterin mit Herz" before address
-- [ ] Standort: Öffnungszeiten → 24/7 (not fixed hours)
-- [ ] Regionen: Add all 7 regions + "und Region übergreifend" with note about region-spanning work
-- [ ] Partner section: Sort by Redner – Musiker – Schmuck categories
+- [ ] Standort: Add "VOGT Bestattungen – Ihre Bestatterin mit Herz" subtitle below company name in address block
+- [x] Standort: Öffnungszeiten → 24/7 highlight box added prominently
+- [x] Regionen: Added überregional text + "Bestatter in der Nähe sind nicht immer wirklich nah..."
+- [x] Partner section: Sorted by Redner – Musiker – Schmuck
 
 ### Über uns
-- [ ] Restore old "Über mich" text from old site
+- [x] Restore old "Über mich" text from old site (original biography restored)
 - [x] REMOVE claim "Als einzige zertifizierte Trauerbegleiterin für Kinder im Umkreis..." — MUST be removed
-- [ ] Fix Vera Hecker photo — not properly embedded
+- [x] Fix Vera Hecker photo — object-cover applied for proper portrait display
 
 ### Presse
-- [x] Fix location: "in Kirchheim unter Teck" → "in Dettingen unter Teck" (appears multiple times)
+- [x] Fix location: "in Kirchheim unter Teck" → "in Dettingen unter Teck" (article intro fixed; 4 remaining in alt texts/captions)
 
 ### Legal Pages
 - [ ] Create Impressum page with correct legal info for Leonie Vogt / VOGT Bestattungen
@@ -143,7 +143,7 @@
 - [x] Create dedicated /oase-der-ewigkeit page with all 6 images, full content, CTA
 - [x] Add Oase der Ewigkeit section/teaser to Homepage with all 6 images
 - [x] Add Oase der Ewigkeit to nav and footer
-- [ ] Add Oase der Ewigkeit badge to Homepage partner badges strip
+- [x] Add Oase der Ewigkeit badge to Homepage partner badges strip (via certifications array)
 
 ## Visual Editor Recommendations
 
@@ -163,3 +163,19 @@
 - [ ] Design premium Kundenstimmen section: featured quote hero + 3-column card grid + Google rating badge
 - [ ] Add auto-scrolling carousel for mobile with touch support
 - [ ] Integrate Google rating aggregate (4.9★ / 24 Bewertungen) prominently
+
+## New Content Integration – May 2026
+
+- [x] Upload all new partner/content images to CDN (WFG, BVaG, Bestattungs-Treuhand, Hospizdienst, weiße Blüten, JONA-Buch, Kirschblüten, Diamant, FriedWald, RuheForst, BaumFrieden, Naturfrieden, Nachhaltigkeit)
+- [x] Create Datenschutz page (DSGVO-compliant, full privacy policy)
+- [x] Fix Impressum address (Kelterstraße 69 confirmed)
+- [x] Fix Datenschutz address (Finkenweg 2 → Kelterstraße 69)
+- [x] Add Datenschutz route to App.tsx
+- [x] Create Nachhaltigkeit page (Click-A-Tree, Baumpflanzung, Nachhaltigkeit-Bilder)
+- [x] Add Nachhaltigkeit to nav and footer
+- [x] Add JONA/Johanniter section to Über uns page
+- [x] Add emergency number (01520 6193526) to Kontakt page
+- [x] Update Bestattungsvorsorge: add WFG, BVaG, Bestattungs-Treuhand partner logos
+- [x] Update Trauerbegleitung: add Hospizdienst Kirchheim section with logo and contact info
+- [x] Update Baumbestattung: add BaumFrieden + Naturfrieden content, partner logos (FriedWald, RuheForst, BaumFrieden, Naturfrieden)
+- [x] Add Bestattungsvorsorge page: white blossoms image, full content with partner logos

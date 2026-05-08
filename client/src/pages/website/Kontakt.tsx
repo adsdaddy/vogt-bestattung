@@ -143,6 +143,23 @@ export default function Kontakt() {
                 <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(221,170,42,0.7)", marginBottom: "0.25rem" }}>Telefon · 24/7 erreichbar</div>
                 <div style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "1.5rem", color: "#F5F5F7", letterSpacing: "-0.01em" }}>{COMPANY.phone}</div>
                 <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: "rgba(245,245,247,0.4)", marginTop: "0.25rem" }}>Kostenlos · Persönlich · Sofort</div>
+                <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.6875rem", color: "rgba(245,245,247,0.3)", marginTop: "0.375rem" }}>Falls nicht erreichbar, befinde ich mich gerade in einem Gespräch. Bitte versuchen Sie es später erneut.</div>
+              </div>
+            </a>
+
+            {/* Emergency number */}
+            <a
+              href="tel:+4915206193526"
+              className="flex items-center gap-5 p-5 rounded-2xl mb-4 transition-all hover:-translate-y-0.5"
+              style={{ background: "rgba(221,170,42,0.08)", border: `1px solid rgba(221,170,42,0.2)`, textDecoration: "none" }}
+            >
+              <div style={{ width: "2.5rem", height: "2.5rem", borderRadius: "9999px", background: "rgba(221,170,42,0.15)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={C.gold} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+              </div>
+              <div>
+                <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: C.gold, marginBottom: "0.25rem" }}>Notfall · 24/7</div>
+                <div style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "1.25rem", color: C.navy, letterSpacing: "-0.01em" }}>01520 619 35 26</div>
+                <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.6875rem", color: C.stone, marginTop: "0.25rem" }}>Ein Mitarbeiter wird alles mit Ihnen klären</div>
               </div>
             </a>
 

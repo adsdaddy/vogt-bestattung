@@ -193,7 +193,49 @@ Als zertifizierte Trauerbegleiterin für Kinder begleite ich Familien durch den 
         </div>
       </section>
 
-      {/* ── Editorial Quote ──────────────────────────────────────────── */}
+       {/* ── Hospizdienst Kirchheim ───────────────────────────────────── */}
+      <section className="py-24 px-6 md:px-10" style={{ background: C.cream }}>
+        <div className="max-w-5xl mx-auto">
+          <div className="scroll-fade-up" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "3rem", alignItems: "center" }}>
+            <div>
+              <p className="section-label mb-3">Weitere Trauerbegleitung</p>
+              <h2 className="display-heading mb-6" style={{ fontSize: "clamp(1.75rem, 3.5vw, 2.75rem)", color: C.navy }}>
+                Hospizdienst Kirchheim
+              </h2>
+              <p className="text-base leading-relaxed mb-4" style={{ color: C.anthracite, fontFamily: "'DM Sans', sans-serif" }}>
+                Der Hospizdienst Kirchheim bietet verschiedene Angebote für trauernde Menschen an. Qualifizierte Trauerbegleiter:innen unterstützen und stärken auf dem individuellen Weg durch die Trauer, in verschiedenen Gruppenangeboten sowie bei Bedarf auch in Trauereinzelgesprächen.
+              </p>
+              <p className="text-base leading-relaxed mb-4" style={{ color: C.stone, fontFamily: "'DM Sans', sans-serif" }}>
+                Alle Angebote sind kostenfrei, überkonfessionell und alle Mitarbeitenden unterliegen der Schweigepflicht.
+              </p>
+              <div className="flex flex-col gap-2 mt-6" style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "0.875rem", color: C.anthracite }}>
+                <div className="flex items-center gap-2"><span style={{ color: C.gold }}>✦</span> Alleenstr. 74, 73230 Kirchheim</div>
+                <div className="flex items-center gap-2"><span style={{ color: C.gold }}>✦</span> Tel. 07021 9209227</div>
+                <div className="flex items-center gap-2"><span style={{ color: C.gold }}>✦</span>
+                  <a href="mailto:info@hospiz-kirchheim.de" style={{ color: C.navy, textDecoration: "underline" }}>info@hospiz-kirchheim.de</a>
+                </div>
+                <div className="flex items-center gap-2"><span style={{ color: C.gold }}>✦</span>
+                  <a href="https://www.hospiz-kirchheim.de" target="_blank" rel="noopener noreferrer" style={{ color: C.navy, textDecoration: "underline" }}>www.hospiz-kirchheim.de</a>
+                </div>
+              </div>
+            </div>
+            <div className="flex justify-center">
+              <a href="https://www.hospiz-kirchheim.de" target="_blank" rel="noopener noreferrer"
+                style={{ display: "block", background: C.white, borderRadius: "1.25rem", padding: "2.5rem 2rem", boxShadow: "0 8px 32px rgba(13,27,42,0.08)", border: `1px solid ${C.cream}`, textDecoration: "none", maxWidth: "320px", width: "100%" }}
+              >
+                <img
+                  src={ASSETS.hospizdienstLogo}
+                  alt="Hospizdienst Kirchheim Teck"
+                  style={{ width: "100%", maxWidth: "240px", display: "block", margin: "0 auto", objectFit: "contain" }}
+                  loading="lazy"
+                />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Editorial Quote ────────────────────────────────────────── */}
       <section className="py-20 px-6 text-center" style={{ background: C.navy }}>
         <div className="max-w-3xl mx-auto scroll-fade-up">
           <div className="divider-gold mb-10" />

@@ -24,6 +24,9 @@ import Bestattungsarten from "./pages/website/Bestattungsarten";
 import Bestattungsart from "./pages/website/Bestattungsart";
 import Bestattungsvorsorge from "./pages/website/Bestattungsvorsorge";
 import OaseDerEwigkeit from "./pages/website/OaseDerEwigkeit";
+import Nachhaltigkeit from "./pages/website/Nachhaltigkeit";
+import Impressum from "./pages/Impressum";
+import Datenschutz from "./pages/Datenschutz";
 function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
@@ -35,6 +38,9 @@ function Router() {
       <Route path="/vorsorge" component={Vorsorge} />
       <Route path="/bestattungsvorsorge" component={Bestattungsvorsorge} />
       <Route path="/oase-der-ewigkeit" component={OaseDerEwigkeit} />
+      <Route path="/nachhaltigkeit" component={Nachhaltigkeit} />
+      <Route path="/impressum" component={Impressum} />
+      <Route path="/datenschutz" component={Datenschutz} />
       <Route path="/trauerbegleitung" component={Trauerbegleitung} />
       <Route path="/kontakt" component={Kontakt} />
       <Route path="/faq" component={FAQ} />

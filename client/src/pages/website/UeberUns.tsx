@@ -393,6 +393,68 @@ export default function UeberUns() {
         </div>
       </section>
 
+      {/* ── JONA / Johanniter ─────────────────────────────────────────── */}
+      <section className="py-24 px-6 md:px-10" style={{ background: C.warmWhite }}>
+        <div className="max-w-5xl mx-auto">
+          <div className="scroll-fade-up" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "3rem", alignItems: "center" }}>
+            {/* Text */}
+            <div>
+              <span className="section-label mb-4 block">Ausbildung & Zertifizierung</span>
+              <h2
+                className="display-heading mb-6"
+                style={{ fontSize: "var(--text-3xl)", color: C.navy }}
+              >
+                JONA – Johanniter Akademie
+              </h2>
+              <p
+                className="text-base leading-relaxed mb-4"
+                style={{ color: C.anthracite, fontFamily: "'DM Sans', sans-serif" }}
+              >
+                Leonie Vogt hat ihre Ausbildung zur Bestatterin an der renommierten <strong>JONA – Johanniter Akademie</strong> absolviert. Die Johanniter Akademie ist eine der führenden Ausbildungseinrichtungen im Bestattungswesen und steht für höchste fachliche Standards und menschliche Kompetenz.
+              </p>
+              <p
+                className="text-base leading-relaxed mb-4"
+                style={{ color: C.stone, fontFamily: "'DM Sans', sans-serif" }}
+              >
+                Diese fundierte Ausbildung bildet das Fundament für die professionelle und einfühlsame Arbeit von VOGT Bestattungen – verbunden mit dem persönlichen Anspruch, jeden Abschied würdevoll und individuell zu gestalten.
+              </p>
+              <div className="flex flex-col gap-3 mt-6">
+                {[
+                  "Staatlich anerkannte Ausbildung zur Bestatterin",
+                  "Zertifizierte Trauerbegleiterin für Kinder",
+                  "Eingetragene Bestatterin bei der Handwerkskammer Region Stuttgart",
+                ].map(cert => (
+                  <div key={cert} className="flex items-center gap-3 text-sm" style={{ color: C.anthracite, fontFamily: "'DM Sans', sans-serif" }}>
+                    <span style={{ color: C.gold, fontSize: "0.75rem" }}>✦</span>
+                    {cert}
+                  </div>
+                ))}
+              </div>
+            </div>
+            {/* JONA book image */}
+            <div className="flex justify-center">
+              <div
+                style={{
+                  borderRadius: "1.25rem",
+                  overflow: "hidden",
+                  boxShadow: "0 24px 64px rgba(13,27,42,0.12)",
+                  maxWidth: "380px",
+                  width: "100%",
+                  border: `1px solid rgba(221,170,42,0.15)`,
+                }}
+              >
+                <img
+                  src={ASSETS.jonaBuch}
+                  alt="JONA – Johanniter Akademie Ausbildungsbuch"
+                  style={{ width: "100%", display: "block", objectFit: "cover" }}
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ── CTA ──────────────────────────────────────────────── */}
       <section className="py-20 px-6 text-center" style={{ background: C.warmWhite }}>
         <div className="max-w-xl mx-auto scroll-fade-up">

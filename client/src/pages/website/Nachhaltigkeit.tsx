@@ -1,0 +1,229 @@
+/**
+ * VOGT Bestattungen – Nachhaltigkeit
+ * Click-A-Tree partnership, sustainability commitment
+ * Design: Editorial Luxury — Cormorant Garamond + DM Sans
+ * Palette: Warm White + Navy + Gold + Forest Green
+ */
+import { useEffect, useRef } from "react";
+import { Link } from "wouter";
+import Layout from "../../components/Layout";
+import { ASSETS } from "../../../../shared/company";
+import SEO from "../../components/SEO";
+
+/* ── Reveal hook ─────────────────────────────────────────────────────────── */
+function useReveal(delay = 0) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    el.style.cssText = `opacity:0;transform:translateY(32px);transition:opacity 0.9s cubic-bezier(0.16,1,0.3,1) ${delay}ms,transform 0.9s cubic-bezier(0.16,1,0.3,1) ${delay}ms`;
+    const obs = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        el.style.opacity = "1";
+        el.style.transform = "translateY(0)";
+        obs.disconnect();
+      }
+    }, { threshold: 0.06 });
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [delay]);
+  return ref;
+}
+
+export default function Nachhaltigkeit() {
+  const heroRef = useReveal(0);
+  const imgRef = useReveal(100);
+  const textRef = useReveal(0);
+  const statsRef = useReveal(150);
+  const img2Ref = useReveal(0);
+  const ctaRef = useReveal(0);
+
+  return (
+    <Layout>
+      <SEO
+        title="Nachhaltigkeit – VOGT Bestattungen"
+        description="VOGT Bestattungen setzt auf Nachhaltigkeit: Mit Click-A-Tree pflanzen wir für jede Bestattung Bäume und kompensieren CO₂. Umweltbewusste Bestattung in Dettingen unter Teck."
+        canonical="/nachhaltigkeit"
+      />
+
+      {/* ── Hero ─────────────────────────────────────────────────────────── */}
+      <section
+        style={{
+          background: "linear-gradient(135deg, #F0EBE3 0%, #FAF8F5 60%, #EBF0E8 100%)",
+          paddingTop: "clamp(5rem, 10vw, 8rem)",
+          paddingBottom: "clamp(3rem, 6vw, 5rem)",
+        }}
+      >
+        <div className="max-w-5xl mx-auto px-6 md:px-10">
+          <div ref={heroRef}>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.75rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "#5A7A4A", marginBottom: "1rem" }}>
+              Unser Engagement
+            </p>
+            <h1 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(2.25rem, 6vw, 3.75rem)", color: "#0D1B2A", lineHeight: 1.15, letterSpacing: "-0.02em", marginBottom: "1.5rem", maxWidth: "700px" }}>
+              Bestattung mit Verantwortung für die Natur
+            </h1>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "clamp(1rem, 2vw, 1.125rem)", color: "#4A4A4A", lineHeight: 1.75, maxWidth: "600px" }}>
+              Wir bei VOGT Bestattungen glauben, dass Abschied und Verantwortung für unsere Erde Hand in Hand gehen können. Deshalb haben wir uns entschieden, aktiv etwas zurückzugeben.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Group photo ──────────────────────────────────────────────────── */}
+      <section style={{ background: "#FAF8F5" }}>
+        <div ref={imgRef}>
+          <img
+            src={ASSETS.nachhaltigkeitGroup}
+            alt="VOGT Bestattungen – Engagement für Nachhaltigkeit"
+            style={{ width: "100%", maxHeight: "520px", objectFit: "cover", display: "block" }}
+          />
+        </div>
+      </section>
+
+      {/* ── Click-A-Tree ─────────────────────────────────────────────────── */}
+      <section style={{ background: "#FAF8F5", padding: "clamp(3rem, 8vw, 6rem) 0" }}>
+        <div className="max-w-5xl mx-auto px-6 md:px-10">
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "3rem", alignItems: "center" }}>
+            {/* Text */}
+            <div ref={textRef}>
+              <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.75rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "#5A7A4A", marginBottom: "1rem" }}>
+                Unser Partner
+              </p>
+              <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(1.75rem, 4vw, 2.5rem)", color: "#0D1B2A", lineHeight: 1.2, letterSpacing: "-0.02em", marginBottom: "1.5rem" }}>
+                Gemeinsam mit Click-A-Tree
+              </h2>
+              <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", lineHeight: 1.8, color: "#2C2C2C" }}>
+                <p style={{ marginBottom: "1rem" }}>
+                  Wir haben uns für eine Partnerschaft mit <strong style={{ fontWeight: 600 }}>Click-A-Tree</strong> entschieden – einem zertifizierten Aufforstungsprojekt, das weltweit Bäume pflanzt und damit aktiv zur CO₂-Kompensation beiträgt.
+                </p>
+                <p style={{ marginBottom: "1rem" }}>
+                  Für jede Bestattung, die wir begleiten, pflanzen wir gemeinsam mit Click-A-Tree Bäume. So entsteht aus jedem Abschied auch ein kleiner neuer Anfang – ein Zeichen der Verbundenheit mit der Natur und mit dem Leben.
+                </p>
+                <p>
+                  Nachhaltigkeit bedeutet für uns nicht nur umweltbewusstes Handeln, sondern auch Respekt vor dem Kreislauf des Lebens, der uns alle verbindet.
+                </p>
+              </div>
+              <div style={{ marginTop: "2rem" }}>
+                <img
+                  src={ASSETS.clickatreeLogo}
+                  alt="Click-A-Tree – zertifizierter Aufforstungspartner"
+                  style={{ height: "60px", objectFit: "contain" }}
+                />
+              </div>
+            </div>
+
+            {/* Stats card */}
+            <div ref={statsRef}>
+              <div style={{ background: "linear-gradient(135deg, #0D1B2A 0%, #1a2f45 100%)", borderRadius: "1.5rem", padding: "2.5rem" }}>
+                <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.75rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "#DDAA2A", marginBottom: "1.5rem" }}>
+                  Unser Beitrag bisher
+                </p>
+                {[
+                  { value: "10", unit: "Bäume", label: "gepflanzt durch unsere Partnerschaft" },
+                  { value: "4,80 t", unit: "CO₂", label: "kompensiert durch Aufforstung" },
+                  { value: "100 %", unit: "", label: "zertifizierte Aufforstungsprojekte" },
+                ].map((stat, i) => (
+                  <div key={i} style={{ borderBottom: i < 2 ? "1px solid rgba(255,255,255,0.1)" : "none", paddingBottom: i < 2 ? "1.25rem" : "0", marginBottom: i < 2 ? "1.25rem" : "0" }}>
+                    <div style={{ display: "flex", alignItems: "baseline", gap: "0.5rem", marginBottom: "0.25rem" }}>
+                      <span style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "2.5rem", color: "#DDAA2A", lineHeight: 1 }}>
+                        {stat.value}
+                      </span>
+                      {stat.unit && (
+                        <span style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "1rem", color: "#DDAA2A" }}>
+                          {stat.unit}
+                        </span>
+                      )}
+                    </div>
+                    <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.875rem", color: "rgba(255,255,255,0.7)", lineHeight: 1.5 }}>
+                      {stat.label}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 3-Bilder ─────────────────────────────────────────────────────── */}
+      <section style={{ background: "#F0EBE3", padding: "clamp(3rem, 8vw, 5rem) 0" }}>
+        <div className="max-w-5xl mx-auto px-6 md:px-10">
+          <div ref={img2Ref}>
+            <img
+              src={ASSETS.nachhaltigkeit3Bilder}
+              alt="Nachhaltigkeit bei VOGT Bestattungen – Natur, Aufforstung, Verantwortung"
+              style={{ width: "100%", borderRadius: "1rem", objectFit: "cover", display: "block" }}
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* ── Why it matters ───────────────────────────────────────────────── */}
+      <section style={{ background: "#FAF8F5", padding: "clamp(3rem, 8vw, 6rem) 0" }}>
+        <div className="max-w-5xl mx-auto px-6 md:px-10">
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "2rem" }}>
+            {[
+              {
+                icon: "🌱",
+                title: "Neues Leben",
+                text: "Jeder Baum, den wir pflanzen, ist ein Symbol für den Kreislauf des Lebens – ein neuer Anfang aus jedem Abschied.",
+              },
+              {
+                icon: "🌍",
+                title: "Globale Wirkung",
+                text: "Durch Click-A-Tree entstehen Wälder in Regionen, wo Aufforstung am dringendsten gebraucht wird.",
+              },
+              {
+                icon: "💚",
+                title: "Bewusste Entscheidung",
+                text: "Nachhaltigkeit ist für uns kein Trend, sondern eine Haltung – gegenüber der Natur und gegenüber den Menschen, die wir begleiten.",
+              },
+            ].map((item, i) => (
+              <div key={i} style={{ textAlign: "center", padding: "1.5rem" }}>
+                <div style={{ fontSize: "2.5rem", marginBottom: "1rem" }}>{item.icon}</div>
+                <h3 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "1.5rem", color: "#0D1B2A", marginBottom: "0.75rem" }}>
+                  {item.title}
+                </h3>
+                <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: "#4A4A4A", lineHeight: 1.7 }}>
+                  {item.text}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── CTA ──────────────────────────────────────────────────────────── */}
+      <section style={{ background: "#0D1B2A", padding: "clamp(3rem, 8vw, 5rem) 0" }}>
+        <div className="max-w-3xl mx-auto px-6 md:px-10 text-center">
+          <div ref={ctaRef}>
+            <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(1.75rem, 4vw, 2.5rem)", color: "#FAF8F5", lineHeight: 1.2, letterSpacing: "-0.02em", marginBottom: "1rem" }}>
+              Gemeinsam Verantwortung übernehmen
+            </h2>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "1rem", color: "rgba(255,255,255,0.75)", lineHeight: 1.75, marginBottom: "2rem" }}>
+              Sprechen Sie uns an – wir beraten Sie gerne über nachhaltige Bestattungsoptionen und unser Engagement für die Natur.
+            </p>
+            <Link
+              href="/kontakt"
+              style={{
+                display: "inline-block",
+                background: "#DDAA2A",
+                color: "#0D1B2A",
+                fontFamily: "'DM Sans', sans-serif",
+                fontWeight: 600,
+                fontSize: "0.875rem",
+                letterSpacing: "0.08em",
+                textTransform: "uppercase",
+                padding: "0.875rem 2.5rem",
+                borderRadius: "0.5rem",
+                textDecoration: "none",
+              }}
+            >
+              Kontakt aufnehmen
+            </Link>
+          </div>
+        </div>
+      </section>
+    </Layout>
+  );
+}

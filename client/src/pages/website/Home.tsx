@@ -257,7 +257,7 @@ const regions = [
 
 const processSteps = [
   { step: "01", title: "Erster Anruf",         desc: "Sie rufen uns an — rund um die Uhr, persönlich. Kein Anrufbeantworter, keine Warteschleife. Wir sind sofort für Sie da." },
-  { step: "02", title: "Persönliche Beratung", desc: "Leonie Vogt kommt zu Ihnen oder wir sprechen in Ruhe am Telefon. Kostenlos, unverbindlich, ohne Druck." },
+  { step: "02", title: "Persönliche Beratung", desc: "Ich komme zu Ihnen oder wir sprechen in Ruhe am Telefon. Kostenlos, unverbindlich, ohne Druck." },
   { step: "03", title: "Gemeinsame Planung",   desc: "Wir gestalten den Abschied ganz nach Ihren Wünschen — von der Bestattungsart bis zu jedem Detail der Abschiednahme." },
   { step: "04", title: "Würdevolle Begleitung",desc: "Wir übernehmen alle Formalitäten und begleiten Sie und Ihre Familie durch den gesamten Prozess — einfühlsam und zuverlässig." },
 ];
@@ -918,6 +918,7 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
                 }}
               >
                 <strong style={{ color: C.anthracite, fontWeight: 600 }}>VOGT Bestattungen</strong><br />
+                <span style={{ fontFamily: "'Cormorant Garamond', serif", fontStyle: "italic", fontWeight: 400, fontSize: "0.9375rem", color: C.gold }}>Ihre Bestatterin mit Herz</span><br />
                 Kelterstraße 69<br />
                 73265 Dettingen unter Teck
               </address>

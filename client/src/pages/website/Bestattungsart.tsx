@@ -96,42 +96,44 @@ const arten: Record<string, BestattungsartData> = {
   },
   "baumbestattung": {
     title: "Baumbestattung",
-    subtitle: "FriedWald® — Zurück zur Natur, für immer",
+    subtitle: "FriedWald, RuheForst, BaumFrieden & Naturfrieden",
     heroImg: ASSETS.bestattungBaum,
-    seoTitle: "Baumbestattung FriedWald Kirchheim Teck | Vogt Bestattungen",
+    seoTitle: "Baumbestattung FriedWald BaumFrieden Kirchheim Teck | Vogt Bestattungen",
     icon: "🌲",
     color: "#2D6A4F",
-    intro: "Als offizieller FriedWald®-Partner begleiten wir Sie bei der naturnahen Baumbestattung — einer der berührendsten und nachhaltigsten Abschiedsformen, die es gibt.",
+    intro: "Als Partner von FriedWald, RuheForst und BaumFrieden begleiten wir Sie bei der naturnahen Baumbestattung. Vier verschiedene Wege, einen persönlichen Erinnerungsort in der Natur zu schaffen.",
     description: [
-      "Bei einer Baumbestattung wird die Urne mit der Asche des Verstorbenen an den Wurzeln eines Baumes im Wald beigesetzt. Der Baum wird zum persönlichen Gedenkort — er wächst, blüht und besteht über Generationen.",
-      "Als zertifizierter FriedWald®-Partner vermitteln wir Ihnen Baumbestattungen in den FriedWäldern der Region. Sie wählen gemeinsam mit uns einen Baum aus — allein oder als Familienbaum für mehrere Generationen.",
-      "Der FriedWald® ist ein geschütztes Naturschutzgebiet. Keine Grabpflege, keine Grabgebühren nach Ablauf — der Wald selbst ist der ewige Gedenkort. Besuche sind jederzeit möglich, zu jeder Jahreszeit.",
+      "Bei einer Baumbestattung wird die Urne mit der Asche des Verstorbenen an den Wurzeln eines Baumes beigesetzt. Der Baum wird zum persönlichen Gedenkort, der wächst, blüht und über Generationen besteht.",
+      "Wir arbeiten mit verschiedenen Partnern zusammen: FriedWald und RuheForst bieten Baumbestattungen in geschützten Naturwäldern an. BaumFrieden und Naturfrieden ermöglichen eine besondere Form: Die Asche wird in den Niederlanden einem Baum Ihrer Wahl beigegeben. Nach einer Wachstumsphase von vier bis neun Monaten kann der Baum an einem von Ihnen gewünschten Ort in Deutschland eingepflanzt werden.",
+      "Sprechen Sie uns an, um mehr über die verschiedenen Möglichkeiten zu erfahren. Wir beraten Sie persönlich und finden gemeinsam die passende Lösung.",
     ],
     benefits: [
-      "Offizieller FriedWald®-Partner — zertifiziert",
-      "Keine Grabpflege — der Wald pflegt sich selbst",
+      "Partner von FriedWald, RuheForst, BaumFrieden & Naturfrieden",
+      "Keine Grabpflege bei FriedWald und RuheForst",
+      "Wunschort: Baum kann in Deutschland eingepflanzt werden (BaumFrieden)",
+      "Wahl zwischen zahlreichen Baumarten",
+      "Trauerfeier im Rahmen der Aschebeigabe möglich",
       "Familienbäume für mehrere Generationen möglich",
-      "Ewiger Gedenkort in der Natur ohne Ablaufdatum",
     ],
     process: [
-      { step: "01", label: "Beratung & Baumwahl", desc: "Wir begleiten Sie zur Baumauswahl im FriedWald® — persönlich und ohne Zeitdruck." },
-      { step: "02", label: "Einäscherung", desc: "Wir koordinieren die Kremation und alle Formalitäten." },
-      { step: "03", label: "Trauerfeier", desc: "Auf Wunsch gestalten wir eine Feier vor oder im Wald." },
-      { step: "04", label: "Beisetzung am Baum", desc: "Würdevolle Beisetzung der Urne an den Wurzeln Ihres Baumes." },
+      { step: "01", label: "Beratung & Wahl", desc: "Wir erklären alle Optionen und begleiten Sie bei der Wahl des passenden Angebots." },
+      { step: "02", label: "Einaescherung", desc: "Wir koordinieren die Kremation und alle Formalitäten." },
+      { step: "03", label: "Trauerfeier", desc: "Auf Wunsch gestalten wir eine persönliche Abschiedsfeier." },
+      { step: "04", label: "Beisetzung / Einpflanzung", desc: "Würdevolle Beisetzung oder spätere Einpflanzung des Baumes am Wunschort." },
     ],
     details: [
-      { label: "Partner", value: "Offizieller FriedWald®-Partner" },
+      { label: "Partner", value: "FriedWald, RuheForst, BaumFrieden, Naturfrieden" },
       { label: "Bestattungsform", value: "Urnenbeisetzung an Baumwurzeln" },
-      { label: "Grabpflege", value: "Keine — der Wald pflegt sich selbst" },
-      { label: "Familienbäume", value: "Möglich für mehrere Personen" },
-      { label: "Besuch", value: "Jederzeit, zu jeder Jahreszeit" },
-      { label: "Region", value: "FriedWälder in der Teck-Region" },
+      { label: "Grabpflege", value: "Keine bei FriedWald / RuheForst" },
+      { label: "Wunschort", value: "Möglich bei BaumFrieden / Naturfrieden" },
+      { label: "Baumarten", value: "Große Auswahl, für Deutschland geeignet" },
+      { label: "Kontakt", value: "Tel. 015 566 866 603" },
     ],
     faq: [
-      { q: "Was ist ein FriedWald®?", a: "Ein FriedWald® ist ein geschützter Naturwald, in dem Urnen an Baumwurzeln beigesetzt werden. Der Baum wird zum persönlichen Gedenkort — ohne Grabpflege und ohne zeitliche Begrenzung." },
-      { q: "Welche Bäume stehen zur Auswahl?", a: "In einem FriedWald® können Sie aus verschiedenen Baumarten wählen — von der Eiche über die Buche bis zur Birke. Wir begleiten Sie bei der Auswahl des passenden Baumes." },
-      { q: "Kann ich einen Baum für die ganze Familie wählen?", a: "Ja. Sogenannte Familienbäume ermöglichen es, mehrere Urnen an einem Baum beizusetzen — ideal für Paare oder ganze Familien." },
-      { q: "Gibt es eine Grabpflege?", a: "Nein — und das ist das Besondere. Der Wald pflegt sich selbst. Es gibt keine Grabgebühren nach Ablauf und keine Pflichtverpflichtungen für Angehörige." },
+      { q: "Was ist der Unterschied zwischen FriedWald und BaumFrieden?", a: "Bei FriedWald und RuheForst wird die Urne an einem Baum in einem geschützten Naturwald beigesetzt. Bei BaumFrieden wird die Asche in den Niederlanden einem Baum beigegeben, der nach einer Wachstumsphase an einem Wunschort in Deutschland eingepflanzt werden kann." },
+      { q: "Welche Baumarten stehen bei BaumFrieden zur Auswahl?", a: "Sie können zwischen zahlreichen Baumarten wählen, die für die Bedingungen in Deutschland geeignet sind. Wir beraten Sie gerne bei der Auswahl." },
+      { q: "Kann ich einen Baum für die ganze Familie wählen?", a: "Ja. Bei FriedWald und RuheForst sind sogenannte Familienbäume möglich, bei denen mehrere Urnen an einem Baum beigesetzt werden können." },
+      { q: "Wo erhalte ich weitere Informationen zu BaumFrieden und Naturfrieden?", a: "Nehmen Sie bitte Kontakt mit uns auf: Tel. 015 566 866 603. Weitere Informationen finden Sie auch auf den Internetseiten unserer Umsetzungspartner." },
     ],
     relatedArts: ["feuerbestattung", "seebestattung", "anonyme-bestattung"],
   },
@@ -587,7 +589,30 @@ export default function Bestattungsart() {
         </div>
       </section>
 
-      {/* ── FAQ ──────────────────────────────────────────────────────────── */}
+          {/* ── BAUMBESTATTUNG PARTNER LOGOS ───────────────────────────────────── */}
+      {params.art === "baumbestattung" && (
+        <section style={{ padding: "3rem 1.5rem", background: C.cream }}>
+          <div style={{ maxWidth: "56rem", margin: "0 auto" }}>
+            <p style={{ textAlign: "center", fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(221,170,42,0.8)", marginBottom: "1.5rem" }}>Unsere Partner</p>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: "1rem" }}>
+              {[
+                { src: ASSETS.friedwaldLogo, alt: "FriedWald", href: "https://www.friedwald.de" },
+                { src: ASSETS.ruheforstLogo, alt: "RuheForst", href: "https://www.ruheforst.de" },
+                { src: ASSETS.baumfriedenLogo, alt: "BaumFrieden", href: "https://www.baumfrieden.de" },
+                { src: ASSETS.naturfriedenLogo, alt: "Naturfrieden", href: "https://www.naturfrieden.de" },
+              ].map(({ src, alt, href }) => (
+                <a key={alt} href={href} target="_blank" rel="noopener noreferrer"
+                  style={{ display: "flex", alignItems: "center", justifyContent: "center", background: C.white, borderRadius: "0.875rem", padding: "1.25rem", border: `1px solid ${C.cream}`, boxShadow: "0 2px 8px rgba(13,27,42,0.04)", textDecoration: "none", minHeight: "80px" }}
+                >
+                  <img src={src} alt={alt} style={{ maxHeight: "48px", maxWidth: "100%", objectFit: "contain", display: "block" }} loading="lazy" />
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ── FAQ ──────────────────────────────────────────────────── */}
       <section style={{ padding: "5rem 1.5rem", background: C.warmWhite }}>
         <div style={{ maxWidth: "48rem", margin: "0 auto" }}>
           <div ref={r3} style={{ textAlign: "center", marginBottom: "2.5rem" }}>

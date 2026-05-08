@@ -225,7 +225,24 @@ export default function Bestattungsvorsorge() {
               und schaffen damit Entlastung für die Angehörigen.
             </p>
           </div>
-          <div ref={rRight}>
+          <div ref={rRight} style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
+            {/* Partner logos */}
+            <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+              <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(221,170,42,0.8)", marginBottom: "0.5rem" }}>Unsere Vorsorge-Partner</p>
+              {[
+                { src: ASSETS.wfgLogo, alt: "Württembergische Friedhofsgärtner EG", href: "https://www.wfg-eg.de" },
+                { src: ASSETS.bestattungsTreuhandLogo, alt: "Bestattungs-Treuhand", href: "https://www.bestattungs-treuhand.de" },
+                { src: ASSETS.bvagLogo, alt: "BVaG – Einfach alles geregelt", href: "https://www.bvag.de" },
+              ].map(({ src, alt, href }) => (
+                <a key={alt} href={href} target="_blank" rel="noopener noreferrer"
+                  style={{ display: "block", background: C.white, borderRadius: "0.875rem", padding: "1.25rem 1.75rem", border: `1px solid ${C.cream}`, boxShadow: "0 2px 8px rgba(13,27,42,0.04)", textDecoration: "none", transition: "box-shadow 0.2s" }}
+                  onMouseEnter={e => (e.currentTarget.style.boxShadow = "0 8px 24px rgba(13,27,42,0.1)")}
+                  onMouseLeave={e => (e.currentTarget.style.boxShadow = "0 2px 8px rgba(13,27,42,0.04)")}
+                >
+                  <img src={src} alt={alt} style={{ maxHeight: "56px", maxWidth: "100%", objectFit: "contain", display: "block" }} loading="lazy" />
+                </a>
+              ))}
+            </div>
             <div style={{ borderRadius: "1.25rem", padding: "2rem", background: C.navy, boxShadow: "0 20px 60px rgba(0,0,0,0.15)" }}>
               <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(221,170,42,0.8)", marginBottom: "1.25rem" }}>
                 Was ist alles absicherbar?
