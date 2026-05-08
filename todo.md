@@ -255,3 +255,14 @@
 - [x] Add width/height to Home.tsx gallery and Oase section images (CLS fix)
 - [x] Add width/height to Bestattungsarten card images (CLS fix)
 - [x] TypeScript: 0 errors confirmed
+
+## Image Loading Animation (May 2026)
+- [x] Create useImgLoad hook for blur-to-sharp fade-in effect
+- [x] Add global CSS keyframes for image load animation in index.css
+- [x] Apply animation to Home.tsx gallery images (Einblicke + Oase sections)
+- [x] Apply animation to Bestattungsarten.tsx card images
+- [x] Apply animation to OaseDerEwigkeit.tsx gallery images
+- [ ] Apply animation to Bestattungsart.tsx hero images
+- [ ] Apply animation to partner logo images across all pages
+- [x] TypeScript: 0 errors confirmed
+- [x] Save checkpoint

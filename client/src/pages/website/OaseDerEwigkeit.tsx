@@ -9,6 +9,7 @@ import { Link } from "wouter";
 import Layout, { C } from "../../components/Layout";
 import { ASSETS, COMPANY } from "../../../../shared/company";
 import SEO, { breadcrumbSchema } from "../../components/SEO";
+import { LazyImg } from "../../components/LazyImg";
 
 /* -- Reveal hook ----------------------------------------------------------- */
 function useReveal(delay = 0) {
@@ -248,11 +249,10 @@ export default function OaseDerEwigkeit() {
               ref={useReveal(0)}
               style={{ gridColumn: "1", gridRow: "1 / 3", borderRadius: "0.75rem", overflow: "hidden", aspectRatio: "3/4" }}
             >
-              <img
+              <LazyImg
                 src={ASSETS.oaseBergwiese}
                 alt="Bergwiese mit Alpenblick — Oase der Ewigkeit Schweiz"
-                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform 0.6s ease" }}
-                loading="lazy"
+                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform 0.6s ease, filter 0.55s cubic-bezier(0.16,1,0.3,1), opacity 0.55s cubic-bezier(0.16,1,0.3,1)" }}
                 width={800}
                 height={1067}
                 onMouseEnter={e => (e.currentTarget.style.transform = "scale(1.03)")}
@@ -264,11 +264,10 @@ export default function OaseDerEwigkeit() {
               ref={useReveal(80)}
               style={{ borderRadius: "0.75rem", overflow: "hidden", aspectRatio: "4/3" }}
             >
-              <img
+              <LazyImg
                 src={ASSETS.oaseSeeAlpen}
                 alt="Alpensee mit Bergpanorama — Oase der Ewigkeit"
-                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform 0.6s ease" }}
-                loading="lazy"
+                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform 0.6s ease, filter 0.55s cubic-bezier(0.16,1,0.3,1), opacity 0.55s cubic-bezier(0.16,1,0.3,1)" }}
                 width={800}
                 height={600}
                 onMouseEnter={e => (e.currentTarget.style.transform = "scale(1.03)")}
@@ -280,11 +279,10 @@ export default function OaseDerEwigkeit() {
               ref={useReveal(160)}
               style={{ borderRadius: "0.75rem", overflow: "hidden", aspectRatio: "4/3" }}
             >
-              <img
+              <LazyImg
                 src={ASSETS.oaseFrauAlpen}
                 alt="Frau in den Alpen — Abschied in der Natur, Oase der Ewigkeit"
-                style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top", display: "block", transition: "transform 0.6s ease" }}
-                loading="lazy"
+                style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top", display: "block", transition: "transform 0.6s ease, filter 0.55s cubic-bezier(0.16,1,0.3,1), opacity 0.55s cubic-bezier(0.16,1,0.3,1)" }}
                 width={800}
                 height={600}
                 onMouseEnter={e => (e.currentTarget.style.transform = "scale(1.03)")}
@@ -296,11 +294,10 @@ export default function OaseDerEwigkeit() {
               ref={useReveal(120)}
               style={{ borderRadius: "0.75rem", overflow: "hidden", aspectRatio: "4/3" }}
             >
-              <img
+              <LazyImg
                 src={ASSETS.oaseBegraebniswald}
                 alt="Begräbniswald — naturnahe Bestattung in der Oase der Ewigkeit"
-                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform 0.6s ease" }}
-                loading="lazy"
+                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform 0.6s ease, filter 0.55s cubic-bezier(0.16,1,0.3,1), opacity 0.55s cubic-bezier(0.16,1,0.3,1)" }}
                 width={800}
                 height={600}
                 onMouseEnter={e => (e.currentTarget.style.transform = "scale(1.03)")}
@@ -312,11 +309,10 @@ export default function OaseDerEwigkeit() {
               ref={useReveal(200)}
               style={{ borderRadius: "0.75rem", overflow: "hidden", aspectRatio: "4/3" }}
             >
-              <img
+              <LazyImg
                 src={ASSETS.oaseAscheWind}
                 alt="Asche im Wind — Verstreuung in der Natur, Oase der Ewigkeit"
-                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform 0.6s ease" }}
-                loading="lazy"
+                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform 0.6s ease, filter 0.55s cubic-bezier(0.16,1,0.3,1), opacity 0.55s cubic-bezier(0.16,1,0.3,1)" }}
                 width={800}
                 height={600}
                 onMouseEnter={e => (e.currentTarget.style.transform = "scale(1.03)")}

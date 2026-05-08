@@ -8,6 +8,7 @@ import { Link } from "wouter";
 import Layout, { C } from "../../components/Layout";
 import { COMPANY, ASSETS } from "../../../../shared/company";
 import SEO, { breadcrumbSchema } from "../../components/SEO";
+import { useImgLoad } from "../../hooks/useImgLoad";
 
 const arten = [
   {
@@ -76,6 +77,22 @@ const arten = [
   },
 ];
 
+/** Small helper: blur-to-sharp fade-in for bento card images */
+function BentoImg({ src, alt }: { src: string; alt: string }) {
+  const ref = useImgLoad();
+  return (
+    <img
+      ref={ref}
+      src={src}
+      alt={alt}
+      className="img-load hover-reveal w-full h-full object-cover"
+      loading="lazy"
+      width={600}
+      height={400}
+    />
+  );
+}
+
 export default function Bestattungsarten() {
   return (
     <Layout>
@@ -134,12 +151,7 @@ export default function Bestattungsarten() {
                 <div className={`bento-card scroll-fade-up group cursor-pointer h-full ${art.span}`}>
                   {/* Image */}
                   <div className="relative overflow-hidden rounded-xl mb-5" style={{ height: "180px" }}>
-                    <img
-                      src={art.img}
-                      alt={art.title}
-                      className="hover-reveal w-full h-full object-cover"
-                      loading="lazy"
-                    />
+                    <BentoImg src={art.img} alt={art.title} />
                     <div
                       className="absolute inset-0"
                       style={{ background: "linear-gradient(to top, rgba(13,27,42,0.55) 0%, transparent 55%)" }}

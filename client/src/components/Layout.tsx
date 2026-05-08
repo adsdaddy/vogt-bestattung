@@ -112,6 +112,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <nav
         role="navigation"
         aria-label="Hauptnavigation"
+        data-react-header="true"
         className="sticky top-0 z-50 transition-all duration-500"
         style={{
           background: scrolled ? "rgba(250,248,245,0.96)" : C.warmWhite,

@@ -696,3 +696,41 @@ html { scroll-behavior: smooth; }
   opacity: 1;
   transform: scale(1.02);
 }
+
+/* ============================================================
+   IMAGE LOADING ANIMATION — Blur-to-sharp fade-in
+   Applies to all lazy-loaded images for smooth perceived performance.
+   Uses only opacity + filter (GPU-composited, no layout thrash).
+   ============================================================ */
+
+/* Default state: image is invisible and blurred */
+img.img-load {
+  opacity: 0;
+  filter: blur(8px);
+  transform: scale(1.02);
+  transition:
+    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    filter  0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, filter, transform;
+}
+
+/* Loaded state: sharp and fully visible */
+img.img-load.img-loaded {
+  opacity: 1;
+  filter: blur(0px);
+  transform: scale(1);
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  img.img-load {
+    opacity: 0;
+    filter: none;
+    transform: none;
+    transition: opacity 0.2s ease;
+  }
+  img.img-load.img-loaded {
+    opacity: 1;
+  }
+}

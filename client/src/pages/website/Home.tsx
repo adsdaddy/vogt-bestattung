@@ -12,6 +12,8 @@ import Layout, { C } from "../../components/Layout";
 import { COMPANY, ASSETS } from "../../../../shared/company";
 import SEO, { localBusinessSchema, websiteSchema } from "../../components/SEO";
 import { Lightbox } from "../../components/Lightbox";
+import { useImgLoad } from "../../hooks/useImgLoad";
+import { LazyImg } from "../../components/LazyImg";
 
 /* -- Reveal hook ----------------------------------------------------------- */
 function useReveal(delay = 0) {
@@ -1031,11 +1033,10 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
                   onClick={() => setEinblickeLb(slideIndex + i)}
                   title="Vergrößern"
                 >
-                  <img
+                  <LazyImg
                     src={src}
                     alt={alt}
                     className="w-full h-full object-cover block transition-transform duration-500 hover:scale-105"
-                    loading="lazy"
                     width={800}
                     height={600}
                   />
@@ -1151,11 +1152,10 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
               onClick={() => setOaseLb(0)}
               title="Vergrößern"
             >
-              <img
+              <LazyImg
                 src={ASSETS.oaseBergwiese}
                 alt="Bergwiese Schweizer Alpen — Oase der Ewigkeit"
                 className="w-full h-full object-cover block transition-transform duration-500 hover:scale-105"
-                loading="lazy"
                 width={800}
                 height={600}
               />
@@ -1167,12 +1167,11 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
               onClick={() => setOaseLb(1)}
               title="Vergrößern"
             >
-              <img
+              <LazyImg
                 src={ASSETS.oaseFrauAlpen}
                 alt="Frau in den Alpen — Oase der Ewigkeit"
                 className="w-full h-full object-cover block transition-transform duration-500 hover:scale-105"
                 style={{ objectPosition: "top center" }}
-                loading="lazy"
                 width={800}
                 height={1067}
               />
@@ -1190,11 +1189,10 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
               onClick={() => setOaseLb(2)}
               title="Vergrößern"
             >
-              <img
+              <LazyImg
                 src={ASSETS.oaseSeeAlpen}
                 alt="Alpensee — Oase der Ewigkeit"
                 className="w-full h-full object-cover block transition-transform duration-500 hover:scale-105"
-                loading="lazy"
                 width={800}
                 height={600}
               />
@@ -1205,11 +1203,10 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
               onClick={() => setOaseLb(3)}
               title="Vergrößern"
             >
-              <img
+              <LazyImg
                 src={ASSETS.oaseBegraebniswald}
                 alt="Begräbniswald — Oase der Ewigkeit"
                 className="w-full h-full object-cover block transition-transform duration-500 hover:scale-105"
-                loading="lazy"
                 width={800}
                 height={600}
               />
@@ -1220,11 +1217,10 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
               onClick={() => setOaseLb(4)}
               title="Vergrößern"
             >
-              <img
+              <LazyImg
                 src={ASSETS.oaseAscheWind}
                 alt="Asche im Wind — Oase der Ewigkeit"
                 className="w-full h-full object-cover block transition-transform duration-500 hover:scale-105"
-                loading="lazy"
                 width={800}
                 height={600}
               />
