@@ -7,6 +7,11 @@ vi.mock("./_core/notification", () => ({
   notifyOwner: vi.fn().mockResolvedValue(true),
 }));
 
+// Mock the sendFormEmail helper so tests don't hit the real Postmark API
+vi.mock("./email", () => ({
+  sendFormEmail: vi.fn().mockResolvedValue(true),
+}));
+
 function createPublicContext(): TrpcContext {
   return {
     user: null,
@@ -74,19 +79,42 @@ describe("contact.submit", () => {
     ).rejects.toThrow();
   });
 
-  it("throws when notifyOwner returns false", async () => {
+  it("still returns success:true even when notifyOwner fails (email is primary channel)", async () => {
     const { notifyOwner } = await import("./_core/notification");
     vi.mocked(notifyOwner).mockResolvedValueOnce(false);
 
     const caller = appRouter.createCaller(createPublicContext());
 
-    await expect(
-      caller.contact.submit({
-        name: "Max Mustermann",
-        email: "max@example.com",
-        subject: "Test",
-        message: "Ich würde gerne einen Termin vereinbaren.",
+    // Email is the primary channel — form always succeeds as long as email was sent
+    const result = await caller.contact.submit({
+      name: "Max Mustermann",
+      email: "max@example.com",
+      subject: "Test",
+      message: "Ich würde gerne einen Termin vereinbaren.",
+    });
+
+    expect(result).toEqual({ success: true });
+  });
+
+  it("calls sendFormEmail with correct subject and replyTo", async () => {
+    const { sendFormEmail } = await import("./email");
+    vi.mocked(sendFormEmail).mockClear();
+
+    const caller = appRouter.createCaller(createPublicContext());
+
+    await caller.contact.submit({
+      name: "Leonie Vogt",
+      email: "leonie@example.com",
+      subject: "Erdbestattung",
+      message: "Ich hätte gerne mehr Informationen.",
+    });
+
+    expect(sendFormEmail).toHaveBeenCalledOnce();
+    expect(sendFormEmail).toHaveBeenCalledWith(
+      expect.objectContaining({
+        replyTo: "leonie@example.com",
+        subject: expect.stringContaining("Leonie Vogt"),
       })
-    ).rejects.toThrow("Nachricht konnte nicht gesendet werden");
+    );
   });
 });

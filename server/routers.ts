@@ -4,6 +4,7 @@ import { notifyOwner } from "./_core/notification";
 import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, router } from "./_core/trpc";
 import { z } from "zod";
+import { sendFormEmail } from "./email";
 
 export const appRouter = router({
     // if you need to use socket.io, read and register route in server/_core/index.ts, all api should start with '/api/' so that the gateway can route correctly
@@ -41,13 +42,32 @@ export const appRouter = router({
           input.message,
         ].join("\n");
 
-        const sent = await notifyOwner({
-          title: `Neue Kontaktanfrage: ${input.subject} – ${input.name}`,
-          content,
-        });
+        // Send email via Postmark to info@vogtbestattung.de
+        const emailBody = [
+          `Name: ${input.name}`,
+          `Telefon: ${input.phone || "–"}`,
+          `E-Mail: ${input.email}`,
+          `Betreff: ${input.subject}`,
+          ``,
+          `Nachricht:`,
+          input.message,
+        ].join("\n");
 
-        if (!sent) {
-          throw new Error("Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder rufen Sie uns direkt an.");
+        // Fire both in parallel — don't block on either
+        const [emailSent] = await Promise.allSettled([
+          sendFormEmail({
+            subject: `Neue Anfrage: ${input.subject} – ${input.name}`,
+            body: emailBody,
+            replyTo: input.email,
+          }),
+          notifyOwner({
+            title: `Neue Kontaktanfrage: ${input.subject} – ${input.name}`,
+            content,
+          }),
+        ]);
+
+        if (emailSent.status === "rejected" || (emailSent.status === "fulfilled" && !emailSent.value)) {
+          console.warn("[Contact] Email delivery failed — check POSTMARK_API_TOKEN");
         }
 
         return { success: true };

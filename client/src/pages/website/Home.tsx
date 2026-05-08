@@ -295,7 +295,7 @@ function ReviewCard({ r }: { r: typeof reviews[0] }) {
 export default function Home() {
   /* CountUp hooks for stats */
   const count15 = useCountUp(15, 1.6);
-  const count8  = useCountUp(8, 1.4);
+  const count9  = useCountUp(9, 1.4);
 
   /* Lightbox + Slideshow state for Einblicke gallery */
   const [einblickeLb, setEinblickeLb] = useState<number | null>(null);
@@ -475,7 +475,7 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
             { label: "24/7 Erreichbar",        sub: "Kein Anrufbeantworter" },
             { label: "15+ Jahre Erfahrung",    sub: "Überregional tätig" },
             { label: "Kostenlose Beratung",    sub: "Unverbindlich & diskret" },
-            { label: "Diskret & persönlich",   sub: "Kein Konzern" },
+            { label: "Vertrauensvoll & persönlich",   sub: "Kein Konzern" },
           ].map(b => (
             <div key={b.label} className="flex items-center gap-3">
               <div style={{ width: "8px", height: "8px", borderRadius: "9999px", background: C.gold, flexShrink: 0 }} />
@@ -513,9 +513,9 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
           </div>
           {/* 8 — animated */}
           <div className="px-4 md:px-8 py-6 text-center" style={{ borderRight: "1px solid rgba(221,170,42,0.08)" }}>
-            <div className="stat-number"><span ref={count8.ref}>{count8.display}</span></div>
+            <div className="stat-number"><span ref={count9.ref}>{count9.display}</span></div>
             <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(245,245,247,0.78)", marginTop: "0.5rem" }}>Bestattungsarten</div>
-            <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: "rgba(245,245,247,0.78)", marginTop: "0.25rem" }}>9 weitere auf Anfrage</div>
+            <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: "rgba(245,245,247,0.78)", marginTop: "0.25rem" }}>weitere auf Anfrage</div>
           </div>
         </div>
       </section>
