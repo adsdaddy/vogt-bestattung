@@ -21,7 +21,7 @@ export default function Trauerbegleitung() {
         ])}
       />
 
-      {/* ── Hero ─────────────────────────────────────────────────────── */}
+      {/* -- Hero ------------------------------------------------------- */}
       <section
         className="relative py-28 px-6 md:px-10 overflow-hidden"
         style={{ background: C.navy, minHeight: "52vh" }}
@@ -60,7 +60,7 @@ Als zertifizierte Trauerbegleiterin für Kinder begleite ich Familien durch den 
         </div>
       </section>
 
-      {/* ── Kinder ───────────────────────────────────────────────────── */}
+      {/* -- Kinder ----------------------------------------------------- */}
       <section className="py-24 px-6 md:px-10" style={{ background: C.warmWhite }}>
         <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
           <div className="scroll-fade-left">
@@ -107,7 +107,7 @@ Als zertifizierte Trauerbegleiterin für Kinder begleite ich Familien durch den 
         </div>
       </section>
 
-      {/* ── Erwachsene ───────────────────────────────────────────────── */}
+      {/* -- Erwachsene ------------------------------------------------- */}
       <section className="py-24 px-6 md:px-10" style={{ background: C.cream }}>
         <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
           <div className="scroll-fade-left">
@@ -145,7 +145,7 @@ Als zertifizierte Trauerbegleiterin für Kinder begleite ich Familien durch den 
         </div>
       </section>
 
-      {/* ── HERZLICHT-Treff ──────────────────────────────────────────── */}
+      {/* -- HERZLICHT-Treff -------------------------------------------- */}
       <section id="herzlicht" className="py-24 px-6 md:px-10" style={{ background: C.warmWhite }}>
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-14 scroll-fade-up">
@@ -193,7 +193,7 @@ Als zertifizierte Trauerbegleiterin für Kinder begleite ich Familien durch den 
         </div>
       </section>
 
-       {/* ── Hospizdienst Kirchheim ───────────────────────────────────── */}
+       {/* -- Hospizdienst Kirchheim ------------------------------------- */}
       <section className="py-24 px-6 md:px-10" style={{ background: C.cream }}>
         <div className="max-w-5xl mx-auto">
           <div className="scroll-fade-up" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "3rem", alignItems: "center" }}>
@@ -235,7 +235,7 @@ Als zertifizierte Trauerbegleiterin für Kinder begleite ich Familien durch den 
         </div>
       </section>
 
-      {/* ── Editorial Quote ────────────────────────────────────────── */}
+      {/* -- Editorial Quote ------------------------------------------ */}
       <section className="py-20 px-6 text-center" style={{ background: C.navy }}>
         <div className="max-w-3xl mx-auto scroll-fade-up">
           <div className="divider-gold mb-10" />
@@ -250,7 +250,7 @@ Als zertifizierte Trauerbegleiterin für Kinder begleite ich Familien durch den 
         </div>
       </section>
 
-      {/* ── CTA ──────────────────────────────────────────────────────── */}
+      {/* -- CTA -------------------------------------------------------- */}
       <section className="py-20 px-6 text-center" style={{ background: C.warmWhite }}>
         <div className="max-w-xl mx-auto scroll-fade-up">
           <p className="section-label mb-3">Sprechen Sie mit uns</p>

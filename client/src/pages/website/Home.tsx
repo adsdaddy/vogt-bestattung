@@ -13,7 +13,7 @@ import { COMPANY, ASSETS } from "../../../../shared/company";
 import SEO, { localBusinessSchema, websiteSchema } from "../../components/SEO";
 import { Lightbox } from "../../components/Lightbox";
 
-/* ── Reveal hook ─────────────────────────────────────────────────────────── */
+/* -- Reveal hook ----------------------------------------------------------- */
 function useReveal(delay = 0) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -28,7 +28,7 @@ function useReveal(delay = 0) {
   return ref;
 }
 
-/* ── useCountUp hook ─────────────────────────────────────────────────────── */
+/* -- useCountUp hook ------------------------------------------------------- */
 function useCountUp(target: number, duration = 1.8, decimals = 0) {
   const ref = useRef<HTMLSpanElement>(null);
   const [display, setDisplay] = useState("0");
@@ -52,7 +52,7 @@ function useCountUp(target: number, duration = 1.8, decimals = 0) {
   return { ref, display };
 }
 
-/* ── Pipeline Spine ──────────────────────────────────────────────────────── */
+/* -- Pipeline Spine -------------------------------------------------------- */
 function PipelineSpine({ steps }: { steps: { step: string; title: string; desc: string }[] }) {
   const spineRef = useRef<HTMLDivElement>(null);
   const nodeRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -145,7 +145,7 @@ function PipelineSpine({ steps }: { steps: { step: string; title: string; desc: 
   );
 }
 
-/* ── Scroll Sticky Bar ───────────────────────────────────────────────────── */
+/* -- Scroll Sticky Bar ----------------------------------------------------- */
 function ScrollStickyBar() {
   const [visible, setVisible] = useState(false);
   const [dismissed, setDismissed] = useState(false);
@@ -205,7 +205,7 @@ function ScrollStickyBar() {
   );
 }
 
-/* ── Data ────────────────────────────────────────────────────────────────── */
+/* -- Data ------------------------------------------------------------------ */
 const bestattungsarten = [
   { slug: "erdbestattung",       title: "Erdbestattung",       desc: "Klassische Beisetzung auf dem Friedhof — würdevoll und persönlich gestaltet.",   img: ASSETS.bestattungErd },
   { slug: "feuerbestattung",     title: "Feuerbestattung",     desc: "Urnenbeisetzung auf dem Friedhof, im FriedWald® oder auf See.",                  img: ASSETS.bestattungFeuer },
@@ -262,7 +262,7 @@ const processSteps = [
   { step: "04", title: "Würdevolle Begleitung",desc: "Wir übernehmen alle Formalitäten und begleiten Sie und Ihre Familie durch den gesamten Prozess — einfühlsam und zuverlässig." },
 ];
 
-/* ── Review Card ─────────────────────────────────────────────────────────── */
+/* -- Review Card ----------------------------------------------------------- */
 function ReviewCard({ r }: { r: typeof reviews[0] }) {
   return (
     <div
@@ -289,7 +289,7 @@ function ReviewCard({ r }: { r: typeof reviews[0] }) {
   );
 }
 
-/* ── Component ───────────────────────────────────────────────────────────── */
+/* -- Component ------------------------------------------------------------- */
 export default function Home() {
   /* CountUp hooks for stats */
   const count15 = useCountUp(15, 1.6);
@@ -384,7 +384,7 @@ export default function Home() {
         </div>
 
         {/* Copy */}
-        <div className="relative z-10 flex flex-col justify-center min-h-[94vh] px-8 md:px-16 lg:px-24 max-w-2xl py-28">
+        <div className="relative z-10 flex flex-col justify-center min-h-[94vh] px-6 md:px-16 lg:px-24 max-w-2xl py-20 sm:py-28">
           {/* Urgency chip */}
           <div className="mb-6 animate-hero">
             <span style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", padding: "0.375rem 1rem", borderRadius: "9999px", background: "rgba(221,170,42,0.12)", border: "1px solid rgba(221,170,42,0.35)", fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.1em", textTransform: "uppercase", color: "rgba(221,170,42,0.9)" }}>
@@ -487,25 +487,25 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
       <section style={{ background: "#0A1520", borderTop: `1px solid rgba(221,170,42,0.15)`, borderBottom: `1px solid rgba(221,170,42,0.15)` }}>
         <div className="max-w-6xl mx-auto px-6 md:px-10 py-10 grid grid-cols-2 md:grid-cols-4 gap-px" style={{ borderLeft: "1px solid rgba(221,170,42,0.08)" }}>
           {/* 24/7 — static */}
-          <div className="px-8 py-6 text-center" style={{ borderRight: "1px solid rgba(221,170,42,0.08)" }}>
+          <div className="px-4 md:px-8 py-6 text-center" style={{ borderRight: "1px solid rgba(221,170,42,0.08)" }}>
             <div className="stat-number">24/7</div>
             <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(245,245,247,0.55)", marginTop: "0.5rem" }}>Erreichbarkeit</div>
             <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: "rgba(245,245,247,0.3)", marginTop: "0.25rem" }}>Persönlich — kein Anrufbeantworter</div>
           </div>
           {/* 15+ — animated */}
-          <div className="px-8 py-6 text-center" style={{ borderRight: "1px solid rgba(221,170,42,0.08)" }}>
+          <div className="px-4 md:px-8 py-6 text-center" style={{ borderRight: "1px solid rgba(221,170,42,0.08)" }}>
             <div className="stat-number"><span ref={count15.ref}>{count15.display}</span>+</div>
             <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(245,245,247,0.55)", marginTop: "0.5rem" }}>Jahre Erfahrung</div>
             <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: "rgba(245,245,247,0.3)", marginTop: "0.25rem" }}>Überregional tätig</div>
           </div>
           {/* 100% — static */}
-          <div className="px-8 py-6 text-center" style={{ borderRight: "1px solid rgba(221,170,42,0.08)" }}>
+          <div className="px-4 md:px-8 py-6 text-center" style={{ borderRight: "1px solid rgba(221,170,42,0.08)" }}>
             <div className="stat-number">100%</div>
             <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(245,245,247,0.55)", marginTop: "0.5rem" }}>Unabhängig</div>
             <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: "rgba(245,245,247,0.3)", marginTop: "0.25rem" }}>Kein Konzern — echte Fürsorge</div>
           </div>
           {/* 8 — animated */}
-          <div className="px-8 py-6 text-center" style={{ borderRight: "1px solid rgba(221,170,42,0.08)" }}>
+          <div className="px-4 md:px-8 py-6 text-center" style={{ borderRight: "1px solid rgba(221,170,42,0.08)" }}>
             <div className="stat-number"><span ref={count8.ref}>{count8.display}</span></div>
             <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(245,245,247,0.55)", marginTop: "0.5rem" }}>Bestattungsarten</div>
             <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: "rgba(245,245,247,0.3)", marginTop: "0.25rem" }}>9 weitere auf Anfrage</div>
@@ -734,7 +734,7 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
       <section className="py-24 overflow-hidden" style={{ background: C.warmWhite }}>
         <div className="max-w-6xl mx-auto px-6 md:px-10">
 
-          {/* ── Section header ── */}
+          {/* -- Section header -- */}
           <div ref={useReveal()} className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
             <div>
               <p className="section-label mb-3">Kundenstimmen</p>
@@ -761,7 +761,7 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
             </a>
           </div>
 
-          {/* ── Featured quote — hero testimonial ── */}
+          {/* -- Featured quote — hero testimonial -- */}
           <div
             className="relative rounded-2xl mb-10 px-8 md:px-14 py-12"
             style={{ background: C.navy, overflow: "hidden" }}
@@ -787,8 +787,8 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
                   <div style={{ color: C.gold, fontSize: "0.875rem", letterSpacing: "0.1em", marginLeft: "auto" }}>★★★★★</div>
                 </div>
               </div>
-              {/* Trust metrics column */}
-              <div className="flex-shrink-0 flex flex-col gap-5 md:border-l md:pl-10" style={{ borderColor: "rgba(221,170,42,0.2)" }}>
+              {/* Trust metrics column — hidden on mobile to avoid clutter */}
+              <div className="hidden md:flex flex-shrink-0 flex-col gap-5 md:border-l md:pl-10" style={{ borderColor: "rgba(221,170,42,0.2)" }}>
                 {[
                   { value: "5,0", label: "Durchschnitt" },
                   { value: "24", label: "Bewertungen" },
@@ -803,7 +803,7 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
             </div>
           </div>
 
-          {/* ── 3-column card grid ── */}
+          {/* -- 3-column card grid -- */}
           <div ref={useReveal(120)} className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
             {[reviews[0], reviews[1], reviews[2], reviews[4], reviews[3], reviews[5]].map((r, i) => (
               <div
@@ -831,7 +831,7 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
             ))}
           </div>
 
-          {/* ── CTA ── */}
+          {/* -- CTA -- */}
           <div ref={useReveal(160)} className="text-center">
             <a
               href="https://maps.app.goo.gl/dukyEBnEEe54GWbi9"
@@ -1036,7 +1036,7 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
             </h2>
           </div>
 
-          {/* ── Slideshow with navigation ── */}
+          {/* -- Slideshow with navigation -- */}
           <div ref={useReveal(0)}>
             {/* Main slideshow grid */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
@@ -1151,7 +1151,7 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
             </p>
           </div>
 
-          {/* ── Editorial image grid ── */}
+          {/* -- Editorial image grid -- */}
           {/* Row 1: hero wide (bergwiese) + portrait (frau-alpen) */}
           <div
             ref={useReveal(100)}

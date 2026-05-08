@@ -26,7 +26,7 @@ export default function WhatsAppFloat() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="WhatsApp schreiben"
-      className="fixed bottom-24 right-5 z-50 flex items-center gap-2 group"
+      className="fixed bottom-24 md:bottom-8 right-5 z-50 flex items-center gap-2 group"
     >
       {tooltip && (
         <span className="bg-white text-[var(--color-navy)] text-xs font-medium px-3 py-1.5 rounded-full shadow-md border border-[var(--color-gold-light)] whitespace-nowrap animate-fade-in">

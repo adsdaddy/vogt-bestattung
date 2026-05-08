@@ -8,7 +8,7 @@
 import { ASSETS, COMPANY } from "../../../shared/company";
 import { useEffect, useRef, useState } from "react";
 
-// ─── Brand tokens ─────────────────────────────────────────────────────────────
+// --- Brand tokens -------------------------------------------------------------
 const C = {
   navy:      "#0D1B2A",
   gold:      "#C9A84C",
@@ -21,7 +21,7 @@ const C = {
   midGray:   "#D0CCC4",
 };
 
-// ─── Nav sections ─────────────────────────────────────────────────────────────
+// --- Nav sections -------------------------------------------------------------
 const SECTIONS = [
   { id: "intro",      label: "Intro" },
   { id: "logo",       label: "Logo" },
@@ -35,7 +35,7 @@ const SECTIONS = [
   { id: "anwendung",  label: "Anwendung" },
 ];
 
-// ─── Fade-up animation ────────────────────────────────────────────────────────
+// --- Fade-up animation --------------------------------------------------------
 function FadeUp({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const [vis, setVis] = useState(false);
@@ -58,7 +58,7 @@ function FadeUp({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
   );
 }
 
-// ─── Section wrapper ──────────────────────────────────────────────────────────
+// --- Section wrapper ----------------------------------------------------------
 function Section({ id, children, bg = C.warmWhite, className = "" }: {
   id: string; children: React.ReactNode; bg?: string; className?: string;
 }) {
@@ -71,7 +71,7 @@ function Section({ id, children, bg = C.warmWhite, className = "" }: {
   );
 }
 
-// ─── Section heading ──────────────────────────────────────────────────────────
+// --- Section heading ----------------------------------------------------------
 function SectionHead({ eyebrow, title, onDark = false, subtitle }: {
   eyebrow: string; title: string; onDark?: boolean; subtitle?: string;
 }) {
@@ -89,7 +89,7 @@ function SectionHead({ eyebrow, title, onDark = false, subtitle }: {
   );
 }
 
-// ─── Color swatch ─────────────────────────────────────────────────────────────
+// --- Color swatch -------------------------------------------------------------
 function Swatch({ hex, name, role }: { hex: string; name: string; role: string }) {
   const [copied, setCopied] = useState(false);
   const needsBorder = hex === C.warmWhite || hex === C.white || hex === C.cream;
@@ -105,7 +105,7 @@ function Swatch({ hex, name, role }: { hex: string; name: string; role: string }
   );
 }
 
-// ─── Team card ────────────────────────────────────────────────────────────────
+// --- Team card ----------------------------------------------------------------
 function TeamCard({ img, name, role, desc, wide = false, imgPosition = "top" }: {
   img: string; name: string; role: string; desc: string; wide?: boolean; imgPosition?: string;
 }) {
@@ -130,7 +130,7 @@ function TeamCard({ img, name, role, desc, wide = false, imgPosition = "top" }: 
   );
 }
 
-// ─── Partner card ─────────────────────────────────────────────────────────────
+// --- Partner card -------------------------------------------------------------
 function PartnerCard({ img, name, role, desc, isLogo = false, imgPosition = "center" }: {
   img: string; name: string; role: string; desc: string; isLogo?: boolean; imgPosition?: string;
 }) {
@@ -157,7 +157,7 @@ function PartnerCard({ img, name, role, desc, isLogo = false, imgPosition = "cen
   );
 }
 
-// ─── Navigation ───────────────────────────────────────────────────────────────
+// --- Navigation ---------------------------------------------------------------
 function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("intro");
@@ -241,13 +241,13 @@ function Nav() {
   );
 }
 
-// ─── Main Brand Guide ─────────────────────────────────────────────────────────
+// --- Main Brand Guide ---------------------------------------------------------
 export default function BrandGuide() {
   return (
     <div style={{ backgroundColor: C.warmWhite, fontFamily: "'Source Sans 3', sans-serif" }}>
       <Nav />
 
-      {/* ── INTRO ─────────────────────────────────────────────────────────── */}
+      {/* -- INTRO ----------------------------------------------------------- */}
       <section
         id="intro"
         className="relative min-h-screen flex items-end overflow-hidden"
@@ -317,7 +317,7 @@ export default function BrandGuide() {
         </div>
       </section>
 
-      {/* ── LOGO ──────────────────────────────────────────────────────────── */}
+      {/* -- LOGO ------------------------------------------------------------ */}
       <Section id="logo" bg={C.warmWhite}>
         <SectionHead eyebrow="01 — Logo" title="Markenzeichen"
           subtitle="Das goldene Herz steht im Mittelpunkt. Es symbolisiert Wärme, Menschlichkeit und die persönliche Handschrift von Leonie Vogt." />
@@ -382,7 +382,7 @@ export default function BrandGuide() {
         </FadeUp>
       </Section>
 
-      {/* ── FARBEN ────────────────────────────────────────────────────────── */}
+      {/* -- FARBEN ---------------------------------------------------------- */}
       <section id="farben" className="py-24 md:py-32" style={{ backgroundColor: C.navy }}>
         <div className="max-w-6xl mx-auto px-6 lg:px-16">
           <SectionHead onDark eyebrow="02 — Farben" title="Farbpalette"
@@ -410,7 +410,7 @@ export default function BrandGuide() {
         </div>
       </section>
 
-      {/* ── TYPOGRAFIE ────────────────────────────────────────────────────── */}
+      {/* -- TYPOGRAFIE ------------------------------------------------------ */}
       <Section id="typografie" bg={C.warmWhite}>
         <SectionHead eyebrow="03 — Typografie" title="Schriftsystem"
           subtitle="Playfair Display für Würde und Charakter. Source Sans 3 für Klarheit und Lesbarkeit." />
@@ -482,7 +482,7 @@ export default function BrandGuide() {
         </FadeUp>
       </Section>
 
-      {/* ── FOTOGRAFIE ────────────────────────────────────────────────────── */}
+      {/* -- FOTOGRAFIE ------------------------------------------------------ */}
       <Section id="fotografie" bg={C.cream}>
         <SectionHead eyebrow="04 — Fotografie" title="Bildsprache"
           subtitle="Natur, Stille, Vergänglichkeit. Jedes Bild erzählt von Würde, Loslassen und der Schönheit des Abschieds." />
@@ -559,7 +559,7 @@ export default function BrandGuide() {
         </FadeUp>
       </Section>
 
-      {/* ── TEAM ──────────────────────────────────────────────────────────── */}
+      {/* -- TEAM ------------------------------------------------------------ */}
       <Section id="team" bg={C.warmWhite}>
         <SectionHead eyebrow="05 — Team" title="Das Team"
           subtitle="Wir wissen um die Belastung, der Sie im Trauerfall ausgesetzt sind. Deshalb haben wir ein zuverlässiges Team geschaffen, das Sie hält und sicher durch die schwere Zeit trägt." />
@@ -608,7 +608,7 @@ export default function BrandGuide() {
         </div>
       </Section>
 
-      {/* ── PARTNER ───────────────────────────────────────────────────────── */}
+      {/* -- PARTNER --------------------------------------------------------- */}
       <section id="partner" className="py-24 md:py-32" style={{ backgroundColor: C.navy }}>
         <div className="max-w-6xl mx-auto px-6 lg:px-16">
           <SectionHead onDark eyebrow="06 — Partner" title="Einfühlsame Helfer"
@@ -645,7 +645,7 @@ export default function BrandGuide() {
         </div>
       </section>
 
-      {/* ── WERTE ─────────────────────────────────────────────────────────── */}
+      {/* -- WERTE ----------------------------------------------------------- */}
       <Section id="werte" bg={C.warmWhite}>
         <SectionHead eyebrow="07 — Markenwerte" title="Werte & Persönlichkeit"
           subtitle="Diese vier Werte sind der Kern von VOGT Bestattungen — sie leiten jede Entscheidung, jede Kommunikation, jeden Abschied." />
@@ -705,7 +705,7 @@ export default function BrandGuide() {
         </FadeUp>
       </Section>
 
-      {/* ── STIMME & TON ──────────────────────────────────────────────────── */}
+      {/* -- STIMME & TON ---------------------------------------------------- */}
       <section id="stimme" className="py-24 md:py-32" style={{ backgroundColor: C.navy }}>
         <div className="max-w-6xl mx-auto px-6 lg:px-16">
           <SectionHead onDark eyebrow="08 — Stimme & Ton" title="Sprache & Kommunikation"
@@ -765,7 +765,7 @@ export default function BrandGuide() {
         </div>
       </section>
 
-      {/* ── ANWENDUNG ─────────────────────────────────────────────────────── */}
+      {/* -- ANWENDUNG ------------------------------------------------------- */}
       <Section id="anwendung" bg={C.warmWhite}>
         <SectionHead eyebrow="09 — Anwendung" title="Design-Anwendungen"
           subtitle="Konsistente Umsetzung der Markenidentität über alle Touchpoints hinweg." />
@@ -873,7 +873,7 @@ export default function BrandGuide() {
         </FadeUp>
       </Section>
 
-      {/* ── FOOTER ────────────────────────────────────────────────────────── */}
+      {/* -- FOOTER ---------------------------------------------------------- */}
       <footer className="py-12" style={{ backgroundColor: C.navy, borderTop: `1px solid rgba(201,168,76,0.15)` }}>
         <div className="max-w-6xl mx-auto px-6 lg:px-16 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-3">

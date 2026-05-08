@@ -8,7 +8,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 
-// ── Brand tokens ──────────────────────────────────────────────────────────────
+// -- Brand tokens --------------------------------------------------------------
 const C = {
   navy:       "#0D1B2A",
   navyLight:  "#162435",
@@ -36,7 +36,7 @@ function useFadeIn() {
   return ref;
 }
 
-// ── Competitor data ───────────────────────────────────────────────────────────
+// -- Competitor data -----------------------------------------------------------
 const competitors = [
   {
     name: "J. Homburg Bestattungen",
@@ -117,7 +117,7 @@ const competitors = [
   },
 ];
 
-// ── Recommended sitemap ───────────────────────────────────────────────────────
+// -- Recommended sitemap -------------------------------------------------------
 const sitemap = [
   {
     category: "Hauptseiten",
@@ -175,7 +175,7 @@ const sitemap = [
   },
 ];
 
-// ── Gap analysis ──────────────────────────────────────────────────────────────
+// -- Gap analysis --------------------------------------------------------------
 const gaps = [
   { label: "FAQ-Seite", vogt: false, homburg: false, holt: false, jaeck: false, hafner: true, desc: "Nur Hafner hat eine FAQ — riesige Chance für Rich Snippets" },
   { label: "Blog / Ratgeber", vogt: false, homburg: true, holt: false, jaeck: false, hafner: true, desc: "Nur 2 von 7 haben Blog-Content — hohe Ranking-Chance" },
@@ -187,7 +187,7 @@ const gaps = [
   { label: "24/7 Notfall prominent", vogt: false, homburg: false, holt: false, jaeck: true, hafner: false, desc: "Jäck betont 24/7 stark — Vogt sollte das auf jeder Seite zeigen" },
 ];
 
-// ── Components ────────────────────────────────────────────────────────────────
+// -- Components ----------------------------------------------------------------
 function SectionHead({ title, sub, light = false }: { title: string; sub: string; light?: boolean }) {
   const ref = useFadeIn();
   return (
@@ -224,7 +224,7 @@ export default function Strategie() {
   return (
     <div style={{ background: C.warmWhite, minHeight: "100vh", fontFamily: "'Source Sans 3', sans-serif" }}>
 
-      {/* ── NAV ─────────────────────────────────────────────────────────────── */}
+      {/* -- NAV --------------------------------------------------------------- */}
       <nav className="sticky top-0 z-50 flex items-center gap-6 px-6 py-4" style={{ background: C.navy, borderBottom: `1px solid rgba(221,170,42,0.2)` }}>
         <Link href="/">
           <span className="flex items-center gap-2 cursor-pointer">
@@ -249,7 +249,7 @@ export default function Strategie() {
         ))}
       </nav>
 
-      {/* ── HERO ────────────────────────────────────────────────────────────── */}
+      {/* -- HERO -------------------------------------------------------------- */}
       <div className="py-16 px-6 md:px-12" style={{ background: `linear-gradient(135deg, ${C.navy} 0%, ${C.navyLight} 100%)` }}>
         <div className="max-w-5xl mx-auto">
           <p className="text-xs font-semibold tracking-widest uppercase mb-3" style={{ color: C.gold }}>INTERNE STRATEGIE · APRIL 2026</p>
@@ -275,10 +275,10 @@ export default function Strategie() {
         </div>
       </div>
 
-      {/* ── CONTENT ─────────────────────────────────────────────────────────── */}
+      {/* -- CONTENT ----------------------------------------------------------- */}
       <div className="max-w-6xl mx-auto px-6 md:px-12 py-16">
 
-        {/* ── TAB: COMPETITORS ──────────────────────────────────────────────── */}
+        {/* -- TAB: COMPETITORS ------------------------------------------------ */}
         {activeTab === "competitors" && (
           <div>
             <SectionHead title="Konkurrenten im Überblick" sub="Wettbewerbsanalyse" />
@@ -335,7 +335,7 @@ export default function Strategie() {
           </div>
         )}
 
-        {/* ── TAB: SITEMAP ──────────────────────────────────────────────────── */}
+        {/* -- TAB: SITEMAP ---------------------------------------------------- */}
         {activeTab === "sitemap" && (
           <div>
             <SectionHead title="Empfohlene Sitemap" sub="SEO-optimierte Seitenstruktur" />
@@ -378,7 +378,7 @@ export default function Strategie() {
           </div>
         )}
 
-        {/* ── TAB: GAPS ─────────────────────────────────────────────────────── */}
+        {/* -- TAB: GAPS ------------------------------------------------------- */}
         {activeTab === "gaps" && (
           <div>
             <SectionHead title="Gap-Analyse" sub="Was fehlt bei den Konkurrenten?" />
@@ -411,7 +411,7 @@ export default function Strategie() {
           </div>
         )}
 
-        {/* ── TAB: ACTIONS ──────────────────────────────────────────────────── */}
+        {/* -- TAB: ACTIONS ---------------------------------------------------- */}
         {activeTab === "actions" && (
           <div>
             <SectionHead title="Aktionsplan" sub="Konkrete nächste Schritte" />
@@ -486,7 +486,7 @@ export default function Strategie() {
 
       </div>
 
-      {/* ── FOOTER ──────────────────────────────────────────────────────────── */}
+      {/* -- FOOTER ------------------------------------------------------------ */}
       <div className="py-8 px-6 text-center" style={{ background: C.navy, borderTop: `1px solid rgba(221,170,42,0.2)` }}>
         <p className="text-xs" style={{ color: "rgba(255,255,255,0.3)", fontFamily: "'Source Sans 3', sans-serif" }}>
           VOGT Bestattungen · Interne SEO-Strategie · April 2026 · Vertraulich

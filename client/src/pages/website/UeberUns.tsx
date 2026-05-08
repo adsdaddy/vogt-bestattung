@@ -70,7 +70,7 @@ export default function UeberUns() {
         ])}
       />
 
-      {/* ── HERO ─────────────────────────────────────────────── */}
+      {/* -- HERO ----------------------------------------------- */}
       <section
         className="relative py-28 px-6 md:px-10 overflow-hidden texture-noise"
         style={{ background: C.navy, minHeight: "45vh", display: "flex", alignItems: "center" }}
@@ -109,7 +109,7 @@ export default function UeberUns() {
         </div>
       </section>
 
-      {/* ── STORY — Editorial Grid (2fr / 1fr) ───────────────── */}
+      {/* -- STORY — Editorial Grid (2fr / 1fr) ----------------- */}
       <section className="py-24 px-6 md:px-10" style={{ background: C.warmWhite }}>
         <div className="max-w-6xl mx-auto editorial-grid">
           {/* Main content */}
@@ -183,7 +183,7 @@ export default function UeberUns() {
         </div>
       </section>
 
-      {/* ── TEAM ─────────────────────────────────────────────── */}
+      {/* -- TEAM ----------------------------------------------- */}
       <section className="py-24 px-6 md:px-10" style={{ background: C.cream }}>
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16 scroll-fade-up">
@@ -248,7 +248,7 @@ export default function UeberUns() {
         </div>
       </section>
 
-      {/* ── EINBLICKE GALLERY ────────────────────────────────────── */}
+      {/* -- EINBLICKE GALLERY -------------------------------------- */}
       <section className="py-20 px-6 md:px-10" style={{ background: C.warmWhite }}>
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12 scroll-fade-up">
@@ -322,7 +322,7 @@ export default function UeberUns() {
         </div>
       </section>
 
-      {/* ── PARTNERS ───────────────────────────────────────────────── */}
+      {/* -- PARTNERS ------------------------------------------------- */}
       <section
         className="py-24 px-6 md:px-10 texture-noise"
         style={{ background: C.navy }}
@@ -393,7 +393,7 @@ export default function UeberUns() {
         </div>
       </section>
 
-      {/* ── JONA / Johanniter ─────────────────────────────────────────── */}
+      {/* -- JONA / Johanniter ------------------------------------------- */}
       <section className="py-24 px-6 md:px-10" style={{ background: C.warmWhite }}>
         <div className="max-w-5xl mx-auto">
           <div className="scroll-fade-up" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "3rem", alignItems: "center" }}>
@@ -455,7 +455,7 @@ export default function UeberUns() {
         </div>
       </section>
 
-      {/* ── CTA ──────────────────────────────────────────────── */}
+      {/* -- CTA ------------------------------------------------ */}
       <section className="py-20 px-6 text-center" style={{ background: C.warmWhite }}>
         <div className="max-w-xl mx-auto scroll-fade-up">
           <span className="section-label mb-4 block">Kontakt</span>

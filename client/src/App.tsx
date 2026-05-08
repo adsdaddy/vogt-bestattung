@@ -31,7 +31,7 @@ function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
     <Switch>
-      {/* ── MAIN WEBSITE ─────────────────────────────────────────── */}
+      {/* -- MAIN WEBSITE ------------------------------------------- */}
       <Route path="/" component={Home} />
       <Route path="/ueber-uns" component={UeberUns} />
       <Route path="/im-trauerfall" component={ImTrauerfall} />
@@ -45,19 +45,19 @@ function Router() {
       <Route path="/kontakt" component={Kontakt} />
       <Route path="/faq" component={FAQ} />
 
-      {/* ── BESTATTUNGSARTEN ──────────────────────────────────────── */}
+      {/* -- BESTATTUNGSARTEN ---------------------------------------- */}
       <Route path="/bestattungsarten" component={Bestattungsarten} />
       <Route path="/bestattungsarten/:art" component={Bestattungsart} />
-      {/* ── LOCAL LANDING PAGES ──────────────────────────────────── */}
+      {/* -- LOCAL LANDING PAGES ------------------------------------ */}
       <Route path="/bestatter/:ort" component={Ortschaft} />
 
-      {/* ── INTERNAL TOOLS ───────────────────────────────────────── */}
+      {/* -- INTERNAL TOOLS ----------------------------------------- */}
       <Route path="/brand-guide" component={BrandGuide} />
       <Route path="/presse" component={Presse} />
       <Route path="/presse/kirchheimerleben" component={Presse} />
       <Route path="/strategie" component={Strategie} />
 
-      {/* ── 404 ──────────────────────────────────────────────────── */}
+      {/* -- 404 ---------------------------------------------------- */}
       <Route component={NotFound} />
     </Switch>
   );

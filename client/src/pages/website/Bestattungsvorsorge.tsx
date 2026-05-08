@@ -12,7 +12,7 @@ import { COMPANY, ASSETS } from "../../../../shared/company";
 import SEO, { breadcrumbSchema } from "../../components/SEO";
 import TestimonialSlider from "../../components/TestimonialSlider";
 
-// ── Reveal hook (inline styles, no CSS class dependency) ─────────────────────
+// -- Reveal hook (inline styles, no CSS class dependency) ---------------------
 function useReveal(delay = 0) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -37,7 +37,7 @@ function useReveal(delay = 0) {
   return ref;
 }
 
-// ── Data ─────────────────────────────────────────────────────────────────────
+// -- Data ---------------------------------------------------------------------
 const vorteile = [
   {
     icon: "🛡️",
@@ -97,7 +97,7 @@ const faqItems = [
   },
 ];
 
-// ── Component ─────────────────────────────────────────────────────────────────
+// -- Component -----------------------------------------------------------------
 export default function Bestattungsvorsorge() {
   const rHero    = useReveal(0);
   const rWhy     = useReveal(0);
@@ -131,7 +131,7 @@ export default function Bestattungsvorsorge() {
         ]}
       />
 
-      {/* ── HERO ─────────────────────────────────────────────────────────── */}
+      {/* -- HERO ----------------------------------------------------------- */}
       <section style={{ position: "relative", padding: "8rem 1.5rem", overflow: "hidden", background: C.navy, minHeight: "52vh" }}>
         <div
           style={{ position: "absolute", inset: 0, backgroundImage: `url(${ASSETS.imgFoggyForest})`, backgroundSize: "cover", backgroundPosition: "center", opacity: 0.1 }}
@@ -166,7 +166,7 @@ export default function Bestattungsvorsorge() {
         </div>
       </section>
 
-      {/* ── WARUM VORSORGE ───────────────────────────────────────────────── */}
+      {/* -- WARUM VORSORGE ------------------------------------------------- */}
       <section style={{ padding: "6rem 1.5rem", background: C.warmWhite }}>
         <div style={{ maxWidth: "72rem", margin: "0 auto" }}>
           <div ref={rWhy} style={{ textAlign: "center", marginBottom: "4rem" }}>
@@ -198,7 +198,7 @@ export default function Bestattungsvorsorge() {
         </div>
       </section>
 
-      {/* ── TREUHAND PARTNER ─────────────────────────────────────────────── */}
+      {/* -- TREUHAND PARTNER ----------------------------------------------- */}
       <section style={{ padding: "6rem 1.5rem", background: C.cream }}>
         <div style={{ maxWidth: "72rem", margin: "0 auto", display: "grid", gridTemplateColumns: "1fr", gap: "4rem" }} className="md:grid-cols-2">
           <div ref={rLeft}>
@@ -265,7 +265,7 @@ export default function Bestattungsvorsorge() {
         </div>
       </section>
 
-      {/* ── KOSTEN ───────────────────────────────────────────────────────── */}
+      {/* -- KOSTEN --------------------------------------------------------- */}
       <section style={{ padding: "6rem 1.5rem", background: C.warmWhite }}>
         <div style={{ maxWidth: "48rem", margin: "0 auto" }}>
           <div ref={rKosten} style={{ textAlign: "center", marginBottom: "3rem" }}>
@@ -303,7 +303,7 @@ export default function Bestattungsvorsorge() {
             </div>
           </div>
         </div>
-      </section>      {/* ── ERINNERUNGS-GALERIE ────────────────────────────────── */}
+      </section>      {/* -- ERINNERUNGS-GALERIE ---------------------------------- */}
       <section style={{ padding: "4rem 1.5rem", background: C.cream }}>
         <div style={{ maxWidth: "72rem", margin: "0 auto" }}>
           <p style={{ textAlign: "center", fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(221,170,42,0.8)", marginBottom: "2.5rem" }}>
@@ -332,7 +332,7 @@ export default function Bestattungsvorsorge() {
           </div>
         </div>
       </section>
-      {/* ── FAQ ──────────────────────────────────────────── */}
+      {/* -- FAQ -------------------------------------------- */}
       <section style={{ padding: "6rem 1.5rem", background: C.cream }}>
         <div style={{ maxWidth: "48rem", margin: "0 auto" }}>
           <div ref={rFaqHead} style={{ textAlign: "center", marginBottom: "3rem" }}>
@@ -351,10 +351,10 @@ export default function Bestattungsvorsorge() {
         </div>
       </section>
 
-      {/* ── TESTIMONIALS ─────────────────────────────────────────────────── */}
+      {/* -- TESTIMONIALS --------------------------------------------------- */}
       <TestimonialSlider />
 
-      {/* ── FINAL CTA ────────────────────────────────────────────────────── */}
+      {/* -- FINAL CTA ------------------------------------------------------ */}
       <section style={{ padding: "7rem 1.5rem", textAlign: "center", background: C.navy }}>
         <div ref={rCta} style={{ maxWidth: "36rem", margin: "0 auto" }}>
           <img
@@ -389,7 +389,7 @@ export default function Bestattungsvorsorge() {
   );
 }
 
-// ── FAQ Card sub-component with own reveal ────────────────────────────────────
+// -- FAQ Card sub-component with own reveal ------------------------------------
 function FaqCard({ q, a }: { q: string; a: string }) {
   const ref = useReveal(0);
   return (

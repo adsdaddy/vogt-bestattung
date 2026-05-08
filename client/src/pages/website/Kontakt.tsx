@@ -51,7 +51,7 @@ export default function Kontakt() {
         ])}
       />
 
-      {/* ── HERO — Phone-first ─────────────────────────────────────────────── */}
+      {/* -- HERO — Phone-first ----------------------------------------------- */}
       <section className="relative overflow-hidden" style={{ background: C.navy, minHeight: "52vh" }}>
         <div className="absolute inset-0" style={{ backgroundImage: `url(${ASSETS.imgLightForest})`, backgroundSize: "cover", backgroundPosition: "center", opacity: 0.12 }} aria-hidden="true" />
         <div className="absolute inset-0" style={{ background: `linear-gradient(to bottom, rgba(13,27,42,0.95) 0%, rgba(13,27,42,0.85) 100%)` }} aria-hidden="true" />
@@ -72,7 +72,7 @@ export default function Kontakt() {
 
           {/* Phone CTA card */}
           <div className="flex-shrink-0 w-full md:w-auto">
-            <div className="p-8 rounded-2xl text-center" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(221,170,42,0.3)", backdropFilter: "blur(8px)", minWidth: "280px" }}>
+            <div className="p-8 rounded-2xl text-center" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(221,170,42,0.3)", backdropFilter: "blur(8px)", minWidth: "min(280px, 100%)" }}>
               <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(221,170,42,0.7)", marginBottom: "0.75rem" }}>
                 24/7 Erreichbar
               </div>
@@ -102,7 +102,7 @@ export default function Kontakt() {
         </div>
       </section>
 
-      {/* ── TRUST STRIP ───────────────────────────────────────────────────── */}
+      {/* -- TRUST STRIP ----------------------------------------------------- */}
       <section style={{ background: C.cream, borderBottom: `1px solid rgba(221,170,42,0.12)` }}>
         <div className="max-w-5xl mx-auto px-6 md:px-10 py-5 flex flex-wrap justify-center md:justify-between gap-4">
           {[
@@ -122,7 +122,7 @@ export default function Kontakt() {
         </div>
       </section>
 
-      {/* ── CONTACT INFO + FORM ───────────────────────────────────────────── */}
+      {/* -- CONTACT INFO + FORM --------------------------------------------- */}
       <section className="py-20 px-6 md:px-10" style={{ background: C.warmWhite }}>
         <div className="max-w-6xl mx-auto grid lg:grid-cols-[1fr_480px] gap-16">
 
@@ -327,7 +327,7 @@ export default function Kontakt() {
         </div>
       </section>
 
-      {/* ── GOOGLE MAPS ───────────────────────────────────────────────────── */}
+      {/* -- GOOGLE MAPS ----------------------------------------------------- */}
       <section className="py-16 px-6 md:px-10" style={{ background: C.cream }}>
         <div className="max-w-6xl mx-auto">
           <div ref={useReveal()} className="text-center mb-8">

@@ -83,7 +83,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
   return (
     <div style={{ background: C.warmWhite, minHeight: "100vh", fontFamily: "'DM Sans', sans-serif" }}>
-      {/* ── SKIP TO CONTENT (Accessibility + SEO) ───────────────────────── */}
+      {/* -- SKIP TO CONTENT (Accessibility + SEO) ------------------------- */}
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:px-4 focus:py-2 focus:rounded focus:text-sm focus:font-semibold"
@@ -92,7 +92,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         Zum Inhalt springen
       </a>
 
-      {/* ── TOP BAR ─────────────────────────────────────────────────────── */}
+      {/* -- TOP BAR ------------------------------------------------------- */}
       <div className="hidden md:flex items-center justify-between px-8 py-2 text-xs" style={{ background: C.navy, color: "rgba(255,255,255,0.55)", fontFamily: "'DM Sans', sans-serif", letterSpacing: "0.02em" }}>
         <span>📍 {COMPANY.address}, {COMPANY.postcode} {COMPANY.city}</span>
         <div className="flex items-center gap-6">
@@ -108,7 +108,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         </div>
       </div>
 
-      {/* ── MAIN NAV ──────────────────────────────────────────────────────────────────────── */}
+      {/* -- MAIN NAV ------------------------------------------------------------------------ */}
       <nav
         role="navigation"
         aria-label="Hauptnavigation"
@@ -269,10 +269,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         )}
       </nav>
 
-      {/* ── PAGE CONTENT ────────────────────────────────────────────────── */}
+      {/* -- PAGE CONTENT -------------------------------------------------- */}
       <main id="main-content" role="main">{children}</main>
 
-      {/* ── FOOTER ──────────────────────────────────────────────────────── */}
+      {/* -- FOOTER -------------------------------------------------------- */}
       <footer role="contentinfo" style={{ background: C.navy }}>
         {/* Emergency bar */}
         <div className="py-4 px-6 text-center" style={{ background: "#0A1520", borderBottom: `1px solid rgba(221,170,42,0.2)` }}>

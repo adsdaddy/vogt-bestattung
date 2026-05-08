@@ -59,7 +59,7 @@ export default function SEO({ title, description, canonical, keywords, jsonLd, n
   );
 }
 
-// ── Shared JSON-LD schemas ────────────────────────────────────────────────────
+// -- Shared JSON-LD schemas ----------------------------------------------------
 
 export const localBusinessSchema = {
   "@context": "https://schema.org",

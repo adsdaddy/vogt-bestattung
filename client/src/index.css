@@ -101,6 +101,7 @@
 
   html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
   }
 
   body {
@@ -109,6 +110,7 @@
     font-weight: 300;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -154,13 +156,13 @@
     }
   }
 
-  /* ── Luxury motion spring ─────────────────────────────────── */
+  /* -- Luxury motion spring ----------------------------------- */
   :root {
     --spring: cubic-bezier(0.16, 1, 0.3, 1);
     --ease-out: cubic-bezier(0.0, 0, 0.2, 1);
   }
 
-  /* ── Frosted glass surface (nav, cards) ───────────────────── */
+  /* -- Frosted glass surface (nav, cards) --------------------- */
   .glass-surface {
     background: rgba(250, 248, 245, 0.88);
     backdrop-filter: blur(24px) saturate(160%);
@@ -169,7 +171,7 @@
     box-shadow: 0 1px 0 0 rgba(255,255,255,0.8) inset, 0 8px 32px rgba(13,27,42,0.08);
   }
 
-  /* ── Luxury card surface ──────────────────────────────────── */
+  /* -- Luxury card surface ------------------------------------ */
   .luxury-card {
     background: #FFFFFF;
     border: 1px solid rgba(221, 170, 42, 0.12);
@@ -183,7 +185,7 @@
     transform: translateY(-3px);
   }
 
-  /* ── Section overline label ───────────────────────────────── */
+  /* -- Section overline label --------------------------------- */
   .section-label {
     font-family: 'DM Sans', sans-serif;
     font-size: 0.5625rem;
@@ -194,7 +196,7 @@
     display: block;
   }
 
-  /* ── Display heading (Cormorant) ──────────────────────────── */
+  /* -- Display heading (Cormorant) ---------------------------- */
   .display-heading {
     font-family: 'Cormorant Garamond', serif;
     font-weight: 300;
@@ -203,13 +205,13 @@
     color: #0D1B2A;
   }
 
-  /* ── Dual-row marquee ─────────────────────────────────────── */
+  /* -- Dual-row marquee --------------------------------------- */
   @keyframes marquee { from { transform:translateX(0); } to { transform:translateX(-50%); } }
   @keyframes marquee-reverse { from { transform:translateX(-50%); } to { transform:translateX(0); } }
   .marquee-track { animation: marquee 32s linear infinite; }
   .marquee-track-reverse { animation: marquee-reverse 36s linear infinite; }
 
-  /* ── Reveal animation ─────────────────────────────────────── */
+  /* -- Reveal animation --------------------------------------- */
   .reveal {
     opacity: 0;
     transform: translateY(28px);
@@ -220,7 +222,7 @@
     transform: translateY(0);
   }
 
-  /* ── Gold gradient text utility */
+  /* -- Gold gradient text utility */
   .text-gold-gradient {
     background: linear-gradient(135deg, #DDAA2A 0%, #E3BD52 35%, #FBF8ED 55%, #DDAB2A 75%, #9C6229 100%);
     -webkit-background-clip: text;
@@ -264,7 +266,7 @@
     transition: transform 0.15s ease;
   }
 
-  /* ── Floating pill nav ────────────────────────────────────── */
+  /* -- Floating pill nav -------------------------------------- */
   .pill-nav {
     background: rgba(250,248,245,0.90);
     backdrop-filter: blur(28px) saturate(180%);
@@ -274,7 +276,7 @@
     box-shadow: 0 1px 0 0 rgba(255,255,255,0.9) inset, 0 12px 40px rgba(13,27,42,0.10);
   }
 
-  /* ── Nav link with underline reveal ──────────────────────── */
+  /* -- Nav link with underline reveal ------------------------ */
   .nav-link {
     position: relative;
     font-family: 'DM Sans', sans-serif;
@@ -302,7 +304,7 @@
   .nav-link.active { color: #DDAA2A; }
   .nav-link.active::after { width: calc(100% - 1.75rem); left: 0.875rem; background: #DDAA2A; }
 
-  /* ── Gold CTA pill ────────────────────────────────────────── */
+  /* -- Gold CTA pill ------------------------------------------ */
   .btn-gold {
     display: inline-flex;
     align-items: center;
@@ -327,7 +329,7 @@
     box-shadow: 0 8px 32px rgba(221,170,42,0.45);
   }
 
-  /* ── Ghost pill button ────────────────────────────────────── */
+  /* -- Ghost pill button -------------------------------------- */
   .btn-ghost-dark {
     display: inline-flex;
     align-items: center;
@@ -351,7 +353,7 @@
     transform: translateY(-2px);
   }
 
-  /* ── Ghost pill button on dark bg ────────────────────────── */
+  /* -- Ghost pill button on dark bg -------------------------- */
   .btn-ghost-light {
     display: inline-flex;
     align-items: center;
@@ -375,13 +377,13 @@
     transform: translateY(-2px);
   }
 
-  /* ── Marquee fade edges ───────────────────────────────────── */
+  /* -- Marquee fade edges ------------------------------------- */
   .marquee-fade {
     -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
     mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
   }
 
-  /* ── Editorial blockquote ────────────────────────────────── */
+  /* -- Editorial blockquote ---------------------------------- */
   .editorial-quote {
     font-family: 'Cormorant Garamond', serif;
     font-weight: 300;
@@ -392,7 +394,7 @@
     color: #0D1B2A;
   }
 
-  /* ── Stats bar number ─────────────────────────────────────── */
+  /* -- Stats bar number --------------------------------------- */
   .stat-number {
     font-family: 'Cormorant Garamond', serif;
     font-weight: 300;
@@ -402,7 +404,7 @@
     color: #DDAA2A;
   }
 
-  /* ── Horizontal rule with gold center dot ─────────────────── */
+  /* -- Horizontal rule with gold center dot ------------------- */
   .divider-gold {
     display: flex;
     align-items: center;
@@ -500,7 +502,7 @@ html { scroll-behavior: smooth; }
   }
 }
 
-/* ── Sticky Mobile CTA (CRO) ──────────────────────────────── */
+/* -- Sticky Mobile CTA (CRO) -------------------------------- */
 .sticky-mobile-cta {
   position: fixed;
   bottom: 0;
@@ -508,6 +510,7 @@ html { scroll-behavior: smooth; }
   right: 0;
   z-index: 50;
   padding: 0.875rem 1rem;
+  padding-bottom: calc(0.875rem + env(safe-area-inset-bottom, 0px));
   background: #0D1B2A;
   border-top: 1px solid rgba(221,170,42,0.3);
   display: flex;
@@ -626,6 +629,18 @@ html { scroll-behavior: smooth; }
 @media (max-width: 768px) {
   .offset-grid { grid-template-columns: 1fr; }
   .offset-grid > :nth-child(2) { transform: none; }
+}
+
+/* Oase gallery: 3-col on desktop, 1-col on mobile */
+@media (max-width: 640px) {
+  .gallery-oase {
+    grid-template-columns: 1fr !important;
+  }
+  .gallery-oase > div {
+    grid-column: auto !important;
+    grid-row: auto !important;
+    aspect-ratio: 4/3 !important;
+  }
 }
 
 /* ============================================================

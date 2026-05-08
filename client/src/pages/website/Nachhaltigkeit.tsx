@@ -10,7 +10,7 @@ import Layout from "../../components/Layout";
 import { ASSETS } from "../../../../shared/company";
 import SEO from "../../components/SEO";
 
-/* ── Reveal hook ─────────────────────────────────────────────────────────── */
+/* -- Reveal hook ----------------------------------------------------------- */
 function useReveal(delay = 0) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -46,7 +46,7 @@ export default function Nachhaltigkeit() {
         canonical="/nachhaltigkeit"
       />
 
-      {/* ── Hero ─────────────────────────────────────────────────────────── */}
+      {/* -- Hero ----------------------------------------------------------- */}
       <section
         style={{
           background: "linear-gradient(135deg, #F0EBE3 0%, #FAF8F5 60%, #EBF0E8 100%)",
@@ -69,7 +69,7 @@ export default function Nachhaltigkeit() {
         </div>
       </section>
 
-      {/* ── Group photo ──────────────────────────────────────────────────── */}
+      {/* -- Group photo ---------------------------------------------------- */}
       <section style={{ background: "#FAF8F5" }}>
         <div ref={imgRef}>
           <img
@@ -80,7 +80,7 @@ export default function Nachhaltigkeit() {
         </div>
       </section>
 
-      {/* ── Click-A-Tree ─────────────────────────────────────────────────── */}
+      {/* -- Click-A-Tree --------------------------------------------------- */}
       <section style={{ background: "#FAF8F5", padding: "clamp(3rem, 8vw, 6rem) 0" }}>
         <div className="max-w-5xl mx-auto px-6 md:px-10">
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "3rem", alignItems: "center" }}>
@@ -145,7 +145,7 @@ export default function Nachhaltigkeit() {
         </div>
       </section>
 
-      {/* ── 3-Bilder ─────────────────────────────────────────────────────── */}
+      {/* -- 3-Bilder ------------------------------------------------------- */}
       <section style={{ background: "#F0EBE3", padding: "clamp(3rem, 8vw, 5rem) 0" }}>
         <div className="max-w-5xl mx-auto px-6 md:px-10">
           <div ref={img2Ref}>
@@ -158,7 +158,7 @@ export default function Nachhaltigkeit() {
         </div>
       </section>
 
-      {/* ── Why it matters ───────────────────────────────────────────────── */}
+      {/* -- Why it matters ------------------------------------------------- */}
       <section style={{ background: "#FAF8F5", padding: "clamp(3rem, 8vw, 6rem) 0" }}>
         <div className="max-w-5xl mx-auto px-6 md:px-10">
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "2rem" }}>
@@ -193,7 +193,7 @@ export default function Nachhaltigkeit() {
         </div>
       </section>
 
-      {/* ── CTA ──────────────────────────────────────────────────────────── */}
+      {/* -- CTA ------------------------------------------------------------ */}
       <section style={{ background: "#0D1B2A", padding: "clamp(3rem, 8vw, 5rem) 0" }}>
         <div className="max-w-3xl mx-auto px-6 md:px-10 text-center">
           <div ref={ctaRef}>

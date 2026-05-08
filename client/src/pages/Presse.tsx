@@ -13,11 +13,11 @@ import { ASSETS, COMPANY } from "../../../shared/company";
 import Layout, { C } from "../components/Layout";
 import SEO, { breadcrumbSchema, localBusinessSchema } from "../components/SEO";
 
-// ── CDN base (reused for OG image) ───────────────────────────────────────────
+// -- CDN base (reused for OG image) -------------------------------------------
 const CDN = "https://d2xsxph8kpxj0f.cloudfront.net/310519663451841155/V2n7PhE4HHx92aTiXbF8Ev";
 const SITE_URL = "https://www.vogtbestattung.de";
 
-// ── JSON-LD: NewsArticle ──────────────────────────────────────────────────────
+// -- JSON-LD: NewsArticle ------------------------------------------------------
 const newsArticleSchema = {
   "@context": "https://schema.org",
   "@type": "NewsArticle",
@@ -64,7 +64,7 @@ const newsArticleSchema = {
   "isAccessibleForFree": true,
 };
 
-// ── Fade-in animation hook ────────────────────────────────────────────────────
+// -- Fade-in animation hook ----------------------------------------------------
 function useFadeIn(threshold = 0.15) {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -89,7 +89,7 @@ function useFadeIn(threshold = 0.15) {
   return ref;
 }
 
-// ── Q&A Block ─────────────────────────────────────────────────────────────────
+// -- Q&A Block -----------------------------------------------------------------
 function QA({ question, answer }: { question: string; answer: string }) {
   const ref = useFadeIn();
   return (
@@ -122,7 +122,7 @@ function QA({ question, answer }: { question: string; answer: string }) {
   );
 }
 
-// ── Pull Quote ────────────────────────────────────────────────────────────────
+// -- Pull Quote ----------------------------------------------------------------
 function PullQuote({ text }: { text: string }) {
   const ref = useFadeIn();
   return (
@@ -170,7 +170,7 @@ function PullQuote({ text }: { text: string }) {
   );
 }
 
-// ── Main Page ─────────────────────────────────────────────────────────────────
+// -- Main Page -----------------------------------------------------------------
 export default function Presse() {
   return (
     <Layout>
@@ -190,7 +190,7 @@ export default function Presse() {
         ]}
       />
 
-      {/* ── HERO ────────────────────────────────────────────────────────────── */}
+      {/* -- HERO -------------------------------------------------------------- */}
       <header
         aria-label="Presse-Artikel: Ihre Bestatterin mit Herz"
         style={{
@@ -355,7 +355,7 @@ export default function Presse() {
         </div>
       </header>
 
-      {/* ── ARTICLE BODY ────────────────────────────────────────────────────── */}
+      {/* -- ARTICLE BODY ------------------------------------------------------ */}
       <main id="main-content">
         <article
           itemScope
@@ -579,7 +579,7 @@ export default function Presse() {
             </aside>
           </div>
 
-          {/* ── MOPED PHOTO ─────────────────────────────────────────────────── */}
+          {/* -- MOPED PHOTO --------------------------------------------------- */}
           <figure
             style={{
               marginTop: "4rem",
@@ -621,7 +621,7 @@ export default function Presse() {
             </figcaption>
           </figure>
 
-          {/* ── ORIGINAL ARTICLE PREVIEW ────────────────────────────────────── */}
+          {/* -- ORIGINAL ARTICLE PREVIEW -------------------------------------- */}
           <section aria-label="Original-Artikel aus dem Kirchheimerleben Magazin" style={{ marginTop: "4rem" }}>
             {/* Section header */}
             <div style={{ display: "flex", alignItems: "center", gap: "1rem", marginBottom: "1.5rem" }}>

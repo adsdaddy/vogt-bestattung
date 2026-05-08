@@ -179,3 +179,25 @@
 - [x] Update Trauerbegleitung: add Hospizdienst Kirchheim section with logo and contact info
 - [x] Update Baumbestattung: add BaumFrieden + Naturfrieden content, partner logos (FriedWald, RuheForst, BaumFrieden, Naturfrieden)
 - [x] Add Bestattungsvorsorge page: white blossoms image, full content with partner logos
+
+## Mobile Optimization Audit
+
+- [ ] Audit Layout.tsx nav: hamburger menu, overflow-x, pill nav on small screens
+- [ ] Audit Home.tsx: hero layout, stats bar, processSteps, gallery, Kundenstimmen on mobile
+- [ ] Audit Bestattungsart.tsx: hero, details table, partner logos on mobile
+- [ ] Audit Bestattungsvorsorge.tsx: partner logos, gallery, testimonial slider on mobile
+- [ ] Audit Trauerbegleitung.tsx: Hospizdienst section, Trosttiger image on mobile
+- [ ] Audit UeberUns.tsx: team grid, JONA section on mobile
+- [ ] Audit Kontakt.tsx: phone cards, form layout on mobile
+- [ ] Fix all identified mobile issues
+
+## Mobile Optimization Audit -- COMPLETED
+- [x] Fix WhatsApp button overlap with sticky CTA (bottom-24 md:bottom-8)
+- [x] Fix Oase gallery responsive (1-col on mobile)
+- [x] Fix stats bar padding (px-4 md:px-8)
+- [x] Hide trust metrics column on mobile in Kundenstimmen
+- [x] Fix hero padding on small phones (py-20 sm:py-28)
+- [x] Fix Kontakt hero card minWidth overflow
+- [x] Add overflow-x:hidden to html/body
+- [x] Add safe-area-inset-bottom to sticky mobile CTA
+- [x] Fix box-drawing chars in JSX comments (15 files)

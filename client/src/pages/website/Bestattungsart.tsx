@@ -10,7 +10,7 @@ import Layout, { C } from "../../components/Layout";
 import { COMPANY, ASSETS } from "../../../../shared/company";
 import SEO, { breadcrumbSchema, faqSchema } from "../../components/SEO";
 
-// ── Reveal hook (Inline-Styles, kein CSS-Klassen-System) ─────────────────────
+// -- Reveal hook (Inline-Styles, kein CSS-Klassen-System) ---------------------
 function useReveal(delay = 0) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -35,7 +35,7 @@ function useReveal(delay = 0) {
   return ref;
 }
 
-// ── Data ─────────────────────────────────────────────────────────────────────
+// -- Data ---------------------------------------------------------------------
 interface BestattungsartData {
   title: string;
   subtitle: string;
@@ -396,7 +396,7 @@ const artLabels: Record<string, string> = {
   "diamantbestattung": "Diamantbestattung",
 };
 
-// ── Component ─────────────────────────────────────────────────────────────────
+// -- Component -----------------------------------------------------------------
 export default function Bestattungsart() {
   const params = useParams<{ art: string }>();
   const art = arten[params.art || "erdbestattung"];
@@ -439,7 +439,7 @@ export default function Bestattungsart() {
         ]}
       />
 
-      {/* ── HERO ─────────────────────────────────────────────────────────── */}
+      {/* -- HERO ----------------------------------------------------------- */}
       <section style={{ position: "relative", overflow: "hidden", background: C.navy, minHeight: "52vh" }}>
         {art.heroImg && (
           <div style={{ position: "absolute", inset: 0, backgroundImage: `url(${art.heroImg})`, backgroundSize: "cover", backgroundPosition: "center", opacity: 0.22 }} />
@@ -466,7 +466,7 @@ export default function Bestattungsart() {
         </div>
       </section>
 
-      {/* ── INTRO + DETAILS ──────────────────────────────────────────────── */}
+      {/* -- INTRO + DETAILS ------------------------------------------------ */}
       <section style={{ padding: "5rem 1.5rem", background: C.warmWhite }}>
         <div style={{ maxWidth: "64rem", margin: "0 auto", display: "grid", gridTemplateColumns: "1fr", gap: "3rem" }} className="md:grid-cols-5-3">
           <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr)", gap: "3rem" }} className="lg:grid-cols-[1fr_320px]">
@@ -550,7 +550,7 @@ export default function Bestattungsart() {
         </div>
       </section>
 
-      {/* ── PROCESS ──────────────────────────────────────────────────────── */}
+      {/* -- PROCESS -------------------------------------------------------- */}
       {art.process && (
         <section style={{ padding: "4rem 1.5rem", background: C.cream }}>
           <div style={{ maxWidth: "56rem", margin: "0 auto" }}>
@@ -578,7 +578,7 @@ export default function Bestattungsart() {
         </section>
       )}
 
-      {/* ── IMAGE STRIP ──────────────────────────────────────────────────── */}
+      {/* -- IMAGE STRIP ---------------------------------------------------- */}
       <section style={{ padding: "1rem 1.5rem", background: C.warmWhite }}>
         <div style={{ maxWidth: "72rem", margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "0.75rem" }}>
           {[art.heroImg, ASSETS.imgHeartBalloon, ASSETS.imgWhiteBlossoms].map((img, i) => (
@@ -589,7 +589,7 @@ export default function Bestattungsart() {
         </div>
       </section>
 
-          {/* ── BAUMBESTATTUNG PARTNER LOGOS ───────────────────────────────────── */}
+          {/* -- BAUMBESTATTUNG PARTNER LOGOS ------------------------------------- */}
       {params.art === "baumbestattung" && (
         <section style={{ padding: "3rem 1.5rem", background: C.cream }}>
           <div style={{ maxWidth: "56rem", margin: "0 auto" }}>
@@ -612,7 +612,7 @@ export default function Bestattungsart() {
         </section>
       )}
 
-      {/* ── FAQ ──────────────────────────────────────────────────── */}
+      {/* -- FAQ ---------------------------------------------------- */}
       <section style={{ padding: "5rem 1.5rem", background: C.warmWhite }}>
         <div style={{ maxWidth: "48rem", margin: "0 auto" }}>
           <div ref={r3} style={{ textAlign: "center", marginBottom: "2.5rem" }}>
@@ -660,7 +660,7 @@ export default function Bestattungsart() {
         </div>
       </section>
 
-      {/* ── RELATED ARTS ─────────────────────────────────────────────────── */}
+      {/* -- RELATED ARTS --------------------------------------------------- */}
       <section style={{ padding: "4rem 1.5rem", background: C.navy }}>
         <div style={{ maxWidth: "48rem", margin: "0 auto", textAlign: "center" }}>
           <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(221,170,42,0.7)", marginBottom: "0.75rem" }}>
@@ -686,7 +686,7 @@ export default function Bestattungsart() {
         </div>
       </section>
 
-      {/* ── FINAL CTA ────────────────────────────────────────────────────── */}
+      {/* -- FINAL CTA ------------------------------------------------------ */}
       <section style={{ padding: "5rem 1.5rem", background: C.warmWhite, textAlign: "center" }}>
         <div ref={r5} style={{ maxWidth: "36rem", margin: "0 auto" }}>
           <img

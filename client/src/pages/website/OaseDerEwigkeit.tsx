@@ -10,7 +10,7 @@ import Layout, { C } from "../../components/Layout";
 import { ASSETS, COMPANY } from "../../../../shared/company";
 import SEO, { breadcrumbSchema } from "../../components/SEO";
 
-/* ── Reveal hook ─────────────────────────────────────────────────────────── */
+/* -- Reveal hook ----------------------------------------------------------- */
 function useReveal(delay = 0) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -231,6 +231,7 @@ export default function OaseDerEwigkeit() {
 
           {/* Main gallery grid */}
           <div
+            className="gallery-oase"
             style={{
               display: "grid",
               gridTemplateColumns: "repeat(3, 1fr)",

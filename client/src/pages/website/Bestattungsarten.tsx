@@ -89,7 +89,7 @@ export default function Bestattungsarten() {
         ])}
       />
 
-      {/* ── HERO ─────────────────────────────────────────────── */}
+      {/* -- HERO ----------------------------------------------- */}
       <section
         className="relative overflow-hidden texture-noise"
         style={{ background: C.navy, minHeight: "44vh", display: "flex", alignItems: "center" }}
@@ -125,7 +125,7 @@ export default function Bestattungsarten() {
         </div>
       </section>
 
-      {/* ── BENTO GRID ───────────────────────────────────────── */}
+      {/* -- BENTO GRID ----------------------------------------- */}
       <section className="py-20 px-6 md:px-10" style={{ background: C.warmWhite }}>
         <div className="max-w-6xl mx-auto">
           <div className="bento-grid">
@@ -183,7 +183,7 @@ export default function Bestattungsarten() {
         </div>
       </section>
 
-      {/* ── CTA ──────────────────────────────────────────────── */}
+      {/* -- CTA ------------------------------------------------ */}
       <section
         className="py-20 px-6 text-center texture-noise"
         style={{ background: C.navy }}
