@@ -266,3 +266,9 @@
 - [ ] Apply animation to partner logo images across all pages
 - [x] TypeScript: 0 errors confirmed
 - [x] Save checkpoint
+
+## Favicon (May 2026)
+- [x] Create gold heart favicon SVG (matching VOGT logo style)
+- [x] Generate PNG favicon in 16x16, 32x32, 180x180 (Apple Touch Icon) sizes
+- [x] Integrate favicon into index.html
+- [x] Save checkpoint
