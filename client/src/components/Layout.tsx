@@ -393,6 +393,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <div className="flex gap-4">
             <Link href="/impressum"><span className="hover:text-white transition-colors cursor-pointer">Impressum</span></Link>
             <Link href="/datenschutz"><span className="hover:text-white transition-colors cursor-pointer">Datenschutz</span></Link>
+            <button
+              onClick={() => { localStorage.removeItem("vogt_cookie_consent"); window.location.reload(); }}
+              className="hover:text-white transition-colors cursor-pointer"
+              style={{ background: "none", border: "none", color: "inherit", fontSize: "inherit", fontFamily: "inherit", padding: 0 }}
+            >
+              Cookie-Einstellungen
+            </button>
           </div>
         </div>
       </footer>

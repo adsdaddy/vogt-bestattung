@@ -5,6 +5,8 @@ import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { lazy, Suspense } from "react";
+import CookieBanner from "./components/CookieBanner";
+import { useAnalyticsConsent } from "./hooks/useAnalyticsConsent";
 
 // Eagerly loaded: Home is the most critical page (LCP)
 import Home from "./pages/website/Home";
@@ -82,12 +84,14 @@ function Router() {
 }
 
 function App() {
+  useAnalyticsConsent();
   return (
     <HelmetProvider>
       <ErrorBoundary>
         <ThemeProvider defaultTheme="light">
           <TooltipProvider>
             <Toaster />
+            <CookieBanner />
             <Router />
           </TooltipProvider>
         </ThemeProvider>

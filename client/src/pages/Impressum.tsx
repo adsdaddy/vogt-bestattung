@@ -144,6 +144,17 @@ export default function Impressum() {
             <h2 style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.75rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "#DDAA2A", marginBottom: "0.75rem" }}>
               Streitschlichtung
             </h2>
+            <p style={{ marginBottom: "0.75rem" }}>
+              Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit:{" "}
+              <a
+                href="https://ec.europa.eu/consumers/odr"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ color: "#0D1B2A", textDecoration: "underline" }}
+              >
+                https://ec.europa.eu/consumers/odr
+              </a>
+            </p>
             <p>
               Wir nehmen an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle nicht teil.
             </p>

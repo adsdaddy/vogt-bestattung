@@ -81,19 +81,57 @@ export default function Datenschutz() {
 
           {/* 3 */}
           <section>
-            <h2 style={sectionStyle}>3) Cookies</h2>
+            <h2 style={sectionStyle}>3) Cookies und Einwilligungsmanagement</h2>
             <p style={{ marginBottom: "1rem" }}>
-              Um den Besuch unserer Website attraktiv zu gestalten und die Nutzung bestimmter Funktionen zu ermöglichen, verwenden wir Cookies, also kleine Textdateien, die auf Ihrem Endgerät abgelegt werden. Teilweise werden diese Cookies nach Schließen des Browsers automatisch wieder gelöscht (sog. „Session-Cookies"), teilweise verbleiben diese Cookies länger auf Ihrem Endgerät und ermöglichen das Speichern von Seiteneinstellungen (sog. „persistente Cookies"). Im letzteren Fall können Sie die Speicherdauer der Übersicht zu den Cookie-Einstellungen Ihres Webbrowsers entnehmen.
-            </p>
-            <p style={{ marginBottom: "1rem" }}>
-              Sofern durch einzelne von uns eingesetzte Cookies auch personenbezogene Daten verarbeitet werden, erfolgt die Verarbeitung gemäß Art. 6 Abs. 1 lit. b DSGVO entweder zur Durchführung des Vertrages, gemäß Art. 6 Abs. 1 lit. a DSGVO im Falle einer erteilten Einwilligung oder gemäß Art. 6 Abs. 1 lit. f DSGVO zur Wahrung unserer berechtigten Interessen an der bestmöglichen Funktionalität der Website sowie einer kundenfreundlichen und effektiven Ausgestaltung des Seitenbesuchs.
+              Wir verwenden auf dieser Website ausschließlich technisch notwendige Speichermechanismen (localStorage) zur Speicherung Ihrer Cookie-Einwilligung. Darüber hinaus werden Cookies und ähnliche Technologien nur nach Ihrer ausdrücklichen Einwilligung eingesetzt.
             </p>
             <p style={{ marginBottom: "1rem" }}>
-              Sie können Ihren Browser so einstellen, dass Sie über das Setzen von Cookies informiert werden und einzeln über deren Annahme entscheiden oder die Annahme von Cookies für bestimmte Fälle oder generell ausschließen können.
+              Beim ersten Besuch unserer Website wird Ihnen ein Cookie-Banner angezeigt, über das Sie Ihre Einwilligung für optionale Kategorien erteilen oder verweigern können. Ihre Auswahl wird lokal in Ihrem Browser gespeichert (localStorage, kein Cookie). Sie können Ihre Einwilligung jederzeit widerrufen, indem Sie die{" "}
+              <button
+                onClick={() => { localStorage.removeItem("vogt_cookie_consent"); window.location.reload(); }}
+                style={{ color: "#DDAA2A", textDecoration: "underline", background: "none", border: "none", cursor: "pointer", fontFamily: "inherit", fontSize: "inherit", padding: 0 }}
+              >
+                Cookie-Einstellungen öffnen
+              </button>.
             </p>
-            <p>
-              Bitte beachten Sie, dass bei Nichtannahme von Cookies die Funktionalität unserer Website eingeschränkt sein kann.
-            </p>
+
+            <h3 style={h3Style}>Eingesetzte Cookies und Speichermechanismen</h3>
+            <div style={{ overflowX: "auto", marginBottom: "1rem" }}>
+              <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.8125rem", fontFamily: "'DM Sans', sans-serif" }}>
+                <thead>
+                  <tr style={{ borderBottom: "2px solid rgba(221,170,42,0.3)" }}>
+                    <th style={{ textAlign: "left", padding: "0.5rem 0.75rem", color: "#0D1B2A", fontWeight: 600 }}>Name</th>
+                    <th style={{ textAlign: "left", padding: "0.5rem 0.75rem", color: "#0D1B2A", fontWeight: 600 }}>Anbieter</th>
+                    <th style={{ textAlign: "left", padding: "0.5rem 0.75rem", color: "#0D1B2A", fontWeight: 600 }}>Zweck</th>
+                    <th style={{ textAlign: "left", padding: "0.5rem 0.75rem", color: "#0D1B2A", fontWeight: 600 }}>Kategorie</th>
+                    <th style={{ textAlign: "left", padding: "0.5rem 0.75rem", color: "#0D1B2A", fontWeight: 600 }}>Speicherdauer</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style={{ borderBottom: "1px solid rgba(0,0,0,0.06)" }}>
+                    <td style={{ padding: "0.5rem 0.75rem", color: "#2C2C2C" }}>vogt_cookie_consent</td>
+                    <td style={{ padding: "0.5rem 0.75rem", color: "#2C2C2C" }}>VOGT Bestattungen</td>
+                    <td style={{ padding: "0.5rem 0.75rem", color: "#2C2C2C" }}>Speichert Ihre Cookie-Einwilligung (localStorage)</td>
+                    <td style={{ padding: "0.5rem 0.75rem", color: "#2C2C2C" }}>Essenziell</td>
+                    <td style={{ padding: "0.5rem 0.75rem", color: "#2C2C2C" }}>Bis zur manuellen Löschung</td>
+                  </tr>
+                  <tr style={{ borderBottom: "1px solid rgba(0,0,0,0.06)" }}>
+                    <td style={{ padding: "0.5rem 0.75rem", color: "#2C2C2C" }}>_umami</td>
+                    <td style={{ padding: "0.5rem 0.75rem", color: "#2C2C2C" }}>Umami (selbst gehostet)</td>
+                    <td style={{ padding: "0.5rem 0.75rem", color: "#2C2C2C" }}>Anonyme Websitestatistiken (keine Weitergabe an Dritte)</td>
+                    <td style={{ padding: "0.5rem 0.75rem", color: "#2C2C2C" }}>Analyse (opt-in)</td>
+                    <td style={{ padding: "0.5rem 0.75rem", color: "#2C2C2C" }}>Session / 1 Jahr</td>
+                  </tr>
+                  <tr>
+                    <td style={{ padding: "0.5rem 0.75rem", color: "#2C2C2C" }}>Google Maps Cookies</td>
+                    <td style={{ padding: "0.5rem 0.75rem", color: "#2C2C2C" }}>Google Ireland Limited</td>
+                    <td style={{ padding: "0.5rem 0.75rem", color: "#2C2C2C" }}>Kartenanzeige auf der Kontaktseite</td>
+                    <td style={{ padding: "0.5rem 0.75rem", color: "#2C2C2C" }}>Externe Medien (opt-in)</td>
+                    <td style={{ padding: "0.5rem 0.75rem", color: "#2C2C2C" }}>Bis zu 2 Jahre</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </section>
 
           {/* 4 */}
@@ -110,24 +148,39 @@ export default function Datenschutz() {
           {/* 5 */}
           <section>
             <h2 style={sectionStyle}>5) Seitenfunktionalitäten</h2>
+
+            <h3 style={h3Style}>Umami Analytics (Webanalyse)</h3>
+            <p style={{ marginBottom: "1rem" }}>
+              Wir setzen auf unserer Website das datenschutzfreundliche Analysetool <strong>Umami</strong> ein. Umami wird von uns selbst betrieben (Self-Hosting) und gibt keine Daten an Dritte weiter. Es werden keine Cookies gesetzt, keine persönlichen Daten erhoben und keine IP-Adressen gespeichert.
+            </p>
+            <p style={{ marginBottom: "1rem" }}>
+              Umami Analytics wird nur nach Ihrer ausdrücklichen Einwilligung geladen (Kategorie: Analyse). Rechtsgrundlage ist Art. 6 Abs. 1 lit. a DSGVO. Sie können Ihre Einwilligung jederzeit über die{" "}
+              <button
+                onClick={() => { localStorage.removeItem("vogt_cookie_consent"); window.location.reload(); }}
+                style={{ color: "#DDAA2A", textDecoration: "underline", background: "none", border: "none", cursor: "pointer", fontFamily: "inherit", fontSize: "inherit", padding: 0 }}
+              >
+                Cookie-Einstellungen
+              </button>{" "}widerrufen.
+            </p>
+
             <h3 style={h3Style}>Google Maps</h3>
             <p style={{ marginBottom: "1rem" }}>
-              Diese Webseite nutzt einen Online-Kartendienst des folgenden Anbieters: Google Maps (API) von Google Ireland Limited, Gordon House, 4 Barrow St, Dublin, D04 E5W5, Irland („Google").
+              Diese Webseite nutzt auf der Kontaktseite den Online-Kartendienst Google Maps von Google Ireland Limited, Gordon House, 4 Barrow St, Dublin, D04 E5W5, Irland („Google“).
             </p>
             <p style={{ marginBottom: "1rem" }}>
-              Google Maps ist ein Webdienst zur Darstellung von interaktiven (Land-)Karten, um geographische Informationen visuell darzustellen. Über die Nutzung dieses Dienstes wird Ihnen unser Standort angezeigt und eine etwaige Anfahrt erleichtert.
+              Google Maps wird nur nach Ihrer ausdrücklichen Einwilligung geladen (Kategorie: Externe Medien). Erst nach Erteilung der Einwilligung werden Informationen über Ihre Nutzung (wie z.B. Ihre IP-Adresse) an Server von Google übertragen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. a DSGVO.
             </p>
             <p style={{ marginBottom: "1rem" }}>
-              Bereits beim Aufrufen derjenigen Unterseiten, in die die Karte von Google Maps eingebunden ist, werden Informationen über Ihre Nutzung unserer Website (wie z.B. Ihre IP-Adresse) an Server von Google übertragen und dort gespeichert, hierbei kann es auch zu einer Übermittlung an die Server der Google LLC. in den USA kommen. Dies erfolgt unabhängig davon, ob Google ein Nutzerkonto bereitstellt, über das Sie eingeloggt sind oder ob ein Nutzerkonto besteht. Wenn Sie bei Google eingeloggt sind, werden Ihre Daten direkt Ihrem Konto zugeordnet. Wenn Sie die Zuordnung mit Ihrem Profil bei Google nicht wünschen, müssen Sie sich vor Aktivierung des Buttons ausloggen. Google speichert Ihre Daten (selbst für nicht eingeloggte Nutzer) als Nutzungsprofile und wertet diese aus.
-            </p>
-            <p style={{ marginBottom: "1rem" }}>
-              Die Erhebung, Speicherung und die Auswertung erfolgen gemäß Art. 6 Abs. 1 lit. f DSGVO auf Basis des berechtigten Interesses von Google an der Einblendung personalisierter Werbung, Marktforschung und/oder der bedarfsgerechten Gestaltung von Google-Websites. Ihnen steht ein Widerspruchsrecht gegen die Bildung dieser Nutzerprofile zu, wobei Sie sich für dessen Ausübung an Google wenden müssen. Wenn Sie mit der künftigen Übermittlung Ihrer Daten an Google im Rahmen der Nutzung von Google Maps nicht einverstanden sind, besteht auch die Möglichkeit, den Webdienst von Google Maps vollständig zu deaktivieren, indem Sie die Anwendung JavaScript in Ihrem Browser ausschalten. Google Maps und damit auch die Kartenanzeige auf dieser Internetseite kann dann nicht genutzt werden.
-            </p>
-            <p style={{ marginBottom: "1rem" }}>
-              Soweit rechtlich erforderlich, haben wir zur vorstehend dargestellten Verarbeitung Ihrer Daten Ihre Einwilligung gemäß Art. 6 Abs. 1 lit. a DSGVO eingeholt. Sie können Ihre erteilte Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen. Um Ihren Widerruf auszuüben, befolgen Sie bitte die vorstehend geschilderte Möglichkeit zur Vornahme eines Widerspruchs.
+              Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen, indem Sie die{" "}
+              <button
+                onClick={() => { localStorage.removeItem("vogt_cookie_consent"); window.location.reload(); }}
+                style={{ color: "#DDAA2A", textDecoration: "underline", background: "none", border: "none", cursor: "pointer", fontFamily: "inherit", fontSize: "inherit", padding: 0 }}
+              >
+                Cookie-Einstellungen öffnen
+              </button>{" "}und die Kategorie „Externe Medien“ deaktivieren.
             </p>
             <p>
-              Für Datenübermittlungen in die USA hat sich der Anbieter dem EU-US-Datenschutzrahmen (EU-US Data Privacy Framework) angeschlossen, das auf Basis eines Angemessenheitsbeschlusses der Europäischen Kommission die Einhaltung des europäischen Datenschutzniveaus sicherstellt.
+              Für Datenübermittlungen in die USA hat sich Google dem EU-US-Datenschutzrahmen (EU-US Data Privacy Framework) angeschlossen, das auf Basis eines Angemessenheitsbeschlusses der Europäischen Kommission die Einhaltung des europäischen Datenschutzniveaus sicherstellt.
             </p>
           </section>
 

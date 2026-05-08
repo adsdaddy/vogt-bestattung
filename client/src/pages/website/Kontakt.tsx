@@ -4,6 +4,7 @@
  * SEO: "Bestatter Kontakt Kirchheim Teck", "Bestattung Dettingen Telefon"
  */
 import { useEffect, useRef, useState } from "react";
+import { hasExternalMediaConsent } from "../../components/CookieBanner";
 import Layout, { C } from "../../components/Layout";
 import { COMPANY, ASSETS } from "../../../../shared/company";
 import SEO, { breadcrumbSchema } from "../../components/SEO";
@@ -23,9 +24,77 @@ function useReveal(delay = 0) {
   return ref;
 }
 
+function ConsentGatedMap() {
+  const [consented, setConsented] = useState(() => hasExternalMediaConsent());
+
+  useEffect(() => {
+    const handler = () => setConsented(hasExternalMediaConsent());
+    window.addEventListener("cookieConsentChanged", handler);
+    return () => window.removeEventListener("cookieConsentChanged", handler);
+  }, []);
+
+  if (consented) {
+    return (
+      <iframe
+        title="VOGT Bestattungen auf Google Maps"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2632.7!2d9.3667!3d48.6167!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4799c0f6e4b3b3b3%3A0x4e4e4e4e4e4e4e4e!2sKelterstra%C3%9Fe+69%2C+73265+Dettingen+unter+Teck!5e0!3m2!1sde!2sde!4v1234567890!5m2!1sde!2sde"
+        width="100%"
+        height="400"
+        style={{ border: 0, display: "block" }}
+        allowFullScreen
+        loading="lazy"
+        referrerPolicy="no-referrer-when-downgrade"
+      />
+    );
+  }
+
+  return (
+    <div
+      style={{
+        height: "400px",
+        background: C.cream,
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: "1rem",
+        padding: "2rem",
+        textAlign: "center",
+      }}
+    >
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke={C.stone} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+        <circle cx="12" cy="10" r="3"/>
+      </svg>
+      <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.875rem", color: C.stone, maxWidth: "24rem" }}>
+        Um die Karte anzuzeigen, werden Daten an Google übertragen. Bitte stimmen Sie der Nutzung externer Medien zu.
+      </p>
+      <button
+        onClick={() => {
+          localStorage.removeItem("vogt_cookie_consent");
+          window.location.reload();
+        }}
+        style={{
+          padding: "0.625rem 1.5rem",
+          border: `1px solid ${C.gold}`,
+          borderRadius: "0.5rem",
+          background: "transparent",
+          color: C.gold,
+          fontSize: "0.8125rem",
+          cursor: "pointer",
+          fontFamily: "'DM Sans', sans-serif",
+        }}
+      >
+        Cookie-Einstellungen öffnen
+      </button>
+    </div>
+  );
+}
+
 export default function Kontakt() {
   const [sent, setSent] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
+  const [privacyAccepted, setPrivacyAccepted] = useState(false);
   const [form, setForm] = useState({ name: "", phone: "", email: "", subject: "Allgemeine Anfrage", message: "" });
 
   const submitMutation = trpc.contact.submit.useMutation({
@@ -36,6 +105,10 @@ export default function Kontakt() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg("");
+    if (!privacyAccepted) {
+      setErrorMsg("Bitte stimmen Sie der Datenschutzerklärung zu, um das Formular abzusenden.");
+      return;
+    }
     submitMutation.mutate({ name: form.name, phone: form.phone || undefined, email: form.email, subject: form.subject, message: form.message });
   };
 
@@ -289,6 +362,22 @@ export default function Kontakt() {
                     />
                   </div>
 
+                  {/* DSGVO: Pflicht-Datenschutz-Checkbox */}
+                  <label className="flex items-start gap-3 cursor-pointer" style={{ marginTop: "0.25rem" }}>
+                    <input
+                      type="checkbox"
+                      required
+                      checked={privacyAccepted}
+                      onChange={e => setPrivacyAccepted(e.target.checked)}
+                      style={{ marginTop: "3px", accentColor: C.gold, width: "16px", height: "16px", flexShrink: 0 }}
+                    />
+                    <span style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: C.stone, lineHeight: 1.6 }}>
+                      Ich habe die{" "}
+                      <a href="/datenschutz" target="_blank" rel="noopener noreferrer" style={{ color: C.gold, textDecoration: "underline" }}>Datenschutzerklärung</a>
+                      {" "}gelesen und stimme der Verarbeitung meiner Daten zur Bearbeitung meiner Anfrage zu. *
+                    </span>
+                  </label>
+
                   {errorMsg && (
                     <div className="p-3 rounded-xl text-sm" style={{ background: "#fef2f2", color: "#991b1b", border: "1px solid #fecaca" }}>
                       {errorMsg}
@@ -297,7 +386,7 @@ export default function Kontakt() {
 
                   <button
                     type="submit"
-                    disabled={submitMutation.isPending}
+                    disabled={submitMutation.isPending || !privacyAccepted}
                     className="btn-gold w-full disabled:opacity-60 disabled:cursor-not-allowed"
                   >
                     {submitMutation.isPending ? "Wird gesendet…" : "Nachricht senden"}
@@ -340,16 +429,7 @@ export default function Kontakt() {
             </p>
           </div>
           <div className="rounded-2xl overflow-hidden" style={{ boxShadow: "0 8px 32px rgba(13,27,42,0.1)" }}>
-            <iframe
-              title="VOGT Bestattungen auf Google Maps"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2632.7!2d9.3667!3d48.6167!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4799c0f6e4b3b3b3%3A0x4e4e4e4e4e4e4e4e!2sKelterstra%C3%9Fe+69%2C+73265+Dettingen+unter+Teck!5e0!3m2!1sde!2sde!4v1234567890!5m2!1sde!2sde"
-              width="100%"
-              height="400"
-              style={{ border: 0, display: "block" }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
+            <ConsentGatedMap />
           </div>
         </div>
       </section>

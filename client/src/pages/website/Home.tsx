@@ -13,6 +13,7 @@ import { COMPANY, ASSETS } from "../../../../shared/company";
 import SEO, { localBusinessSchema, websiteSchema } from "../../components/SEO";
 import { Lightbox } from "../../components/Lightbox";
 import { useImgLoad } from "../../hooks/useImgLoad";
+import { hasExternalMediaConsent } from "../../components/CookieBanner";
 import { LazyImg } from "../../components/LazyImg";
 
 /* -- Reveal hook ----------------------------------------------------------- */
@@ -292,6 +293,70 @@ function ReviewCard({ r }: { r: typeof reviews[0] }) {
 }
 
 /* -- Component ------------------------------------------------------------- */
+function HomeConsentMap() {
+  const [consented, setConsented] = useState(() => hasExternalMediaConsent());
+
+  useEffect(() => {
+    const handler = () => setConsented(hasExternalMediaConsent());
+    window.addEventListener("cookieConsentChanged", handler);
+    return () => window.removeEventListener("cookieConsentChanged", handler);
+  }, []);
+
+  if (consented) {
+    return (
+      <iframe
+        title="VOGT Bestattungen auf Google Maps"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2632.7!2d9.3667!3d48.6167!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4799c0f6e4b3b3b3%3A0x4e4e4e4e4e4e4e4e!2sKelterstra%C3%9Fe+69%2C+73265+Dettingen+unter+Teck!5e0!3m2!1sde!2sde!4v1234567890!5m2!1sde!2sde"
+        width="100%"
+        height="420"
+        style={{ border: 0, display: "block" }}
+        allowFullScreen
+        loading="lazy"
+        referrerPolicy="no-referrer-when-downgrade"
+      />
+    );
+  }
+
+  return (
+    <div
+      style={{
+        height: "420px",
+        background: C.cream,
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: "1rem",
+        padding: "2rem",
+        textAlign: "center",
+      }}
+    >
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke={C.stone} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+        <circle cx="12" cy="10" r="3"/>
+      </svg>
+      <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.875rem", color: C.stone, maxWidth: "24rem" }}>
+        Karte nur nach Einwilligung sichtbar. Bitte Cookie-Einstellungen öffnen und externe Medien erlauben.
+      </p>
+      <button
+        onClick={() => { localStorage.removeItem("vogt_cookie_consent"); window.location.reload(); }}
+        style={{
+          padding: "0.625rem 1.5rem",
+          border: `1px solid ${C.gold}`,
+          borderRadius: "0.5rem",
+          background: "transparent",
+          color: C.gold,
+          fontSize: "0.8125rem",
+          cursor: "pointer",
+          fontFamily: "'DM Sans', sans-serif",
+        }}
+      >
+        Cookie-Einstellungen öffnen
+      </button>
+    </div>
+  );
+}
+
 export default function Home() {
   /* CountUp hooks for stats */
   const count15 = useCountUp(15, 1.6);
@@ -980,18 +1045,9 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
             </div>
           </div>
 
-          {/* Map - static embed for performance (Maps JS API only loaded on /kontakt) */}
+          {/* Map - only loaded after external media consent (DSGVO) */}
           <div style={{ borderRadius: "0.75rem", overflow: "hidden", boxShadow: "0 8px 40px rgba(0,0,0,0.1)", border: `1px solid rgba(221,170,42,0.15)` }}>
-            <iframe
-              title="VOGT Bestattungen auf Google Maps"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2632.7!2d9.3667!3d48.6167!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4799c0f6e4b3b3b3%3A0x4e4e4e4e4e4e4e4e!2sKelterstra%C3%9Fe+69%2C+73265+Dettingen+unter+Teck!5e0!3m2!1sde!2sde!4v1234567890!5m2!1sde!2sde"
-              width="100%"
-              height="420"
-              style={{ border: 0, display: "block" }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
+            <HomeConsentMap />
           </div>
         </div>
       </section>

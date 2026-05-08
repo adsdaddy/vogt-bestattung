@@ -287,3 +287,13 @@
 - [x] Remove genehmigungspflichtig text from Luftbestattung page
 - [x] Create dedicated /bewertungen page with all reviews, star ratings, Google Maps review link
 - [x] Add Bewertungen to navigation menu
+
+## DSGVO Compliance (Mai 2026)
+- [x] Self-host Google Fonts (Cormorant Garamond, DM Sans, Playfair Display) — remove CDN links from index.html
+- [x] Build CookieBanner component with "Alle akzeptieren" / "Nur essenzielle" / "Einstellungen" — store in localStorage
+- [x] Gate Umami analytics script behind consent (load only when analytics accepted)
+- [x] Gate Google Maps iframe behind consent overlay (2-click solution)
+- [x] Add mandatory privacy checkbox to Kontakt form (blocks submit if unchecked)
+- [x] Add EU OS-Plattform link to Impressum (https://ec.europa.eu/consumers/odr)
+- [x] Update Datenschutzerklaerung: add Umami analytics section, cookie table, hosting provider (Manus/Google Cloud), update Stand date
+- [x] Add "Cookie-Einstellungen" link in footer for revoking consent
