@@ -302,3 +302,7 @@
 - [x] Add animated loading state to submit button (spinner + "Wird gesendet..." text)
 - [x] Add animated success message after form submission (checkmark animation, thank-you text, phone CTA)
 - [x] Ensure smooth transition between form and success state
+
+## Kontaktformular Hover/Fokus-Effekte (Mai 2026)
+- [x] Add .form-field CSS class with hover border glow and focus gold border + shadow
+- [x] Apply .form-field class to all inputs and textarea in Kontakt.tsx

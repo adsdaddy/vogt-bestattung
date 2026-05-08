@@ -353,6 +353,40 @@
     transform: translateY(-2px);
   }
 
+  /* -- Form field (contact form) ------------------------------ */
+  .form-field {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+    font-family: 'DM Sans', sans-serif;
+    color: #2C2C2C;
+    background: #FAF8F5;
+    border: 1.5px solid rgba(221,170,42,0.2);
+    outline: none;
+    transition:
+      border-color 0.25s cubic-bezier(0.16,1,0.3,1),
+      box-shadow   0.25s cubic-bezier(0.16,1,0.3,1),
+      background   0.2s ease;
+    resize: none;
+  }
+  .form-field::placeholder {
+    color: rgba(44,44,44,0.38);
+  }
+  .form-field:hover {
+    border-color: rgba(221,170,42,0.5);
+    background: #fff;
+    box-shadow: 0 2px 12px rgba(221,170,42,0.08);
+  }
+  .form-field:focus {
+    border-color: #DDAA2A;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(221,170,42,0.14), 0 2px 16px rgba(221,170,42,0.1);
+  }
+  .form-field:focus-visible {
+    outline: none;
+  }
+
   /* -- Ghost pill button on dark bg -------------------------- */
   .btn-ghost-light {
     display: inline-flex;

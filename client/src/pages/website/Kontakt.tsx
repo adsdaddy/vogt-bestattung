@@ -412,8 +412,7 @@ export default function Kontakt() {
                       placeholder="Vor- und Nachname"
                       value={form.name}
                       onChange={e => setForm(prev => ({ ...prev, name: e.target.value }))}
-                      className="w-full px-4 py-3 rounded-xl text-sm outline-none transition-all"
-                      style={{ background: C.warmWhite, border: `1px solid rgba(221,170,42,0.2)`, color: C.anthracite, fontFamily: "'DM Sans', sans-serif" }}
+                      className="form-field"
                     />
                   </div>
 
@@ -425,8 +424,7 @@ export default function Kontakt() {
                       placeholder={`z. B. ${COMPANY.phone}`}
                       value={form.phone}
                       onChange={e => setForm(prev => ({ ...prev, phone: e.target.value }))}
-                      className="w-full px-4 py-3 rounded-xl text-sm outline-none transition-all"
-                      style={{ background: C.warmWhite, border: `1px solid rgba(221,170,42,0.2)`, color: C.anthracite, fontFamily: "'DM Sans', sans-serif" }}
+                      className="form-field"
                     />
                     <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.6875rem", color: C.stone, marginTop: "0.375rem" }}>
                       Für schnelle Rückmeldung empfehlen wir Ihre Telefonnummer.
@@ -442,8 +440,7 @@ export default function Kontakt() {
                       placeholder="ihre@email.de"
                       value={form.email}
                       onChange={e => setForm(prev => ({ ...prev, email: e.target.value }))}
-                      className="w-full px-4 py-3 rounded-xl text-sm outline-none transition-all"
-                      style={{ background: C.warmWhite, border: `1px solid rgba(221,170,42,0.2)`, color: C.anthracite, fontFamily: "'DM Sans', sans-serif" }}
+                      className="form-field"
                     />
                   </div>
 
@@ -456,8 +453,7 @@ export default function Kontakt() {
                       placeholder="Wie können wir Ihnen helfen?"
                       value={form.message}
                       onChange={e => setForm(prev => ({ ...prev, message: e.target.value }))}
-                      className="w-full px-4 py-3 rounded-xl text-sm outline-none resize-none"
-                      style={{ background: C.warmWhite, border: `1px solid rgba(221,170,42,0.2)`, color: C.anthracite, fontFamily: "'DM Sans', sans-serif" }}
+                      className="form-field"
                     />
                   </div>
 
