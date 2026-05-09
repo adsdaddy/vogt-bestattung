@@ -370,3 +370,21 @@
 
 ## SEO Alt-Text Fix (Mai 2026)
 - [x] Fix 5 images missing alt text on homepage (/)
+
+## Lighthouse 100/100 — Alle Kategorien (Mai 2026)
+
+### SEO 92 → 100
+- [ ] Fix canonical URL conflict: Lighthouse crawlt https://vogtbestattung.de/ aber canonical zeigt https://www.vogtbestattung.de/ — beide URLs müssen canonical auf www zeigen; Express-Redirect von non-www → www sicherstellen + canonical in SEO.tsx immer auf www setzen
+
+### Accessibility 96 → 100
+- [x] Fix contrast: nav "BESTATTUNGEN" text — Farbe auf #7A5C00 geändert (5.9:1 auf warmWhite)
+- [x] Fix contrast: process card step numbers "01"–"04" auf rgb(240,235,227) Hintergrund — rgba(13,27,42,0.6) verwendet
+- [x] Fix contrast: process card description text (font-weight 300) auf rgb(240,235,227) — font-weight auf 400 gesetzt
+- [x] Fix contrast: map consent overlay Button-Border von gold (#DDAA2A, 1.80:1) auf navy (#0D1B2A, 14.66:1) geändert
+
+### Performance (Mobile 72 → 90+)
+- [ ] Add responsive srcset to Leonie hero portrait (944x1404 served, 668x1005 displayed) — add sizes + srcset
+- [ ] Add responsive srcset to Berufung Leonie portrait (2048x1010 served, 420x207 displayed) — add sizes + srcset  
+- [ ] Add sizes attribute to foggy forest background (1920px served, mobile ~390px displayed)
+- [ ] Add preconnect hints for d2xsxph8kpxj0f.cloudfront.net in index.html
+- [ ] Add responsive srcset/sizes to all 8 Bestattungsarten card images (600px served, 274px displayed on desktop)

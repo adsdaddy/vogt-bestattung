@@ -140,7 +140,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <img src={ASSETS.logoHeartSmall} alt="VOGT Bestattungen Logo" className="h-9 w-auto object-contain" width={36} height={36} loading="eager" decoding="async" />
               <div style={{ lineHeight: 1 }}>
                 <div style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 500, fontSize: "1.0625rem", letterSpacing: "0.12em", color: C.navy }}>VOGT</div>
-                <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.65rem", letterSpacing: "0.22em", textTransform: "uppercase", color: "#B8860B", marginTop: "1px" }}>Bestattungen</div>
+                <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.65rem", letterSpacing: "0.22em", textTransform: "uppercase", color: "#7A5C00", marginTop: "1px" }}>Bestattungen</div>
               </div>
             </span>
           </Link>

@@ -135,7 +135,7 @@ function PipelineSpine({ steps }: { steps: { step: string; title: string; desc: 
                   flexShrink: 0,
                 }}
               >
-                <span style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.6875rem", color: isActive ? C.navy : "rgba(221,170,42,0.5)" }}>
+                <span style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.6875rem", color: isActive ? C.navy : "rgba(13,27,42,0.6)" }}>
                   {s.step}
                 </span>
               </div>
@@ -349,13 +349,14 @@ function HomeConsentMap() {
         onClick={() => { localStorage.removeItem("vogt_cookie_consent"); window.location.reload(); }}
         style={{
           padding: "0.625rem 1.5rem",
-          border: `1px solid ${C.gold}`,
+          border: `1px solid ${C.navy}`,
           borderRadius: "0.5rem",
-          background: "transparent",
-          color: C.gold,
+          background: "rgba(221,170,42,0.12)",
+          color: C.navy,
           fontSize: "0.8125rem",
           cursor: "pointer",
           fontFamily: "'DM Sans', sans-serif",
+          fontWeight: 500,
         }}
       >
         Cookie-Einstellungen öffnen
