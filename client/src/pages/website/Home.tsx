@@ -667,9 +667,21 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
               >
                 {/* 2×2 image grid */}
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gridTemplateRows: "1fr 1fr", height: "100%", minHeight: "180px", borderRadius: "1.25rem", overflow: "hidden" }}>
-                  {[ASSETS.bestattungErdSm, ASSETS.bestattungBaumSm, ASSETS.bestattungSeeSm, ASSETS.bestattungDiamantSm].map((src, i) => (
+                  {[
+                    { src: ASSETS.bestattungErdSm,     src300: ASSETS.bestattungErd300w },
+                    { src: ASSETS.bestattungBaumSm,    src300: ASSETS.bestattungBaum300w },
+                    { src: ASSETS.bestattungSeeSm,     src300: ASSETS.bestattungSee300w },
+                    { src: ASSETS.bestattungDiamantSm, src300: ASSETS.bestattungDiamant300w },
+                  ].map(({ src, src300 }, i) => (
                     <div key={i} style={{ overflow: "hidden", position: "relative" }}>
-                      <img src={src} alt="" aria-hidden="true" loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover", transition: "transform 0.6s cubic-bezier(0.16,1,0.3,1)", display: "block" }} className="group-hover:scale-105" />
+                      <img
+                        src={src300}
+                        srcSet={`${src300} 150w, ${src} 600w`}
+                        sizes="(max-width: 640px) 50vw, 150px"
+                        alt="" aria-hidden="true" loading="lazy"
+                        style={{ width: "100%", height: "100%", objectFit: "cover", transition: "transform 0.6s cubic-bezier(0.16,1,0.3,1)", display: "block" }}
+                        className="group-hover:scale-105"
+                      />
                     </div>
                   ))}
                 </div>
