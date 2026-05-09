@@ -652,15 +652,26 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
                 </Link>
               );
             })}
-            {/* Overview card */}
+            {/* Overview card — 4-image collage */}
             <Link href="/bestattungsarten">
               <div
-                className="p-7 cursor-pointer flex flex-col justify-between h-full group"
-                style={{ background: C.navy, border: `1px solid rgba(221,170,42,0.3)`, borderRadius: "1.25rem", minHeight: "180px", transition: "border-color 0.3s, box-shadow 0.3s, transform 0.4s cubic-bezier(0.16,1,0.3,1)", boxShadow: "0 2px 16px rgba(13,27,42,0.2)" }}
+                className="cursor-pointer flex flex-col justify-between h-full group overflow-hidden"
+                style={{ background: C.navy, border: `1px solid rgba(221,170,42,0.3)`, borderRadius: "1.25rem", minHeight: "180px", transition: "border-color 0.3s, box-shadow 0.3s, transform 0.4s cubic-bezier(0.16,1,0.3,1)", boxShadow: "0 2px 16px rgba(13,27,42,0.2)", position: "relative" }}
               >
-                <div style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "2rem", lineHeight: 1, color: "rgba(221,170,42,0.3)" }}>09</div>
-                <div>
-                  <h3 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 500, fontSize: "1.1875rem", color: "#F5F5F7", marginBottom: "0.5rem" }}>
+                {/* 2×2 image grid */}
+                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gridTemplateRows: "1fr 1fr", height: "100%", minHeight: "180px", borderRadius: "1.25rem", overflow: "hidden" }}>
+                  {[ASSETS.bestattungErdSm, ASSETS.bestattungBaumSm, ASSETS.bestattungSeeSm, ASSETS.bestattungDiamantSm].map((src, i) => (
+                    <div key={i} style={{ overflow: "hidden", position: "relative" }}>
+                      <img src={src} alt="" loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover", transition: "transform 0.6s cubic-bezier(0.16,1,0.3,1)", display: "block" }} className="group-hover:scale-105" />
+                    </div>
+                  ))}
+                </div>
+                {/* Overlay */}
+                <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(13,27,42,0.88) 0%, rgba(13,27,42,0.3) 55%, transparent 100%)", borderRadius: "1.25rem", pointerEvents: "none" }} />
+                {/* Text overlay */}
+                <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: "1.25rem 1.5rem" }}>
+                  <div style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "1.5rem", lineHeight: 1, color: "rgba(221,170,42,0.45)", marginBottom: "0.25rem" }}>09</div>
+                  <h3 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 500, fontSize: "1.1875rem", color: "#F5F5F7", marginBottom: "0.375rem" }}>
                     Alle Bestattungsarten
                   </h3>
                   <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.625rem", letterSpacing: "0.14em", textTransform: "uppercase", color: C.gold }}>
@@ -765,6 +776,7 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
               style={{ borderRadius: "1.5rem", maxHeight: "560px", boxShadow: "0 24px 64px rgba(13,27,42,0.16)" }}
               width={600}
               height={560}
+              eager
             />
           </div>
         </div>

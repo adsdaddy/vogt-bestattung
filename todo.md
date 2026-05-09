@@ -335,3 +335,11 @@
 - [x] Fix contrast: consent overlay text on map placeholder
 - [x] Fix countUp showing "0" before animation starts (show target value as SSR fallback)
 - [x] Add Review/AggregateRating JSON-LD schema to Bewertungen page
+
+## SEO & Design Verbesserungen (Mai 2026)
+- [x] Update sitemap.xml: set lastmod 2026-05-09 for all pages updated since April 2026
+- [ ] Add social media links (Instagram, Facebook) to footer if available; add sameAs to LocalBusiness schema in index.html (pending URLs from client)
+- [x] Fix Leonie portrait in "Berufung" section: change from LazyImg to eager loading
+- [x] Redesign CookieBanner to VOGT luxury style (dark navy bar, gold accents, matches site aesthetic) — already done
+- [x] Move Presse, Nachhaltigkeit, Bewertungen into a "Mehr" dropdown in desktop nav (reduce from 11 to 8 top-level items)
+- [x] Upgrade Bestattungsarten card "09 Alle Bestattungsarten" with 4-image collage instead of dark placeholder
