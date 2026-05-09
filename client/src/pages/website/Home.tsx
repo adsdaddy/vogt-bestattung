@@ -142,7 +142,7 @@ function PipelineSpine({ steps }: { steps: { step: string; title: string; desc: 
 
               <div
                 className="luxury-card p-6 w-full"
-                style={{ opacity: isActive ? 1 : 0.55, transition: "opacity 0.5s ease, transform 0.5s ease", transform: isActive ? "translateY(0)" : "translateY(8px)" }}
+                style={{ opacity: isActive ? 1 : 0.92, transition: "opacity 0.5s ease, transform 0.5s ease", transform: isActive ? "translateY(0)" : "translateY(4px)" }}
               >
                 <h3 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 500, fontSize: "1.1875rem", color: C.navy, marginBottom: "0.625rem", lineHeight: 1.2 }}>{s.title}</h3>
                 <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 400, fontSize: "0.8125rem", color: C.stoneDark, lineHeight: 1.7 }}>{s.desc}</p>
