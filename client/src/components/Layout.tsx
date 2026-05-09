@@ -23,7 +23,8 @@ export const C = {
   warmWhite:  "#FAF8F5",
   cream:      "#F0EBE3",
   anthracite: "#1C1917",
-  stone:      "#8A8580",
+  stone:      "#5C5752",   // was #8A8580 — darkened for WCAG AA on cream bg
+  stoneDark:  "#3D3A36",   // for small text on cream bg
   stoneLight: "#C8C3BC",
   green:      "#2D6A4F",
   greenLight: "#52B788",
@@ -139,7 +140,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <img src={ASSETS.logoHeartSmall} alt="VOGT Bestattungen Logo" className="h-9 w-auto object-contain" width={36} height={36} loading="eager" decoding="async" />
               <div style={{ lineHeight: 1 }}>
                 <div style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 500, fontSize: "1.0625rem", letterSpacing: "0.12em", color: C.navy }}>VOGT</div>
-                <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.5rem", letterSpacing: "0.28em", textTransform: "uppercase", color: C.gold, marginTop: "1px" }}>Bestattungen</div>
+                <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.65rem", letterSpacing: "0.22em", textTransform: "uppercase", color: "#B8860B", marginTop: "1px" }}>Bestattungen</div>
               </div>
             </span>
           </Link>

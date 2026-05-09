@@ -230,6 +230,7 @@ export default function Presse() {
             src={ASSETS.leonieHQ}
             alt=""
             role="presentation"
+            aria-hidden="true"
             style={{
               width: "100%",
               height: "100%",

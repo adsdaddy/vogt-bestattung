@@ -145,7 +145,7 @@ function PipelineSpine({ steps }: { steps: { step: string; title: string; desc: 
                 style={{ opacity: isActive ? 1 : 0.55, transition: "opacity 0.5s ease, transform 0.5s ease", transform: isActive ? "translateY(0)" : "translateY(8px)" }}
               >
                 <h3 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 500, fontSize: "1.1875rem", color: C.navy, marginBottom: "0.625rem", lineHeight: 1.2 }}>{s.title}</h3>
-                <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.8125rem", color: C.stone, lineHeight: 1.7 }}>{s.desc}</p>
+                <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 400, fontSize: "0.8125rem", color: C.stoneDark, lineHeight: 1.7 }}>{s.desc}</p>
               </div>
             </div>
           );
@@ -338,11 +338,11 @@ function HomeConsentMap() {
         textAlign: "center",
       }}
     >
-      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke={C.stone} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke={C.stoneDark} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
         <circle cx="12" cy="10" r="3"/>
       </svg>
-      <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.875rem", color: C.stone, maxWidth: "24rem" }}>
+      <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 400, fontSize: "0.875rem", color: C.stoneDark, maxWidth: "24rem" }}>
         Karte nur nach Einwilligung sichtbar. Bitte Cookie-Einstellungen öffnen und externe Medien erlauben.
       </p>
       <button
@@ -428,16 +428,17 @@ export default function Home() {
         aria-label="Hero"
       >
         {/* Subtle texture - real img for LCP discoverability */}
-        <img
-          src={ASSETS.imgFoggyForest}
-          alt=""
-          aria-hidden="true"
-          fetchPriority="high"
-          width={1920}
-          height={1080}
-          className="absolute inset-0 w-full h-full object-cover"
-          style={{ opacity: 0.14, pointerEvents: "none" }}
-        />
+          <img
+            src={ASSETS.imgFoggyForest}
+            alt=""
+            aria-hidden="true"
+            fetchPriority="high"
+            width={1920}
+            height={1080}
+            sizes="100vw"
+            className="absolute inset-0 w-full h-full object-cover"
+            style={{ opacity: 0.14, pointerEvents: "none" }}
+          />
         {/* Left gradient — keeps text readable */}
         <div
           className="absolute inset-0"
@@ -458,6 +459,7 @@ export default function Home() {
             fetchPriority="high"
             width={960}
             height={1200}
+            sizes="(max-width: 768px) 0px, 50vw"
             style={{ WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 28%)", maskImage: "linear-gradient(to right, transparent 0%, black 28%)" }}
           />
         </div>
@@ -662,7 +664,7 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gridTemplateRows: "1fr 1fr", height: "100%", minHeight: "180px", borderRadius: "1.25rem", overflow: "hidden" }}>
                   {[ASSETS.bestattungErdSm, ASSETS.bestattungBaumSm, ASSETS.bestattungSeeSm, ASSETS.bestattungDiamantSm].map((src, i) => (
                     <div key={i} style={{ overflow: "hidden", position: "relative" }}>
-                      <img src={src} alt="" loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover", transition: "transform 0.6s cubic-bezier(0.16,1,0.3,1)", display: "block" }} className="group-hover:scale-105" />
+                      <img src={src} alt="" aria-hidden="true" loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover", transition: "transform 0.6s cubic-bezier(0.16,1,0.3,1)", display: "block" }} className="group-hover:scale-105" />
                     </div>
                   ))}
                 </div>
@@ -719,7 +721,7 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
                   </div>
                   <div className="luxury-card p-6 flex-1">
                     <h3 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 500, fontSize: "1.1875rem", color: C.navy, marginBottom: "0.5rem" }}>{s.title}</h3>
-                    <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.8125rem", color: C.stone, lineHeight: 1.7 }}>{s.desc}</p>
+                    <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 400, fontSize: "0.8125rem", color: C.stoneDark, lineHeight: 1.7 }}>{s.desc}</p>
                   </div>
                 </div>
               );

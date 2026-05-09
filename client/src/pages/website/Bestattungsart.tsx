@@ -581,9 +581,13 @@ export default function Bestattungsart() {
       {/* -- IMAGE STRIP ---------------------------------------------------- */}
       <section style={{ padding: "1rem 1.5rem", background: C.warmWhite }}>
         <div style={{ maxWidth: "72rem", margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "0.75rem" }}>
-          {[art.heroImg, ASSETS.imgHeartBalloon, ASSETS.imgWhiteBlossoms].map((img, i) => (
+          {[
+            { src: art.heroImg, alt: art.title + " — VOGT Bestattungen Kirchheim Teck" },
+            { src: ASSETS.imgHeartBalloon, alt: "Herzluftballon — Würdevoller Abschied mit VOGT Bestattungen" },
+            { src: ASSETS.imgWhiteBlossoms, alt: "Weiße Blüten — Symbol der Würde und des Friedens" },
+          ].map(({ src, alt }, i) => (
             <div key={i} style={{ borderRadius: "0.75rem", overflow: "hidden", aspectRatio: "16/9" }}>
-              <LazyImg src={img} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+              <LazyImg src={src} alt={alt} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
             </div>
           ))}
         </div>

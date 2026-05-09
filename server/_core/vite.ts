@@ -69,9 +69,18 @@ export function serveStatic(app: Express) {
     },
   }));
 
+  // Serve fonts with long-lived cache (content-addressed by filename)
+  app.use("/fonts", express.static(path.join(distPath, "fonts"), {
+    maxAge: "1y",
+    immutable: true,
+    setHeaders(res) {
+      res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+    },
+  }));
+
   // Serve other static files with shorter cache
   app.use(express.static(distPath, {
-    maxAge: "1h",
+    maxAge: "1d",
     setHeaders(res, filePath) {
       // HTML files: no cache (always fresh)
       if (filePath.endsWith(".html")) {
@@ -80,6 +89,14 @@ export function serveStatic(app: Express) {
       // Service worker: no cache
       if (filePath.endsWith("sw.js")) {
         res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+      }
+      // Images: 1 week cache
+      if (filePath.match(/\.(png|jpg|jpeg|webp|avif|svg|ico)$/)) {
+        res.setHeader("Cache-Control", "public, max-age=604800, stale-while-revalidate=86400");
+      }
+      // Fonts: 1 year cache
+      if (filePath.match(/\.(woff2|woff|ttf|otf)$/)) {
+        res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
       }
     },
   }));
