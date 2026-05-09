@@ -44,6 +44,8 @@ export const ASSETS = {
   // ── Stock / nature images (original CDN) ──────────────────────────────────
   imgLeafRock:      `${CDN}/img-leaf-rock_d9a05683.webp`,
   imgFoggyForest:   `${CDN}/img-foggy-forest_4f5afc58.webp`,
+  imgFoggyForest800w:  `/manus-storage/foggy-forest-800w_7c8074bf.webp`,
+  imgFoggyForest1440w: `/manus-storage/foggy-forest-1440w_97e6c694.webp`,
   imgPoppyField:    `${CDN}/img-poppy-field_556eebcc.webp`,
   imgDeer:          `${CDN}/img-deer_d258b732.webp`,
   imgSeagull:       `${CDN}/img-seagull_b771974b.webp`,
@@ -52,8 +54,8 @@ export const ASSETS = {
   imgLightForest:   `${CDN}/img-light-forest_461057ed.webp`,
   imgWhiteBlossoms: `${CDN}/img-white-blossoms_f46e6e56.webp`,
   imgLeoniePortrait:`${CDN}/img-leonie-portrait_ac0f917a.webp`,
-  imgLeoniePortrait640w: `/manus-storage/leonie-portrait-640w_89e2a497.webp`,
-  imgLeoniePortrait400w: `/manus-storage/leonie-portrait-400w_764cc50b.webp`,
+  imgLeoniePortrait640w: `/manus-storage/leonie-portrait-640w_ebd872c7.webp`,
+  imgLeoniePortrait400w: `/manus-storage/leonie-portrait-400w_b4d3930d.webp`,
 
   // ── Team & Partner (original CDN) ─────────────────────────────────────────
   leoniePortrait2:  `${CDN}/leonie-portrait-2_c3e1f43d.webp`,
@@ -127,6 +129,16 @@ export const ASSETS = {
   bestattungEinaescherungSm: `${M}/zAHYIYlLdGVPqvbg.webp`,
   bestattungLuftSm:          `${M}/YpFyMAeqfGgKChCj.webp`,
   bestattungDiamantSm:       `${M}/KWpelyRhPjjfyXLP.webp`,
+
+  // ── Bestattungsart card images (300w optimized for responsive srcset) ───────
+  bestattungErd300w:           `/manus-storage/card-erd-300w_d6299b3a.webp`,
+  bestattungFeuer300w:         `/manus-storage/card-feuer-300w_fd8e4692.webp`,
+  bestattungBaum300w:          `/manus-storage/card-baum-300w_dfc48da9.webp`,
+  bestattungSee300w:           `/manus-storage/card-see-300w_cbb15ff3.webp`,
+  bestattungAnonym300w:        `/manus-storage/card-anonym-300w_b1319f5e.webp`,
+  bestattungEinaescherung300w: `/manus-storage/card-einaescherung-300w_0342cf00.webp`,
+  bestattungLuft300w:          `/manus-storage/card-luft-300w_276dc9a3.webp`,
+  bestattungDiamant300w:       `/manus-storage/card-diamant-300w_8494df75.webp`,
 
   // ── Oase der Ewigkeit ─────────────────────────────────────────────────────
   oaseAscheWind:      `${M}/TVupRYBVqfAHTOfe.jpg`,

@@ -217,14 +217,14 @@ function ScrollStickyBar() {
 
 /* -- Data ------------------------------------------------------------------ */
 const bestattungsarten = [
-  { slug: "erdbestattung",       title: "Erdbestattung",       desc: "Klassische Beisetzung auf dem Friedhof — würdevoll und persönlich gestaltet.",   img: ASSETS.bestattungErdSm },
-  { slug: "feuerbestattung",     title: "Feuerbestattung",     desc: "Urnenbeisetzung auf dem Friedhof, im FriedWald® oder auf See.",                  img: ASSETS.bestattungFeuerSm },
-  { slug: "baumbestattung",      title: "Baumbestattung",      desc: "Naturnahe Baumbestattung im FriedWald® — als offizieller Partner.",              img: ASSETS.bestattungBaumSm },
-  { slug: "seebestattung",       title: "Seebestattung",       desc: "Ein letzter Abschied auf dem Wasser — wir koordinieren alles.",                  img: ASSETS.bestattungSeeSm },
-  { slug: "anonyme-bestattung",  title: "Anonyme Bestattung",  desc: "Würdevoll und diskret — ohne namentliche Kennzeichnung.",                        img: ASSETS.bestattungAnonymSm },
-  { slug: "einaescherung",       title: "Einäscherung",        desc: "Kremation mit anschließender Urnenbeisetzung nach Ihren Wünschen.",               img: ASSETS.bestattungEinaescherungSm },
-  { slug: "luftbestattung",      title: "Luftbestattung",      desc: "Asche wird aus der Luft verstreut — ein Abschied in die Weite.",                 img: ASSETS.bestattungLuftSm },
-  { slug: "diamantbestattung",   title: "Diamantbestattung",   desc: "Aus der Asche wird ein echter Diamant — ein unvergängliches Andenken.",          img: ASSETS.bestattungDiamantSm },
+  { slug: "erdbestattung",       title: "Erdbestattung",       desc: "Klassische Beisetzung auf dem Friedhof — würdevoll und persönlich gestaltet.",   img: ASSETS.bestattungErdSm,           img300: ASSETS.bestattungErd300w },
+  { slug: "feuerbestattung",     title: "Feuerbestattung",     desc: "Urnenbeisetzung auf dem Friedhof, im FriedWald® oder auf See.",                  img: ASSETS.bestattungFeuerSm,         img300: ASSETS.bestattungFeuer300w },
+  { slug: "baumbestattung",      title: "Baumbestattung",      desc: "Naturnahe Baumbestattung im FriedWald® — als offizieller Partner.",              img: ASSETS.bestattungBaumSm,          img300: ASSETS.bestattungBaum300w },
+  { slug: "seebestattung",       title: "Seebestattung",       desc: "Ein letzter Abschied auf dem Wasser — wir koordinieren alles.",                  img: ASSETS.bestattungSeeSm,           img300: ASSETS.bestattungSee300w },
+  { slug: "anonyme-bestattung",  title: "Anonyme Bestattung",  desc: "Würdevoll und diskret — ohne namentliche Kennzeichnung.",                        img: ASSETS.bestattungAnonymSm,        img300: ASSETS.bestattungAnonym300w },
+  { slug: "einaescherung",       title: "Einäscherung",        desc: "Kremation mit anschließender Urnenbeisetzung nach Ihren Wünschen.",               img: ASSETS.bestattungEinaescherungSm, img300: ASSETS.bestattungEinaescherung300w },
+  { slug: "luftbestattung",      title: "Luftbestattung",      desc: "Asche wird aus der Luft verstreut — ein Abschied in die Weite.",                 img: ASSETS.bestattungLuftSm,          img300: ASSETS.bestattungLuft300w },
+  { slug: "diamantbestattung",   title: "Diamantbestattung",   desc: "Aus der Asche wird ein echter Diamant — ein unvergängliches Andenken.",          img: ASSETS.bestattungDiamantSm,       img300: ASSETS.bestattungDiamant300w },
 ];
 
 const reviews = [
@@ -431,12 +431,13 @@ export default function Home() {
         {/* Subtle texture - real img for LCP discoverability */}
           <img
             src={ASSETS.imgFoggyForest}
+            srcSet={`${ASSETS.imgFoggyForest800w} 800w, ${ASSETS.imgFoggyForest1440w} 1440w, ${ASSETS.imgFoggyForest} 2048w`}
+            sizes="100vw"
             alt=""
             aria-hidden="true"
             fetchPriority="high"
             width={1920}
             height={1080}
-            sizes="100vw"
             className="absolute inset-0 w-full h-full object-cover"
             style={{ opacity: 0.14, pointerEvents: "none" }}
           />
@@ -620,6 +621,8 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
                       <div style={{ height: "160px", overflow: "hidden", position: "relative" }}>
                         <LazyImg
                           src={art.img}
+                          srcSet={art.img300 ? `${art.img300} 300w, ${art.img} 600w` : undefined}
+                          sizes="(max-width: 640px) 50vw, (max-width: 1280px) 33vw, 274px"
                           alt={art.title}
                           width={600}
                           height={400}
