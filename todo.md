@@ -343,3 +343,9 @@
 - [x] Redesign CookieBanner to VOGT luxury style (dark navy bar, gold accents, matches site aesthetic) — already done
 - [x] Move Presse, Nachhaltigkeit, Bewertungen into a "Mehr" dropdown in desktop nav (reduce from 11 to 8 top-level items)
 - [x] Upgrade Bestattungsarten card "09 Alle Bestattungsarten" with 4-image collage instead of dark placeholder
+
+## Cookie-Banner Luxus-Redesign (Mai 2026)
+- [x] Redesign CookieBanner: dark navy background, gold ornament divider, Cormorant Garamond headline
+- [x] Elegant bottom-fixed bar with frosted glass effect and gold border-top
+- [x] Redesign settings panel: accordion-style categories with gold toggle switches
+- [x] Smooth slide-up entrance animation
