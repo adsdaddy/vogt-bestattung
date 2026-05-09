@@ -34,11 +34,14 @@ function useReveal(delay = 0) {
 /* -- useCountUp hook ------------------------------------------------------- */
 function useCountUp(target: number, duration = 1.8, decimals = 0) {
   const ref = useRef<HTMLSpanElement>(null);
-  const [display, setDisplay] = useState("0");
+  // Start with target value so SSR/initial render shows correct number (no 0 flash)
+  const [display, setDisplay] = useState(target.toFixed(decimals));
+  const animated = useRef(false);
   useEffect(() => {
     const el = ref.current; if (!el) return;
     const obs = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
+      if (!e.isIntersecting || animated.current) return;
+      animated.current = true;
       obs.disconnect();
       const start = performance.now();
       const tick = (now: number) => {
@@ -47,7 +50,11 @@ function useCountUp(target: number, duration = 1.8, decimals = 0) {
         setDisplay((eased * target).toFixed(decimals));
         if (p < 1) requestAnimationFrame(tick);
       };
-      requestAnimationFrame(tick);
+      // Brief delay so user sees the number before animation starts
+      setTimeout(() => {
+        setDisplay("0");
+        requestAnimationFrame(tick);
+      }, 200);
     }, { threshold: 0.3 });
     obs.observe(el);
     return () => obs.disconnect();

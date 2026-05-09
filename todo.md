@@ -323,3 +323,15 @@
 ## Bewertungen Seite – Echte Google Reviews (Mai 2026)
 - [x] Add 7 new real Google reviews to Bewertungen.tsx (Melanie Izyk, Juergen Zaiser, Ute S., Dagmar D., Gaetano M, Rainer Lang, Silvia S)
 - [x] Fix footer Impressum/Datenschutz links (proper anchor tags, visually distinct)
+
+## Lighthouse SEO/Performance Fixes (Mai 2026)
+- [x] Fix canonical URL conflict (www vs non-www) — set canonical to https://www.vogtbestattung.de/
+- [x] Fix self-hosted fonts 403 error — fonts CSS served from CDN returns 403, inline font-face rules directly into index.css
+- [x] Add /bewertungen to sitemap.xml
+- [x] Remove unused preconnect hints (google.com, maps.googleapis.com) from index.html
+- [x] Add explicit width to logo img in nav (Layout.tsx) to prevent CLS
+- [x] Fix contrast: "BESTATTUNGEN" sub-text in nav logo (increase font-size or opacity)
+- [x] Fix contrast: card "09" number text on dark background
+- [x] Fix contrast: consent overlay text on map placeholder
+- [x] Fix countUp showing "0" before animation starts (show target value as SSR fallback)
+- [x] Add Review/AggregateRating JSON-LD schema to Bewertungen page

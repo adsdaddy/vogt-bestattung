@@ -163,6 +163,28 @@ export default function Bewertungen() {
   const avgRating = (reviews.reduce((s, r) => s + r.stars, 0) / reviews.length).toFixed(1);
   const totalReviews = reviews.length;
 
+  // JSON-LD: AggregateRating + individual Review items for rich snippets
+  const reviewSchema = {
+    "@context": "https://schema.org",
+    "@type": "FuneralHome",
+    "name": "Vogt Bestattungen – Ihre Bestatterin mit Herz",
+    "url": "https://www.vogtbestattung.de",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": avgRating,
+      "reviewCount": totalReviews,
+      "bestRating": "5",
+      "worstRating": "1"
+    },
+    "review": reviews.map(r => ({
+      "@type": "Review",
+      "author": { "@type": "Person", "name": r.name },
+      "reviewRating": { "@type": "Rating", "ratingValue": r.stars, "bestRating": "5" },
+      "reviewBody": r.text,
+      "publisher": { "@type": "Organization", "name": "Google" }
+    }))
+  };
+
   return (
     <Layout>
       <SEO
@@ -170,6 +192,7 @@ export default function Bewertungen() {
         description={`${totalReviews} Google-Bewertungen mit ${avgRating} von 5 Sternen. Echte Erfahrungen von Familien, die Vogt Bestattungen in ihrer schwersten Zeit begleitet hat.`}
         canonical="/bewertungen"
       />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewSchema) }} />
 
       <main id="main-content">
         {/* Hero */}

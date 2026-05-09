@@ -104,12 +104,10 @@
     }
     </script>
 
-    <!-- Self-hosted fonts (DSGVO-konform, kein Google Fonts CDN) -->
-    <link rel="preload" as="style" href="https://files.manuscdn.com/user_upload_by_module/session_file/310519663451841155/manus-storage/fonts-self-hosted_1bb12988.css" />
-    <link href="https://files.manuscdn.com/user_upload_by_module/session_file/310519663451841155/manus-storage/fonts-self-hosted_1bb12988.css" rel="stylesheet" />
-    <!-- Preconnect for Google Maps embed iframe -->
-    <link rel="preconnect" href="https://www.google.com" />
-    <link rel="preconnect" href="https://maps.googleapis.com" />
+    <!-- Fonts are self-hosted via @font-face in index.css (DSGVO-konform, no external CDN) -->
+    <!-- Preload critical latin woff2 fonts for LCP -->
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/rP2Hp2ywxg089UriCZOIHQ.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2" crossorigin />
 
     <!-- Preload LCP hero image (Leonie portrait) -->
     <link

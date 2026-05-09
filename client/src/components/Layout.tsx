@@ -127,7 +127,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           {/* Editorial brand mark */}
           <Link href="/">
             <span className="flex items-center gap-3 cursor-pointer" aria-label="VOGT Bestattungen – Startseite">
-              <img src={ASSETS.logoHeartSmall} alt="VOGT Bestattungen Logo" className="h-9 w-auto object-contain" height={36} loading="eager" decoding="async" />
+              <img src={ASSETS.logoHeartSmall} alt="VOGT Bestattungen Logo" className="h-9 w-auto object-contain" width={36} height={36} loading="eager" decoding="async" />
               <div style={{ lineHeight: 1 }}>
                 <div style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 500, fontSize: "1.0625rem", letterSpacing: "0.12em", color: C.navy }}>VOGT</div>
                 <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.5rem", letterSpacing: "0.28em", textTransform: "uppercase", color: C.gold, marginTop: "1px" }}>Bestattungen</div>
@@ -290,7 +290,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           {/* Brand */}
           <div className="md:col-span-1">
             <div className="flex items-center gap-2 mb-4">
-              <img src={ASSETS.logoHeartSmall} alt="VOGT Bestattungen" className="h-9 w-auto object-contain" height={36} loading="lazy" />
+              <img src={ASSETS.logoHeartSmall} alt="VOGT Bestattungen" className="h-9 w-auto object-contain" width={36} height={36} loading="lazy" />
               <span className="font-bold" style={{ color: C.white, fontFamily: "'Cormorant Garamond', serif", letterSpacing: "0.06em", fontWeight: 600 }}>VOGT BESTATTUNGEN</span>
             </div>
             <p className="text-sm leading-relaxed mb-4" style={{ color: "rgba(255,255,255,0.7)" }}>

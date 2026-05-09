@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <!-- MAIN PAGES -->
-  <url><loc>https://www.vogtbestattung.de/</loc><lastmod>2026-04-15</lastmod><priority>1.0</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://www.vogtbestattung.de/</loc><lastmod>2026-05-09</lastmod><priority>1.0</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://www.vogtbestattung.de/im-trauerfall</loc><lastmod>2026-04-15</lastmod><priority>0.9</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://www.vogtbestattung.de/bestattungsvorsorge</loc><lastmod>2026-05-08</lastmod><priority>0.9</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://www.vogtbestattung.de/trauerbegleitung</loc><lastmod>2026-04-15</lastmod><priority>0.9</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://www.vogtbestattung.de/ueber-uns</loc><lastmod>2026-04-15</lastmod><priority>0.8</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://www.vogtbestattung.de/kontakt</loc><lastmod>2026-04-15</lastmod><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://www.vogtbestattung.de/kontakt</loc><lastmod>2026-05-09</lastmod><priority>0.8</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://www.vogtbestattung.de/faq</loc><lastmod>2026-04-15</lastmod><priority>0.8</priority><changefreq>monthly</changefreq></url>
   <!-- BESTATTUNGSARTEN -->
   <url><loc>https://www.vogtbestattung.de/bestattungsarten</loc><lastmod>2026-04-15</lastmod><priority>0.9</priority><changefreq>monthly</changefreq></url>
@@ -30,6 +30,8 @@
   <!-- NEUE SEITEN -->
   <url><loc>https://www.vogtbestattung.de/nachhaltigkeit</loc><lastmod>2026-05-08</lastmod><priority>0.7</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://www.vogtbestattung.de/oase-der-ewigkeit</loc><lastmod>2026-05-08</lastmod><priority>0.7</priority><changefreq>monthly</changefreq></url>
+  <!-- BEWERTUNGEN -->
+  <url><loc>https://www.vogtbestattung.de/bewertungen</loc><lastmod>2026-05-09</lastmod><priority>0.8</priority><changefreq>monthly</changefreq></url>
   <!-- PRESSE -->
   <url><loc>https://www.vogtbestattung.de/presse</loc><lastmod>2026-05-08</lastmod><priority>0.6</priority><changefreq>monthly</changefreq></url>
   <!-- LEGAL -->
