@@ -455,12 +455,13 @@ export default function Home() {
         >
           <img
             src={ASSETS.leonieHQ}
+            srcSet={`${ASSETS.leonieHQ400w} 400w, ${ASSETS.leonieHQ700w} 700w, ${ASSETS.leonieHQ} 944w`}
             alt="Leonie Vogt — Bestatterin mit Herz, VOGT Bestattungen Dettingen unter Teck"
             className="h-full w-full object-cover object-top"
             fetchPriority="high"
             width={960}
             height={1200}
-            sizes="(max-width: 768px) 0px, 50vw"
+            sizes="(max-width: 768px) 0px, (max-width: 1280px) 50vw, 700px"
             style={{ WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 28%)", maskImage: "linear-gradient(to right, transparent 0%, black 28%)" }}
           />
         </div>
@@ -774,6 +775,8 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
           <div ref={useReveal(150)}>
             <LazyImg
               src={ASSETS.imgLeoniePortrait}
+              srcSet={`${ASSETS.imgLeoniePortrait400w} 400w, ${ASSETS.imgLeoniePortrait640w} 640w, ${ASSETS.imgLeoniePortrait} 2048w`}
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 640px"
               alt="Leonie Vogt — Inhaberin VOGT Bestattungen, Dettingen unter Teck"
               className="w-full object-cover object-top"
               style={{ borderRadius: "1.5rem", maxHeight: "560px", boxShadow: "0 24px 64px rgba(13,27,42,0.16)" }}

@@ -32,15 +32,6 @@ async function startServer() {
   const app = express();
   const server = createServer(app);
 
-  // ── www redirect: non-www → www (fixes canonical URL conflict) ──────
-  app.use((req, res, next) => {
-    const host = req.headers.host || "";
-    if (host.startsWith("vogtbestattung.de") && !host.startsWith("www.")) {
-      return res.redirect(301, `https://www.vogtbestattung.de${req.url}`);
-    }
-    next();
-  });
-
   // ── Security Headers (seo-optimised-website-builder skill) ──────────
   app.use((_req, res, next) => {
     res.setHeader("X-Content-Type-Options", "nosniff");

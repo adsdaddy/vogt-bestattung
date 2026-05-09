@@ -17,12 +17,14 @@
 
     <!-- Canonical & robots (overridden per page) -->
     <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://www.vogtbestattung.de/" />
+    <link rel="canonical" href="https://vogtbestattung.de/" />
 
     <!-- DNS prefetch + preconnect for CDN assets -->
     <link rel="preconnect" href="https://d2xsxph8kpxj0f.cloudfront.net" crossorigin />
     <link rel="dns-prefetch" href="//d2xsxph8kpxj0f.cloudfront.net" />
     <link rel="dns-prefetch" href="//www.google.com" />
+    <link rel="preconnect" href="https://files.manuscdn.com" crossorigin />
+    <link rel="dns-prefetch" href="//files.manuscdn.com" />
 
     <!-- Theme color for mobile browsers -->
     <meta name="theme-color" content="#0D1B2A" />
@@ -43,7 +45,7 @@
       "name": "VOGT Bestattungen",
       "alternateName": "Bestattungen Vogt Leonie",
       "description": "VOGT Bestattungen – Ihre persoenliche Bestatterin mit Herz in Dettingen unter Teck und Kirchheim unter Teck. Leonie Vogt begleitet Sie wuerdevolll, persoenlich und 24/7 erreichbar.",
-      "url": "https://www.vogtbestattung.de",
+      "url": "https://vogtbestattung.de",
       "telephone": "+4915566866603",
       "email": "info@vogtbestattung.de",
       "address": {
@@ -110,11 +112,13 @@
     <link rel="preload" as="font" type="font/woff2" href="/fonts/rP2Hp2ywxg089UriCZOIHQ.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2" crossorigin />
 
-    <!-- Preload LCP hero image (Leonie portrait) -->
+    <!-- Preload LCP hero image (Leonie portrait) with responsive srcset -->
     <link
       rel="preload"
       as="image"
       href="https://d2xsxph8kpxj0f.cloudfront.net/310519663451841155/V2n7PhE4HHx92aTiXbF8Ev/leonie-portrait-hq_c2dcb1d8.webp"
+      imagesrcset="/manus-storage/leonie-hq-400w_428d6e13.webp 400w, /manus-storage/leonie-hq-700w_63a18fe3.webp 700w, https://d2xsxph8kpxj0f.cloudfront.net/310519663451841155/V2n7PhE4HHx92aTiXbF8Ev/leonie-portrait-hq_c2dcb1d8.webp 944w"
+      imagesizes="(max-width: 768px) 0px, (max-width: 1280px) 50vw, 700px"
       fetchpriority="high"
     />
   </head>

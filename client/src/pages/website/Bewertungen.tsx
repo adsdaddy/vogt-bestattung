@@ -168,7 +168,7 @@ export default function Bewertungen() {
     "@context": "https://schema.org",
     "@type": "FuneralHome",
     "name": "Vogt Bestattungen – Ihre Bestatterin mit Herz",
-    "url": "https://www.vogtbestattung.de",
+    "url": "https://vogtbestattung.de",
     "aggregateRating": {
       "@type": "AggregateRating",
       "ratingValue": avgRating,

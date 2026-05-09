@@ -8,7 +8,7 @@ export const COMPANY = {
   phone: "015 566 866 603",
   phoneTel: "+4915566866603",
   email: "info@vogtbestattung.de",
-  website: "www.vogtbestattung.de",
+  website: "vogtbestattung.de",
   address: "Kelterstraße 69",
   postcode: "73265",
   city: "Dettingen unter Teck",
@@ -38,6 +38,8 @@ export const ASSETS = {
   logoHeartPng:  `${CDN}/logo-heart_5903959f.png`,
   logoWordmark:  `${CDN}/logo-wordmark_a6cef766.webp`,
   leonieHQ:      `${CDN}/leonie-portrait-hq_c2dcb1d8.webp`,
+  leonieHQ700w:  `/manus-storage/leonie-hq-700w_63a18fe3.webp`,
+  leonieHQ400w:  `/manus-storage/leonie-hq-400w_428d6e13.webp`,
 
   // ── Stock / nature images (original CDN) ──────────────────────────────────
   imgLeafRock:      `${CDN}/img-leaf-rock_d9a05683.webp`,
@@ -50,6 +52,8 @@ export const ASSETS = {
   imgLightForest:   `${CDN}/img-light-forest_461057ed.webp`,
   imgWhiteBlossoms: `${CDN}/img-white-blossoms_f46e6e56.webp`,
   imgLeoniePortrait:`${CDN}/img-leonie-portrait_ac0f917a.webp`,
+  imgLeoniePortrait640w: `/manus-storage/leonie-portrait-640w_89e2a497.webp`,
+  imgLeoniePortrait400w: `/manus-storage/leonie-portrait-400w_764cc50b.webp`,
 
   // ── Team & Partner (original CDN) ─────────────────────────────────────────
   leoniePortrait2:  `${CDN}/leonie-portrait-2_c3e1f43d.webp`,

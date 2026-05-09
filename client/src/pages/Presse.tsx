@@ -15,7 +15,7 @@ import SEO, { breadcrumbSchema, localBusinessSchema } from "../components/SEO";
 
 // -- CDN base (reused for OG image) -------------------------------------------
 const CDN = "https://d2xsxph8kpxj0f.cloudfront.net/310519663451841155/V2n7PhE4HHx92aTiXbF8Ev";
-const SITE_URL = "https://www.vogtbestattung.de";
+const SITE_URL = "https://vogtbestattung.de";
 
 // -- JSON-LD: NewsArticle ------------------------------------------------------
 const newsArticleSchema = {

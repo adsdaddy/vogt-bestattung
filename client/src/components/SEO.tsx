@@ -6,7 +6,7 @@
 import { Helmet } from "react-helmet-async";
 import { COMPANY } from "../../../shared/company";
 
-const SITE_URL = "https://www.vogtbestattung.de";
+const SITE_URL = "https://vogtbestattung.de";
 const OG_IMAGE = "https://d2xsxph8kpxj0f.cloudfront.net/310519663451841155/V2n7PhE4HHx92aTiXbF8Ev/leonie-portrait-hq_c2dcb1d8.webp";
 
 interface SEOProps {

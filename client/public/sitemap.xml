@@ -1,40 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <!-- MAIN PAGES -->
-  <url><loc>https://www.vogtbestattung.de/</loc><lastmod>2026-05-09</lastmod><priority>1.0</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://www.vogtbestattung.de/im-trauerfall</loc><lastmod>2026-05-09</lastmod><priority>0.9</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://www.vogtbestattung.de/bestattungsvorsorge</loc><lastmod>2026-05-08</lastmod><priority>0.9</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://www.vogtbestattung.de/trauerbegleitung</loc><lastmod>2026-05-09</lastmod><priority>0.9</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://www.vogtbestattung.de/ueber-uns</loc><lastmod>2026-05-09</lastmod><priority>0.8</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://www.vogtbestattung.de/kontakt</loc><lastmod>2026-05-09</lastmod><priority>0.8</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://www.vogtbestattung.de/faq</loc><lastmod>2026-05-09</lastmod><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://vogtbestattung.de/</loc><lastmod>2026-05-09</lastmod><priority>1.0</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://vogtbestattung.de/im-trauerfall</loc><lastmod>2026-05-09</lastmod><priority>0.9</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://vogtbestattung.de/bestattungsvorsorge</loc><lastmod>2026-05-08</lastmod><priority>0.9</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://vogtbestattung.de/trauerbegleitung</loc><lastmod>2026-05-09</lastmod><priority>0.9</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://vogtbestattung.de/ueber-uns</loc><lastmod>2026-05-09</lastmod><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://vogtbestattung.de/kontakt</loc><lastmod>2026-05-09</lastmod><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://vogtbestattung.de/faq</loc><lastmod>2026-05-09</lastmod><priority>0.8</priority><changefreq>monthly</changefreq></url>
   <!-- BESTATTUNGSARTEN -->
-  <url><loc>https://www.vogtbestattung.de/bestattungsarten</loc><lastmod>2026-05-09</lastmod><priority>0.9</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://www.vogtbestattung.de/bestattungsarten/erdbestattung</loc><lastmod>2026-05-09</lastmod><priority>0.8</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://www.vogtbestattung.de/bestattungsarten/feuerbestattung</loc><lastmod>2026-05-09</lastmod><priority>0.8</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://www.vogtbestattung.de/bestattungsarten/einaescherung</loc><lastmod>2026-05-09</lastmod><priority>0.8</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://www.vogtbestattung.de/bestattungsarten/baumbestattung</loc><lastmod>2026-05-09</lastmod><priority>0.8</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://www.vogtbestattung.de/bestattungsarten/anonyme-bestattung</loc><lastmod>2026-05-09</lastmod><priority>0.7</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://www.vogtbestattung.de/bestattungsarten/seebestattung</loc><lastmod>2026-05-09</lastmod><priority>0.7</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://www.vogtbestattung.de/bestattungsarten/luftbestattung</loc><lastmod>2026-05-09</lastmod><priority>0.7</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://www.vogtbestattung.de/bestattungsarten/diamantbestattung</loc><lastmod>2026-05-09</lastmod><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://vogtbestattung.de/bestattungsarten</loc><lastmod>2026-05-09</lastmod><priority>0.9</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://vogtbestattung.de/bestattungsarten/erdbestattung</loc><lastmod>2026-05-09</lastmod><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://vogtbestattung.de/bestattungsarten/feuerbestattung</loc><lastmod>2026-05-09</lastmod><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://vogtbestattung.de/bestattungsarten/einaescherung</loc><lastmod>2026-05-09</lastmod><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://vogtbestattung.de/bestattungsarten/baumbestattung</loc><lastmod>2026-05-09</lastmod><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://vogtbestattung.de/bestattungsarten/anonyme-bestattung</loc><lastmod>2026-05-09</lastmod><priority>0.7</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://vogtbestattung.de/bestattungsarten/seebestattung</loc><lastmod>2026-05-09</lastmod><priority>0.7</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://vogtbestattung.de/bestattungsarten/luftbestattung</loc><lastmod>2026-05-09</lastmod><priority>0.7</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://vogtbestattung.de/bestattungsarten/diamantbestattung</loc><lastmod>2026-05-09</lastmod><priority>0.8</priority><changefreq>monthly</changefreq></url>
 
   <!-- LOCAL LANDING PAGES -->
-  <url><loc>https://www.vogtbestattung.de/bestatter/kirchheim-teck</loc><lastmod>2026-05-09</lastmod><priority>0.9</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://www.vogtbestattung.de/bestatter/dettingen</loc><lastmod>2026-05-09</lastmod><priority>0.9</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://www.vogtbestattung.de/bestatter/weilheim-teck</loc><lastmod>2026-05-09</lastmod><priority>0.8</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://www.vogtbestattung.de/bestatter/bissingen</loc><lastmod>2026-05-09</lastmod><priority>0.8</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://www.vogtbestattung.de/bestatter/lenningen</loc><lastmod>2026-05-09</lastmod><priority>0.8</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://www.vogtbestattung.de/bestatter/owen</loc><lastmod>2026-05-09</lastmod><priority>0.7</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://www.vogtbestattung.de/bestatter/holzmaden</loc><lastmod>2026-05-09</lastmod><priority>0.7</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://vogtbestattung.de/bestatter/kirchheim-teck</loc><lastmod>2026-05-09</lastmod><priority>0.9</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://vogtbestattung.de/bestatter/dettingen</loc><lastmod>2026-05-09</lastmod><priority>0.9</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://vogtbestattung.de/bestatter/weilheim-teck</loc><lastmod>2026-05-09</lastmod><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://vogtbestattung.de/bestatter/bissingen</loc><lastmod>2026-05-09</lastmod><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://vogtbestattung.de/bestatter/lenningen</loc><lastmod>2026-05-09</lastmod><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://vogtbestattung.de/bestatter/owen</loc><lastmod>2026-05-09</lastmod><priority>0.7</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://vogtbestattung.de/bestatter/holzmaden</loc><lastmod>2026-05-09</lastmod><priority>0.7</priority><changefreq>monthly</changefreq></url>
   <!-- NEUE SEITEN -->
-  <url><loc>https://www.vogtbestattung.de/nachhaltigkeit</loc><lastmod>2026-05-09</lastmod><priority>0.7</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://www.vogtbestattung.de/oase-der-ewigkeit</loc><lastmod>2026-05-09</lastmod><priority>0.7</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://vogtbestattung.de/nachhaltigkeit</loc><lastmod>2026-05-09</lastmod><priority>0.7</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://vogtbestattung.de/oase-der-ewigkeit</loc><lastmod>2026-05-09</lastmod><priority>0.7</priority><changefreq>monthly</changefreq></url>
   <!-- BEWERTUNGEN -->
-  <url><loc>https://www.vogtbestattung.de/bewertungen</loc><lastmod>2026-05-09</lastmod><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://vogtbestattung.de/bewertungen</loc><lastmod>2026-05-09</lastmod><priority>0.8</priority><changefreq>monthly</changefreq></url>
   <!-- PRESSE -->
-  <url><loc>https://www.vogtbestattung.de/presse</loc><lastmod>2026-05-08</lastmod><priority>0.6</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://vogtbestattung.de/presse</loc><lastmod>2026-05-08</lastmod><priority>0.6</priority><changefreq>monthly</changefreq></url>
   <!-- LEGAL -->
-  <url><loc>https://www.vogtbestattung.de/impressum</loc><lastmod>2026-05-08</lastmod><priority>0.3</priority><changefreq>yearly</changefreq></url>
-  <url><loc>https://www.vogtbestattung.de/datenschutz</loc><lastmod>2026-05-08</lastmod><priority>0.3</priority><changefreq>yearly</changefreq></url>
+  <url><loc>https://vogtbestattung.de/impressum</loc><lastmod>2026-05-08</lastmod><priority>0.3</priority><changefreq>yearly</changefreq></url>
+  <url><loc>https://vogtbestattung.de/datenschutz</loc><lastmod>2026-05-08</lastmod><priority>0.3</priority><changefreq>yearly</changefreq></url>
 </urlset>
