@@ -118,7 +118,7 @@ const arten: Record<string, BestattungsartData> = {
     ],
     process: [
       { step: "01", label: "Beratung & Wahl", desc: "Wir erklären alle Optionen und begleiten Sie bei der Wahl des passenden Angebots." },
-      { step: "02", label: "Einaescherung", desc: "Wir koordinieren die Kremation und alle Formalitäten." },
+      { step: "02", label: "Einäscherung", desc: "Wir koordinieren die Kremation und alle Formalitäten." },
       { step: "03", label: "Trauerfeier", desc: "Auf Wunsch gestalten wir eine persönliche Abschiedsfeier." },
       { step: "04", label: "Beisetzung / Einpflanzung", desc: "Würdevolle Beisetzung oder spätere Einpflanzung des Baumes am Wunschort." },
     ],
@@ -261,46 +261,6 @@ const arten: Record<string, BestattungsartData> = {
     ],
     relatedArts: ["einaescherung", "baumbestattung", "seebestattung"],
   },
-  "luftbestattung": {
-    title: "Luftbestattung",
-    subtitle: "Hoch hinaus — Asche dem Wind übergeben",
-    heroImg: ASSETS.bestattungLuft,
-    seoTitle: "Luftbestattung Kirchheim Teck | Vogt Bestattungen",
-    icon: "🕊️",
-    color: "#1E40AF",
-    intro: "Die Luftbestattung ist eine besondere, symbolreiche Abschiedsform: Die Asche des Verstorbenen wird aus einem Flugzeug oder Heißluftballon über einer bestimmten Region verstreut.",
-    description: [
-      "Bei einer Luftbestattung wird die Asche des Verstorbenen aus einem Flugzeug oder Heißluftballon in die Luft verstreut. Diese Bestattungsform ist besonders für Menschen geeignet, die das Fliegen, die Weite des Himmels oder die Freiheit liebten.",
-      "Vogt Bestattungen koordiniert die Luftbestattung mit zertifizierten Partnern. Wir kümmern uns um alle Formalitäten, die Überführung der Urne und die Koordination des Fluges. Angehörige können auf Wunsch an Bord sein.",
-    ],
-    benefits: [
-      "Symbolreicher Abschied in die Weite des Himmels",
-      "Angehörige können auf Wunsch an Bord sein",
-      "Wir übernehmen alle Genehmigungen",
-      "Besonders für Freiheitsliebende geeignet",
-    ],
-    process: [
-      { step: "01", label: "Beratung & Wunschgebiet", desc: "Wir besprechen das gewünschte Gebiet und alle Optionen." },
-      { step: "02", label: "Einäscherung", desc: "Koordination der Kremation und Urnenübergabe." },
-      { step: "03", label: "Genehmigungen", desc: "Wir übernehmen alle Behördengänge und Formalitäten." },
-      { step: "04", label: "Luftbestattung", desc: "Verstreuung der Asche mit zertifiziertem Partner — auf Wunsch mit Angehörigen." },
-    ],
-    details: [
-      { label: "Durchführung", value: "Flugzeug oder Heißluftballon" },
-      { label: "Angehörige", value: "Können auf Wunsch an Bord sein" },
-      { label: "Genehmigung", value: "Wir übernehmen alle Formalitäten" },
-      { label: "Region", value: "Über der Teck-Region oder Wunschgebiet" },
-      { label: "Partner", value: "Zertifizierte Luftbestattungsanbieter" },
-      { label: "Besonderheit", value: "Sehr persönlich und symbolreich" },
-    ],
-    faq: [
-      { q: "Ist eine Luftbestattung in Deutschland erlaubt?", a: "Ja, unter bestimmten Bedingungen. Sie muss über zertifizierte Anbieter durchgeführt werden. Wir übernehmen alle Formalitäten." },
-      { q: "Können Angehörige beim Verstreuen dabei sein?", a: "Ja. Auf Wunsch können Angehörige an Bord des Flugzeugs oder Heißluftballons sein und persönlich Abschied nehmen." },
-      { q: "Über welchem Gebiet wird die Asche verstreut?", a: "Das Gebiet kann nach Wunsch gewählt werden — über der Heimatregion, einem Lieblingsort oder einem symbolträchtigen Ort. Wir koordinieren alles mit dem Anbieter." },
-      { q: "Was kostet eine Luftbestattung?", a: "Die Kosten variieren je nach Anbieter und Wunschgebiet. Wir beraten Sie transparent zu allen Kosten und finden gemeinsam die passende Lösung." },
-    ],
-    relatedArts: ["seebestattung", "baumbestattung", "feuerbestattung"],
-  },
   "seebestattung": {
     title: "Seebestattung",
     subtitle: "Ein letzter Abschied auf dem Wasser",
@@ -340,7 +300,7 @@ const arten: Record<string, BestattungsartData> = {
       { q: "Was ist eine Seeurne?", a: "Eine Seeurne ist eine biologisch abbaubare Urne, die speziell für Seebestattungen entwickelt wurde. Sie löst sich nach der Beisetzung im Wasser auf." },
       { q: "Erhalten wir die genaue Beisetzungsstelle?", a: "Ja. Sie erhalten die GPS-Koordinaten der Beisetzungsstelle — so können Angehörige den Ort auf einer Karte markieren und sich gedanklich dorthin begeben." },
     ],
-    relatedArts: ["feuerbestattung", "luftbestattung", "baumbestattung"],
+    relatedArts: ["feuerbestattung", "seebestattung", "baumbestattung"],
   },
   "diamantbestattung": {
     title: "Diamantbestattung",
@@ -391,7 +351,6 @@ const artLabels: Record<string, string> = {
   "einaescherung": "Einäscherung",
   "erdbestattung": "Erdbestattung",
   "feuerbestattung": "Feuerbestattung",
-  "luftbestattung": "Luftbestattung",
   "seebestattung": "Seebestattung",
   "diamantbestattung": "Diamantbestattung",
 };
@@ -726,10 +685,14 @@ export default function Bestattungsart() {
               { icon: "🔒", label: "SSL-gesichert" },
               { icon: "🛡️", label: "DSGVO-konform" },
               { icon: "⭐", label: "5,0 / 24 Bewertungen" },
-              { icon: "♥️", label: "24/7 persönlich erreichbar" },
+              { icon: "heart-svg", label: "24/7 persönlich erreichbar" },
             ].map(b => (
               <div key={b.label} style={{ display: "flex", alignItems: "center", gap: "0.375rem", padding: "0.375rem 0.875rem", borderRadius: "9999px", border: "1px solid rgba(13,27,42,0.12)", background: "rgba(13,27,42,0.03)" }}>
+                {b.icon === "heart-svg" ? (
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="#DDAA2A" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              ) : (
                 <span style={{ fontSize: "0.8125rem" }}>{b.icon}</span>
+              )}
                 <span style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 400, fontSize: "0.6875rem", letterSpacing: "0.05em", color: "#6B7280" }}>{b.label}</span>
               </div>
             ))}

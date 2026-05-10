@@ -386,18 +386,18 @@ export default function Kontakt() {
 
             {/* Opening hours */}
             <div className="p-6 rounded-2xl mb-8" style={{ background: C.cream, border: `1px solid rgba(221,170,42,0.2)` }}>
-              <p className="section-label mb-4">Öffnungszeiten</p>
+              <p className="section-label mb-4">Erreichbarkeit</p>
               <div className="flex flex-col gap-2" style={{ fontFamily: "'DM Sans', sans-serif" }}>
                 <div className="flex justify-between text-sm">
-                  <span style={{ color: C.anthracite }}>Montag</span>
-                  <span style={{ color: C.navy, fontWeight: 600 }}>10:00 – 11:30 Uhr</span>
+                  <span style={{ color: C.anthracite }}>Telefonisch</span>
+                  <span style={{ color: C.navy, fontWeight: 600 }}>24/7 erreichbar</span>
                 </div>
                 <div className="flex justify-between text-sm">
-                  <span style={{ color: C.anthracite }}>Donnerstag</span>
-                  <span style={{ color: C.navy, fontWeight: 600 }}>16:00 – 17:30 Uhr</span>
+                  <span style={{ color: C.anthracite }}>Termine</span>
+                  <span style={{ color: C.navy, fontWeight: 600 }}>nach Absprache</span>
                 </div>
                 <div className="pt-2 text-xs" style={{ color: C.stone }}>
-                  Termine nach Vereinbarung · 24/7 telefonisch erreichbar
+                  Kein Anrufbeantworter · immer persönlich erreichbar
                 </div>
               </div>
             </div>

@@ -389,3 +389,14 @@
 - [x] Add sizes attribute to foggy forest background (1920px served, mobile ~390px displayed) — aria-hidden, no srcset needed
 - [x] Add preconnect hints for d2xsxph8kpxj0f.cloudfront.net and files.manuscdn.com in index.html
 - [ ] Add responsive srcset/sizes to all 8 Bestattungsarten card images (600px served, 274px displayed on desktop) — CDN does not support resizing
+
+## Bewertungen — Alle 24 Google-Rezensionen
+- [x] Alle 24 echten Google-Bewertungen von vogtbestattung.de in Bewertungen.tsx eintragen
+
+## Luftbestattung entfernen
+- [x] Luftbestattung-Inhalt in Backup-Datei sichern
+- [x] Luftbestattung aus Home.tsx (bestattungsarten-Array) entfernen
+- [x] Luftbestattung aus Bestattungsarten.tsx entfernen
+- [x] Luftbestattung-Route aus App.tsx entfernen
+- [x] Luftbestattung aus sitemap.xml entfernen
+- [x] Luftbestattung aus Navigation/Footer entfernen

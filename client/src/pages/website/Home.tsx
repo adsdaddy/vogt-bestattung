@@ -223,7 +223,6 @@ const bestattungsarten = [
   { slug: "seebestattung",       title: "Seebestattung",       desc: "Ein letzter Abschied auf dem Wasser — wir koordinieren alles.",                  img: ASSETS.bestattungSeeSm,           img300: ASSETS.bestattungSee300w },
   { slug: "anonyme-bestattung",  title: "Anonyme Bestattung",  desc: "Würdevoll und diskret — ohne namentliche Kennzeichnung.",                        img: ASSETS.bestattungAnonymSm,        img300: ASSETS.bestattungAnonym300w },
   { slug: "einaescherung",       title: "Einäscherung",        desc: "Kremation mit anschließender Urnenbeisetzung nach Ihren Wünschen.",               img: ASSETS.bestattungEinaescherungSm, img300: ASSETS.bestattungEinaescherung300w },
-  { slug: "luftbestattung",      title: "Luftbestattung",      desc: "Asche wird aus der Luft verstreut — ein Abschied in die Weite.",                 img: ASSETS.bestattungLuftSm,          img300: ASSETS.bestattungLuft300w },
   { slug: "diamantbestattung",   title: "Diamantbestattung",   desc: "Aus der Asche wird ein echter Diamant — ein unvergängliches Andenken.",          img: ASSETS.bestattungDiamantSm,       img300: ASSETS.bestattungDiamant300w },
 ];
 
@@ -1069,9 +1068,8 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
                   </div>
                 </div>
                 {[
-                  { day: "Infostunde Montag",    time: "10:00 – 11:30 Uhr" },
-                  { day: "Infostunde Donnerstag",time: "16:00 – 17:30 Uhr" },
-                  { day: "Termine",              time: "nach Vereinbarung" },
+                  { day: "Telefonisch",           time: "24/7 erreichbar" },
+                  { day: "Termine",              time: "nach Absprache" },
                 ].map(({ day, time }) => (
                   <div key={day} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0.625rem 0", borderBottom: `1px solid rgba(221,170,42,0.1)`, fontFamily: "'DM Sans', sans-serif" }}>
                     <span style={{ fontWeight: 400, fontSize: "0.875rem", color: C.anthracite }}>{day}</span>

@@ -44,14 +44,6 @@ const arten = [
     span: "",
   },
   {
-    slug: "luftbestattung",
-    title: "Luftbestattung",
-    desc: "Die Asche wird aus einem Flugzeug oder Heißluftballon verstreut — für Menschen, die die Freiheit liebten.",
-    img: ASSETS.bestattungLuftSm,
-    tag: "Besonders",
-    span: "",
-  },
-  {
     slug: "anonyme-bestattung",
     title: "Anonyme Bestattung",
     desc: "Würdevoll und diskret — ohne namentliche Kennzeichnung. Für Menschen, die keinen festen Grabort wünschen.",

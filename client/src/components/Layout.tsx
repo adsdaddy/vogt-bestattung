@@ -37,7 +37,6 @@ const bestattungsartenLinks = [
   { href: "/bestattungsarten/einaescherung",      label: "Einäscherung",        icon: "✨" },
   { href: "/bestattungsarten/seebestattung",      label: "Seebestattung",       icon: "🌊" },
   { href: "/bestattungsarten/anonyme-bestattung", label: "Anonyme Bestattung",  icon: "🌿" },
-  { href: "/bestattungsarten/luftbestattung",     label: "Luftbestattung",      icon: "🕊️" },
   { href: "/bestattungsarten/diamantbestattung",   label: "Diamantbestattung",    icon: "💎" },
 ];
 
@@ -434,8 +433,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <p><a href={`tel:${COMPANY.phoneTel}`} className="hover:text-white transition-colors" style={{ color: C.gold }}>{COMPANY.phone}</a></p>
               <p><a href={`mailto:${COMPANY.email}`} className="hover:text-white transition-colors">{COMPANY.email}</a></p>
               <p className="text-xs pt-2" style={{ color: "rgba(255,255,255,0.72)" }}>
-                Mo 10–11:30 Uhr · Do 16–17:30 Uhr<br />
-                Termine nach Vereinbarung
+                24/7 Erreichbar<br />
+                Termine nach Absprache
               </p>
             </address>
           </div>
@@ -453,7 +452,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </span>
           <span className="flex items-center gap-1.5">
             <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: '#DDAA2A' }}><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            Geprüfter Bestattungsbetrieb
+            Handwerkskammer-zertifiziert
           </span>
           <span className="flex items-center gap-1.5">
             <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: '#DDAA2A' }}><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
