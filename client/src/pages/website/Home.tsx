@@ -268,7 +268,7 @@ const processSteps = [
   { step: "01", title: "Erster Anruf",         desc: "Sie rufen uns an, rund um die Uhr, persönlich. Kein Anrufbeantworter, keine Warteschleife. Wir sind sofort für Sie da." },
   { step: "02", title: "Persönliche Beratung", desc: "Ich komme zu Ihnen oder wir sprechen in Ruhe am Telefon. Kostenlos, unverbindlich, ohne Druck." },
   { step: "03", title: "Gemeinsame Planung",   desc: "Wir gestalten den Abschied ganz nach Ihren Wünschen, von der Bestattungsart bis zu jedem Detail der Abschiednahme." },
-  { step: "04", title: "Würdevolle Begleitung",desc: "Wir übernehmen alle Formalitäten und begleiten Sie und Ihre Familie durch den gesamten Prozess, einfühlsam und zuverlässig." },
+  { step: "04", title: "Begleitung bis zum Schluss",desc: "Wir kümmern uns um alle Formalitäten und sind für Sie und Ihre Familie da, von der ersten Stunde bis zur letzten." },
 ];
 
 /* -- Review Card ----------------------------------------------------------- */
@@ -501,7 +501,7 @@ export default function Home() {
 
           {/* Body */}
           <p className="animate-hero-delay-2" style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "1.0625rem", lineHeight: 1.7, color: "rgba(245,245,247,0.65)", maxWidth: "32rem", marginBottom: "2.5rem" }}>
-Bestatter, die Ihnen nah sind, sind nicht immer nah. Wir sind es. Persönlich, würdevoll und rund um die Uhr, für Sie da, wo immer Sie uns brauchen.
+Wenn jemand stirbt, brauchen Sie keinen Dienstleister. Sie brauchen jemanden, der wirklich da ist. Ich bin rund um die Uhr erreichbar, komme zu Ihnen und begleite Sie durch alles.
           </p>
 
           {/* CTAs */}
@@ -766,7 +766,7 @@ Bestatter, die Ihnen nah sind, sind nicht immer nah. Wir sind es. Persönlich, w
               Bestatterin aus<br /><em style={{ fontStyle: "italic", color: C.gold, fontWeight: 300 }}>Berufung & Überzeugung</em>
             </h2>
             <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", lineHeight: 1.75, color: C.anthracite, marginBottom: "1rem" }}>
-              Ich glaube, dass jeder Mensch einen Abschied verdient, der seiner Einzigartigkeit gerecht wird. Als Bestatterin aus Dettingen unter Teck begleite ich mit echtem Einfühlungsvermögen, nicht als Dienstleisterin, sondern als Mensch.
+              Ich bin Bestatterin, weil ich glaube, dass ein Abschied so sein sollte, wie der Mensch war, der gegangen ist. Ich komme aus Dettingen unter Teck, kenne die Region und nehme mir Zeit für Sie, nicht fünf Minuten, sondern so lange wie Sie brauchen.
             </p>
             <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", lineHeight: 1.75, color: C.stone, marginBottom: "2.5rem" }}>
 "Bestatter in der Nähe" sind nicht zwangsläufig Bestatter, die Ihnen auch nahe sind. Ich bin nicht ortsgebunden und komme auch zu Ihnen, weit über die Region hinaus.
@@ -823,7 +823,7 @@ Bestatter, die Ihnen nah sind, sind nicht immer nah. Wir sind es. Persönlich, w
               { label: "Oase der Ewigkeit",             desc: "Einzigartiger Bestattungsort in den Schweizer Alpen." },
               { label: "VuB-Mitglied",                 desc: "Verband unabhängiger Bestatter, für Qualität und Transparenz." },
               { label: "Bestattungstreuhand",          desc: "Ihr Vorsorgekapital ist sicher und gesetzlich geschützt." },
-              { label: "Trauerbegleitung für Kinder",  desc: "Zertifizierte Trauerbegleitung für Kinder, einfühlsam und professionell." },
+              { label: "Trauerbegleitung für Kinder",  desc: "Ich begleite auch Kinder in der Trauer, mit Erfahrung und auf Augenhöhe." },
             ].map((t, i) => {
               const ref = useReveal(i * 60);
               return (
@@ -852,7 +852,7 @@ Bestatter, die Ihnen nah sind, sind nicht immer nah. Wir sind es. Persönlich, w
                 Was Familien<br /><em style={{ fontStyle: "italic", color: C.gold, fontWeight: 300 }}>wirklich sagen.</em>
               </h2>
               <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", lineHeight: 1.8, color: C.stone, marginTop: "1rem", maxWidth: "38ch" }}>
-                Echte Erfahrungen von Familien, die wir in ihrer schwersten Zeit begleiten durften.
+                Was Familien über uns sagen, die wir begleiten durften.
               </p>
             </div>
             {/* Google Rating Badge */}
@@ -968,7 +968,7 @@ Bestatter, die Ihnen nah sind, sind nicht immer nah. Wir sind es. Persönlich, w
                 Ihr Bestatter, überregional für Sie da
               </div>
               <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.8125rem", color: C.stone, maxWidth: "22rem", lineHeight: 1.6 }}>
-                Bestatter in der Nähe sind nicht immer wirklich nah. Wir sind es, persönlich und ohne Umwege, auch weit über die Teck-Region hinaus.
+                Ich bin nicht an einen Ort gebunden. Ich komme zu Ihnen, egal wo Sie sind, auch weit über die Teck-Region hinaus.
               </p>
             </div>
             <div style={{ width: "1px", height: "3rem", background: "rgba(221,170,42,0.3)", flexShrink: 0 }} className="hidden md:block" />
@@ -1225,7 +1225,7 @@ Bestatter, die Ihnen nah sind, sind nicht immer nah. Wir sind es. Persönlich, w
             <p
               style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "1rem", lineHeight: 1.8, color: C.stone, maxWidth: "600px", margin: "0 auto" }}
             >
-              Ein einzigartiger Bestattungsort in den Schweizer Alpen, naturverbunden, würdevoll und unvergesslich.
+              Ein besonderer Bestattungsort in den Schweizer Alpen, mitten in der Natur, für Menschen, die etwas anderes wollten.
             </p>
           </div>
 

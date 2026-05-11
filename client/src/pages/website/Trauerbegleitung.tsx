@@ -41,7 +41,7 @@ export default function Trauerbegleitung() {
           style={{ background: `linear-gradient(to bottom, ${C.navy} 0%, rgba(13,27,42,0.88) 100%)` }}
         />
         <div className="relative z-10 max-w-4xl mx-auto text-center animate-hero">
-          <p className="section-label mb-4" style={{ color: C.gold }}>Einzigartig in der Region</p>
+          <p className="section-label mb-4" style={{ color: C.gold }}>Trauerbegleitung in der Teck-Region</p>
           <h1 className="display-heading mb-6" style={{ color: C.white }}>
             Trauerbegleitung<br />
             <em style={{ color: C.gold }}>für Kinder & Familien</em>
@@ -50,7 +50,7 @@ export default function Trauerbegleitung() {
             className="text-lg max-w-2xl mx-auto mb-10 animate-hero-delay-2"
             style={{ color: "rgba(255,255,255,0.65)", fontFamily: "'DM Sans', sans-serif" }}
           >
-Als zertifizierte Trauerbegleiterin für Kinder begleite ich Familien durch den Verlust, einfühlsam, fachkundig und mit offenem Herzen.
+Als zertifizierte Trauerbegleiterin für Kinder begleite ich Familien durch den Verlust. Mit Erfahrung, Ruhe und einem offenen Ohr.
           </p>
           <a
             href={`tel:${COMPANY.phoneTel}`}
@@ -74,7 +74,7 @@ Als zertifizierte Trauerbegleiterin für Kinder begleite ich Familien durch den 
               altersgerechte Begleitung, die ihnen hilft, den Verlust zu verstehen und zu verarbeiten.
             </p>
             <p className="text-base leading-relaxed mb-4" style={{ color: C.stone, fontFamily: "'DM Sans', sans-serif" }}>
-              Als zertifizierte Trauerbegleiterin für Kinder begleite ich Kinder ab dem Vorschulalter mit kreativen, spielerischen und einfühlsamen Methoden. Erwachsene haben allzu oft das Sensorium verloren, kindgerecht und angepasst an kindliche Vorstellungswelten vom Sterben auf betroffene Kinder zuzugehen.
+              Als zertifizierte Trauerbegleiterin für Kinder begleite ich Kinder ab dem Vorschulalter mit kreativen und spielerischen Methoden. Erwachsene haben allzu oft das Sensorium verloren, kindgerecht und angepasst an kindliche Vorstellungswelten vom Sterben auf betroffene Kinder zuzugehen.
             </p>
             <p className="text-base leading-relaxed mb-4" style={{ color: C.stone, fontFamily: "'DM Sans', sans-serif" }}>
               Was erzähle ich meinem Kind? Was sage ich vor und was nach einem Sterbefall? Gibt es Dinge, die ich vermeiden sollte? Mit altersgerechter Zuwendung und sachbezogenen Materialien wie Kinderbüchern und Malvorlagen lassen sich viele Fragen selbstverständlich beantworten und der Tod wird natürlich begreifbar.
@@ -102,7 +102,7 @@ Als zertifizierte Trauerbegleiterin für Kinder begleite ich Familien durch den 
           <div className="scroll-fade-right">
             <LazyImg
               src={ASSETS.trosttiger}
-              alt="Trosttiger, individuelles Trauerbegleitungs-Angebot für Kinder von VOGT Bestattungen"
+              alt="Trosttiger, Trauerbegleitungs-Angebot für Kinder von VOGT Bestattungen"
               className="w-full rounded-2xl object-cover hover-reveal"
               style={{ maxHeight: "480px", boxShadow: "0 20px 60px rgba(0,0,0,0.1)" }}
               width="600"

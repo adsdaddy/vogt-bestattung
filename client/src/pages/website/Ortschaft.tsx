@@ -40,8 +40,8 @@ const ortschaften: Record<string, {
     name: "Kirchheim unter Teck",
     district: "Landkreis Esslingen",
     km: "4 km",
-    description: "Als Ihre Bestatterin aus der Region begleiten wir Familien aus Kirchheim unter Teck und Umgebung mit Würde, Wärme und persönlichem Engagement.",
-    seoText: "Vogt Bestattungen ist Ihr vertrauensvoller Bestatter in Kirchheim unter Teck. Wir bieten alle Bestattungsarten an, Erdbestattung, Feuerbestattung, FriedWald® und Seebestattung, sowie zertifizierte Trauerbegleitung für Kinder und Erwachsene. Rufen Sie uns an: 24 Stunden, 7 Tage die Woche.",
+    description: "Als Bestatterin aus der Region sind wir für Familien aus Kirchheim unter Teck und Umgebung da, Wärme und persönlichem Engagement.",
+    seoText: "Vogt Bestattungen ist Ihr Bestatter in Kirchheim unter Teck. Wir bieten alle Bestattungsarten an, Erdbestattung, Feuerbestattung, FriedWald® und Seebestattung, sowie zertifizierte Trauerbegleitung für Kinder und Erwachsene. Rufen Sie uns an: 24 Stunden, 7 Tage die Woche.",
     img: ASSETS.imgLightForest,
     keywords: ["Bestatter Kirchheim Teck", "Bestattung Kirchheim", "Trauerbegleitung Kirchheim"],
   },
@@ -76,7 +76,7 @@ const ortschaften: Record<string, {
     name: "Lenningen",
     district: "Landkreis Esslingen",
     km: "8 km",
-    description: "Vogt Bestattungen begleitet Familien aus Lenningen und dem Lenninger Tal mit einfühlsamer, persönlicher Betreuung.",
+    description: "Vogt Bestattungen ist für Familien aus Lenningen und dem Lenninger Tal da, persönlich und ohne Umwegetreuung.",
     seoText: "Als Bestatter für Lenningen und das Lenninger Tal bieten wir alle Bestattungsarten an, von der klassischen Erdbestattung bis zur naturnahen FriedWald®-Bestattung. Wir sind rund um die Uhr für Sie da.",
     img: ASSETS.imgPoppyField,
     keywords: ["Bestatter Lenningen", "Bestattung Lenningen", "Bestatter Lenninger Tal"],
@@ -86,7 +86,7 @@ const ortschaften: Record<string, {
     district: "Landkreis Esslingen",
     km: "6 km",
     description: "Für Familien aus Owen sind wir der nahegelegene, persönliche Bestatter mit Herz.",
-    seoText: "Vogt Bestattungen begleitet Familien aus Owen (Teck) durch alle Phasen des Trauerfalls, von der Überführung über die Trauerfeier bis zur Nachsorge. Persönlich, würdevoll und 24/7 erreichbar.",
+    seoText: "Vogt Bestattungen ist für Familien aus Owen (Teck) da, von der Überführung über die Trauerfeier bis zur Nachsorge. Persönlich, würdevoll und 24/7 erreichbar.",
     img: ASSETS.imgSeagull,
     keywords: ["Bestatter Owen", "Bestattung Owen Teck"],
   },
@@ -122,7 +122,7 @@ export default function Ortschaft() {
     <Layout>
       <SEO
         title={`Bestatter ${ort.name} | VOGT Bestattungen`}
-        description={`Ihr Bestatter in ${ort.name}: VOGT Bestattungen begleitet Sie persönlich, würdevolle Bestattung & Trauerbegleitung. 24/7 erreichbar. ${ort.km} von Dettingen.`}
+        description={`Ihr Bestatter in ${ort.name}: VOGT Bestattungen ist für Sie da, persönlich und in der Regiongleitung. 24/7 erreichbar. ${ort.km} von Dettingen.`}
         canonical={`/bestatter/${params.ort}`}
         jsonLd={breadcrumbSchema([
           { name: "Startseite", url: "/" },
@@ -157,7 +157,7 @@ export default function Ortschaft() {
               Vogt Bestattungen für {ort.name}
             </p>
             <h2 className="text-3xl font-bold mb-6" style={{ color: C.navy, fontFamily: "'Playfair Display', serif" }}>
-              Persönlich. Würdevoll. Nah.
+              Persönlich. Nah. Für Sie da.
             </h2>
             <p className="text-base leading-relaxed mb-6" style={{ color: C.anthracite }}>{ort.seoText}</p>
             <div className="flex flex-col gap-2">

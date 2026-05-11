@@ -164,7 +164,7 @@ function SuccessMessage({ phone, phoneTel }: { phone: string; phoneTel: string }
         }}
       >
         Wir haben Ihre Anfrage erhalten und melden uns so schnell wie möglich bei Ihnen.
-        In dringenden Fällen stehen wir Ihnen jederzeit telefonisch zur Verfügung.
+        In dringenden Fällen erreichen Sie uns jederzeit telefonisch.
       </p>
 
       {/* Divider */}

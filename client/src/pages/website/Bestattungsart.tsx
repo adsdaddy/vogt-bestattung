@@ -56,7 +56,7 @@ interface BestattungsartData {
 const arten: Record<string, BestattungsartData> = {
   "anonyme-bestattung": {
     title: "Anonyme Bestattung",
-    subtitle: "Würdevoll und diskret, ohne namentliche Kennzeichnung",
+    subtitle: "Diskret, ohne namentliche Kennzeichnung",
     heroImg: ASSETS.bestattungAnonym,
     seoTitle: "Anonyme Bestattung Kirchheim Teck | Vogt Bestattungen",
     icon: "🌿",
@@ -68,7 +68,7 @@ const arten: Record<string, BestattungsartData> = {
       "Auf Wunsch organisieren wir eine kleine Trauerfeier im Familienkreis, bevor die Beisetzung stattfindet. So können Angehörige trotzdem Abschied nehmen, auch ohne festen Grabort.",
     ],
     benefits: [
-      "Würdevoller Abschied ohne Grabpflege-Verpflichtung",
+      "Kein Grab, das gepflegt werden muss",
       "Günstigste Bestattungsform",
       "Trauerfeier im Familienkreis auf Wunsch möglich",
       "Wir übernehmen alle Formalitäten diskret",
@@ -77,7 +77,7 @@ const arten: Record<string, BestattungsartData> = {
       { step: "01", label: "Kostenloser Erstkontakt", desc: "Leonie Vogt berät Sie persönlich, telefonisch oder vor Ort." },
       { step: "02", label: "Formalitäten & Überführung", desc: "Wir übernehmen Sterbeurkunde, Überführung und alle Behördengänge." },
       { step: "03", label: "Trauerfeier (optional)", desc: "Auf Wunsch gestalten wir eine kleine Feier im Familienkreis." },
-      { step: "04", label: "Beisetzung", desc: "Würdevolle Beisetzung auf dem Gemeinschaftsgrabfeld." },
+      { step: "04", label: "Beisetzung", desc: "Beisetzung auf dem Gemeinschaftsgrabfeld." },
     ],
     details: [
       { label: "Grabform", value: "Gemeinschaftsgrabfeld ohne Namensstein" },
@@ -88,7 +88,7 @@ const arten: Record<string, BestattungsartData> = {
       { label: "Region", value: "Kirchheim/Teck, Dettingen, Umgebung" },
     ],
     faq: [
-      { q: "Ist eine anonyme Bestattung würdevoll?", a: "Ja. Die anonyme Bestattung ist eine vollwertige, würdevolle Bestattungsform. Der Verstorbene wird mit der gleichen Sorgfalt bestattet wie bei jeder anderen Bestattungsart." },
+      { q: "Ist eine anonyme Bestattung würdevoll?", a: "Ja. Der Verstorbene wird mit der gleichen Sorgfalt bestattet wie bei jeder anderen Bestattungsart. Der fehlende Grabstein macht den Abschied nicht weniger persönlich." },
       { q: "Können Angehörige trotzdem Abschied nehmen?", a: "Ja. Auf Wunsch organisieren wir eine Trauerfeier vor der Beisetzung. Angehörige können sich verabschieden, auch wenn die genaue Grabstelle anonym bleibt." },
       { q: "Wer pflegt das Grab?", a: "Bei anonymen Bestattungen übernimmt die Friedhofsverwaltung die Grabpflege. Angehörige müssen sich darum nicht kümmern." },
       { q: "Kann ich eine anonyme Bestattung vorsorgen?", a: "Ja. Im Rahmen unserer Bestattungsvorsorge können Sie eine anonyme Bestattung nach Ihren Wünschen festlegen und finanziell absichern." },
@@ -121,7 +121,7 @@ const arten: Record<string, BestattungsartData> = {
       { step: "01", label: "Beratung & Wahl", desc: "Wir erklären alle Optionen und begleiten Sie bei der Wahl des passenden Angebots." },
       { step: "02", label: "Einäscherung", desc: "Wir koordinieren die Kremation und alle Formalitäten." },
       { step: "03", label: "Trauerfeier", desc: "Auf Wunsch gestalten wir eine persönliche Abschiedsfeier." },
-      { step: "04", label: "Beisetzung / Einpflanzung", desc: "Würdevolle Beisetzung oder spätere Einpflanzung des Baumes am Wunschort." },
+      { step: "04", label: "Beisetzung / Einpflanzung", desc: "Beisetzung der Urne oder spätere Einpflanzung des Baumes an Ihrem Wunschort." },
     ],
     details: [
       { label: "Partner", value: "FriedWald, RuheForst, BaumFrieden, Naturfrieden" },
@@ -141,7 +141,7 @@ const arten: Record<string, BestattungsartData> = {
   },
   "einaescherung": {
     title: "Einäscherung",
-    subtitle: "Feuerbestattung, modern, flexibel, würdevoll",
+    subtitle: "Feuerbestattung, modern und flexibel",
     heroImg: ASSETS.bestattungEinaescherung,
     seoTitle: "Einäscherung Kremation Kirchheim Teck | Vogt Bestattungen",
     icon: "🔥",

@@ -46,7 +46,7 @@ const arten = [
   {
     slug: "anonyme-bestattung",
     title: "Anonyme Bestattung",
-    desc: "Würdevoll und diskret, ohne namentliche Kennzeichnung. Für Menschen, die keinen festen Grabort wünschen.",
+    desc: "Ohne namentliche Kennzeichnung, diskret und ruhig. Für Menschen, die keinen festen Grabort wünschen.",
     img: ASSETS.bestattungAnonymSm,
     tag: "Diskret",
     span: "",
@@ -62,9 +62,9 @@ const arten = [
   {
     slug: "diamantbestattung",
     title: "Diamantbestattung",
-    desc: "Aus der Asche oder Haaren Ihres Liebsten wird ein echter Diamant, ein unvergängliches Erinnerungsstück.",
+    desc: "Aus der Asche oder Haaren Ihres Liebsten wird ein echter Diamant, ein bleibendes Andenken.",
     img: ASSETS.bestattungDiamantSm,
-    tag: "Einzigartig",
+    tag: "Besonders",
     span: "span-2x1",
   },
 ];

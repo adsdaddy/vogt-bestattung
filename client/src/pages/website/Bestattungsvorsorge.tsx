@@ -258,7 +258,7 @@ export default function Bestattungsvorsorge() {
               </div>
               <div style={{ marginTop: "2rem", paddingTop: "1.5rem", borderTop: "1px solid rgba(221,170,42,0.2)" }}>
                 <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: "rgba(245,245,247,0.4)" }}>
-                  Alle Leistungen werden in einem persönlichen Beratungsgespräch individuell festgelegt.
+                  Alle Leistungen werden in einem persönlichen Gespräch gemeinsam festgelegt.
                 </p>
               </div>
             </div>
@@ -285,9 +285,7 @@ export default function Bestattungsvorsorge() {
               Überführung usw.
             </p>
             <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: C.stone, lineHeight: 1.8, marginBottom: "2rem" }}>
-              In einem <strong>individuellen Beratungsgespräch</strong> erfahren Sie genau, welche Kosten
-              in welcher Höhe für die gewünschten Ausführungen auf Sie zukommen. Wir helfen Ihnen dabei,
-              die Bestattung ganz nach Wunsch und Budget zu gestalten, ohne versteckte Kosten.
+              In einem <strong>persönlichen Gespräch</strong> erklären wir Ihnen genau, welche Kosten für die gewünschten Leistungen auf Sie zukommen. Keine versteckten Kosten.
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
               <a
@@ -364,11 +362,10 @@ export default function Bestattungsvorsorge() {
           />
           <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)", color: "#F5F5F7", marginBottom: "1rem", lineHeight: 1.15 }}>
             Sprechen Sie uns an.<br />
-            <em style={{ color: "#DDAA2A", fontStyle: "italic" }}>Wir beraten Sie gerne persönlich.</em>
+            <em style={{ color: "#DDAA2A", fontStyle: "italic" }}>Wir nehmen uns Zeit für Sie.</em>
           </h2>
           <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: "rgba(245,245,247,0.58)", lineHeight: 1.75, marginBottom: "2.5rem" }}>
-            Gerne stehen wir Ihnen bei allen Fragen zur Verfügung und helfen Ihnen bei der Planung.
-            Rufen Sie uns an oder senden Sie uns eine Nachricht.
+            Wir sind für Ihre Fragen da. Rufen Sie uns an oder schreiben Sie uns.
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", justifyContent: "center" }}>
             <a

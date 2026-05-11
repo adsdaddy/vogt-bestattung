@@ -14,13 +14,13 @@ const team = [
     name: "Leonie Vogt",
     role: "Inhaberin & Bestatterin",
     img: ASSETS.leonieHQ,
-    bio: "Leonie Vogt ist Bestatterin aus Berufung. Mit Einfühlungsvermögen, Würde und einem offenen Herzen begleitet sie Familien durch den schwersten Moment ihres Lebens. Als zertifizierte Trauerbegleiterin für Kinder begleitet sie auch die Kleinsten einfühlsam durch ihre Trauer.",
+    bio: "Leonie Vogt ist Bestatterin aus Dettingen unter Teck. Sie hat die Ausbildung zur Bestatterin gemacht, weil sie glaubt, dass ein Abschied so sein sollte, wie der Mensch war, der gegangen ist. Als zertifizierte Trauerbegleiterin begleitet sie auch Kinder in ihrer Trauer.",
   },
   {
     name: "Vera Hecker",
     role: "Bestatterin & Trauerbegleiterin",
     img: ASSETS.veraPortrait,
-    bio: "Vera Hecker unterstützt das Team von Vogt Bestattungen mit großem Einfühlungsvermögen und Fachkompetenz. Ihre warmherzige Art gibt Angehörigen in schweren Stunden Halt und Orientierung.",
+    bio: "Vera Hecker ist Teil des Teams von Vogt Bestattungen. Sie ist für Familien da, wenn sie jemanden brauchen, der zuhört und hilft.",
   },
   {
     name: "Andrea Tick-Waider",
@@ -32,7 +32,7 @@ const team = [
     name: "Valentin Steinmann",
     role: "Bestattungsbegleitung",
     img: "",
-    bio: "Valentin Steinmann unterstützt das Team bei der Bestattungsbegleitung und ist mit Sorgfalt und Würde an der Seite der Angehörigen.",
+    bio: "Valentin Steinmann unterstützt das Team bei der Bestattungsbegleitung und ist für die Angehörigen da.",
   },
   {
     name: "Ronald Vogt",
@@ -50,7 +50,7 @@ const team = [
     name: "Fluxy & Poppy",
     role: "Unsere Seelentröster",
     img: ASSETS.fluxyPoppy,
-    bio: "Fluxy und Poppy sind die tierischen Seelentröster von Vogt Bestattungen. Ihre ruhige, liebevolle Präsenz schenkt Trauernden in besonderen Momenten Wärme und Trost.",
+    bio: "Fluxy und Poppy sind unsere Hunde. Sie sind einfach da, und manchmal ist das genau das Richtige.",
   },
 ];
 
@@ -61,7 +61,7 @@ const partners: { name: string; role: string; img: string; desc: string }[] = [
     name: "Regine Kübler-Probst",
     role: "Freie Trauerrednerin",
     img: ASSETS.regineKueblerProbst,
-    desc: "Regine Kübler-Probst ist Mutter von drei erwachsenen Kindern und Trauerrednerin mit langjähriger Erfahrung. Sie begleitet Hinterbliebene auf ihrem Weg des Abschieds, einfühlsam, würdevoll und mit dem tiefen Anliegen, die Lebensgeschichte jedes Menschen sichtbar und hörbar zu machen.",
+    desc: "Regine Kübler-Probst ist Mutter von drei erwachsenen Kindern und Trauerrednerin mit langjähriger Erfahrung. Sie nimmt sich Zeit, jeden Menschen wirklich kennenzulernen, damit seine Geschichte in der Rede lebendig wird.",
   },
   // Musiker
   { name: "Herzklänge", role: "Musik & Gesang", img: ASSETS.herzklange, desc: "Christian Melzer und seine Gesangspartnerin verleihen der Lebensabschiedsfeier mit gefühlvollen Liedern und abgestimmter Gitarrenbegleitung einen ganz besonderen Glanz." },
@@ -69,7 +69,7 @@ const partners: { name: string; role: string; img: string; desc: string }[] = [
   // Musiker (alt)
   { name: "Daniela Haug", role: "Trauersängerin & Rednerin", img: "", desc: "Daniela Haug ist als Trauersängerin, mit Gitarrenbegleitung oder ohne und als ideenreiche Trauerrednerin mit Esprit in Vortrag und Auftritt tätig. Mehr Infos: gesang-danielahaug.de" },
   // Schmuck & Trauerbegleitung
-  { name: "Mein Herzjuwel", role: "Trauerbegleitung & Schmuck", img: ASSETS.meinHerzjuwel, desc: "Anja von Mein Herzjuwel schafft einzigartige Erinnerungsstücke und begleitet Trauernde mit feinsinniger Beratung und persönlichen Andenken." },
+  { name: "Mein Herzjuwel", role: "Trauerbegleitung & Schmuck", img: ASSETS.meinHerzjuwel, desc: "Anja von Mein Herzjuwel fertigt persönliche Erinnerungsstücke und begleitet Trauernde bei der Auswahl eines bleibenden Andenkens." },
   // Räumlichkeiten & Dienstleistungen
   { name: "farbtastisch Studio", role: "Räumlichkeiten & HERZLICHT-Treff", img: "", desc: "Grazia Piepers farbtastisch Studio stellt uns ihre Räumlichkeiten für den HERZLICHT-Treff zur Verfügung, mit leckeren Getränken und guter Musik in einer tollen Location. studio-farbtastisch.de" },
   { name: "TDO Services", role: "Haushaltsauflösungen & Sanierung", img: "", desc: "TDO bietet Haushaltsauflösungen, Tatortreinigung und direkte Sanierung, ein verlässlicher Partner für alle Aufgaben rund um den Nachlass. tdo-services.de" },
@@ -80,7 +80,7 @@ export default function UeberUns() {
     <Layout>
       <SEO
         title="Über uns | VOGT Bestattungen Dettingen unter Teck"
-        description="Leonie Vogt und ihr Team begleiten Familien in der Teck-Region mit Herz und Haltung. Zertifizierte Bestatterin, Trauerbegleiterin für Kinder, FriedWald®-Partnerin."
+        description="Leonie Vogt und ihr Team sind für Familien in der Teck-Region da. Zertifizierte Bestatterin, Trauerbegleiterin für Kinder, FriedWald®-Partnerin."
         canonical="/ueber-uns"
         jsonLd={breadcrumbSchema([
           { name: "Startseite", url: "/" },
@@ -121,8 +121,7 @@ export default function UeberUns() {
             className="mt-6 text-lg max-w-2xl mx-auto animate-hero-delay-2"
             style={{ color: "rgba(255,255,255,0.65)", fontFamily: "'DM Sans', sans-serif" }}
           >
-            Wir sind ein kleines, engagiertes Team aus der Teck-Region, mit dem Anspruch,
-            jeden Abschied so einzigartig zu gestalten wie das Leben, das er beendet.
+            Wir sind ein kleines Team aus der Teck-Region. Wir nehmen uns Zeit für jeden Menschen und jeden Abschied.
           </p>
         </div>
       </section>
@@ -161,7 +160,7 @@ export default function UeberUns() {
               className="text-base leading-relaxed mb-10"
               style={{ color: C.stone, fontFamily: "'DM Sans', sans-serif" }}
             >
-              Gerne möchte ich auch Sie begleiten und mit meinem Anspruch an Trauerarbeit und Bestattungskultur überzeugen: Mit einem Verhältnis der Nähe. Mit Verständnis und der Zeit füreinander, die man dann braucht. Mit dem großen Vertrauen, das die Weitergabe eines geliebten Menschen für den letzten Weg erst möglich macht. Mit dem Herz am rechten Fleck.
+              Ich würde mich freuen, auch Sie und Ihre Familie begleiten zu dürfen. Rufen Sie mich einfach an.
             </p>
             <div className="flex flex-col gap-3">
               {COMPANY.certifications.map(cert => (
@@ -423,13 +422,13 @@ export default function UeberUns() {
                 className="text-base leading-relaxed mb-4"
                 style={{ color: C.anthracite, fontFamily: "'DM Sans', sans-serif" }}
               >
-                Leonie Vogt hat ihre Ausbildung zur Bestatterin an der renommierten <strong>JONA – Johanniter Akademie</strong> absolviert. Die Johanniter Akademie ist eine der führenden Ausbildungseinrichtungen im Bestattungswesen und steht für höchste fachliche Standards und menschliche Kompetenz.
+                Leonie Vogt hat ihre Ausbildung zur Bestatterin an der renommierten <strong>JONA – Johanniter Akademie</strong> absolviert. Die Johanniter Akademie gehört zu den bekanntesten Ausbildungsstätten im Bestattungswesen.
               </p>
               <p
                 className="text-base leading-relaxed mb-4"
                 style={{ color: C.stone, fontFamily: "'DM Sans', sans-serif" }}
               >
-                Diese fundierte Ausbildung bildet das Fundament für die professionelle und einfühlsame Arbeit von VOGT Bestattungen – verbunden mit dem persönlichen Anspruch, jeden Abschied würdevoll und individuell zu gestalten.
+                Auf dieser Grundlage arbeitet Leonie Vogt, mit dem Anspruch, jeden Abschied so zu gestalten, wie er zu dem Menschen passt, der gegangen ist.
               </p>
               <div className="flex flex-col gap-3 mt-6">
                 {[
@@ -483,7 +482,7 @@ export default function UeberUns() {
                 className="text-base leading-relaxed mb-4"
                 style={{ color: C.anthracite, fontFamily: "'DM Sans', sans-serif" }}
               >
-                Leonie Vogt ist nicht nur Bestatterin, sondern auch ausgebildete Trauerrednerin. Sie schreibt jede Rede individuell, auf Basis eines ausführlichen Gesprächs mit den Angehörigen. Kein Baukasten, keine Standardfloskeln.
+                Leonie Vogt ist auch ausgebildete Trauerrednerin. Sie schreibt jede Rede selbst, auf Basis eines ausführlichen Gesprächs mit den Angehörigen. Kein Baukasten, keine Standardfloskeln.
               </p>
               <p
                 className="text-base leading-relaxed mb-4"
@@ -495,7 +494,7 @@ export default function UeberUns() {
                 className="text-base leading-relaxed mb-6"
                 style={{ color: C.stone, fontFamily: "'DM Sans', sans-serif" }}
               >
-                Danke für das Vertrauen, das Sie ihr schenken, wenn Sie ihr einen geliebten Menschen für den letzten Weg anvertrauen. Dieses Vertrauen trägt sie mit größter Sorgfalt.
+                Wenn Sie ihr einen geliebten Menschen anvertrauen, nimmt sie das ernst. Das war schon immer so.
               </p>
               <a
                 href={`tel:${COMPANY.phoneTel}`}

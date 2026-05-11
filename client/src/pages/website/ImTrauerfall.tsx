@@ -32,7 +32,7 @@ const steps = [
   { num: "02", title: "Wir kommen zu Ihnen", desc: "Wir übernehmen die Überführung des Verstorbenen, aus der Wohnung, dem Krankenhaus, dem Pflegeheim oder dem Ausland.", icon: "🚗" },
   { num: "03", title: "Gemeinsame Planung", desc: "In einem persönlichen Gespräch planen wir gemeinsam den Abschied, nach Ihren Wünschen, Ihrer Kultur und Ihrem Budget.", icon: "💬" },
   { num: "04", title: "Behörden & Formalitäten", desc: "Wir kümmern uns um alle Formalitäten: Sterbeurkunde, Benachrichtigung von Behörden, Krankenversicherung und mehr.", icon: "📋" },
-  { num: "05", title: "Trauerfeier gestalten", desc: "Ob kirchlich, weltlich oder individuell, Wir gestalten eine Trauerfeier, die dem Leben des Verstorbenen gerecht wird.", icon: "🕊️" },
+  { num: "05", title: "Trauerfeier gestalten", desc: "Ob kirchlich, weltlich oder ganz persönlich, wir gestalten eine Feier, die zu dem Menschen passt, der gegangen ist.", icon: "🕊️" },
   { num: "06", title: "Nachsorge & Begleitung", desc: "Auch nach der Bestattung sind wir für Sie da, mit Trauerbegleitung, Beratung und einem offenen Ohr.", icon: "💛" },
 ];
 
@@ -70,8 +70,8 @@ const leistungen = [
   {
     heading: "Trauerdruck & Kommunikation",
     items: [
-      "Todesanzeige (individuelle Gestaltung, Veröffentlichung)",
-      "Trauerkarten und Danksagungskarten in individueller Ausführung",
+      "Todesanzeige (Gestaltung und Veröffentlichung)",
+      "Trauerkarten und Danksagungskarten nach Ihren Wünschen",
       "Information über zu erledigende Aufgaben: Verträge, Versicherungen, Renten, Mitgliedschaften, Digitaler Nachlass",
       "Informationen und Kontakte hinsichtlich Nachlassregelung und Haushaltsauflösung",
     ],
