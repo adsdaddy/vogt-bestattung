@@ -133,7 +133,7 @@ export default function Bestattungsvorsorge() {
       />
 
       {/* -- HERO ----------------------------------------------------------- */}
-      <section style={{ position: "relative", padding: "8rem 1.5rem", overflow: "hidden", background: C.navy, minHeight: "52vh" }}>
+      <section style={{ position: "relative", padding: "clamp(4rem, 8vw, 8rem) 1.5rem", overflow: "hidden", background: C.navy, minHeight: "52vh" }}>
         <div
           style={{ position: "absolute", inset: 0, backgroundImage: `url(${ASSETS.imgFoggyForest})`, backgroundSize: "cover", backgroundPosition: "center", opacity: 0.1 }}
           aria-hidden="true"
@@ -168,7 +168,7 @@ export default function Bestattungsvorsorge() {
       </section>
 
       {/* -- WARUM VORSORGE ------------------------------------------------- */}
-      <section style={{ padding: "6rem 1.5rem", background: C.warmWhite }}>
+      <section style={{ padding: "clamp(3rem, 6vw, 6rem) 1.5rem", background: C.warmWhite }}>
         <div style={{ maxWidth: "72rem", margin: "0 auto" }}>
           <div ref={rWhy} style={{ textAlign: "center", marginBottom: "4rem" }}>
             <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(221,170,42,0.8)", marginBottom: "0.75rem" }}>
@@ -200,7 +200,7 @@ export default function Bestattungsvorsorge() {
       </section>
 
       {/* -- TREUHAND PARTNER ----------------------------------------------- */}
-      <section style={{ padding: "6rem 1.5rem", background: C.cream }}>
+      <section style={{ padding: "clamp(3rem, 6vw, 6rem) 1.5rem", background: C.cream }}>
         <div style={{ maxWidth: "72rem", margin: "0 auto", display: "grid", gridTemplateColumns: "1fr", gap: "4rem" }} className="md:grid-cols-2">
           <div ref={rLeft}>
             <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(221,170,42,0.8)", marginBottom: "0.75rem" }}>
@@ -267,7 +267,7 @@ export default function Bestattungsvorsorge() {
       </section>
 
       {/* -- KOSTEN --------------------------------------------------------- */}
-      <section style={{ padding: "6rem 1.5rem", background: C.warmWhite }}>
+      <section style={{ padding: "clamp(3rem, 6vw, 6rem) 1.5rem", background: C.warmWhite }}>
         <div style={{ maxWidth: "48rem", margin: "0 auto" }}>
           <div ref={rKosten} style={{ textAlign: "center", marginBottom: "3rem" }}>
             <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(221,170,42,0.8)", marginBottom: "0.75rem" }}>
@@ -331,7 +331,7 @@ export default function Bestattungsvorsorge() {
         </div>
       </section>
       {/* -- FAQ -------------------------------------------- */}
-      <section style={{ padding: "6rem 1.5rem", background: C.cream }}>
+      <section style={{ padding: "clamp(3rem, 6vw, 6rem) 1.5rem", background: C.cream }}>
         <div style={{ maxWidth: "48rem", margin: "0 auto" }}>
           <div ref={rFaqHead} style={{ textAlign: "center", marginBottom: "3rem" }}>
             <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(221,170,42,0.8)", marginBottom: "0.75rem" }}>
@@ -353,7 +353,7 @@ export default function Bestattungsvorsorge() {
       <TestimonialSlider />
 
       {/* -- FINAL CTA ------------------------------------------------------ */}
-      <section style={{ padding: "7rem 1.5rem", textAlign: "center", background: C.navy }}>
+      <section style={{ padding: "clamp(3.5rem, 7vw, 7rem) 1.5rem", textAlign: "center", background: C.navy }}>
         <div ref={rCta} style={{ maxWidth: "36rem", margin: "0 auto" }}>
           <LazyImg
             src={ASSETS.leonieHQ}

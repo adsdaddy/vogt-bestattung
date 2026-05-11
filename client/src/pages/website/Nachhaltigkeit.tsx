@@ -129,7 +129,7 @@ export default function Nachhaltigkeit() {
                 ].map((stat, i) => (
                   <div key={i} style={{ borderBottom: i < 2 ? "1px solid rgba(255,255,255,0.1)" : "none", paddingBottom: i < 2 ? "1.25rem" : "0", marginBottom: i < 2 ? "1.25rem" : "0" }}>
                     <div style={{ display: "flex", alignItems: "baseline", gap: "0.5rem", marginBottom: "0.25rem" }}>
-                      <span style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "2.5rem", color: "#DDAA2A", lineHeight: 1 }}>
+                      <span style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)", color: "#DDAA2A", lineHeight: 1 }}>
                         {stat.value}
                       </span>
                       {stat.unit && (
@@ -184,7 +184,7 @@ export default function Nachhaltigkeit() {
               },
             ].map((item, i) => (
               <div key={i} style={{ textAlign: "center", padding: "1.5rem" }}>
-                <div style={{ fontSize: "2.5rem", marginBottom: "1rem" }}>{item.icon}</div>
+                <div style={{ fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)", marginBottom: "1rem" }}>{item.icon}</div>
                 <h3 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "1.5rem", color: "#0D1B2A", marginBottom: "0.75rem" }}>
                   {item.title}
                 </h3>

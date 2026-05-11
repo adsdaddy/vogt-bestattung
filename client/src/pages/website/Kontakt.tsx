@@ -256,7 +256,7 @@ export default function Kontakt() {
       <section className="relative overflow-hidden" style={{ background: C.navy, minHeight: "52vh" }}>
         <div className="absolute inset-0" style={{ backgroundImage: `url(${ASSETS.imgLightForest})`, backgroundSize: "cover", backgroundPosition: "center", opacity: 0.12 }} aria-hidden="true" />
         <div className="absolute inset-0" style={{ background: `linear-gradient(to bottom, rgba(13,27,42,0.95) 0%, rgba(13,27,42,0.85) 100%)` }} aria-hidden="true" />
-        <div className="relative z-10 max-w-5xl mx-auto px-6 md:px-10 py-24 flex flex-col md:flex-row items-center gap-12">
+        <div className="relative z-10 max-w-5xl mx-auto px-6 md:px-10 py-12 md:py-24 flex flex-col md:flex-row items-center gap-12">
           {/* Copy */}
           <div className="flex-1">
             <p className="section-label mb-4" style={{ color: "rgba(221,170,42,0.8)" }}>Kontakt</p>
@@ -324,7 +324,7 @@ export default function Kontakt() {
       </section>
 
       {/* -- CONTACT INFO + FORM --------------------------------------------- */}
-      <section className="py-20 px-6 md:px-10" style={{ background: C.warmWhite }}>
+      <section className="py-10 md:py-20 px-6 md:px-10" style={{ background: C.warmWhite }}>
         <div className="max-w-6xl mx-auto grid lg:grid-cols-[1fr_480px] gap-16">
 
           {/* Left: contact info */}
@@ -605,7 +605,7 @@ export default function Kontakt() {
       </section>
 
       {/* -- GOOGLE MAPS ----------------------------------------------------- */}
-      <section className="py-16 px-6 md:px-10" style={{ background: C.cream }}>
+      <section className="py-8 md:py-16 px-6 md:px-10" style={{ background: C.cream }}>
         <div className="max-w-6xl mx-auto">
           <div ref={useReveal()} className="text-center mb-8">
             <p className="section-label mb-2">So finden Sie uns</p>

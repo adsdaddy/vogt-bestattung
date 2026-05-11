@@ -296,7 +296,7 @@ export default function Bewertungen() {
               style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(221,170,42,0.2)" }}
             >
               <div className="text-center">
-                <div style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "3rem", lineHeight: 1, color: C.gold }}>{avgRating}</div>
+                <div style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(2rem, 4vw, 3rem)", lineHeight: 1, color: C.gold }}>{avgRating}</div>
                 <Stars count={5} />
                 <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "0.75rem", color: "rgba(255,255,255,0.5)", marginTop: "0.375rem" }}>
                   {totalReviews} Bewertungen

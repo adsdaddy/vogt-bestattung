@@ -467,7 +467,7 @@ export default function Home() {
         </div>
 
         {/* Copy */}
-        <div className="relative z-10 flex flex-col justify-center min-h-[94vh] px-6 md:px-16 lg:px-24 max-w-2xl py-20 sm:py-28">
+        <div className="relative z-10 flex flex-col justify-center min-h-[85vh] sm:min-h-[94vh] px-6 md:px-16 lg:px-24 max-w-2xl py-8 md:py-16 sm:py-28">
           {/* Urgency chip */}
           <div className="mb-6 animate-hero">
             <span style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", padding: "0.375rem 1rem", borderRadius: "9999px", background: "rgba(221,170,42,0.12)", border: "1px solid rgba(221,170,42,0.35)", fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.1em", textTransform: "uppercase", color: "rgba(221,170,42,0.9)" }}>
@@ -599,7 +599,7 @@ Wenn jemand stirbt, brauchen Sie keinen Dienstleister. Sie brauchen jemanden, de
       {/* ═══════════════════════════════════════════════════════════════════
           BESTATTUNGSARTEN, Editorial grid, no emojis
       ═══════════════════════════════════════════════════════════════════ */}
-      <section className="py-24 px-6 md:px-10" style={{ background: C.warmWhite }}>
+      <section className="py-12 md:py-24 px-6 md:px-10" style={{ background: C.warmWhite }}>
         <div className="max-w-6xl mx-auto">
           {/* Section header left-aligned, not centered */}
           <div ref={useReveal()} className="mb-14 max-w-xl">
@@ -714,7 +714,7 @@ Wenn jemand stirbt, brauchen Sie keinen Dienstleister. Sie brauchen jemanden, de
       {/* ═══════════════════════════════════════════════════════════════════
           WIE ES FUNKTIONIERT, Pipeline Spine (desktop) + cards (mobile)
       ═══════════════════════════════════════════════════════════════════ */}
-      <section className="py-24 px-6 md:px-10" style={{ background: C.cream }}>
+      <section className="py-12 md:py-24 px-6 md:px-10" style={{ background: C.cream }}>
         <div className="max-w-6xl mx-auto">
           <div ref={useReveal()} className="mb-16 max-w-xl">
             <p className="section-label mb-3">Unser Prozess</p>
@@ -758,7 +758,7 @@ Wenn jemand stirbt, brauchen Sie keinen Dienstleister. Sie brauchen jemanden, de
       {/* ═══════════════════════════════════════════════════════════════════
           LEONIE, Asymmetric: image right, editorial copy left
       ═══════════════════════════════════════════════════════════════════ */}
-      <section className="py-24 px-6 md:px-10 overflow-hidden" style={{ background: C.warmWhite }}>
+      <section className="py-12 md:py-24 px-6 md:px-10 overflow-hidden" style={{ background: C.warmWhite }}>
         <div className="max-w-6xl mx-auto grid md:grid-cols-[1fr_420px] gap-16 items-center">
           <div ref={useReveal()}>
             <p className="section-label mb-4">Leonie Vogt, Inhaberin</p>
@@ -805,7 +805,7 @@ Wenn jemand stirbt, brauchen Sie keinen Dienstleister. Sie brauchen jemanden, de
       {/* ═══════════════════════════════════════════════════════════════════
           TRUST, Dark section, no emojis, editorial grid
       ═══════════════════════════════════════════════════════════════════ */}
-      <section className="py-24 px-6 md:px-10" style={{ background: C.navy }}>
+      <section className="py-12 md:py-24 px-6 md:px-10" style={{ background: C.navy }}>
         <div className="max-w-6xl mx-auto">
           <div ref={useReveal()} className="mb-14 max-w-xl">
             <p className="section-label mb-3" style={{ color: "rgba(221,170,42,0.7)" }}>Warum Vogt Bestattungen, Ihre Bestatterin mit Herz</p>
@@ -841,7 +841,7 @@ Wenn jemand stirbt, brauchen Sie keinen Dienstleister. Sie brauchen jemanden, de
       {/* ═══════════════════════════════════════════════════════════════════
           KUNDENSTIMMEN, Premium editorial testimonials
       ═══════════════════════════════════════════════════════════════════ */}
-      <section className="py-24 overflow-hidden" style={{ background: C.warmWhite }}>
+      <section className="py-12 md:py-24 overflow-hidden" style={{ background: C.warmWhite }}>
         <div className="max-w-6xl mx-auto px-6 md:px-10">
 
           {/* -- Section header -- */}
@@ -865,7 +865,7 @@ Wenn jemand stirbt, brauchen Sie keinen Dienstleister. Sie brauchen jemanden, de
               aria-label="VOGT Bestattungen auf Google bewerten"
             >
               <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
-              <div style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "2.5rem", lineHeight: 1, color: C.gold, letterSpacing: "-0.04em" }}>5,0</div>
+              <div style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)", lineHeight: 1, color: C.gold, letterSpacing: "-0.04em" }}>5,0</div>
               <div style={{ color: C.gold, fontSize: "0.9rem", letterSpacing: "0.1em" }}>★★★★★</div>
               <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 400, fontSize: "0.6875rem", color: C.stone, textAlign: "center", letterSpacing: "0.05em", textTransform: "uppercase" }}>24 Google-Bewertungen</div>
             </a>
@@ -959,7 +959,7 @@ Wenn jemand stirbt, brauchen Sie keinen Dienstleister. Sie brauchen jemanden, de
       {/* ═══════════════════════════════════════════════════════════════════
           REGION STRIP, Minimal pill tags
       ═══════════════════════════════════════════════════════════════════ */}
-      <section className="py-16 px-6 md:px-10" style={{ background: C.cream, borderTop: `1px solid rgba(221,170,42,0.1)` }}>
+      <section className="py-8 md:py-16 px-6 md:px-10" style={{ background: C.cream, borderTop: `1px solid rgba(221,170,42,0.1)` }}>
         <div className="max-w-4xl mx-auto">
           <div ref={useReveal()} className="flex flex-col md:flex-row items-start md:items-center gap-6">
             <div className="flex-shrink-0">
@@ -997,7 +997,7 @@ Wenn jemand stirbt, brauchen Sie keinen Dienstleister. Sie brauchen jemanden, de
           STANDORT, Google Maps
       ═══════════════════════════════════════════════════════════════════ */}
       <section style={{ background: C.warmWhite }} aria-label="Unser Standort">
-        <div className="max-w-6xl mx-auto px-6 md:px-10 py-16">
+        <div className="max-w-6xl mx-auto px-6 md:px-10 py-8 md:py-16">
           <div className="grid md:grid-cols-2 gap-12 items-center mb-10">
             {/* Left: address info */}
             <div ref={useReveal()}>
@@ -1094,7 +1094,7 @@ Wenn jemand stirbt, brauchen Sie keinen Dienstleister. Sie brauchen jemanden, de
           EINBLICKE, Real photo gallery
       ═══════════════════════════════════════════════════════════════════ */}
       <section style={{ background: C.cream }} aria-label="Einblicke in unsere Arbeit">
-        <div className="max-w-6xl mx-auto px-6 md:px-10 py-20">
+        <div className="max-w-6xl mx-auto px-6 md:px-10 py-10 md:py-20">
           <div ref={useReveal()} className="text-center mb-14">
             <p className="section-label mb-3">Einblicke</p>
             <h2
@@ -1202,7 +1202,7 @@ Wenn jemand stirbt, brauchen Sie keinen Dienstleister. Sie brauchen jemanden, de
       {/* ═══════════════════════════════════════════════════════════════════
           OASE DER EWIGKEIT, Naturnahe Bestattungen in der Schweiz
       ═══════════════════════════════════════════════════════════════════ */}
-      <section className="py-24 px-6 md:px-10" style={{ background: C.cream }}>
+      <section className="py-12 md:py-24 px-6 md:px-10" style={{ background: C.cream }}>
         <div className="max-w-6xl mx-auto">
 
           {/* Header row: logo + label + headline */}

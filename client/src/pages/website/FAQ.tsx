@@ -120,7 +120,7 @@ export default function FAQ() {
         ]}
       />
       {/* Hero */}
-      <section className="relative py-20 px-6 md:px-10 text-center" style={{ background: C.navy }}>
+      <section className="relative py-10 md:py-20 px-6 md:px-10 text-center" style={{ background: C.navy }}>
         <div className="relative z-10 max-w-3xl mx-auto">
           <p className="text-xs font-semibold tracking-widest uppercase mb-3" style={{ color: C.gold }}>Häufige Fragen</p>
           <h1 className="text-4xl md:text-5xl font-bold mb-6" style={{ color: C.white, fontFamily: "'Playfair Display', serif" }}>
@@ -133,7 +133,7 @@ export default function FAQ() {
       </section>
 
       {/* FAQ Categories */}
-      <section className="py-16 px-6 md:px-10" style={{ background: C.warmWhite }}>
+      <section className="py-8 md:py-16 px-6 md:px-10" style={{ background: C.warmWhite }}>
         <div className="max-w-4xl mx-auto space-y-14">
           {categories.map((cat, ci) => {
             const ref = useFadeIn(ci * 60);

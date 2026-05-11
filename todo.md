@@ -433,3 +433,12 @@
 
 - [ ] Trauerbegleitung.tsx: Detailtext Kinder-Trauerbegleitung ergänzen (Was erzähle ich meinem Kind, Kinderbücher, Malvorlagen, altersgemäß)
 - [ ] Trauerbegleitung.tsx: Leonies persönlicher Text über Kinder bei Trauerfeiern einbauen (TRAUERMUTIG, Kinder wollen die Welt entdecken)
+
+## Mobile Layout Audit
+- [ ] Check and fix font sizes on mobile (hero headings, section labels, body text)
+- [ ] Check and fix padding/spacing on mobile (sections, cards, buttons)
+- [ ] Check and fix grid layouts that break on small screens
+- [ ] Check and fix text overflow / line breaks on mobile
+- [ ] Check and fix button sizes and touch targets on mobile
+- [ ] Check and fix navigation on mobile
+- [ ] Check and fix image aspect ratios on mobile
