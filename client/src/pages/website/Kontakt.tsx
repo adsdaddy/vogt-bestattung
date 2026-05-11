@@ -37,7 +37,7 @@ function ConsentGatedMap() {
     return (
       <iframe
         title="VOGT Bestattungen auf Google Maps"
-        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2632.7!2d9.3667!3d48.6167!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4799c0f6e4b3b3b3%3A0x4e4e4e4e4e4e4e4e!2sKelterstra%C3%9Fe+69%2C+73265+Dettingen+unter+Teck!5e0!3m2!1sde!2sde!4v1234567890!5m2!1sde!2sde"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2987.5209481702436!2d9.447776876806776!3d48.624008971301436!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e36398368b9a0f1%3A0xc2257cefbf4ef7a7!2sVogt%20Bestattungen%20%E2%80%93%20Ihre%20Bestatterin%20mit%20Herz!5e1!3m2!1sen!2sau!4v1778460762966!5m2!1sen!2sau"
         width="100%"
         height="400"
         style={{ border: 0, display: "block" }}
