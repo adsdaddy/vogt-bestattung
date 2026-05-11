@@ -41,6 +41,7 @@ interface BestattungsartData {
   title: string;
   subtitle: string;
   heroImg: string;
+  heroImg300w?: string;
   seoTitle: string;
   intro: string;
   description: string[];
@@ -58,6 +59,7 @@ const arten: Record<string, BestattungsartData> = {
     title: "Anonyme Bestattung",
     subtitle: "Diskret, ohne namentliche Kennzeichnung",
     heroImg: ASSETS.bestattungAnonym,
+    heroImg300w: ASSETS.bestattungAnonym300w,
     seoTitle: "Anonyme Bestattung Kirchheim Teck | Vogt Bestattungen",
     icon: "🌿",
     color: "#2D6A4F",
@@ -99,6 +101,7 @@ const arten: Record<string, BestattungsartData> = {
     title: "Baumbestattung",
     subtitle: "FriedWald, RuheForst, BaumFrieden & Naturfrieden",
     heroImg: ASSETS.bestattungBaum,
+    heroImg300w: ASSETS.bestattungBaum300w,
     seoTitle: "Baumbestattung FriedWald BaumFrieden Kirchheim Teck | Vogt Bestattungen",
     icon: "🌲",
     color: "#2D6A4F",
@@ -143,6 +146,7 @@ const arten: Record<string, BestattungsartData> = {
     title: "Einäscherung",
     subtitle: "Feuerbestattung, modern und flexibel",
     heroImg: ASSETS.bestattungEinaescherung,
+    heroImg300w: ASSETS.bestattungEinaescherung300w,
     seoTitle: "Einäscherung Kremation Kirchheim Teck | Vogt Bestattungen",
     icon: "🔥",
     color: "#B45309",
@@ -184,6 +188,7 @@ const arten: Record<string, BestattungsartData> = {
     title: "Erdbestattung",
     subtitle: "Die klassische Bestattung, traditionell und würdevoll",
     heroImg: ASSETS.bestattungErd,
+    heroImg300w: ASSETS.bestattungErd300w,
     seoTitle: "Erdbestattung Kirchheim Teck | Vogt Bestattungen",
     icon: "🕊️",
     color: "#0D1B2A",
@@ -225,6 +230,7 @@ const arten: Record<string, BestattungsartData> = {
     title: "Feuerbestattung",
     subtitle: "Modern, flexibel und zunehmend beliebt",
     heroImg: ASSETS.bestattungFeuer,
+    heroImg300w: ASSETS.bestattungFeuer300w,
     seoTitle: "Feuerbestattung Kirchheim Teck | Vogt Bestattungen",
     icon: "🔥",
     color: "#B45309",
@@ -268,6 +274,7 @@ const arten: Record<string, BestattungsartData> = {
     title: "Seebestattung",
     subtitle: "Ein letzter Abschied auf dem Wasser",
     heroImg: ASSETS.bestattungSee,
+    heroImg300w: ASSETS.bestattungSee300w,
     seoTitle: "Seebestattung Kirchheim Teck | Vogt Bestattungen",
     icon: "🌊",
     color: "#1E40AF",
@@ -310,6 +317,7 @@ const arten: Record<string, BestattungsartData> = {
     title: "Diamantbestattung",
     subtitle: "Ein unvergängliches Andenken, für die Ewigkeit",
     heroImg: ASSETS.diamantbestattung,
+    heroImg300w: ASSETS.bestattungDiamant300w,
     seoTitle: "Diamantbestattung Kirchheim Teck | Vogt Bestattungen",
     icon: "💎",
     color: "#1E3A5F",
@@ -546,12 +554,12 @@ export default function Bestattungsart() {
       <section style={{ padding: "1rem 1.5rem", background: C.warmWhite }}>
         <div style={{ maxWidth: "72rem", margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: "0.75rem" }}>
           {[
-            { src: art.heroImg, alt: art.title + ", VOGT Bestattungen Kirchheim Teck" },
-            { src: ASSETS.imgHeartBalloon, alt: "Herzluftballon, Würdevoller Abschied mit VOGT Bestattungen" },
+            { src: art.heroImg, srcSet: art.heroImg300w ? `${art.heroImg300w} 300w, ${art.heroImg} 600w` : undefined, alt: art.title + ", VOGT Bestattungen Kirchheim Teck" },
+            { src: ASSETS.imgHeartBalloon, srcSet: undefined, alt: "Herzluftballon, Würdevoller Abschied mit VOGT Bestattungen" },
             { src: ASSETS.imgWhiteBlossoms, alt: "Weiße Blüten, Symbol der Würde und des Friedens" },
-          ].map(({ src, alt }, i) => (
+          ].map(({ src, srcSet, alt }, i) => (
             <div key={i} style={{ borderRadius: "0.75rem", overflow: "hidden", aspectRatio: "16/9" }}>
-              <LazyImg src={src} alt={alt} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+              <LazyImg src={src} srcSet={srcSet} sizes="(max-width: 768px) 100vw, 33vw" alt={alt} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
             </div>
           ))}
         </div>

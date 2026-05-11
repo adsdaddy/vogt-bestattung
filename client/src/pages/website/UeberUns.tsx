@@ -181,6 +181,8 @@ export default function UeberUns() {
             <div className="luxury-card overflow-hidden p-0">
               <LazyImg
                 src={ASSETS.imgLeoniePortrait}
+                srcSet={`${ASSETS.imgLeoniePortrait400w} 400w, ${ASSETS.imgLeoniePortrait640w} 640w, ${ASSETS.imgLeoniePortrait} 2048w`}
+                sizes="(max-width: 768px) 100vw, 420px"
                 alt="Leonie Vogt"
                 className="w-full object-cover object-top"
                 style={{ maxHeight: "520px" }}
@@ -506,6 +508,8 @@ export default function UeberUns() {
             <div className="luxury-card overflow-hidden p-0">
               <LazyImg
                 src={ASSETS.imgLeoniePortrait}
+                srcSet={`${ASSETS.imgLeoniePortrait400w} 400w, ${ASSETS.imgLeoniePortrait640w} 640w, ${ASSETS.imgLeoniePortrait} 2048w`}
+                sizes="(max-width: 768px) 100vw, 420px"
                 alt="Leonie Vogt als Trauerrednerin"
                 className="w-full object-cover object-top"
                 style={{ maxHeight: "420px" }}
