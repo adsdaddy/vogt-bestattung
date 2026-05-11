@@ -1,6 +1,7 @@
 /**
  * VOGT Bestattungen – Im Trauerfall
  * SEO: "Bestatter Kirchheim Teck", "Bestattung Dettingen", "Trauerfall was tun"
+ * Content: Vollständig aus alter Website übernommen + erweitert
  */
 import { useEffect, useRef } from "react";
 import { Link } from "wouter";
@@ -43,6 +44,40 @@ const checklist = [
   "Keine Eile bei der Planung — wir geben Ihnen Zeit",
 ];
 
+const leistungen = [
+  {
+    heading: "Organisation & Formalitäten",
+    items: [
+      "Regelung der notwendigen Formalitäten",
+      "Besprechung der wichtigen Abläufe und Entscheidungen",
+      "Fachgerechte Versorgung des Verstorbenen",
+      "Möglichkeit zur persönlichen Abschiednahme",
+      "Transport und Überführung von Verstorbenen – auch ins Ausland",
+      "Beratung hinsichtlich Bestattungsformen, Organisation und Umsetzung",
+    ],
+  },
+  {
+    heading: "Trauerfeier",
+    items: [
+      "Unterstützung bei der Organisation der Trauerfeier",
+      "Klärung von Termin, Ort und Ablauf",
+      "Kontakt zu Pfarrer:in oder Trauerredner:in",
+      "Musikalische Umrahmung (live oder per Einspielung)",
+      "Blumenschmuck und Dekoration (am Grab / in der Trauerhalle)",
+      "Unterstützung bei der Bewirtung der Trauergäste",
+    ],
+  },
+  {
+    heading: "Trauerdruck & Kommunikation",
+    items: [
+      "Todesanzeige (individuelle Gestaltung, Veröffentlichung)",
+      "Trauerkarten und Danksagungskarten in individueller Ausführung",
+      "Information über zu erledigende Aufgaben: Verträge, Versicherungen, Renten, Mitgliedschaften, Digitaler Nachlass",
+      "Informationen und Kontakte hinsichtlich Nachlassregelung und Haushaltsauflösung",
+    ],
+  },
+];
+
 export default function ImTrauerfall() {
   return (
     <Layout>
@@ -55,6 +90,7 @@ export default function ImTrauerfall() {
           { name: "Im Trauerfall", url: "/im-trauerfall" },
         ])}
       />
+
       {/* Hero */}
       <section className="relative py-24 px-6 md:px-10 overflow-hidden" style={{ background: C.navy, minHeight: "45vh" }}>
         <div className="absolute inset-0" style={{ backgroundImage: `url(${ASSETS.imgHeartBalloon})`, backgroundSize: "cover", backgroundPosition: "center", opacity: 0.12 }} />
@@ -74,6 +110,70 @@ export default function ImTrauerfall() {
           >
             📞 {COMPANY.phone} — 24/7
           </a>
+        </div>
+      </section>
+
+      {/* Sterbefall – Was tun? (aus alter Website) */}
+      <section className="py-20 px-6 md:px-10" style={{ background: C.cream }}>
+        <div className="max-w-4xl mx-auto">
+          <div ref={useFadeIn()} className="text-center mb-12">
+            <p className="text-xs font-semibold tracking-widest uppercase mb-2" style={{ color: C.gold }}>Sterbefall – Was tun?</p>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ color: C.navy, fontFamily: "'Playfair Display', serif" }}>
+              Wenn ein Mensch verstirbt
+            </h2>
+            <p className="text-base leading-relaxed max-w-2xl mx-auto" style={{ color: C.stone }}>
+              Wenn ein Mensch im eigenen Zuhause verstirbt, stellt Sie das vor eine schwierige und belastende Situation.
+              In solch einem Moment sind Papiere und Prozeduren das letzte, das Ihnen in den Kopf kommt.
+              Deshalb möchten wir Ihnen bereits im Vorfeld ein paar wichtige Hinweise mitgeben.
+            </p>
+          </div>
+
+          <div ref={useFadeIn(100)} className="rounded-2xl p-8 mb-8" style={{ background: C.navy, color: C.white }}>
+            <h3 className="text-xl font-bold mb-4" style={{ color: C.gold, fontFamily: "'Playfair Display', serif" }}>
+              Rufen Sie zuerst über die 112 den Notarzt an.
+            </h3>
+            <p className="text-base leading-relaxed mb-6" style={{ color: "rgba(255,255,255,0.75)" }}>
+              Nur der:die Notärzt:in kann und darf den Tod eines Menschen mit Sicherheit feststellen.
+              Bitte denken Sie daran, dass der Notruf bestimmte Informationen enthalten sollte:
+            </p>
+            <div className="grid sm:grid-cols-2 gap-3">
+              {[
+                "Wer ist verstorben?",
+                "Wo ist es passiert?",
+                "Was genau ist passiert?",
+                "Wer meldet den Fall?",
+                "Warten auf Rückfragen",
+              ].map((item) => (
+                <div key={item} className="flex items-center gap-3 p-3 rounded-lg" style={{ background: "rgba(255,255,255,0.07)" }}>
+                  <span style={{ color: C.gold, fontSize: "1rem" }}>✦</span>
+                  <span className="text-sm" style={{ color: "rgba(255,255,255,0.85)" }}>{item}</span>
+                </div>
+              ))}
+            </div>
+            <p className="text-sm mt-6" style={{ color: "rgba(255,255,255,0.6)" }}>
+              Nach Feststellung des Todes stellt Ihr Arzt eine Todesbescheinigung aus. Diese verbleibt beim Verstorbenen.
+              Im Anschluss kontaktieren Sie uns — wir sind zu jeder Tages- und Nachtzeit für Sie erreichbar.
+            </p>
+          </div>
+
+          <div ref={useFadeIn(200)} className="rounded-2xl p-8" style={{ background: C.white, border: `1px solid ${C.cream}` }}>
+            <h3 className="text-xl font-bold mb-4" style={{ color: C.navy, fontFamily: "'Playfair Display', serif" }}>
+              Gesetzliche Vorgaben in Baden-Württemberg
+            </h3>
+            <div className="space-y-3">
+              {[
+                "Verstorbene dürfen nach gesetzlicher Regelung in Baden-Württemberg bis zu 36 Stunden zu Hause bleiben.",
+                "Danach müssen sie vom Bestatter in geeignete Räumlichkeiten beim Bestattungsinstitut oder auf dem Friedhof überführt werden.",
+                "Die Bestattung darf frühestens nach 48 Stunden erfolgen.",
+                "Die Bestattung soll spätestens vier Werktage nach Todeseintritt erfolgt sein (mit Genehmigung bis zu sechs Tage).",
+              ].map((item, i) => (
+                <div key={i} className="flex items-start gap-3">
+                  <span style={{ color: C.gold, marginTop: "2px", flexShrink: 0 }}>✦</span>
+                  <p className="text-sm leading-relaxed" style={{ color: C.anthracite }}>{item}</p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -106,8 +206,53 @@ export default function ImTrauerfall() {
         </div>
       </section>
 
+      {/* Unsere Leistungen (aus alter Website – vollständige Liste) */}
+      <section className="py-20 px-6 md:px-10" style={{ background: C.cream }}>
+        <div className="max-w-5xl mx-auto">
+          <div ref={useFadeIn()} className="text-center mb-14">
+            <p className="text-xs font-semibold tracking-widest uppercase mb-2" style={{ color: C.gold }}>Was wir für Sie tun</p>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ color: C.navy, fontFamily: "'Playfair Display', serif" }}>
+              Unsere Leistungen im Trauerfall
+            </h2>
+            <p className="text-base max-w-xl mx-auto" style={{ color: C.stone }}>
+              Wir sind da, wenn Sie uns brauchen — und kümmern uns um alles.
+            </p>
+          </div>
+          <div className="grid md:grid-cols-3 gap-8">
+            {leistungen.map((group, gi) => {
+              const ref = useFadeIn(gi * 100);
+              return (
+                <div key={gi} ref={ref} className="rounded-2xl p-7" style={{ background: C.white, border: `1px solid rgba(221,170,42,0.15)`, boxShadow: "0 4px 20px rgba(0,0,0,0.05)" }}>
+                  <h3 className="text-base font-bold mb-5 pb-3" style={{ color: C.navy, fontFamily: "'Playfair Display', serif", borderBottom: `1px solid ${C.cream}` }}>
+                    {group.heading}
+                  </h3>
+                  <ul className="space-y-3">
+                    {group.items.map((item, ii) => (
+                      <li key={ii} className="flex items-start gap-2">
+                        <span style={{ color: C.gold, marginTop: "3px", flexShrink: 0, fontSize: "0.65rem" }}>✦</span>
+                        <span className="text-sm leading-relaxed" style={{ color: C.anthracite }}>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
+          <div ref={useFadeIn(300)} className="mt-10 text-center">
+            <p className="text-sm mb-4" style={{ color: C.stone }}>
+              Darüber hinaus bieten wir Ihnen Trauerbegleitung — speziell auch für Kinder.
+            </p>
+            <Link href="/trauerbegleitung">
+              <span className="inline-flex items-center gap-2 px-6 py-3 rounded font-semibold text-sm cursor-pointer transition-all hover:brightness-110" style={{ background: C.navy, color: C.white }}>
+                Zur Trauerbegleitung →
+              </span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* Checklist */}
-      <section className="py-16 px-6 md:px-10" style={{ background: C.cream }}>
+      <section className="py-16 px-6 md:px-10" style={{ background: C.warmWhite }}>
         <div className="max-w-3xl mx-auto">
           <div ref={useFadeIn()} className="text-center mb-10">
             <p className="text-xs font-semibold tracking-widest uppercase mb-2" style={{ color: C.gold }}>Erste Schritte</p>

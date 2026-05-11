@@ -106,6 +106,7 @@ const arten: Record<string, BestattungsartData> = {
     description: [
       "Bei einer Baumbestattung wird die Urne mit der Asche des Verstorbenen an den Wurzeln eines Baumes beigesetzt. Der Baum wird zum persönlichen Gedenkort, der wächst, blüht und über Generationen besteht.",
       "Wir arbeiten mit verschiedenen Partnern zusammen: FriedWald und RuheForst bieten Baumbestattungen in geschützten Naturwäldern an. BaumFrieden und Naturfrieden ermöglichen eine besondere Form: Die Asche wird in den Niederlanden einem Baum Ihrer Wahl beigegeben. Nach einer Wachstumsphase von vier bis neun Monaten kann der Baum an einem von Ihnen gewünschten Ort in Deutschland eingepflanzt werden.",
+      "Bei FriedWald und RuheForst ruht die Asche in biologisch abbaubaren Urnen unter Bäumen mitten im Wald. Eine kleine Namenstafel — auch mit Spruch — kann am Baum auf die Grabstätte aufmerksam machen. Für die Grabpflege sorgt im Wald ganz allein die Natur. Grabschmuck jeder Art ist im FriedWald und RuheForst nicht erlaubt. Je nach Platzwahl beträgt die Nutzungszeit 15 bis 30 oder 99 Jahre.",
       "Sprechen Sie uns an, um mehr über die verschiedenen Möglichkeiten zu erfahren. Wir beraten Sie persönlich und finden gemeinsam die passende Lösung.",
     ],
     benefits: [
@@ -188,7 +189,7 @@ const arten: Record<string, BestattungsartData> = {
     color: "#0D1B2A",
     intro: "Die Erdbestattung ist die älteste und traditionellste Form der Bestattung. Wir begleiten Sie mit persönlichem Einsatz durch jeden Schritt — von der Überführung bis zur Trauerfeier.",
     description: [
-      "Bei einer Erdbestattung wird der Verstorbene in einem Sarg auf dem Friedhof beigesetzt. Das Grab ist ein fester Ort der Erinnerung, den Angehörige besuchen und pflegen können — für viele Menschen ein wichtiger Teil der Trauerbewältigung.",
+      "Bei einer Erdbestattung wird die verstorbene Person in einem Sarg im Erdreich beigesetzt — es findet keine Einäscherung statt. Beerdigungen werden von verschiedenen Kulturen und Religionen aus unterschiedlichen Gründen praktiziert. Die Zeremonie hat eine tiefe symbolische Bedeutung — mit dem Glauben an die Wiedergeburt oder die Rückkehr zur Natur. Die Ruhezeit beträgt meist zwischen 20 und 25 Jahre, entsprechend der Laufzeit des Nutzungsrechts an der Grabstätte.",
       "Vogt Bestattungen übernimmt alle Formalitäten: Sterbeurkunde, Überführung, Auswahl des Sarges, Gestaltung der Trauerfeier und Koordination mit dem Friedhof. Wir sind von der ersten Stunde an für Sie da.",
       "Die Trauerfeier kann in einer Kapelle, einer Kirche oder an einem persönlichen Ort stattfinden. Gemeinsam mit Ihnen gestalten wir eine Feier, die dem Leben des Verstorbenen gerecht wird — persönlich, würdevoll und von Herzen.",
     ],
@@ -230,6 +231,8 @@ const arten: Record<string, BestattungsartData> = {
     intro: "Die Feuerbestattung ist heute die häufigste Bestattungsform in Deutschland. Sie bietet Flexibilität, ist kostengünstiger als die Erdbestattung und ermöglicht vielfältige Beisetzungsoptionen.",
     description: [
       "Bei einer Feuerbestattung wird der Verstorbene eingeäschert und die Asche in einer Urne beigesetzt. Die Urne kann auf dem Friedhof, im FriedWald®, auf See oder in einer Gedenkstätte bestattet werden — je nach Wunsch des Verstorbenen oder der Angehörigen.",
+      "Für die Feuerbestattung ist eine Kremationsgenehmigung als rechtliche Grundlage erforderlich. Diese unterschreiben Sie beim Bestattungsunternehmen, welches daraufhin alles Weitere mit dem Krematorium klärt. Vor der Einäscherung bestätigt ein Arzt den Tod ein zweites Mal (zweite Leichenschau). Um eine Verwechslung zu vermeiden, bekommt jeder Verstorbene einen Schamottstein mit den persönlichen Initialen mit, welcher nicht mit verbrennt.",
+      "In Baden-Württemberg muss eine Einäscherung innerhalb von zehn Tagen erfolgen. Danach hat die hinterbliebene Familie bis zu sechs Wochen Zeit, die Urne zu bestatten — so bleibt mehr Zeit für Planung, falls z. B. noch jemand im Urlaub ist.",
       "Vogt Bestattungen begleitet Sie durch alle Schritte der Feuerbestattung: von der Überführung über die Einäscherung bis zur Beisetzung. Wir koordinieren alle Formalitäten und gestalten gemeinsam mit Ihnen eine würdevolle Trauerfeier.",
       "Vor der Einäscherung kann eine Trauerfeier stattfinden — mit offenem oder geschlossenem Sarg, in einer Kapelle oder an einem persönlichen Ort. Auch nach der Einäscherung ist eine Gedenkfeier zur Urnenbeisetzung möglich.",
     ],
@@ -272,11 +275,12 @@ const arten: Record<string, BestattungsartData> = {
     description: [
       "Bei einer Seebestattung wird die Asche des Verstorbenen in einer biologisch abbaubaren Urne auf See versenkt oder verstreut. Diese Bestattungsform ist besonders für Menschen geeignet, die das Meer, Seen oder das Wasser liebten.",
       "Vogt Bestattungen koordiniert Seebestattungen in der Nord- und Ostsee sowie auf ausgewählten Binnenseen. Wir arbeiten mit zertifizierten Reedereien zusammen und kümmern uns um alle Genehmigungen und Formalitäten.",
-      "Angehörige können auf einem Begleitschiff dabei sein und persönlich Abschied nehmen. Alternativ kann die Seebestattung auch ohne Angehörige stattfinden — wir erhalten dann eine Bestätigung mit den genauen GPS-Koordinaten der Beisetzungsstelle.",
+      "Angehörige können auf einem Begleitschiff dabei sein und persönlich Abschied nehmen. Alternativ kann die Seebestattung auch ohne Angehörige stattfinden — Sie erhalten nach der Seereise einen Auszug aus dem Logbuch des Schiffes, der dokumentiert, an welcher Stelle die Urne bestattet wurde.",
     ],
     benefits: [
       "Romantischer Abschied auf dem Wasser",
       "GPS-Koordinaten der Beisetzungsstelle inklusive",
+      "Logbuch-Auszug mit genauer Beisetzungsstelle nach der Seereise",
       "Biologisch abbaubare Seeurne",
       "Wir koordinieren alles mit zertifizierten Reedereien",
     ],
@@ -319,6 +323,7 @@ const arten: Record<string, BestattungsartData> = {
       "Echter Diamant aus Asche oder Haaren",
       "Unvergängliches Andenken für Generationen",
       "Verschiedene Größen und Farben wählbar",
+      "Erinnerungsschmuck: Fingerabdrücke oder Haarsträhne in zeitloses Schmuckstück eingearbeitet",
       "Persönliche Beratung durch Leonie Vogt",
     ],
     process: [

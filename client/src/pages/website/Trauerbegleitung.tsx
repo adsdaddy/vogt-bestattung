@@ -156,32 +156,68 @@ Als zertifizierte Trauerbegleiterin für Kinder begleite ich Familien durch den 
             </p>
           </div>
 
-          <div className="flex justify-center mb-12">
-            <div className="luxury-card p-8 max-w-sm w-full text-center scroll-scale-in hover-lift">
-              <div className="section-label mb-4">Nächster Termin</div>
+          {/* Was HERZLICHT NICHT ist */}
+          <div className="grid sm:grid-cols-3 gap-4 mb-12 scroll-fade-up">
+            {[
+              { label: "KEINE VORSTELLUNGSRUNDE", sub: "Du musst dich nicht vorstellen oder erklären." },
+              { label: "KEIN SITZEN IM KREIS", sub: "Kein Stuhlkreis, keine Gruppentherapie." },
+              { label: "NIEMAND MUSS REDEN", sub: "Du kannst einfach da sein — so wie du bist." },
+            ].map((item) => (
               <div
-                className="mb-2"
-                style={{ color: C.navy, fontFamily: "'Cormorant Garamond', serif", fontWeight: 500, fontSize: "1.5rem" }}
+                key={item.label}
+                className="rounded-xl p-6 text-center"
+                style={{ background: C.cream, border: `1px solid rgba(221,170,42,0.15)` }}
               >
-                Demnächst
+                <p
+                  className="text-xs font-bold tracking-widest mb-2"
+                  style={{ color: C.gold, fontFamily: "'DM Sans', sans-serif" }}
+                >
+                  {item.label}
+                </p>
+                <p className="text-sm" style={{ color: C.stone, fontFamily: "'DM Sans', sans-serif" }}>
+                  {item.sub}
+                </p>
               </div>
-              <div className="text-sm mb-1" style={{ color: C.anthracite, fontFamily: "'DM Sans', sans-serif" }}>18:00 – 19:30 Uhr</div>
-              <div className="text-sm mb-4" style={{ color: C.stone, fontFamily: "'DM Sans', sans-serif" }}>Dettingen unter Teck</div>
+            ))}
+          </div>
+
+          {/* Termin + Ort */}
+          <div className="grid md:grid-cols-2 gap-8 mb-10">
+            <div className="luxury-card p-8 text-center scroll-scale-in hover-lift">
+              <div className="section-label mb-4">Wann</div>
+              <p
+                className="mb-1"
+                style={{ color: C.navy, fontFamily: "'Cormorant Garamond', serif", fontWeight: 500, fontSize: "1.4rem" }}
+              >
+                2. Freitag des Monats
+              </p>
+              <p className="text-sm mb-1" style={{ color: C.anthracite, fontFamily: "'DM Sans', sans-serif" }}>17:00 – 19:00 Uhr</p>
               <div
-                className="text-xs px-3 py-1 rounded-full inline-block"
+                className="text-xs px-3 py-1 rounded-full inline-block mt-2"
                 style={{ background: "rgba(221,170,42,0.12)", border: "1px solid rgba(221,170,42,0.3)", color: C.gold, fontFamily: "'DM Sans', sans-serif" }}
               >
-                Termin wird noch bekannt gegeben
+                Aktueller Termin auf Anfrage
               </div>
+            </div>
+            <div className="luxury-card p-8 text-center scroll-scale-in hover-lift">
+              <div className="section-label mb-4">Wo</div>
+              <p
+                className="mb-1"
+                style={{ color: C.navy, fontFamily: "'Cormorant Garamond', serif", fontWeight: 500, fontSize: "1.4rem" }}
+              >
+                Studio farbtastisch
+              </p>
+              <p className="text-sm mb-1" style={{ color: C.anthracite, fontFamily: "'DM Sans', sans-serif" }}>Kirchheimer Straße 83</p>
+              <p className="text-sm" style={{ color: C.stone, fontFamily: "'DM Sans', sans-serif" }}>73265 Dettingen unter Teck</p>
             </div>
           </div>
 
           <div className="rounded-2xl p-8 text-center scroll-fade-up" style={{ background: C.cream }}>
             <p className="text-base mb-2" style={{ color: C.anthracite, fontFamily: "'DM Sans', sans-serif" }}>
-              <strong>Keine Anmeldung erforderlich.</strong> Der Treff findet monatlich am ersten Donnerstag statt.
+              <strong>Keine Anmeldung erforderlich.</strong> Einfach vorbeikommen — mit Getränken und guter Musik in einer einladenden Atmosphäre.
             </p>
             <p className="text-sm mb-6" style={{ color: C.stone, fontFamily: "'DM Sans', sans-serif" }}>
-              Bei Fragen zum genauen Ort oder für weitere Informationen rufen Sie uns gerne an.
+              Bei Fragen zum nächsten Termin oder für weitere Informationen rufen Sie uns gerne an.
             </p>
             <a href={`tel:${COMPANY.phoneTel}`} className="btn-gold">
               Mehr Informationen

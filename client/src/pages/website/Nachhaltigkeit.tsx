@@ -95,13 +95,16 @@ export default function Nachhaltigkeit() {
               </h2>
               <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", lineHeight: 1.8, color: "#2C2C2C" }}>
                 <p style={{ marginBottom: "1rem" }}>
-                  Wir haben uns für eine Partnerschaft mit <strong style={{ fontWeight: 600 }}>Click-A-Tree</strong> entschieden – einem zertifizierten Aufforstungsprojekt, das weltweit Bäume pflanzt und damit aktiv zur CO₂-Kompensation beiträgt.
+                  Wir sind der Überzeugung, dass eine bewusste Verbindung von Abschied und positivem Neubeginn Zukunft gestaltet und ihr eine sinnstiftende Wendung geben kann. Deshalb geben wir in Kooperation mit der weltweit operierenden Organisation <strong style={{ fontWeight: 600 }}>Click-A-Tree</strong> unseren Trauernden die Möglichkeit, im Namen des Verstorbenen Baumpflanzungen in <strong style={{ fontWeight: 600 }}>Ghana</strong> zu unterstützen.
                 </p>
                 <p style={{ marginBottom: "1rem" }}>
-                  Für jede Bestattung, die wir begleiten, pflanzen wir gemeinsam mit Click-A-Tree Bäume. So entsteht aus jedem Abschied auch ein kleiner neuer Anfang – ein Zeichen der Verbundenheit mit der Natur und mit dem Leben.
+                  Sprechen Sie uns einfach auf die Baumpflanzung an — ob einzelner Baum oder ein ganzer <strong style={{ fontWeight: 600 }}>Hain</strong>. Schon ein geringer Einsatz schafft großen Ertrag. Sie erhalten als Zeichen für Ihr Engagement ein <strong style={{ fontWeight: 600 }}>Zertifikat auf den Namen des Verstorbenen</strong>, auf dem die Pflanzung vermerkt ist.
+                </p>
+                <p style={{ marginBottom: "1rem" }}>
+                  Sie unterstützen damit aktiv Klimaschutz und bedrohte <strong style={{ fontWeight: 600 }}>Tierarten</strong> und schaffen Arbeitsplätze für lokale Kommunen.
                 </p>
                 <p>
-                  Nachhaltigkeit bedeutet für uns nicht nur umweltbewusstes Handeln, sondern auch Respekt vor dem Kreislauf des Lebens, der uns alle verbindet.
+                  Noch ist unser Engagement jung – aber mit Ihrer Hilfe und im Gedenken an Ihre liebgewonnenen Menschen wird hier bald ein großer Wald stehen.
                 </p>
               </div>
               <div style={{ marginTop: "2rem" }}>

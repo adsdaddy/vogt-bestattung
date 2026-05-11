@@ -35,6 +35,18 @@ const team = [
     bio: "Valentin Steinmann unterstützt das Team bei der Bestattungsbegleitung und ist mit Sorgfalt und Würde an der Seite der Angehörigen.",
   },
   {
+    name: "Ronald Vogt",
+    role: "Mann für alle Fälle",
+    img: "",
+    bio: "Ronald Vogt steht uns in seinem Urlaub und am Feierabend tatkräftig zur Seite — ob als Sargträger, Fahrdienst, Ansprechpartner am Telefon oder als Seelenstütze bei Abschieden. Außerdem sorgt er beim HERZLICHT-Treff für kulinarische Überraschungen.",
+  },
+  {
+    name: "Elif Demirkol",
+    role: "Praktikantin",
+    img: "",
+    bio: "Elif Demirkol unterstützt das Team tatkräftig und bringt frische Energie mit. Wir freuen uns, sie bald bei ihrer Ausbildung im Unternehmen zu begleiten.",
+  },
+  {
     name: "Fluxy & Poppy",
     role: "Unsere Seelentröster",
     img: ASSETS.fluxyPoppy,
@@ -54,8 +66,13 @@ const partners: { name: string; role: string; img: string; desc: string }[] = [
   // Musiker
   { name: "Herzklänge", role: "Musik & Gesang", img: ASSETS.herzklange, desc: "Christian Melzer und seine Gesangspartnerin verleihen der Lebensabschiedsfeier mit gefühlvollen Liedern und abgestimmter Gitarrenbegleitung einen ganz besonderen Glanz." },
   { name: "Rüdiger Husemeyer", role: "Ausgebildeter Tenor", img: ASSETS.rudigerHusemeyer, desc: "Begleitet Trauerfeiern mit einfühlsamem Gesang — von traditionellen Kirchenliedern über klassische Arien bis hin zu modernen, persönlich ausgewählten Stücken." },
+  // Musiker (alt)
+  { name: "Daniela Haug", role: "Trauersängerin & Rednerin", img: "", desc: "Daniela Haug ist als Trauersängerin — mit Gitarrenbegleitung oder ohne — und als ideenreiche Trauerrednerin mit Esprit in Vortrag und Auftritt tätig. Mehr Infos: gesang-danielahaug.de" },
   // Schmuck & Trauerbegleitung
   { name: "Mein Herzjuwel", role: "Trauerbegleitung & Schmuck", img: ASSETS.meinHerzjuwel, desc: "Anja von Mein Herzjuwel schafft einzigartige Erinnerungsstücke und begleitet Trauernde mit feinsinniger Beratung und persönlichen Andenken." },
+  // Räumlichkeiten & Dienstleistungen
+  { name: "farbtastisch Studio", role: "Räumlichkeiten & HERZLICHT-Treff", img: "", desc: "Grazia Piepers farbtastisch Studio stellt uns ihre Räumlichkeiten für den HERZLICHT-Treff zur Verfügung — mit leckeren Getränken und guter Musik in einer tollen Location. studio-farbtastisch.de" },
+  { name: "TDO Services", role: "Haushaltsauflösungen & Sanierung", img: "", desc: "TDO bietet Haushaltsauflösungen, Tatortreinigung und direkte Sanierung — ein verlässlicher Partner für alle Aufgaben rund um den Nachlass. tdo-services.de" },
 ];
 
 export default function UeberUns() {
@@ -445,6 +462,55 @@ export default function UeberUns() {
                   style={{ width: "100%", display: "block", objectFit: "cover" }}
                 />
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* -- Leonie als Rednerin ------------------------------------ */}
+      <section className="py-24 px-6 md:px-10" style={{ background: C.cream }}>
+        <div className="max-w-5xl mx-auto">
+          <div className="scroll-fade-up" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "3rem", alignItems: "center" }}>
+            <div>
+              <span className="section-label mb-4 block">Leonie als Rednerin</span>
+              <h2
+                className="display-heading mb-6"
+                style={{ fontSize: "var(--text-3xl)", color: C.navy }}
+              >
+                Worte, die bleiben
+              </h2>
+              <p
+                className="text-base leading-relaxed mb-4"
+                style={{ color: C.anthracite, fontFamily: "'DM Sans', sans-serif" }}
+              >
+                Leonie Vogt ist nicht nur Bestatterin, sondern auch ausgebildete Trauerrednerin. Sie schreibt jede Rede individuell — auf Basis eines ausführlichen Gesprächs mit den Angehörigen. Kein Baukasten, keine Standardfloskeln.
+              </p>
+              <p
+                className="text-base leading-relaxed mb-4"
+                style={{ color: C.stone, fontFamily: "'DM Sans', sans-serif" }}
+              >
+                Sie darf niesen, husten oder weinen. Sie darf lachen, wenn es passt. Sie setzt Special Effects ein, wenn es gewünscht wird. Und sie begleitet auch Kinder — mit dem Programm TRAUERMUTIG, das Kinder in ihrer Trauer stärkt und ihnen zeigt: Trauer ist okay.
+              </p>
+              <p
+                className="text-base leading-relaxed mb-6"
+                style={{ color: C.stone, fontFamily: "'DM Sans', sans-serif" }}
+              >
+                Danke für das Vertrauen, das Sie ihr schenken, wenn Sie ihr einen geliebten Menschen für den letzten Weg anvertrauen. Dieses Vertrauen trägt sie mit größter Sorgfalt.
+              </p>
+              <a
+                href={`tel:${COMPANY.phoneTel}`}
+                className="btn-gold inline-block"
+              >
+                Rednerin anfragen
+              </a>
+            </div>
+            <div className="luxury-card overflow-hidden p-0">
+              <LazyImg
+                src={ASSETS.imgLeoniePortrait}
+                alt="Leonie Vogt als Trauerrednerin"
+                className="w-full object-cover object-top"
+                style={{ maxHeight: "420px" }}
+              />
             </div>
           </div>
         </div>

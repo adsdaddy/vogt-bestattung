@@ -400,3 +400,31 @@
 - [x] Luftbestattung-Route aus App.tsx entfernen
 - [x] Luftbestattung aus sitemap.xml entfernen
 - [x] Luftbestattung aus Navigation/Footer entfernen
+
+## Inhaltsprüfung alte vs. neue Website (Wayback Machine Vergleich – Mai 2026)
+
+- [x] ImTrauerfall.tsx: Vollständige Leistungsliste aus alter Homepage ergänzen (Trauerdruck, Danksagungskarten, Digitaler Nachlass, Haushaltsauflösung, Todesanzeige, Blumenschmuck am Grab, Musikalische Umrahmung, Pfarrer/Trauerredner)
+- [x] ImTrauerfall.tsx: Gesetzliche Vorgaben BW ergänzen (36h zu Hause, Bestattung 48h–4 Werktage, mit Genehmigung 6 Tage)
+- [x] ImTrauerfall.tsx: Notruf-Anleitung (112, Todesbescheinigung, Wer/Wo/Was/Wer meldet) aus alter Homepage ergänzen
+- [x] UeberUns.tsx: Leonie als Rednerin – vollständigen Text aus alter Website ergänzen (niesen/husten, Special Effekt, Kinder TRAUERMUTIG, Danke an Vertrauen)
+- [x] UeberUns.tsx: Ronald Vogt (Mann für alle Fälle) als Teammitglied ergänzen
+- [x] UeberUns.tsx: Elif Demirkol (Praktikantin) als Teammitglied ergänzen
+- [x] UeberUns.tsx: Daniela Haug (Trauersängerin & Rednerin, gesang-danielahaug.de) als Partnerin ergänzen
+- [x] UeberUns.tsx: TDO (Haushaltsauflösungen, tdo-services.de) als Partner ergänzen
+- [x] UeberUns.tsx: farbtastisch Studio von Grazia Pieper als Partner ergänzen
+- [x] Trauerbegleitung.tsx: HERZLICHT-Treff Details ergänzen (KEINE VORSTELLUNGSRUNDE, KEIN SITZEN IM KREIS, 2. Freitag des Monats, 17–19 Uhr, Studio farbtastisch, Kirchheimer Str. 83)
+- [x] Nachhaltigkeit.tsx: Originaltext ergänzen (Ghana, einzelner Baum oder Hain, Zertifikat auf Namen des Verstorbenen, Tierarten, Arbeitsplätze lokale Kommunen)
+
+## Bestattungsarten – fehlende Inhalte aus alter Website
+
+- [x] Feuerbestattung: Schamottstein / Initialen-Detail ergänzen
+- [x] Feuerbestattung: Kremationsgenehmigung-Erklärung ergänzen
+- [x] Feuerbestattung: 10 Tage Einäscherungsfrist BW + 6 Wochen Urnenbeisetzung ergänzen
+- [x] Feuerbestattung: Flexible Gestaltung / mehr Zeit bis Beisetzung ergänzen
+- [x] Waldbestattung: FriedWald/RuheForst Details (biologisch abbaubare Urne, Namenstafel, Nutzungszeit 15-99 Jahre, keine Grabpflege nötig) ergänzen
+- [x] Baumbestattung: BaumFrieden Ablauf (Niederlande, 4-9 Monate Wachstum, Wunschort) ergänzen
+- [x] Baumbestattung: Naturfrieden-Details ergänzen
+- [x] Seebestattung: Logbuch-Auszug nach Seereise erwähnen
+- [x] Diamantbestattung: Erinnerungsschmuck aus Fingerabdruck / Haaren ergänzen
+- [x] Erdbestattung: Ruhezeit 20-25 Jahre + symbolische Bedeutung ergänzen
+- [x] Bestattungsarten-Übersicht: Einleitungstext aus alter Website ergänzen

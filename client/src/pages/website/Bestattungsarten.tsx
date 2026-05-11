@@ -128,8 +128,9 @@ export default function Bestattungsarten() {
             className="mt-5 text-lg max-w-2xl mx-auto animate-hero-delay-2"
             style={{ color: "rgba(255,255,255,0.65)", fontFamily: "'DM Sans', sans-serif" }}
           >
-            Jeder Mensch ist einzigartig — und so sollte auch der Abschied sein.
-            Wir begleiten Sie bei allen Bestattungsformen, persönlich und mit Herz.
+            Unterschiedliche Kulturen haben eine Vielzahl von Bestattungsformen hervorgebracht.
+            Was im jeweiligen Kulturraum zulässig ist, hängt von den gesetzlichen Regelungen ab.
+            Wir informieren Sie und weisen Ihnen Wege — damit Sie Ihren Angehörigen mit unserer Hilfe den gewünschten Abschied ermöglichen können.
           </p>
         </div>
       </section>
