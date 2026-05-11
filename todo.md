@@ -352,17 +352,17 @@
 
 ## Lighthouse 100/100 Fixes (Mai 2026)
 ### SEO 92 → 100
-- [ ] Fix canonical URL conflict: set canonical to https://www.vogtbestattung.de in SEO component (remove non-www variant)
+- [x] Fix canonical URL conflict: set canonical to https://www.vogtbestattung.de in SEO component (remove non-www variant)
 
 ### Accessibility 96 → 100
-- [ ] Fix contrast: nav logo "BESTATTUNGEN" text (font-size 0.5rem, low contrast) — increase to 0.625rem and darken color
-- [ ] Fix contrast: process card step numbers (01-04) on rgb(240,235,227) background — darken circle bg or increase text weight
-- [ ] Fix contrast: process card description text (font-weight 300) on rgb(240,235,227) — change to weight 400
-- [ ] Fix contrast: map consent overlay text on rgb(240,235,227) background — darken text color
-- [ ] Fix contrast: map consent overlay button text on rgb(240,235,227) background
+- [x] Fix contrast: nav logo "BESTATTUNGEN" text (font-size 0.5rem, low contrast) — increase to 0.625rem and darken color
+- [x] Fix contrast: process card step numbers (01-04) on rgb(240,235,227) background — darken circle bg or increase text weight
+- [x] Fix contrast: process card description text (font-weight 300) on rgb(240,235,227) — change to weight 400
+- [x] Fix contrast: map consent overlay text on rgb(240,235,227) background — darken text color
+- [x] Fix contrast: map consent overlay button text on rgb(240,235,227) background
 
 ### Performance (Mobile 66 → 90+)
-- [ ] Add preconnect hints for d2xsxph8kpxj0f.cloudfront.net and files.manuscdn.com in index.html
+- [x] Add preconnect hints for d2xsxph8kpxj0f.cloudfront.net and files.manuscdn.com in index.html
 - [ ] Add responsive srcset/sizes to hero Leonie portrait (944x1404 served, 668x1005 displayed)
 - [ ] Add responsive srcset/sizes to Berufung Leonie portrait (2048x1010 served, 420x207 displayed)
 - [ ] Add responsive srcset/sizes to foggy forest background (oversized for mobile)
@@ -431,14 +431,14 @@
 
 ## Kinder-Trauerbegleitung – fehlende Texte aus alter Website
 
-- [ ] Trauerbegleitung.tsx: Detailtext Kinder-Trauerbegleitung ergänzen (Was erzähle ich meinem Kind, Kinderbücher, Malvorlagen, altersgemäß)
-- [ ] Trauerbegleitung.tsx: Leonies persönlicher Text über Kinder bei Trauerfeiern einbauen (TRAUERMUTIG, Kinder wollen die Welt entdecken)
+- [x] Trauerbegleitung.tsx: Detailtext Kinder-Trauerbegleitung ergänzen (Was erzähle ich meinem Kind, Kinderbücher, Malvorlagen, altersgemäß)
+- [x] Trauerbegleitung.tsx: Leonies persönlicher Text über Kinder bei Trauerfeiern einbauen (TRAUERMUTIG, Kinder wollen die Welt entdecken)
 
 ## Mobile Layout Audit
-- [ ] Check and fix font sizes on mobile (hero headings, section labels, body text)
-- [ ] Check and fix padding/spacing on mobile (sections, cards, buttons)
-- [ ] Check and fix grid layouts that break on small screens
-- [ ] Check and fix text overflow / line breaks on mobile
-- [ ] Check and fix button sizes and touch targets on mobile
-- [ ] Check and fix navigation on mobile
-- [ ] Check and fix image aspect ratios on mobile
+- [x] Check and fix font sizes on mobile (hero headings, section labels, body text)
+- [x] Check and fix padding/spacing on mobile (sections, cards, buttons)
+- [x] Check and fix grid layouts that break on small screens
+- [x] Check and fix text overflow / line breaks on mobile
+- [x] Check and fix button sizes and touch targets on mobile
+- [x] Check and fix navigation on mobile
+- [x] Check and fix image aspect ratios on mobile
