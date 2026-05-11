@@ -74,7 +74,13 @@ Als zertifizierte Trauerbegleiterin für Kinder begleite ich Familien durch den 
               altersgerechte Begleitung, die ihnen hilft, den Verlust zu verstehen und zu verarbeiten.
             </p>
             <p className="text-base leading-relaxed mb-4" style={{ color: C.stone, fontFamily: "'DM Sans', sans-serif" }}>
-              Als zertifizierte Trauerbegleiterin für Kinder begleite ich Kinder ab dem Vorschulalter mit kreativen, spielerischen und einfühlsamen Methoden.
+              Als zertifizierte Trauerbegleiterin für Kinder begleite ich Kinder ab dem Vorschulalter mit kreativen, spielerischen und einfühlsamen Methoden. Erwachsene haben allzu oft das Sensorium verloren, kindgerecht und angepasst an kindliche Vorstellungswelten vom Sterben auf betroffene Kinder zuzugehen.
+            </p>
+            <p className="text-base leading-relaxed mb-4" style={{ color: C.stone, fontFamily: "'DM Sans', sans-serif" }}>
+              Was erzähle ich meinem Kind? Was sage ich vor und was nach einem Sterbefall? Gibt es Dinge, die ich vermeiden sollte? Mit altersgerechter Zuwendung und sachbezogenen Materialien wie Kinderbüchern und Malvorlagen lassen sich viele Fragen selbstverständlich beantworten und der Tod wird natürlich begreifbar.
+            </p>
+            <p className="text-base leading-relaxed mb-4" style={{ color: C.stone, fontFamily: "'DM Sans', sans-serif" }}>
+              Bitte lassen Sie auch Ihren Kindern die Möglichkeit des Abschieds. Kinder wollen die Welt entdecken — und da gehört die Welt der Toten nun mal dazu. Lassen Sie mich Ihnen helfen, Ihre Kinder <strong>TRAUERMUTIG</strong> für das Leben zu machen.
             </p>
             <p className="text-base leading-relaxed mb-8" style={{ color: C.stone, fontFamily: "'DM Sans', sans-serif" }}>
               Gemeinsam mit den Eltern oder Bezugspersonen schaffe ich einen sicheren Raum, in dem Trauer

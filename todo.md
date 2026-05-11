@@ -428,3 +428,8 @@
 - [x] Diamantbestattung: Erinnerungsschmuck aus Fingerabdruck / Haaren ergänzen
 - [x] Erdbestattung: Ruhezeit 20-25 Jahre + symbolische Bedeutung ergänzen
 - [x] Bestattungsarten-Übersicht: Einleitungstext aus alter Website ergänzen
+
+## Kinder-Trauerbegleitung – fehlende Texte aus alter Website
+
+- [ ] Trauerbegleitung.tsx: Detailtext Kinder-Trauerbegleitung ergänzen (Was erzähle ich meinem Kind, Kinderbücher, Malvorlagen, altersgemäß)
+- [ ] Trauerbegleitung.tsx: Leonies persönlicher Text über Kinder bei Trauerfeiern einbauen (TRAUERMUTIG, Kinder wollen die Welt entdecken)
