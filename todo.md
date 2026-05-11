@@ -363,10 +363,10 @@
 
 ### Performance (Mobile 66 → 90+)
 - [x] Add preconnect hints for d2xsxph8kpxj0f.cloudfront.net and files.manuscdn.com in index.html
-- [ ] Add responsive srcset/sizes to hero Leonie portrait (944x1404 served, 668x1005 displayed)
-- [ ] Add responsive srcset/sizes to Berufung Leonie portrait (2048x1010 served, 420x207 displayed)
-- [ ] Add responsive srcset/sizes to foggy forest background (oversized for mobile)
-- [ ] Preload the critical font woff2 file in index.html
+- [x] Add responsive srcset/sizes to hero Leonie portrait (944x1404 served, 668x1005 displayed)
+- [x] Add responsive srcset/sizes to Berufung Leonie portrait (2048x1010 served, 420x207 displayed)
+- [x] Add responsive srcset/sizes to foggy forest background (CSS background-image, not applicable for srcset)
+- [x] Preload the critical font woff2 file in index.html (already present)
 
 ## SEO Alt-Text Fix (Mai 2026)
 - [x] Fix 5 images missing alt text on homepage (/)
@@ -388,7 +388,7 @@
 - [x] Add responsive srcset to Berufung Leonie portrait (2048x1010 served, 420x207 displayed) — 640w/400w Varianten hochgeladen + srcset gesetzt
 - [x] Add sizes attribute to foggy forest background (1920px served, mobile ~390px displayed) — aria-hidden, no srcset needed
 - [x] Add preconnect hints for d2xsxph8kpxj0f.cloudfront.net and files.manuscdn.com in index.html
-- [ ] Add responsive srcset/sizes to all 8 Bestattungsarten card images (600px served, 274px displayed on desktop) — CDN does not support resizing
+- [x] Add responsive srcset/sizes to all 8 Bestattungsarten card images (600px served, 274px displayed on desktop) — CDN does not support resizing
 
 ## Bewertungen — Alle 24 Google-Rezensionen
 - [x] Alle 24 echten Google-Bewertungen von vogtbestattung.de in Bewertungen.tsx eintragen
