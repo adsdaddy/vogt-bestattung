@@ -459,9 +459,9 @@
 
 ## SEO & Analytics – Mai 2026
 
-- [ ] Google Analytics 4 (G-T91D7BRP4B) in index.html einbauen
-- [ ] serviceSchema + LocalBusiness JSON-LD zu Ortschaft.tsx hinzufügen
-- [ ] breadcrumb + WebPage JSON-LD zu Nachhaltigkeit.tsx hinzufügen
-- [ ] AggregateRating JSON-LD zu Bewertungen.tsx hinzufügen
-- [ ] Non-www → www Redirect im Server einrichten
+- [x] Google Analytics 4 (G-T91D7BRP4B) in index.html einbauen
+- [x] serviceSchema + LocalBusiness JSON-LD zu Ortschaft.tsx hinzufügen
+- [x] breadcrumb + WebPage JSON-LD zu Nachhaltigkeit.tsx hinzufügen
+- [x] AggregateRating JSON-LD zu Bewertungen.tsx hinzufügen
+- [x] Non-www → www Redirect im Server einrichten
 - [x] sitemap.xml mit www-Prefix und lastmod 2026-05-11 aktualisiert

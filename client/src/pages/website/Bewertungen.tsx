@@ -5,7 +5,7 @@
 
 import { C } from "../../components/Layout";
 import { COMPANY } from "../../../../shared/company";
-import SEO from "../../components/SEO";
+import SEO, { breadcrumbSchema } from "../../components/SEO";
 import Layout from "../../components/Layout";
 
 const GOOGLE_REVIEW_URL = "https://g.page/r/CdFqhKhVogtBestattungen/review";
@@ -247,7 +247,7 @@ export default function Bewertungen() {
     "@context": "https://schema.org",
     "@type": "FuneralHome",
     "name": "Vogt Bestattungen – Ihre Bestatterin mit Herz",
-    "url": "https://vogtbestattung.de",
+    "url": "https://www.vogtbestattung.de",
     "aggregateRating": {
       "@type": "AggregateRating",
       "ratingValue": avgRating,
@@ -270,8 +270,14 @@ export default function Bewertungen() {
         title="Bewertungen | Vogt Bestattungen Dettingen"
         description={`${totalReviews} Google-Bewertungen mit ${avgRating} von 5 Sternen. Echte Erfahrungen von Familien, die Vogt Bestattungen in ihrer schwersten Zeit begleitet hat.`}
         canonical="/bewertungen"
+        jsonLd={[
+          breadcrumbSchema([
+            { name: "Startseite", url: "/" },
+            { name: "Bewertungen", url: "/bewertungen" },
+          ]),
+          reviewSchema,
+        ]}
       />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewSchema) }} />
 
       <main id="main-content">
         {/* Hero */}

@@ -33,6 +33,17 @@ async function startServer() {
   const app = express();
   const server = createServer(app);
 
+  // ── www canonical redirect: vogtbestattung.de → www.vogtbestattung.de ──
+  // Ensures Google indexes only the www version (canonical domain)
+  app.use((req, res, next) => {
+    const host = req.headers.host || "";
+    // Only redirect on the bare domain (not on preview/dev domains)
+    if (host === "vogtbestattung.de" || host === "vogtbestattung.de:443") {
+      return res.redirect(301, `https://www.vogtbestattung.de${req.originalUrl}`);
+    }
+    next();
+  });
+
   // ── Security Headers (seo-optimised-website-builder skill) ──────────
   app.use((_req, res, next) => {
     res.setHeader("X-Content-Type-Options", "nosniff");

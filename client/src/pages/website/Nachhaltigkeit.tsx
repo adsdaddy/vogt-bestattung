@@ -9,7 +9,7 @@ import { Link } from "wouter";
 import Layout from "../../components/Layout";
 import { ASSETS } from "../../../../shared/company";
 import { LazyImg } from "../../components/LazyImg";
-import SEO from "../../components/SEO";
+import SEO, { breadcrumbSchema } from "../../components/SEO";
 
 /* -- Reveal hook ----------------------------------------------------------- */
 function useReveal(delay = 0) {
@@ -45,6 +45,34 @@ export default function Nachhaltigkeit() {
         title="Nachhaltigkeit – VOGT Bestattungen"
         description="VOGT Bestattungen setzt auf Nachhaltigkeit: Mit Click-A-Tree pflanzen wir für jede Bestattung Bäume und kompensieren CO₂. Umweltbewusste Bestattung in Dettingen unter Teck."
         canonical="/nachhaltigkeit"
+        jsonLd={[
+          breadcrumbSchema([
+            { name: "Startseite", url: "/" },
+            { name: "Nachhaltigkeit", url: "/nachhaltigkeit" },
+          ]),
+          {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "name": "Nachhaltigkeit – VOGT Bestattungen",
+            "description": "VOGT Bestattungen setzt auf Nachhaltigkeit: Mit Click-A-Tree pflanzen wir für jede Bestattung Bäume und kompensieren CO₂. Umweltbewusste Bestattung in Dettingen unter Teck.",
+            "url": "https://www.vogtbestattung.de/nachhaltigkeit",
+            "isPartOf": {
+              "@type": "WebSite",
+              "name": "VOGT Bestattungen",
+              "url": "https://www.vogtbestattung.de",
+            },
+            "about": {
+              "@type": "Thing",
+              "name": "Nachhaltige Bestattung",
+              "description": "Umweltbewusste Bestattungsdienstleistungen mit CO₂-Kompensation durch Baumpflanzung via Click-A-Tree",
+            },
+            "publisher": {
+              "@type": "FuneralHome",
+              "name": "VOGT Bestattungen",
+              "url": "https://www.vogtbestattung.de",
+            },
+          },
+        ]}
       />
 
       {/* -- Hero ----------------------------------------------------------- */}

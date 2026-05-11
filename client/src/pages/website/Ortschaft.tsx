@@ -8,7 +8,7 @@ import { Link, useParams } from "wouter";
 import Layout, { C } from "../../components/Layout";
 import { COMPANY, ASSETS } from "../../../../shared/company";
 import { LazyImg } from "../../components/LazyImg";
-import SEO, { breadcrumbSchema } from "../../components/SEO";
+import SEO, { breadcrumbSchema, localBusinessSchema } from "../../components/SEO";
 
 function useFadeIn(delay = 0) {
   const ref = useRef<HTMLDivElement>(null);
@@ -124,10 +124,41 @@ export default function Ortschaft() {
         title={`Bestatter ${ort.name} | VOGT Bestattungen`}
         description={`Ihr Bestatter in ${ort.name}: VOGT Bestattungen ist für Sie da, persönlich und in der Regiongleitung. 24/7 erreichbar. ${ort.km} von Dettingen.`}
         canonical={`/bestatter/${params.ort}`}
-        jsonLd={breadcrumbSchema([
-          { name: "Startseite", url: "/" },
-          { name: `Bestatter ${ort.name}`, url: `/bestatter/${params.ort}` },
-        ])}
+        jsonLd={[
+          breadcrumbSchema([
+            { name: "Startseite", url: "/" },
+            { name: `Bestatter ${ort.name}`, url: `/bestatter/${params.ort}` },
+          ]),
+          {
+            ...localBusinessSchema,
+            "name": `VOGT Bestattungen – Bestatter in ${ort.name}`,
+            "description": `Bestattungsunternehmen und zertifizierte Trauerbegleitung in ${ort.name} und Umgebung. Persönliche Begleitung durch Leonie Vogt, 24/7 erreichbar.`,
+            "url": `https://www.vogtbestattung.de/bestatter/${params.ort}`,
+            "areaServed": [
+              { "@type": "City", "name": ort.name },
+              { "@type": "AdministrativeArea", "name": ort.district },
+              { "@type": "City", "name": "Dettingen unter Teck" },
+            ],
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "Service",
+            "name": `Bestattungsleistungen in ${ort.name}`,
+            "description": ort.seoText,
+            "url": `https://www.vogtbestattung.de/bestatter/${params.ort}`,
+            "provider": {
+              "@type": "FuneralHome",
+              "name": "VOGT Bestattungen",
+              "url": "https://www.vogtbestattung.de",
+              "telephone": "+4915566866603",
+            },
+            "areaServed": {
+              "@type": "City",
+              "name": ort.name,
+            },
+            "serviceType": "Bestattungsdienstleistungen",
+          },
+        ]}
       />
       {/* Hero */}
       <section className="relative py-24 px-6 md:px-10 overflow-hidden" style={{ background: C.navy, minHeight: "45vh" }}>
