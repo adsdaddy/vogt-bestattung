@@ -442,3 +442,17 @@
 - [x] Check and fix button sizes and touch targets on mobile
 - [x] Check and fix navigation on mobile
 - [x] Check and fix image aspect ratios on mobile
+
+## 301 Redirects für alte URLs (Google Search Console Traffic)
+- [x] /ueber-mich → /ueber-uns
+- [x] /kontakt-impressum → /kontakt
+- [x] /bestatter-kirchheim-teck → /bestatter/kirchheim-teck
+- [x] /bestatter-weilheim-teck → /bestatter/weilheim-teck
+- [x] /bestatter-lenningen-und-owen → /bestatter/lenningen
+- [x] /bestatter-bissingen-teck → /bestatter/bissingen
+- [x] /bestatter-neidlingen → /bestatter/neidlingen
+- [x] /images/Herzlicht*.pdf → /trauerbegleitung
+- [x] /images/Kunstausstellung*.pdf → /presse
+- [x] /images/Banner_Bilder/Teckbote*.pdf → /presse
+- [x] /images/Leonie Vogt*.pdf → /ueber-uns
+- [x] /images/* (catch-all) → /
