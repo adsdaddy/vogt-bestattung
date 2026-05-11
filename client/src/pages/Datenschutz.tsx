@@ -122,6 +122,13 @@ export default function Datenschutz() {
                     <td style={{ padding: "0.5rem 0.75rem", color: "#2C2C2C" }}>Analyse (opt-in)</td>
                     <td style={{ padding: "0.5rem 0.75rem", color: "#2C2C2C" }}>Session / 1 Jahr</td>
                   </tr>
+                  <tr style={{ borderBottom: "1px solid rgba(0,0,0,0.06)" }}>
+                    <td style={{ padding: "0.5rem 0.75rem", color: "#2C2C2C" }}>_ga, _ga_*, _gid</td>
+                    <td style={{ padding: "0.5rem 0.75rem", color: "#2C2C2C" }}>Google Ireland Limited</td>
+                    <td style={{ padding: "0.5rem 0.75rem", color: "#2C2C2C" }}>Websitestatistiken (Google Analytics 4, anonymisiert)</td>
+                    <td style={{ padding: "0.5rem 0.75rem", color: "#2C2C2C" }}>Analyse (opt-in)</td>
+                    <td style={{ padding: "0.5rem 0.75rem", color: "#2C2C2C" }}>Session / bis zu 2 Jahre</td>
+                  </tr>
                   <tr>
                     <td style={{ padding: "0.5rem 0.75rem", color: "#2C2C2C" }}>Google Maps Cookies</td>
                     <td style={{ padding: "0.5rem 0.75rem", color: "#2C2C2C" }}>Google Ireland Limited</td>
@@ -161,6 +168,32 @@ export default function Datenschutz() {
               >
                 Cookie-Einstellungen
               </button>{" "}widerrufen.
+            </p>
+
+            <h3 style={h3Style}>Google Analytics 4 (Webanalyse)</h3>
+            <p style={{ marginBottom: "1rem" }}>
+              Wir nutzen auf unserer Website <strong>Google Analytics 4</strong>, einen Webanalysedienst der Google Ireland Limited, Gordon House, 4 Barrow St, Dublin, D04 E5W5, Irland („Google“). Google Analytics 4 verwendet Cookies und ähnliche Technologien, um Informationen über die Nutzung unserer Website zu sammeln und auszuwerten.
+            </p>
+            <p style={{ marginBottom: "1rem" }}>
+              Wir haben die IP-Anonymisierung aktiviert (<code>anonymize_ip: true</code>). Ihre IP-Adresse wird daher innerhalb der EU gekürzt, bevor sie an Google übertragen wird. Nur in Ausnahmefällen wird die volle IP-Adresse an einen Server von Google in den USA übertragen und dort gekürzt. Die im Rahmen von Google Analytics 4 erhobenen Daten werden nicht mit anderen Google-Daten zusammengeführt.
+            </p>
+            <p style={{ marginBottom: "1rem" }}>
+              Google Analytics 4 wird nur nach Ihrer ausdrücklichen Einwilligung geladen (Kategorie: Analyse). Rechtsgrundlage ist Art. 6 Abs. 1 lit. a DSGVO. Sie können Ihre Einwilligung jederzeit über die{" "}
+              <button
+                onClick={() => { localStorage.removeItem("vogt_cookie_consent"); window.location.reload(); }}
+                style={{ color: "#DDAA2A", textDecoration: "underline", background: "none", border: "none", cursor: "pointer", fontFamily: "inherit", fontSize: "inherit", padding: 0 }}
+              >
+                Cookie-Einstellungen
+              </button>{" "}widerrufen.
+            </p>
+            <p style={{ marginBottom: "1rem" }}>
+              Für Datenübermittlungen in die USA hat sich Google dem EU-US-Datenschutzrahmen (EU-US Data Privacy Framework) angeschlossen, das auf Basis eines Angemessenheitsbeschlusses der Europäischen Kommission die Einhaltung des europäischen Datenschutzniveaus sicherstellt. Weitere Informationen finden Sie in der{" "}
+              <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style={{ color: "#DDAA2A" }}>Datenschutzerklärung von Google</a>.
+            </p>
+            <p style={{ marginBottom: "2rem" }}>
+              Sie können die Erfassung durch Google Analytics 4 zusätzlich durch das{" "}
+              <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" style={{ color: "#DDAA2A" }}>Google Analytics Opt-out Browser-Add-on</a>{" "}
+              verhindern.
             </p>
 
             <h3 style={h3Style}>Google Maps</h3>
