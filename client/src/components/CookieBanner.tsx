@@ -284,7 +284,7 @@ export default function CookieBanner() {
               {/* Categories */}
               <div className="flex flex-col gap-3" style={{ marginBottom: "1.5rem" }}>
 
-                {/* Essenzielle — always on */}
+                {/* Essenzielle (immer aktiv) */}
                 <div
                   className="flex items-center gap-4 p-4 rounded-lg"
                   style={{ background: "rgba(221,170,42,0.06)", border: "1px solid rgba(221,170,42,0.12)" }}

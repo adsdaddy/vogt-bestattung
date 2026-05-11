@@ -22,7 +22,7 @@ const arten = [
   {
     slug: "feuerbestattung",
     title: "Feuerbestattung",
-    desc: "Die häufigste Bestattungsform in Deutschland — modern, flexibel und mit vielfältigen Beisetzungsoptionen.",
+    desc: "Die häufigste Bestattungsform in Deutschland, modern, flexibel und mit vielfältigen Beisetzungsoptionen.",
     img: ASSETS.bestattungFeuerSm,
     tag: "Beliebt",
     span: "span-1x2",
@@ -38,7 +38,7 @@ const arten = [
   {
     slug: "seebestattung",
     title: "Seebestattung",
-    desc: "Ein letzter Abschied auf dem Wasser — in der Nord- oder Ostsee oder auf einem Binnensee.",
+    desc: "Ein letzter Abschied auf dem Wasser, in der Nord- oder Ostsee oder auf einem Binnensee.",
     img: ASSETS.bestattungSeeSm,
     tag: "Romantisch",
     span: "",
@@ -46,7 +46,7 @@ const arten = [
   {
     slug: "anonyme-bestattung",
     title: "Anonyme Bestattung",
-    desc: "Würdevoll und diskret — ohne namentliche Kennzeichnung. Für Menschen, die keinen festen Grabort wünschen.",
+    desc: "Würdevoll und diskret, ohne namentliche Kennzeichnung. Für Menschen, die keinen festen Grabort wünschen.",
     img: ASSETS.bestattungAnonymSm,
     tag: "Diskret",
     span: "",
@@ -54,7 +54,7 @@ const arten = [
   {
     slug: "einaescherung",
     title: "Einäscherung",
-    desc: "Kremation mit maximaler Flexibilität bei der Wahl des Beisetzungsortes — Friedhof, Wald oder See.",
+    desc: "Kremation mit maximaler Flexibilität bei der Wahl des Beisetzungsortes, Friedhof, Wald oder See.",
     img: ASSETS.bestattungEinaescherungSm,
     tag: "Flexibel",
     span: "",
@@ -62,7 +62,7 @@ const arten = [
   {
     slug: "diamantbestattung",
     title: "Diamantbestattung",
-    desc: "Aus der Asche oder Haaren Ihres Liebsten wird ein echter Diamant — ein unvergängliches Erinnerungsstück.",
+    desc: "Aus der Asche oder Haaren Ihres Liebsten wird ein echter Diamant, ein unvergängliches Erinnerungsstück.",
     img: ASSETS.bestattungDiamantSm,
     tag: "Einzigartig",
     span: "span-2x1",
@@ -130,7 +130,7 @@ export default function Bestattungsarten() {
           >
             Unterschiedliche Kulturen haben eine Vielzahl von Bestattungsformen hervorgebracht.
             Was im jeweiligen Kulturraum zulässig ist, hängt von den gesetzlichen Regelungen ab.
-            Wir informieren Sie und weisen Ihnen Wege — damit Sie Ihren Angehörigen mit unserer Hilfe den gewünschten Abschied ermöglichen können.
+            Wir informieren Sie und weisen Ihnen Wege, damit Sie Ihren Angehörigen mit unserer Hilfe den gewünschten Abschied ermöglichen können.
           </p>
         </div>
       </section>
@@ -207,7 +207,7 @@ export default function Bestattungsarten() {
             className="text-base mb-8"
             style={{ color: "rgba(255,255,255,0.65)", fontFamily: "'DM Sans', sans-serif" }}
           >
-            Leonie Vogt berät Sie persönlich — kostenlos, unverbindlich und 24 Stunden erreichbar.
+            Leonie Vogt berät Sie persönlich, kostenlos, unverbindlich und 24 Stunden erreichbar.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href={`tel:${COMPANY.phoneTel}`} className="btn-gold">

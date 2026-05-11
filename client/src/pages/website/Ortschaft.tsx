@@ -41,7 +41,7 @@ const ortschaften: Record<string, {
     district: "Landkreis Esslingen",
     km: "4 km",
     description: "Als Ihre Bestatterin aus der Region begleiten wir Familien aus Kirchheim unter Teck und Umgebung mit Würde, Wärme und persönlichem Engagement.",
-    seoText: "Vogt Bestattungen ist Ihr vertrauensvoller Bestatter in Kirchheim unter Teck. Wir bieten alle Bestattungsarten an — Erdbestattung, Feuerbestattung, FriedWald® und Seebestattung — sowie zertifizierte Trauerbegleitung für Kinder und Erwachsene. Rufen Sie uns an: 24 Stunden, 7 Tage die Woche.",
+    seoText: "Vogt Bestattungen ist Ihr vertrauensvoller Bestatter in Kirchheim unter Teck. Wir bieten alle Bestattungsarten an, Erdbestattung, Feuerbestattung, FriedWald® und Seebestattung, sowie zertifizierte Trauerbegleitung für Kinder und Erwachsene. Rufen Sie uns an: 24 Stunden, 7 Tage die Woche.",
     img: ASSETS.imgLightForest,
     keywords: ["Bestatter Kirchheim Teck", "Bestattung Kirchheim", "Trauerbegleitung Kirchheim"],
   },
@@ -49,7 +49,7 @@ const ortschaften: Record<string, {
     name: "Dettingen unter Teck",
     district: "Landkreis Esslingen",
     km: "0 km (Heimatort)",
-    description: "Vogt Bestattungen hat seinen Sitz in Dettingen unter Teck — mitten in der Gemeinde, nah bei den Menschen.",
+    description: "Vogt Bestattungen hat seinen Sitz in Dettingen unter Teck, mitten in der Gemeinde, nah bei den Menschen.",
     seoText: "Vogt Bestattungen ist in Dettingen unter Teck zu Hause. Als lokales Bestattungsunternehmen kennen wir die Region, die Friedhöfe und die Menschen. Wir begleiten Familien aus Dettingen und der gesamten Teck-Region mit persönlichem Einsatz und 24/7-Erreichbarkeit.",
     img: ASSETS.imgFoggyForest,
     keywords: ["Bestatter Dettingen", "Bestattung Dettingen Teck", "Bestattungsunternehmen Dettingen"],
@@ -59,7 +59,7 @@ const ortschaften: Record<string, {
     district: "Landkreis Esslingen",
     km: "5 km",
     description: "Für Familien aus Weilheim an der Teck sind wir der persönliche Ansprechpartner in allen Fragen rund um Bestattung und Trauerbegleitung.",
-    seoText: "Vogt Bestattungen begleitet Familien aus Weilheim an der Teck durch den Trauerfall — von der ersten Stunde bis zur letzten Verabschiedung. Wir sind 24 Stunden erreichbar und kommen direkt zu Ihnen.",
+    seoText: "Vogt Bestattungen begleitet Familien aus Weilheim an der Teck durch den Trauerfall, von der ersten Stunde bis zur letzten Verabschiedung. Wir sind 24 Stunden erreichbar und kommen direkt zu Ihnen.",
     img: ASSETS.imgLeafRock,
     keywords: ["Bestatter Weilheim Teck", "Bestattung Weilheim", "Trauerbegleitung Weilheim"],
   },
@@ -77,7 +77,7 @@ const ortschaften: Record<string, {
     district: "Landkreis Esslingen",
     km: "8 km",
     description: "Vogt Bestattungen begleitet Familien aus Lenningen und dem Lenninger Tal mit einfühlsamer, persönlicher Betreuung.",
-    seoText: "Als Bestatter für Lenningen und das Lenninger Tal bieten wir alle Bestattungsarten an — von der klassischen Erdbestattung bis zur naturnahen FriedWald®-Bestattung. Wir sind rund um die Uhr für Sie da.",
+    seoText: "Als Bestatter für Lenningen und das Lenninger Tal bieten wir alle Bestattungsarten an, von der klassischen Erdbestattung bis zur naturnahen FriedWald®-Bestattung. Wir sind rund um die Uhr für Sie da.",
     img: ASSETS.imgPoppyField,
     keywords: ["Bestatter Lenningen", "Bestattung Lenningen", "Bestatter Lenninger Tal"],
   },
@@ -86,7 +86,7 @@ const ortschaften: Record<string, {
     district: "Landkreis Esslingen",
     km: "6 km",
     description: "Für Familien aus Owen sind wir der nahegelegene, persönliche Bestatter mit Herz.",
-    seoText: "Vogt Bestattungen begleitet Familien aus Owen (Teck) durch alle Phasen des Trauerfalls — von der Überführung über die Trauerfeier bis zur Nachsorge. Persönlich, würdevoll und 24/7 erreichbar.",
+    seoText: "Vogt Bestattungen begleitet Familien aus Owen (Teck) durch alle Phasen des Trauerfalls, von der Überführung über die Trauerfeier bis zur Nachsorge. Persönlich, würdevoll und 24/7 erreichbar.",
     img: ASSETS.imgSeagull,
     keywords: ["Bestatter Owen", "Bestattung Owen Teck"],
   },
@@ -95,7 +95,7 @@ const ortschaften: Record<string, {
     district: "Landkreis Esslingen",
     km: "9 km",
     description: "Auch Familien aus Holzmaden können sich auf die persönliche Begleitung von Vogt Bestattungen verlassen.",
-    seoText: "Vogt Bestattungen ist Ihr Bestatter für Holzmaden und Umgebung. Wir bieten alle Bestattungsarten an und begleiten Sie persönlich durch den Trauerfall — von der ersten Stunde bis zum letzten Abschied.",
+    seoText: "Vogt Bestattungen ist Ihr Bestatter für Holzmaden und Umgebung. Wir bieten alle Bestattungsarten an und begleiten Sie persönlich durch den Trauerfall, von der ersten Stunde bis zum letzten Abschied.",
     img: ASSETS.imgWhiteBlossoms,
     keywords: ["Bestatter Holzmaden", "Bestattung Holzmaden"],
   },
@@ -144,7 +144,7 @@ export default function Ortschaft() {
             {ort.description}
           </p>
           <a href={`tel:${COMPANY.phoneTel}`} className="inline-flex items-center gap-2 px-8 py-4 rounded font-bold text-base transition-all hover:brightness-110" style={{ background: C.gold, color: C.navy }}>
-            📞 {COMPANY.phone} — 24/7
+            📞 {COMPANY.phone}, 24/7
           </a>
         </div>
       </section>
@@ -226,7 +226,7 @@ export default function Ortschaft() {
       <section className="py-14 px-6 text-center" style={{ background: C.warmWhite }}>
         <div className="max-w-xl mx-auto">
           <h2 className="text-2xl font-bold mb-3" style={{ color: C.navy, fontFamily: "'Playfair Display', serif" }}>Jetzt Kontakt aufnehmen</h2>
-          <p className="text-base mb-6" style={{ color: C.stone }}>Wir sind 24 Stunden für Sie erreichbar — auch in {ort.name}.</p>
+          <p className="text-base mb-6" style={{ color: C.stone }}>Wir sind 24 Stunden für Sie erreichbar, auch in {ort.name}.</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href={`tel:${COMPANY.phoneTel}`} className="inline-flex items-center gap-2 px-6 py-3 rounded font-semibold text-sm transition-all hover:brightness-110" style={{ background: C.gold, color: C.navy }}>
               📞 Anrufen

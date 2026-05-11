@@ -1,5 +1,5 @@
 /**
- * Vorsorge.tsx — Redirect to /bestattungsvorsorge
+ * Vorsorge.tsx, Redirect to /bestattungsvorsorge
  * Avoids duplicate content; canonical is on /bestattungsvorsorge
  */
 import { useEffect } from "react";

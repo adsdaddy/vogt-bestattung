@@ -1,9 +1,9 @@
 /**
  * VOGT Bestattungen – Bestattungsvorsorge
- * Design: Editorial luxury — Navy + Gold + Warmweiß
+ * Design: Editorial luxury, Navy + Gold + Warmweiß
  * SEO: "Bestattungsvorsorge Kirchheim Teck", "Vorsorge Bestattung"
  * CRO: Trust via Treuhand partner, cost transparency, personal CTA
- * Fix: No .reveal CSS class — own useReveal hook with inline styles
+ * Fix: No .reveal CSS class, own useReveal hook with inline styles
  */
 import { useEffect, useRef } from "react";
 import { Link } from "wouter";
@@ -43,12 +43,12 @@ const vorteile = [
   {
     icon: "🛡️",
     title: "Finanzielle Sicherheit",
-    desc: "Ihre Familie wird vor unerwarteten Kosten geschützt. Die Vorsorge deckt alle Bestattungsleistungen ab — von der Beisetzung bis zur Grabpflege.",
+    desc: "Ihre Familie wird vor unerwarteten Kosten geschützt. Die Vorsorge deckt alle Bestattungsleistungen ab, von der Beisetzung bis zur Grabpflege.",
   },
   {
     icon: "📋",
     title: "Selbstbestimmt entscheiden",
-    desc: "Sie legen heute fest, wie Ihre Bestattung aussehen soll — nach Ihren persönlichen Wünschen, ohne Kompromisse.",
+    desc: "Sie legen heute fest, wie Ihre Bestattung aussehen soll, nach Ihren persönlichen Wünschen, ohne Kompromisse.",
   },
   {
     icon: "💛",
@@ -58,7 +58,7 @@ const vorteile = [
   {
     icon: "🔒",
     title: "Treuhänderisch gesichert",
-    desc: "Ihr Vorsorgekapital wird treuhänderisch verwaltet — sicher, zweckgebunden und unabhängig von der wirtschaftlichen Lage des Bestattungsunternehmens.",
+    desc: "Ihr Vorsorgekapital wird treuhänderisch verwaltet, sicher, zweckgebunden und unabhängig von der wirtschaftlichen Lage des Bestattungsunternehmens.",
   },
 ];
 
@@ -74,27 +74,27 @@ const leistungen = [
 const faqItems = [
   {
     q: "Was ist Bestattungsvorsorge?",
-    a: "Bestattungsvorsorge bedeutet, dass Sie zu Lebzeiten Ihre eigene Bestattung planen und finanziell absichern. Sie legen fest, wie Ihre Bestattung aussehen soll, und hinterlegen das nötige Kapital treuhänderisch — damit Ihre Familie im Ernstfall weder Entscheidungen unter Zeitdruck treffen noch finanzielle Belastungen tragen muss.",
+    a: "Bestattungsvorsorge bedeutet, dass Sie zu Lebzeiten Ihre eigene Bestattung planen und finanziell absichern. Sie legen fest, wie Ihre Bestattung aussehen soll, und hinterlegen das nötige Kapital treuhänderisch, damit Ihre Familie im Ernstfall weder Entscheidungen unter Zeitdruck treffen noch finanzielle Belastungen tragen muss.",
   },
   {
     q: "Wie wird mein Vorsorgekapital gesichert?",
-    a: "Das Kapital wird treuhänderisch von der WÜRTTEMBERGISCHEN FRIEDHOFSGÄRTNER EG oder der Bestattungs Treuhand verwaltet. Es ist zweckgebunden und geschützt — selbst wenn das Bestattungsunternehmen in wirtschaftliche Schwierigkeiten geraten sollte.",
+    a: "Das Kapital wird treuhänderisch von der WÜRTTEMBERGISCHEN FRIEDHOFSGÄRTNER EG oder der Bestattungs Treuhand verwaltet. Es ist zweckgebunden und geschützt, selbst wenn das Bestattungsunternehmen in wirtschaftliche Schwierigkeiten geraten sollte.",
   },
   {
     q: "Was ist eine Sterbegeldversicherung?",
-    a: "Eine Sterbegeldversicherung ist eine weitere Möglichkeit der Vorsorge. Sie zahlen monatliche Beiträge, und im Todesfall wird die vereinbarte Summe ausgezahlt — z. B. über die BVaG. So entlasten Sie Ihre Angehörigen von Bestattungskosten.",
+    a: "Eine Sterbegeldversicherung ist eine weitere Möglichkeit der Vorsorge. Sie zahlen monatliche Beiträge, und im Todesfall wird die vereinbarte Summe ausgezahlt, z. B. über die BVaG. So entlasten Sie Ihre Angehörigen von Bestattungskosten.",
   },
   {
     q: "Kann ich auch Grabgestaltung und -pflege einschließen?",
-    a: "Ja. Im Rahmen der Vorsorge können alle Leistungen abgedeckt werden — von der Bestattung über die Grabgestaltung und -pflege bis hin zum späteren Abräumen der Grabstätte.",
+    a: "Ja. Im Rahmen der Vorsorge können alle Leistungen abgedeckt werden, von der Bestattung über die Grabgestaltung und -pflege bis hin zum späteren Abräumen der Grabstätte.",
   },
   {
     q: "Was kostet eine Bestattung ungefähr?",
-    a: "Der genaue Preis hängt von vielen Faktoren ab: Bestattungsart, Friedhof, Sarg oder Urne, Trauerredner, Blumenschmuck und mehr. In einem persönlichen Beratungsgespräch erhalten Sie eine transparente Kostenübersicht — ganz nach Ihren Wünschen und Ihrem Budget.",
+    a: "Der genaue Preis hängt von vielen Faktoren ab: Bestattungsart, Friedhof, Sarg oder Urne, Trauerredner, Blumenschmuck und mehr. In einem persönlichen Beratungsgespräch erhalten Sie eine transparente Kostenübersicht, ganz nach Ihren Wünschen und Ihrem Budget.",
   },
   {
     q: "Kann ich meine Vorsorge jederzeit ändern?",
-    a: "Ja. Ihre Vorsorge kann jederzeit angepasst werden — wenn sich Ihre Wünsche ändern oder neue Möglichkeiten entstehen. Sprechen Sie uns einfach an.",
+    a: "Ja. Ihre Vorsorge kann jederzeit angepasst werden, wenn sich Ihre Wünsche ändern oder neue Möglichkeiten entstehen. Sprechen Sie uns einfach an.",
   },
 ];
 
@@ -148,7 +148,7 @@ export default function Bestattungsvorsorge() {
             <em style={{ color: "#DDAA2A", fontStyle: "italic" }}>schafft Sicherheit.</em>
           </h1>
           <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "1.0625rem", color: "rgba(245,245,247,0.65)", maxWidth: "38rem", marginBottom: "2.5rem", lineHeight: 1.75 }}>
-            Treffen Sie heute Ihre Entscheidungen in Ruhe — damit Ihre Familie morgen entlastet ist.
+            Treffen Sie heute Ihre Entscheidungen in Ruhe, damit Ihre Familie morgen entlastet ist.
             Wir begleiten Sie persönlich bei der Planung Ihrer Bestattungsvorsorge.
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem" }}>
@@ -207,7 +207,7 @@ export default function Bestattungsvorsorge() {
               Unser Treuhand-Partner
             </p>
             <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)", color: C.navy, marginBottom: "1.5rem", lineHeight: 1.15 }}>
-              Ihr Kapital ist sicher —<br />treuhänderisch verwaltet
+              Ihr Kapital ist sicher ,<br />treuhänderisch verwaltet
             </h2>
             <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 400, fontSize: "0.9375rem", color: C.anthracite, lineHeight: 1.8, marginBottom: "1rem" }}>
               Im Bereich Bestattungsvorsorge haben wir uns mit der Baden-Württembergischen Treuhandstelle
@@ -280,14 +280,14 @@ export default function Bestattungsvorsorge() {
           <div style={{ background: C.white, borderRadius: "1.25rem", padding: "2.5rem", border: `1px solid ${C.cream}`, boxShadow: "0 2px 16px rgba(13,27,42,0.05)" }}>
             <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 400, fontSize: "0.9375rem", color: C.anthracite, lineHeight: 1.8, marginBottom: "1rem" }}>
               Der endgültige Preis ist schwer im Voraus zu kalkulieren, da eine Bestattung über die
-              Bestattungsart hinaus von vielen Faktoren abhängt — Friedhofsverwalter, Ärzte,
+              Bestattungsart hinaus von vielen Faktoren abhängt, Friedhofsverwalter, Ärzte,
               Pfarrämter / Trauerredner, Musiker und weitere Kosten für Dekoration, Grab, Sarg,
               Überführung usw.
             </p>
             <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: C.stone, lineHeight: 1.8, marginBottom: "2rem" }}>
               In einem <strong>individuellen Beratungsgespräch</strong> erfahren Sie genau, welche Kosten
               in welcher Höhe für die gewünschten Ausführungen auf Sie zukommen. Wir helfen Ihnen dabei,
-              die Bestattung ganz nach Wunsch und Budget zu gestalten — ohne versteckte Kosten.
+              die Bestattung ganz nach Wunsch und Budget zu gestalten, ohne versteckte Kosten.
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
               <a
@@ -312,12 +312,12 @@ export default function Bestattungsvorsorge() {
           </p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "1rem" }}>
             {[
-              { src: ASSETS.erinnerungsglas, alt: "Erinnerungsglas — individuelles Andenken von VOGT Bestattungen" },
-              { src: ASSETS.urnenKreativ, alt: "Kreativ gestaltete Urne — individuelle Bestattungsvorsorge" },
-              { src: ASSETS.pilzUrne, alt: "Pilzurne — ökologische Bestattungsmöglichkeit" },
-              { src: ASSETS.trosttiger, alt: "Trosttiger — Trauerbegleitung für Kinder bei VOGT Bestattungen" },
-              { src: ASSETS.treffTrauermutige, alt: "HERZLICHT-Treff — Trauergruppe für Mutige bei VOGT Bestattungen" },
-              { src: ASSETS.erinnerungen, alt: "Erinnerungen — persönliche Gegenstände als Abschiedsbegleitung" },
+              { src: ASSETS.erinnerungsglas, alt: "Erinnerungsglas, individuelles Andenken von VOGT Bestattungen" },
+              { src: ASSETS.urnenKreativ, alt: "Kreativ gestaltete Urne, individuelle Bestattungsvorsorge" },
+              { src: ASSETS.pilzUrne, alt: "Pilzurne, ökologische Bestattungsmöglichkeit" },
+              { src: ASSETS.trosttiger, alt: "Trosttiger, Trauerbegleitung für Kinder bei VOGT Bestattungen" },
+              { src: ASSETS.treffTrauermutige, alt: "HERZLICHT-Treff, Trauergruppe für Mutige bei VOGT Bestattungen" },
+              { src: ASSETS.erinnerungen, alt: "Erinnerungen, persönliche Gegenstände als Abschiedsbegleitung" },
             ].map(({ src, alt }, i) => (
               <div key={i} style={{ borderRadius: "0.875rem", overflow: "hidden", aspectRatio: "1", border: "1px solid rgba(221,170,42,0.15)" }}>
                 <LazyImg

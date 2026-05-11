@@ -1,7 +1,7 @@
 /**
  * VOGT Bestattungen – Oase der Ewigkeit
  * Partner-Seite: Naturnahe Bestattungen in der Schweiz
- * Design: Editorial Luxury — Cormorant Garamond + DM Sans
+ * Design: Editorial Luxury, Cormorant Garamond + DM Sans
  * Palette: Warm White + Navy + Gold + Alpine Green
  */
 import { useEffect, useRef } from "react";
@@ -36,7 +36,7 @@ export default function OaseDerEwigkeit() {
     <Layout>
       <SEO
         title="Oase der Ewigkeit – Naturnahe Bestattungen in der Schweiz | VOGT Bestattungen"
-        description="Die Oase der Ewigkeit bietet naturnahe Bestattungen in den Schweizer Alpen — ein letzter Abschied inmitten atemberaubender Berglandschaft. VOGT Bestattungen begleitet Sie auf diesem besonderen Weg."
+        description="Die Oase der Ewigkeit bietet naturnahe Bestattungen in den Schweizer Alpen, ein letzter Abschied inmitten atemberaubender Berglandschaft. VOGT Bestattungen begleitet Sie auf diesem besonderen Weg."
         canonical="/oase-der-ewigkeit"
         jsonLd={breadcrumbSchema([
           { name: "Startseite", url: "/" },
@@ -45,7 +45,7 @@ export default function OaseDerEwigkeit() {
       />
 
       {/* ═══════════════════════════════════════════════════════════════════
-          HERO — Full-bleed alpine image with overlay
+          HERO, Full-bleed alpine image with overlay
       ═══════════════════════════════════════════════════════════════════ */}
       <section
         className="relative overflow-hidden"
@@ -123,7 +123,7 @@ export default function OaseDerEwigkeit() {
                   marginBottom: "2.5rem",
                 }}
               >
-                Ein letzter Abschied inmitten der Schweizer Bergwelt — naturverbunden, würdevoll und unvergesslich. VOGT Bestattungen begleitet Sie auf diesem besonderen Weg.
+                Ein letzter Abschied inmitten der Schweizer Bergwelt, naturverbunden, würdevoll und unvergesslich. VOGT Bestattungen begleitet Sie auf diesem besonderen Weg.
               </p>
               <div className="flex flex-col sm:flex-row gap-3">
                 <a
@@ -143,7 +143,7 @@ export default function OaseDerEwigkeit() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════════
-          INTRO — Was ist die Oase der Ewigkeit?
+          INTRO, Was ist die Oase der Ewigkeit?
       ═══════════════════════════════════════════════════════════════════ */}
       <section className="py-24 px-6 md:px-10" style={{ background: C.warmWhite }}>
         <div className="max-w-6xl mx-auto grid md:grid-cols-[1fr_480px] gap-16 items-center">
@@ -153,7 +153,7 @@ export default function OaseDerEwigkeit() {
               className="display-heading mb-6"
               style={{ fontSize: "clamp(2.2rem, 4.5vw, 3.5rem)" }}
             >
-              Ruhe finden —<br />
+              Ruhe finden ,<br />
               <em style={{ fontStyle: "italic", color: C.gold, fontWeight: 300 }}>in der Natur.</em>
             </h2>
             <p
@@ -166,7 +166,7 @@ export default function OaseDerEwigkeit() {
                 marginBottom: "1.25rem",
               }}
             >
-              Die Oase der Ewigkeit ist ein einzigartiger Bestattungsort in den Schweizer Alpen — ein Ort, an dem die letzte Ruhestätte inmitten atemberaubender Natur liegt. Weit weg vom Alltag, nah an dem, was wirklich zählt.
+              Die Oase der Ewigkeit ist ein einzigartiger Bestattungsort in den Schweizer Alpen, ein Ort, an dem die letzte Ruhestätte inmitten atemberaubender Natur liegt. Weit weg vom Alltag, nah an dem, was wirklich zählt.
             </p>
             <p
               style={{
@@ -178,7 +178,7 @@ export default function OaseDerEwigkeit() {
                 marginBottom: "1.25rem",
               }}
             >
-              Für Menschen, die die Natur liebten — und die auch im Tod in ihr aufgehen möchten. Ein Abschied, der so einzigartig ist wie das Leben selbst.
+              Für Menschen, die die Natur liebten und die auch im Tod in ihr aufgehen möchten. Ein Abschied, der so einzigartig ist wie das Leben selbst.
             </p>
             <p
               style={{
@@ -189,14 +189,14 @@ export default function OaseDerEwigkeit() {
                 color: C.stone,
               }}
             >
-              VOGT Bestattungen ist Ihr persönlicher Begleiter auf diesem Weg — von der ersten Beratung bis zur Beisetzung in den Alpen. Wir koordinieren alles, damit Sie sich ganz auf den Abschied konzentrieren können.
+              VOGT Bestattungen ist Ihr persönlicher Begleiter auf diesem Weg, von der ersten Beratung bis zur Beisetzung in den Alpen. Wir koordinieren alles, damit Sie sich ganz auf den Abschied konzentrieren können.
             </p>
           </div>
 
           <div ref={useReveal(150)}>
             <LazyImg
               src={ASSETS.oaseFrauAlpen}
-              alt="Frau verstreut Asche in den Schweizer Alpen — Oase der Ewigkeit"
+              alt="Frau verstreut Asche in den Schweizer Alpen, Oase der Ewigkeit"
               className="w-full object-cover"
               style={{
                 borderRadius: "1.5rem",
@@ -212,7 +212,7 @@ export default function OaseDerEwigkeit() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════════
-          GALLERY — All Oase images
+          GALLERY, All Oase images
       ═══════════════════════════════════════════════════════════════════ */}
       <section className="py-20 px-6 md:px-10" style={{ background: C.cream }}>
         <div className="max-w-6xl mx-auto">
@@ -243,14 +243,14 @@ export default function OaseDerEwigkeit() {
               gap: "0.75rem",
             }}
           >
-            {/* Large left — bergwiese */}
+            {/* Large left bergwiese */}
             <div
               ref={useReveal(0)}
               style={{ gridColumn: "1", gridRow: "1 / 3", borderRadius: "0.75rem", overflow: "hidden", aspectRatio: "3/4" }}
             >
               <LazyImg
                 src={ASSETS.oaseBergwiese}
-                alt="Bergwiese mit Alpenblick — Oase der Ewigkeit Schweiz"
+                alt="Bergwiese mit Alpenblick, Oase der Ewigkeit Schweiz"
                 style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform 0.6s ease, filter 0.55s cubic-bezier(0.16,1,0.3,1), opacity 0.55s cubic-bezier(0.16,1,0.3,1)" }}
                 width={800}
                 height={1067}
@@ -258,14 +258,14 @@ export default function OaseDerEwigkeit() {
                 onMouseLeave={e => (e.currentTarget.style.transform = "scale(1)")}
               />
             </div>
-            {/* Top center — see-alpen */}
+            {/* Top center see-alpen */}
             <div
               ref={useReveal(80)}
               style={{ borderRadius: "0.75rem", overflow: "hidden", aspectRatio: "4/3" }}
             >
               <LazyImg
                 src={ASSETS.oaseSeeAlpen}
-                alt="Alpensee mit Bergpanorama — Oase der Ewigkeit"
+                alt="Alpensee mit Bergpanorama, Oase der Ewigkeit"
                 style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform 0.6s ease, filter 0.55s cubic-bezier(0.16,1,0.3,1), opacity 0.55s cubic-bezier(0.16,1,0.3,1)" }}
                 width={800}
                 height={600}
@@ -273,14 +273,14 @@ export default function OaseDerEwigkeit() {
                 onMouseLeave={e => (e.currentTarget.style.transform = "scale(1)")}
               />
             </div>
-            {/* Top right — frau-alpen */}
+            {/* Top right frau-alpen */}
             <div
               ref={useReveal(160)}
               style={{ borderRadius: "0.75rem", overflow: "hidden", aspectRatio: "4/3" }}
             >
               <LazyImg
                 src={ASSETS.oaseFrauAlpen}
-                alt="Frau in den Alpen — Abschied in der Natur, Oase der Ewigkeit"
+                alt="Frau in den Alpen, Abschied in der Natur, Oase der Ewigkeit"
                 style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top", display: "block", transition: "transform 0.6s ease, filter 0.55s cubic-bezier(0.16,1,0.3,1), opacity 0.55s cubic-bezier(0.16,1,0.3,1)" }}
                 width={800}
                 height={600}
@@ -288,14 +288,14 @@ export default function OaseDerEwigkeit() {
                 onMouseLeave={e => (e.currentTarget.style.transform = "scale(1)")}
               />
             </div>
-            {/* Bottom center — begraebniswald */}
+            {/* Bottom center begraebniswald */}
             <div
               ref={useReveal(120)}
               style={{ borderRadius: "0.75rem", overflow: "hidden", aspectRatio: "4/3" }}
             >
               <LazyImg
                 src={ASSETS.oaseBegraebniswald}
-                alt="Begräbniswald — naturnahe Bestattung in der Oase der Ewigkeit"
+                alt="Begräbniswald, naturnahe Bestattung in der Oase der Ewigkeit"
                 style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform 0.6s ease, filter 0.55s cubic-bezier(0.16,1,0.3,1), opacity 0.55s cubic-bezier(0.16,1,0.3,1)" }}
                 width={800}
                 height={600}
@@ -303,14 +303,14 @@ export default function OaseDerEwigkeit() {
                 onMouseLeave={e => (e.currentTarget.style.transform = "scale(1)")}
               />
             </div>
-            {/* Bottom right — asche-wind */}
+            {/* Bottom right asche-wind */}
             <div
               ref={useReveal(200)}
               style={{ borderRadius: "0.75rem", overflow: "hidden", aspectRatio: "4/3" }}
             >
               <LazyImg
                 src={ASSETS.oaseAscheWind}
-                alt="Asche im Wind — Verstreuung in der Natur, Oase der Ewigkeit"
+                alt="Asche im Wind, Verstreuung in der Natur, Oase der Ewigkeit"
                 style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform 0.6s ease, filter 0.55s cubic-bezier(0.16,1,0.3,1), opacity 0.55s cubic-bezier(0.16,1,0.3,1)" }}
                 width={800}
                 height={600}
@@ -323,7 +323,7 @@ export default function OaseDerEwigkeit() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════════
-          FEATURES — Was bietet die Oase der Ewigkeit?
+          FEATURES, Was bietet die Oase der Ewigkeit?
       ═══════════════════════════════════════════════════════════════════ */}
       <section className="py-24 px-6 md:px-10" style={{ background: C.navy }}>
         <div className="max-w-6xl mx-auto">
@@ -345,27 +345,27 @@ export default function OaseDerEwigkeit() {
             {[
               {
                 label: "Naturnahe Lage",
-                desc: "Inmitten der Schweizer Alpen — fernab von Lärm und Alltag, nah an der Natur.",
+                desc: "Inmitten der Schweizer Alpen, fernab von Lärm und Alltag, nah an der Natur.",
               },
               {
                 label: "Individuelle Gestaltung",
-                desc: "Jede Bestattung wird persönlich gestaltet — nach den Wünschen des Verstorbenen und seiner Familie.",
+                desc: "Jede Bestattung wird persönlich gestaltet, nach den Wünschen des Verstorbenen und seiner Familie.",
               },
               {
                 label: "Ascheverstreuung",
-                desc: "Die Asche wird an einem besonderen Ort in der Bergwelt verstreut — ein letztes Aufgehen in die Natur.",
+                desc: "Die Asche wird an einem besonderen Ort in der Bergwelt verstreut, ein letztes Aufgehen in die Natur.",
               },
               {
                 label: "Begräbniswald",
-                desc: "Baumbestattungen im Schweizer Wald — die letzte Ruhestätte wird Teil eines lebendigen Ökosystems.",
+                desc: "Baumbestattungen im Schweizer Wald, die letzte Ruhestätte wird Teil eines lebendigen Ökosystems.",
               },
               {
                 label: "Persönliche Begleitung",
-                desc: "VOGT Bestattungen begleitet Sie auf dem gesamten Weg — von der Beratung bis zur Beisetzung.",
+                desc: "VOGT Bestattungen begleitet Sie auf dem gesamten Weg, von der Beratung bis zur Beisetzung.",
               },
               {
                 label: "Unvergessliche Erinnerung",
-                desc: "Ein Ort, an den Angehörige zurückkehren können — um innezuhalten und zu erinnern.",
+                desc: "Ein Ort, an den Angehörige zurückkehren können, um innezuhalten und zu erinnern.",
               },
             ].map((t, i) => {
               const ref = useReveal(i * 60);
@@ -403,7 +403,7 @@ export default function OaseDerEwigkeit() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════════
-          SEE-ALPEN — Full-width image with quote
+          SEE-ALPEN, Full-width image with quote
       ═══════════════════════════════════════════════════════════════════ */}
       <section className="relative overflow-hidden" style={{ minHeight: "50vh" }}>
         <div
@@ -433,7 +433,7 @@ export default function OaseDerEwigkeit() {
                 letterSpacing: "-0.01em",
               }}
             >
-              "Die Berge haben keine Erinnerungen — aber sie bewahren alles, was wir ihnen anvertrauen."
+              "Die Berge haben keine Erinnerungen, aber sie bewahren alles, was wir ihnen anvertrauen."
             </p>
             <div
               style={{ width: "3rem", height: "1px", background: C.gold, margin: "1.5rem auto 0" }}
@@ -443,7 +443,7 @@ export default function OaseDerEwigkeit() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════════
-          PARTNER — VOGT + Oase der Ewigkeit
+          PARTNER, VOGT + Oase der Ewigkeit
       ═══════════════════════════════════════════════════════════════════ */}
       <section className="py-24 px-6 md:px-10" style={{ background: C.warmWhite }}>
         <div className="max-w-6xl mx-auto">
@@ -454,7 +454,7 @@ export default function OaseDerEwigkeit() {
                 className="display-heading mb-6"
                 style={{ fontSize: "clamp(2rem, 4vw, 3rem)" }}
               >
-                Wir begleiten Sie —<br />
+                Wir begleiten Sie ,<br />
                 <em style={{ fontStyle: "italic", color: C.gold, fontWeight: 300 }}>bis in die Alpen.</em>
               </h2>
               <p
@@ -467,7 +467,7 @@ export default function OaseDerEwigkeit() {
                   marginBottom: "1.25rem",
                 }}
               >
-                Als Ihr persönlicher Bestattungsbegleiter übernehmen wir alle organisatorischen Aufgaben — von der Überführung bis zur Koordination vor Ort in der Schweiz. Sie müssen sich um nichts kümmern.
+                Als Ihr persönlicher Bestattungsbegleiter übernehmen wir alle organisatorischen Aufgaben, von der Überführung bis zur Koordination vor Ort in der Schweiz. Sie müssen sich um nichts kümmern.
               </p>
               <p
                 style={{
@@ -479,7 +479,7 @@ export default function OaseDerEwigkeit() {
                   marginBottom: "2.5rem",
                 }}
               >
-                Leonie Vogt steht Ihnen von der ersten Beratung an persönlich zur Seite — einfühlsam, kompetent und rund um die Uhr erreichbar.
+                Leonie Vogt steht Ihnen von der ersten Beratung an persönlich zur Seite, einfühlsam, kompetent und rund um die Uhr erreichbar.
               </p>
               <div className="flex flex-col sm:flex-row gap-3">
                 <a
@@ -503,7 +503,7 @@ export default function OaseDerEwigkeit() {
               >
                 <LazyImg
                   src={ASSETS.oaseLogo}
-                  alt="Oase der Ewigkeit — Partner von VOGT Bestattungen"
+                  alt="Oase der Ewigkeit, Partner von VOGT Bestattungen"
                   style={{ height: "100px", width: "auto", objectFit: "contain" }}
                   width={320}
                   height={100}
@@ -529,7 +529,7 @@ export default function OaseDerEwigkeit() {
                       lineHeight: 1.7,
                     }}
                   >
-                    Naturnahe Bestattungen in den Schweizer Alpen — ein Ort der Stille, der Schönheit und des ewigen Gedenkens.
+                    Naturnahe Bestattungen in den Schweizer Alpen, ein Ort der Stille, der Schönheit und des ewigen Gedenkens.
                   </p>
                 </div>
                 <div

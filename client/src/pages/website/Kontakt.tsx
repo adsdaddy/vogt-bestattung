@@ -252,7 +252,7 @@ export default function Kontakt() {
         ])}
       />
 
-      {/* -- HERO — Phone-first ----------------------------------------------- */}
+      {/* -- HERO Phone-first ----------------------------------------------- */}
       <section className="relative overflow-hidden" style={{ background: C.navy, minHeight: "52vh" }}>
         <div className="absolute inset-0" style={{ backgroundImage: `url(${ASSETS.imgLightForest})`, backgroundSize: "cover", backgroundPosition: "center", opacity: 0.12 }} aria-hidden="true" />
         <div className="absolute inset-0" style={{ background: `linear-gradient(to bottom, rgba(13,27,42,0.95) 0%, rgba(13,27,42,0.85) 100%)` }} aria-hidden="true" />
@@ -267,7 +267,7 @@ export default function Kontakt() {
               <em style={{ fontStyle: "italic", color: C.gold, fontWeight: 300 }}>Rund um die Uhr.</em>
             </h1>
             <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "1rem", lineHeight: 1.7, color: "rgba(245,245,247,0.6)", maxWidth: "28rem", marginBottom: "2rem" }}>
-              Kein Anrufbeantworter, kein Callcenter — Leonie Vogt persönlich.
+              Kein Anrufbeantworter, kein Callcenter, Leonie Vogt persönlich.
             </p>
           </div>
 

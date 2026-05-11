@@ -2,7 +2,7 @@
  * VOGT Bestattungen – Bestattungsarten Unterseiten (dynamisch)
  * Routen: /bestattungsarten/:art
  * CRO-optimiert: Benefit-Bullets, Mid-Content-CTA, FAQ, Related Arts, Phone-CTA
- * Fix: Kein .reveal CSS-Klassen-System — eigener useReveal-Hook mit Inline-Styles
+ * Fix: Kein .reveal CSS-Klassen-System, eigener useReveal-Hook mit Inline-Styles
  */
 import { useEffect, useRef } from "react";
 import { Link, useParams } from "wouter";
@@ -56,16 +56,16 @@ interface BestattungsartData {
 const arten: Record<string, BestattungsartData> = {
   "anonyme-bestattung": {
     title: "Anonyme Bestattung",
-    subtitle: "Würdevoll und diskret — ohne namentliche Kennzeichnung",
+    subtitle: "Würdevoll und diskret, ohne namentliche Kennzeichnung",
     heroImg: ASSETS.bestattungAnonym,
     seoTitle: "Anonyme Bestattung Kirchheim Teck | Vogt Bestattungen",
     icon: "🌿",
     color: "#2D6A4F",
-    intro: "Eine anonyme Bestattung bedeutet nicht, dass der Abschied würdelos ist. Im Gegenteil: Wir gestalten jeden Abschied mit der gleichen Sorgfalt und Herzlichkeit — auch wenn kein Grabstein den Namen trägt.",
+    intro: "Eine anonyme Bestattung bedeutet nicht, dass der Abschied würdelos ist. Im Gegenteil: Wir gestalten jeden Abschied mit der gleichen Sorgfalt und Herzlichkeit, auch wenn kein Grabstein den Namen trägt.",
     description: [
       "Bei einer anonymen Bestattung wird der Verstorbene auf einem Gemeinschaftsgrabfeld bestattet, ohne dass die genaue Grabstelle bekannt gegeben wird. Diese Form der Bestattung wird häufig gewählt, wenn keine Angehörigen vorhanden sind, die das Grab pflegen könnten, oder wenn es dem ausdrücklichen Wunsch des Verstorbenen entspricht.",
-      "Vogt Bestattungen begleitet Sie auch bei dieser Bestattungsform mit voller Aufmerksamkeit. Wir koordinieren alle Formalitäten, die Überführung und die Beisetzung — diskret, würdevoll und im Einklang mit Ihren Wünschen.",
-      "Auf Wunsch organisieren wir eine kleine Trauerfeier im Familienkreis, bevor die Beisetzung stattfindet. So können Angehörige trotzdem Abschied nehmen — auch ohne festen Grabort.",
+      "Vogt Bestattungen begleitet Sie auch bei dieser Bestattungsform mit voller Aufmerksamkeit. Wir koordinieren alle Formalitäten, die Überführung und die Beisetzung, diskret, würdevoll und im Einklang mit Ihren Wünschen.",
+      "Auf Wunsch organisieren wir eine kleine Trauerfeier im Familienkreis, bevor die Beisetzung stattfindet. So können Angehörige trotzdem Abschied nehmen, auch ohne festen Grabort.",
     ],
     benefits: [
       "Würdevoller Abschied ohne Grabpflege-Verpflichtung",
@@ -74,7 +74,7 @@ const arten: Record<string, BestattungsartData> = {
       "Wir übernehmen alle Formalitäten diskret",
     ],
     process: [
-      { step: "01", label: "Kostenloser Erstkontakt", desc: "Leonie Vogt berät Sie persönlich — telefonisch oder vor Ort." },
+      { step: "01", label: "Kostenloser Erstkontakt", desc: "Leonie Vogt berät Sie persönlich, telefonisch oder vor Ort." },
       { step: "02", label: "Formalitäten & Überführung", desc: "Wir übernehmen Sterbeurkunde, Überführung und alle Behördengänge." },
       { step: "03", label: "Trauerfeier (optional)", desc: "Auf Wunsch gestalten wir eine kleine Feier im Familienkreis." },
       { step: "04", label: "Beisetzung", desc: "Würdevolle Beisetzung auf dem Gemeinschaftsgrabfeld." },
@@ -106,7 +106,7 @@ const arten: Record<string, BestattungsartData> = {
     description: [
       "Bei einer Baumbestattung wird die Urne mit der Asche des Verstorbenen an den Wurzeln eines Baumes beigesetzt. Der Baum wird zum persönlichen Gedenkort, der wächst, blüht und über Generationen besteht.",
       "Wir arbeiten mit verschiedenen Partnern zusammen: FriedWald und RuheForst bieten Baumbestattungen in geschützten Naturwäldern an. BaumFrieden und Naturfrieden ermöglichen eine besondere Form: Die Asche wird in den Niederlanden einem Baum Ihrer Wahl beigegeben. Nach einer Wachstumsphase von vier bis neun Monaten kann der Baum an einem von Ihnen gewünschten Ort in Deutschland eingepflanzt werden.",
-      "Bei FriedWald und RuheForst ruht die Asche in biologisch abbaubaren Urnen unter Bäumen mitten im Wald. Eine kleine Namenstafel — auch mit Spruch — kann am Baum auf die Grabstätte aufmerksam machen. Für die Grabpflege sorgt im Wald ganz allein die Natur. Grabschmuck jeder Art ist im FriedWald und RuheForst nicht erlaubt. Je nach Platzwahl beträgt die Nutzungszeit 15 bis 30 oder 99 Jahre.",
+      "Bei FriedWald und RuheForst ruht die Asche in biologisch abbaubaren Urnen unter Bäumen mitten im Wald. Eine kleine Namenstafel, auch mit Spruch, kann am Baum auf die Grabstätte aufmerksam machen. Für die Grabpflege sorgt im Wald ganz allein die Natur. Grabschmuck jeder Art ist im FriedWald und RuheForst nicht erlaubt. Je nach Platzwahl beträgt die Nutzungszeit 15 bis 30 oder 99 Jahre.",
       "Sprechen Sie uns an, um mehr über die verschiedenen Möglichkeiten zu erfahren. Wir beraten Sie persönlich und finden gemeinsam die passende Lösung.",
     ],
     benefits: [
@@ -141,25 +141,25 @@ const arten: Record<string, BestattungsartData> = {
   },
   "einaescherung": {
     title: "Einäscherung",
-    subtitle: "Feuerbestattung — modern, flexibel, würdevoll",
+    subtitle: "Feuerbestattung, modern, flexibel, würdevoll",
     heroImg: ASSETS.bestattungEinaescherung,
     seoTitle: "Einäscherung Kremation Kirchheim Teck | Vogt Bestattungen",
     icon: "🔥",
     color: "#B45309",
-    intro: "Die Einäscherung ist heute die häufigste Bestattungsform in Deutschland. Sie bietet maximale Flexibilität bei der Wahl des Beisetzungsortes — und wir begleiten Sie durch jeden Schritt.",
+    intro: "Die Einäscherung ist heute die häufigste Bestattungsform in Deutschland. Sie bietet maximale Flexibilität bei der Wahl des Beisetzungsortes und wir begleiten Sie durch jeden Schritt.",
     description: [
       "Bei einer Einäscherung (Kremation) wird der Verstorbene in einem Krematorium eingeäschert. Die Asche wird in einer Urne aufbewahrt und kann anschließend auf verschiedene Arten beigesetzt werden: auf dem Friedhof, im FriedWald®, auf See oder in einer Gedenkstätte.",
-      "Vogt Bestattungen übernimmt alle Schritte der Einäscherung: von der Überführung zum Krematorium über die Auswahl der Urne bis zur Beisetzung. Wir koordinieren alles — Sie müssen sich um nichts kümmern.",
-      "Vor der Einäscherung kann auf Wunsch eine Trauerfeier stattfinden — in einer Kapelle, einem Bestattungshaus oder an einem persönlichen Ort. Wir gestalten die Feier gemeinsam mit Ihnen.",
+      "Vogt Bestattungen übernimmt alle Schritte der Einäscherung: von der Überführung zum Krematorium über die Auswahl der Urne bis zur Beisetzung. Wir koordinieren alles, Sie müssen sich um nichts kümmern.",
+      "Vor der Einäscherung kann auf Wunsch eine Trauerfeier stattfinden, in einer Kapelle, einem Bestattungshaus oder an einem persönlichen Ort. Wir gestalten die Feier gemeinsam mit Ihnen.",
     ],
     benefits: [
       "Maximale Flexibilität beim Beisetzungsort",
       "Urne auf Friedhof, im FriedWald® oder auf See beisetzbar",
       "Trauerfeier vor oder nach der Einäscherung möglich",
-      "Wir koordinieren alles — von A bis Z",
+      "Wir koordinieren alles, von A bis Z",
     ],
     process: [
-      { step: "01", label: "Erster Anruf", desc: "Wir sind 24/7 erreichbar — kein Anrufbeantworter, kein Callcenter." },
+      { step: "01", label: "Erster Anruf", desc: "Wir sind 24/7 erreichbar, kein Anrufbeantworter, kein Callcenter." },
       { step: "02", label: "Überführung", desc: "Wir holen den Verstorbenen ab und koordinieren alle Formalitäten." },
       { step: "03", label: "Trauerfeier (optional)", desc: "Persönliche Abschiedsfeier vor der Einäscherung." },
       { step: "04", label: "Einäscherung & Beisetzung", desc: "Einäscherung im Krematorium, anschließend Beisetzung nach Wunsch." },
@@ -182,26 +182,26 @@ const arten: Record<string, BestattungsartData> = {
   },
   "erdbestattung": {
     title: "Erdbestattung",
-    subtitle: "Die klassische Bestattung — traditionell und würdevoll",
+    subtitle: "Die klassische Bestattung, traditionell und würdevoll",
     heroImg: ASSETS.bestattungErd,
     seoTitle: "Erdbestattung Kirchheim Teck | Vogt Bestattungen",
     icon: "🕊️",
     color: "#0D1B2A",
-    intro: "Die Erdbestattung ist die älteste und traditionellste Form der Bestattung. Wir begleiten Sie mit persönlichem Einsatz durch jeden Schritt — von der Überführung bis zur Trauerfeier.",
+    intro: "Die Erdbestattung ist die älteste und traditionellste Form der Bestattung. Wir begleiten Sie mit persönlichem Einsatz durch jeden Schritt, von der Überführung bis zur Trauerfeier.",
     description: [
-      "Bei einer Erdbestattung wird die verstorbene Person in einem Sarg im Erdreich beigesetzt — es findet keine Einäscherung statt. Beerdigungen werden von verschiedenen Kulturen und Religionen aus unterschiedlichen Gründen praktiziert. Die Zeremonie hat eine tiefe symbolische Bedeutung — mit dem Glauben an die Wiedergeburt oder die Rückkehr zur Natur. Die Ruhezeit beträgt meist zwischen 20 und 25 Jahre, entsprechend der Laufzeit des Nutzungsrechts an der Grabstätte.",
+      "Bei einer Erdbestattung wird die verstorbene Person in einem Sarg im Erdreich beigesetzt, es findet keine Einäscherung statt. Beerdigungen werden von verschiedenen Kulturen und Religionen aus unterschiedlichen Gründen praktiziert. Die Zeremonie hat eine tiefe symbolische Bedeutung, mit dem Glauben an die Wiedergeburt oder die Rückkehr zur Natur. Die Ruhezeit beträgt meist zwischen 20 und 25 Jahre, entsprechend der Laufzeit des Nutzungsrechts an der Grabstätte.",
       "Vogt Bestattungen übernimmt alle Formalitäten: Sterbeurkunde, Überführung, Auswahl des Sarges, Gestaltung der Trauerfeier und Koordination mit dem Friedhof. Wir sind von der ersten Stunde an für Sie da.",
-      "Die Trauerfeier kann in einer Kapelle, einer Kirche oder an einem persönlichen Ort stattfinden. Gemeinsam mit Ihnen gestalten wir eine Feier, die dem Leben des Verstorbenen gerecht wird — persönlich, würdevoll und von Herzen.",
+      "Die Trauerfeier kann in einer Kapelle, einer Kirche oder an einem persönlichen Ort stattfinden. Gemeinsam mit Ihnen gestalten wir eine Feier, die dem Leben des Verstorbenen gerecht wird, persönlich, würdevoll und von Herzen.",
     ],
     benefits: [
-      "Fester Gedenkort — das Grab als Ort der Erinnerung",
+      "Fester Gedenkort, das Grab als Ort der Erinnerung",
       "Trauerfeier in Kapelle, Kirche oder persönlichem Ort",
       "Alle Grabarten: Einzel-, Familien- und Reihengrab",
       "Wir übernehmen alle Formalitäten von Anfang an",
     ],
     process: [
-      { step: "01", label: "Erster Anruf", desc: "Wir sind 24/7 erreichbar — Leonie Vogt persönlich, kein Callcenter." },
-      { step: "02", label: "Überführung & Formalitäten", desc: "Sterbeurkunde, Überführung, Sargauswahl — wir kümmern uns um alles." },
+      { step: "01", label: "Erster Anruf", desc: "Wir sind 24/7 erreichbar, Leonie Vogt persönlich, kein Callcenter." },
+      { step: "02", label: "Überführung & Formalitäten", desc: "Sterbeurkunde, Überführung, Sargauswahl, Wir kümmern uns um alles." },
       { step: "03", label: "Trauerfeier gestalten", desc: "Gemeinsam planen wir eine würdevolle Feier nach Ihren Wünschen." },
       { step: "04", label: "Beisetzung", desc: "Begleitung bis zur letzten Ruhestätte auf dem Friedhof." },
     ],
@@ -217,7 +217,7 @@ const arten: Record<string, BestattungsartData> = {
       { q: "Auf welchem Friedhof kann ich bestatten lassen?", a: "Wir begleiten Bestattungen auf allen Friedhöfen in Kirchheim unter Teck, Dettingen, Weilheim, Bissingen, Lenningen, Owen, Holzmaden und Umgebung." },
       { q: "Wie lange bleibt das Grab bestehen?", a: "Die Nutzungszeit eines Grabes beträgt in der Regel 20–25 Jahre. Danach kann sie gegen eine Gebühr verlängert werden." },
       { q: "Wer pflegt das Grab?", a: "Die Grabpflege liegt bei den Angehörigen. Wir können Ihnen lokale Friedhofsgärtner empfehlen, die die Pflege übernehmen." },
-      { q: "Kann die Trauerfeier auch ohne Kirche stattfinden?", a: "Ja. Wir gestalten Trauerfeiern in Kapellen, Kirchen, Bestattungshäusern oder an persönlichen Orten — unabhängig von Konfession oder Religion." },
+      { q: "Kann die Trauerfeier auch ohne Kirche stattfinden?", a: "Ja. Wir gestalten Trauerfeiern in Kapellen, Kirchen, Bestattungshäusern oder an persönlichen Orten, unabhängig von Konfession oder Religion." },
     ],
     relatedArts: ["feuerbestattung", "anonyme-bestattung", "baumbestattung"],
   },
@@ -230,20 +230,20 @@ const arten: Record<string, BestattungsartData> = {
     color: "#B45309",
     intro: "Die Feuerbestattung ist heute die häufigste Bestattungsform in Deutschland. Sie bietet Flexibilität, ist kostengünstiger als die Erdbestattung und ermöglicht vielfältige Beisetzungsoptionen.",
     description: [
-      "Bei einer Feuerbestattung wird der Verstorbene eingeäschert und die Asche in einer Urne beigesetzt. Die Urne kann auf dem Friedhof, im FriedWald®, auf See oder in einer Gedenkstätte bestattet werden — je nach Wunsch des Verstorbenen oder der Angehörigen.",
+      "Bei einer Feuerbestattung wird der Verstorbene eingeäschert und die Asche in einer Urne beigesetzt. Die Urne kann auf dem Friedhof, im FriedWald®, auf See oder in einer Gedenkstätte bestattet werden, je nach Wunsch des Verstorbenen oder der Angehörigen.",
       "Für die Feuerbestattung ist eine Kremationsgenehmigung als rechtliche Grundlage erforderlich. Diese unterschreiben Sie beim Bestattungsunternehmen, welches daraufhin alles Weitere mit dem Krematorium klärt. Vor der Einäscherung bestätigt ein Arzt den Tod ein zweites Mal (zweite Leichenschau). Um eine Verwechslung zu vermeiden, bekommt jeder Verstorbene einen Schamottstein mit den persönlichen Initialen mit, welcher nicht mit verbrennt.",
-      "In Baden-Württemberg muss eine Einäscherung innerhalb von zehn Tagen erfolgen. Danach hat die hinterbliebene Familie bis zu sechs Wochen Zeit, die Urne zu bestatten — so bleibt mehr Zeit für Planung, falls z. B. noch jemand im Urlaub ist.",
+      "In Baden-Württemberg muss eine Einäscherung innerhalb von zehn Tagen erfolgen. Danach hat die hinterbliebene Familie bis zu sechs Wochen Zeit, die Urne zu bestatten, so bleibt mehr Zeit für Planung, falls z. B. noch jemand im Urlaub ist.",
       "Vogt Bestattungen begleitet Sie durch alle Schritte der Feuerbestattung: von der Überführung über die Einäscherung bis zur Beisetzung. Wir koordinieren alle Formalitäten und gestalten gemeinsam mit Ihnen eine würdevolle Trauerfeier.",
-      "Vor der Einäscherung kann eine Trauerfeier stattfinden — mit offenem oder geschlossenem Sarg, in einer Kapelle oder an einem persönlichen Ort. Auch nach der Einäscherung ist eine Gedenkfeier zur Urnenbeisetzung möglich.",
+      "Vor der Einäscherung kann eine Trauerfeier stattfinden, mit offenem oder geschlossenem Sarg, in einer Kapelle oder an einem persönlichen Ort. Auch nach der Einäscherung ist eine Gedenkfeier zur Urnenbeisetzung möglich.",
     ],
     benefits: [
       "Häufigste Bestattungsform in Deutschland",
       "Flexible Beisetzungsoptionen: Friedhof, Wald, See",
       "Oft günstiger als Erdbestattung",
-      "Wir koordinieren alles — von A bis Z",
+      "Wir koordinieren alles, von A bis Z",
     ],
     process: [
-      { step: "01", label: "Beratung", desc: "Kostenlose Erstberatung — wir erklären alle Optionen verständlich." },
+      { step: "01", label: "Beratung", desc: "Kostenlose Erstberatung, Wir erklären alle Optionen verständlich." },
       { step: "02", label: "Überführung & Formalitäten", desc: "Wir kümmern uns um alle Behördengänge und die Überführung." },
       { step: "03", label: "Trauerfeier", desc: "Persönliche Abschiedsfeier vor oder nach der Einäscherung." },
       { step: "04", label: "Einäscherung & Beisetzung", desc: "Kremation und Beisetzung der Urne nach Ihrem Wunsch." },
@@ -260,7 +260,7 @@ const arten: Record<string, BestattungsartData> = {
       { q: "Was ist der Unterschied zwischen Feuerbestattung und Einäscherung?", a: "Feuerbestattung und Einäscherung (Kremation) bezeichnen dasselbe: Der Verstorbene wird eingeäschert und die Asche in einer Urne beigesetzt. Der Begriff 'Feuerbestattung' umfasst den gesamten Prozess inklusive Beisetzung." },
       { q: "Kann ich eine Trauerfeier vor der Einäscherung halten?", a: "Ja. Viele Familien halten eine Trauerfeier mit dem Sarg, bevor die Einäscherung stattfindet. Das ermöglicht einen persönlichen Abschied." },
       { q: "Wo kann die Urne beigesetzt werden?", a: "Die Urne kann auf dem Friedhof, im FriedWald® an einem Baum, auf See oder in einer Gedenkstätte beigesetzt werden. Wir beraten Sie zu allen Optionen." },
-      { q: "Ist eine Feuerbestattung günstiger?", a: "In der Regel ja. Die Feuerbestattung ist oft kostengünstiger als eine Erdbestattung, da keine laufenden Grabgebühren anfallen — je nach gewählter Beisetzungsform." },
+      { q: "Ist eine Feuerbestattung günstiger?", a: "In der Regel ja. Die Feuerbestattung ist oft kostengünstiger als eine Erdbestattung, da keine laufenden Grabgebühren anfallen, je nach gewählter Beisetzungsform." },
     ],
     relatedArts: ["einaescherung", "baumbestattung", "seebestattung"],
   },
@@ -271,11 +271,11 @@ const arten: Record<string, BestattungsartData> = {
     seoTitle: "Seebestattung Kirchheim Teck | Vogt Bestattungen",
     icon: "🌊",
     color: "#1E40AF",
-    intro: "Die Seebestattung ist eine der romantischsten und symbolreichsten Abschiedsformen. Die Asche wird auf See verstreut — ein letzter Abschied auf dem Wasser, das so viele Menschen ihr Leben lang liebten.",
+    intro: "Die Seebestattung ist eine der romantischsten und symbolreichsten Abschiedsformen. Die Asche wird auf See verstreut, ein letzter Abschied auf dem Wasser, das so viele Menschen ihr Leben lang liebten.",
     description: [
       "Bei einer Seebestattung wird die Asche des Verstorbenen in einer biologisch abbaubaren Urne auf See versenkt oder verstreut. Diese Bestattungsform ist besonders für Menschen geeignet, die das Meer, Seen oder das Wasser liebten.",
       "Vogt Bestattungen koordiniert Seebestattungen in der Nord- und Ostsee sowie auf ausgewählten Binnenseen. Wir arbeiten mit zertifizierten Reedereien zusammen und kümmern uns um alle Genehmigungen und Formalitäten.",
-      "Angehörige können auf einem Begleitschiff dabei sein und persönlich Abschied nehmen. Alternativ kann die Seebestattung auch ohne Angehörige stattfinden — Sie erhalten nach der Seereise einen Auszug aus dem Logbuch des Schiffes, der dokumentiert, an welcher Stelle die Urne bestattet wurde.",
+      "Angehörige können auf einem Begleitschiff dabei sein und persönlich Abschied nehmen. Alternativ kann die Seebestattung auch ohne Angehörige stattfinden, Sie erhalten nach der Seereise einen Auszug aus dem Logbuch des Schiffes, der dokumentiert, an welcher Stelle die Urne bestattet wurde.",
     ],
     benefits: [
       "Romantischer Abschied auf dem Wasser",
@@ -285,10 +285,10 @@ const arten: Record<string, BestattungsartData> = {
       "Wir koordinieren alles mit zertifizierten Reedereien",
     ],
     process: [
-      { step: "01", label: "Beratung & Gewässerwahl", desc: "Nord-/Ostsee oder Binnensee — wir besprechen alle Optionen." },
+      { step: "01", label: "Beratung & Gewässerwahl", desc: "Nord-/Ostsee oder Binnensee, Wir besprechen alle Optionen." },
       { step: "02", label: "Einäscherung & Urne", desc: "Koordination der Kremation und Auswahl der Seeurne." },
       { step: "03", label: "Genehmigungen", desc: "Wir übernehmen alle Formalitäten mit der Reederei." },
-      { step: "04", label: "Seebestattung", desc: "Beisetzung auf See — mit oder ohne Angehörige, GPS-Koordinaten inklusive." },
+      { step: "04", label: "Seebestattung", desc: "Beisetzung auf See, mit oder ohne Angehörige, GPS-Koordinaten inklusive." },
     ],
     details: [
       { label: "Gewässer", value: "Nord-/Ostsee oder Binnenseen" },
@@ -302,22 +302,22 @@ const arten: Record<string, BestattungsartData> = {
       { q: "Auf welchem Gewässer kann eine Seebestattung stattfinden?", a: "Seebestattungen sind in der Nord- und Ostsee sowie auf bestimmten Binnenseen möglich. Wir koordinieren die passende Lösung für Sie." },
       { q: "Können Angehörige dabei sein?", a: "Ja. Auf einem Begleitschiff können Angehörige persönlich Abschied nehmen. Alternativ kann die Bestattung auch ohne Angehörige stattfinden." },
       { q: "Was ist eine Seeurne?", a: "Eine Seeurne ist eine biologisch abbaubare Urne, die speziell für Seebestattungen entwickelt wurde. Sie löst sich nach der Beisetzung im Wasser auf." },
-      { q: "Erhalten wir die genaue Beisetzungsstelle?", a: "Ja. Sie erhalten die GPS-Koordinaten der Beisetzungsstelle — so können Angehörige den Ort auf einer Karte markieren und sich gedanklich dorthin begeben." },
+      { q: "Erhalten wir die genaue Beisetzungsstelle?", a: "Ja. Sie erhalten die GPS-Koordinaten der Beisetzungsstelle, so können Angehörige den Ort auf einer Karte markieren und sich gedanklich dorthin begeben." },
     ],
     relatedArts: ["feuerbestattung", "seebestattung", "baumbestattung"],
   },
   "diamantbestattung": {
     title: "Diamantbestattung",
-    subtitle: "Ein unvergängliches Andenken — für die Ewigkeit",
+    subtitle: "Ein unvergängliches Andenken, für die Ewigkeit",
     heroImg: ASSETS.diamantbestattung,
     seoTitle: "Diamantbestattung Kirchheim Teck | Vogt Bestattungen",
     icon: "💎",
     color: "#1E3A5F",
-    intro: "Bei der Diamantbestattung wird der verbliebene Kohlenstoff der Asche Ihrer Liebsten nach der Einäscherung zu einem echten Diamanten gepresst — ein unvergängliches, einzigartiges Andenken, das Sie immer bei sich tragen können.",
+    intro: "Bei der Diamantbestattung wird der verbliebene Kohlenstoff der Asche Ihrer Liebsten nach der Einäscherung zu einem echten Diamanten gepresst, ein unvergängliches, einzigartiges Andenken, das Sie immer bei sich tragen können.",
     description: [
-      "Bei der Diamantbestattung wird der verbliebene Kohlenstoff der Asche nach der Einäscherung im Krematorium unter hohem Druck und hoher Temperatur zu einem Diamanten gepresst. Alternativ kann ein Diamant auch aus Haaren hergestellt werden — eine Feuerbestattung ist dafür nicht zwingend Voraussetzung.",
-      "Den fertigen Diamanten können Sie anschließend in ein Amulett, einen Ring oder ein anderes Schmuckstück einarbeiten lassen. So können Sie das Erinnerungsstück immer bei sich tragen oder es an einem besonderen Ort aufbewahren — als stille, beständige Verbindung zu Ihrem geliebten Menschen.",
-      "Unabhängig von der Diamantbestattung bieten wir auch weiteren Erinnerungsschmuck an: Fingerabdrücke Verstorbener lassen sich in zeitlose Schmuckstücke einarbeiten. Auch digitale Erinnerungen sind möglich — mit der QR-Plakette von MemoraTech und der App \"Seelenspiegel\" können Grabbesucher per Smartphone auf Fotos und Videos des Verstorbenen zugreifen.",
+      "Bei der Diamantbestattung wird der verbliebene Kohlenstoff der Asche nach der Einäscherung im Krematorium unter hohem Druck und hoher Temperatur zu einem Diamanten gepresst. Alternativ kann ein Diamant auch aus Haaren hergestellt werden, eine Feuerbestattung ist dafür nicht zwingend Voraussetzung.",
+      "Den fertigen Diamanten können Sie anschließend in ein Amulett, einen Ring oder ein anderes Schmuckstück einarbeiten lassen. So können Sie das Erinnerungsstück immer bei sich tragen oder es an einem besonderen Ort aufbewahren, als stille, beständige Verbindung zu Ihrem geliebten Menschen.",
+      "Unabhängig von der Diamantbestattung bieten wir auch weiteren Erinnerungsschmuck an: Fingerabdrücke Verstorbener lassen sich in zeitlose Schmuckstücke einarbeiten. Auch digitale Erinnerungen sind möglich, mit der QR-Plakette von MemoraTech und der App \"Seelenspiegel\" können Grabbesucher per Smartphone auf Fotos und Videos des Verstorbenen zugreifen.",
     ],
     benefits: [
       "Echter Diamant aus Asche oder Haaren",
@@ -327,8 +327,8 @@ const arten: Record<string, BestattungsartData> = {
       "Persönliche Beratung durch Leonie Vogt",
     ],
     process: [
-      { step: "01", label: "Beratung", desc: "Wir erklären alle Möglichkeiten — Diamant, Schmuck, digitale Erinnerung." },
-      { step: "02", label: "Einäscherung oder Haarentnahme", desc: "Je nach Wunsch aus Asche oder Haaren — keine Einäscherung zwingend nötig." },
+      { step: "01", label: "Beratung", desc: "Wir erklären alle Möglichkeiten, Diamant, Schmuck, digitale Erinnerung." },
+      { step: "02", label: "Einäscherung oder Haarentnahme", desc: "Je nach Wunsch aus Asche oder Haaren, keine Einäscherung zwingend nötig." },
       { step: "03", label: "Herstellung", desc: "Spezialisierte Partner pressen den Diamanten in Wunschgröße und -farbe." },
       { step: "04", label: "Übergabe", desc: "Persönliche Übergabe des fertigen Diamanten oder Schmuckstücks." },
     ],
@@ -338,11 +338,11 @@ const arten: Record<string, BestattungsartData> = {
       { label: "Verwendung", value: "Amulett, Ring oder anderes Schmuckstück" },
       { label: "Erinnerungsschmuck", value: "Fingerabdruck, Haarsträhne, Asche" },
       { label: "Digitale Erinnerung", value: "QR-Plakette MemoraTech / Seelenspiegel" },
-      { label: "Beratung", value: "Persönlich — wir finden Ihr Erinnerungsstück" },
+      { label: "Beratung", value: "Persönlich, Wir finden Ihr Erinnerungsstück" },
     ],
     faq: [
       { q: "Wie entsteht ein Diamant aus Asche?", a: "Der verbliebene Kohlenstoff der Asche wird unter extremem Druck und hoher Temperatur zu einem echten Diamanten gepresst. Dieser Prozess dauert mehrere Wochen und wird von spezialisierten Unternehmen durchgeführt." },
-      { q: "Muss eine Feuerbestattung stattgefunden haben?", a: "Nein. Ein Diamant kann auch aus Haaren hergestellt werden — eine Einäscherung ist dafür nicht notwendig." },
+      { q: "Muss eine Feuerbestattung stattgefunden haben?", a: "Nein. Ein Diamant kann auch aus Haaren hergestellt werden, eine Einäscherung ist dafür nicht notwendig." },
       { q: "Welche Größen und Farben sind möglich?", a: "Diamanten aus Asche sind in verschiedenen Größen (0,25 bis 1,0 Karat) und Farben erhältlich. Wir beraten Sie gerne zu den Möglichkeiten." },
       { q: "Was ist die QR-Plakette von MemoraTech?", a: "Die Erinnerungsplaketten von MemoraTech ermöglichen per QR-Code und der App \"Seelenspiegel\" Zugang zu Fotos und Videos, die auf einem persönlichen Erinnerungs-Serverplatz hinterlegt werden. Grabbesucher können so spontan per Smartphone auf die Erinnerungen zugreifen." },
     ],
@@ -523,7 +523,7 @@ export default function Bestattungsart() {
                 So läuft es ab
               </p>
               <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)", color: C.navy, lineHeight: 1.15 }}>
-                Ihr Weg mit uns — Schritt für Schritt
+                Ihr Weg mit uns, Schritt für Schritt
               </h2>
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "1.5rem" }}>
@@ -546,9 +546,9 @@ export default function Bestattungsart() {
       <section style={{ padding: "1rem 1.5rem", background: C.warmWhite }}>
         <div style={{ maxWidth: "72rem", margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "0.75rem" }}>
           {[
-            { src: art.heroImg, alt: art.title + " — VOGT Bestattungen Kirchheim Teck" },
-            { src: ASSETS.imgHeartBalloon, alt: "Herzluftballon — Würdevoller Abschied mit VOGT Bestattungen" },
-            { src: ASSETS.imgWhiteBlossoms, alt: "Weiße Blüten — Symbol der Würde und des Friedens" },
+            { src: art.heroImg, alt: art.title + ", VOGT Bestattungen Kirchheim Teck" },
+            { src: ASSETS.imgHeartBalloon, alt: "Herzluftballon, Würdevoller Abschied mit VOGT Bestattungen" },
+            { src: ASSETS.imgWhiteBlossoms, alt: "Weiße Blüten, Symbol der Würde und des Friedens" },
           ].map(({ src, alt }, i) => (
             <div key={i} style={{ borderRadius: "0.75rem", overflow: "hidden", aspectRatio: "16/9" }}>
               <LazyImg src={src} alt={alt} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
@@ -606,7 +606,7 @@ export default function Bestattungsart() {
           {/* CTA after FAQ */}
           <div ref={r4} style={{ marginTop: "2.5rem", padding: "2rem", background: C.cream, borderRadius: "1.25rem", border: `1px solid rgba(221,170,42,0.2)`, textAlign: "center" }}>
             <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.875rem", color: C.stone, marginBottom: "1.25rem" }}>
-              Noch Fragen? Leonie Vogt antwortet persönlich — kostenlos und unverbindlich.
+              Noch Fragen? Leonie Vogt antwortet persönlich, kostenlos und unverbindlich.
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", justifyContent: "center" }}>
               <a
@@ -666,14 +666,14 @@ export default function Bestattungsart() {
             Fragen zur {art.title}?
           </h2>
           <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: C.stone, lineHeight: 1.75, marginBottom: "2rem" }}>
-            Leonie Vogt berät Sie persönlich — kostenlos, unverbindlich und 24 Stunden erreichbar.
+            Leonie Vogt berät Sie persönlich, kostenlos, unverbindlich und 24 Stunden erreichbar.
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", justifyContent: "center" }}>
             <a
               href={`tel:${COMPANY.phoneTel}`}
               style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "#DDAA2A", color: "#0D1B2A", fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.9375rem", padding: "0.875rem 2rem", borderRadius: "9999px", textDecoration: "none" }}
             >
-              Jetzt anrufen — 24/7
+              Jetzt anrufen, 24/7
             </a>
             <Link href="/kontakt">
               <span style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "transparent", color: C.navy, fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.9375rem", padding: "0.875rem 2rem", borderRadius: "9999px", border: `1px solid rgba(13,27,42,0.2)`, cursor: "pointer" }}>

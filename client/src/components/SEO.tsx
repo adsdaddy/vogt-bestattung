@@ -66,7 +66,7 @@ export const localBusinessSchema = {
   "@type": "FuneralHome",
   "name": COMPANY.name,
   "legalName": COMPANY.legalName,
-  "description": "Bestattungsunternehmen und zertifizierte Trauerbegleitung in Dettingen unter Teck. Persönliche Begleitung durch Leonie Vogt — 24/7 erreichbar.",
+  "description": "Bestattungsunternehmen und zertifizierte Trauerbegleitung in Dettingen unter Teck. Persönliche Begleitung durch Leonie Vogt, rund um die Uhr erreichbar.",
   "url": SITE_URL,
   "telephone": COMPANY.phoneTel,
   "email": COMPANY.email,

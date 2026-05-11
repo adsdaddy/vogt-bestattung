@@ -29,9 +29,9 @@ const categories = [
     title: "Im Trauerfall",
     icon: "🕊️",
     faqs: [
-      { q: "Was muss ich tun, wenn jemand gestorben ist?", a: "Rufen Sie zunächst einen Arzt oder Notarzt, der den Tod feststellt und den Totenschein ausstellt. Danach können Sie uns jederzeit anrufen — wir übernehmen alle weiteren Schritte: Überführung, Behördengänge, Planung der Bestattung. Sie müssen sich um nichts kümmern." },
-      { q: "Sind Sie wirklich 24 Stunden erreichbar?", a: `Ja — ${COMPANY.phone} ist rund um die Uhr besetzt. Kein Anrufbeantworter, kein Callcenter. Sie sprechen direkt mit uns.` },
-      { q: "Wie schnell können Sie kommen?", a: "Wir sind in der Regel innerhalb weniger Stunden bei Ihnen — ob zu Hause, im Krankenhaus, im Pflegeheim oder an einem anderen Ort in der Region." },
+      { q: "Was muss ich tun, wenn jemand gestorben ist?", a: "Rufen Sie zunächst einen Arzt oder Notarzt, der den Tod feststellt und den Totenschein ausstellt. Danach können Sie uns jederzeit anrufen, Wir übernehmen alle weiteren Schritte: Überführung, Behördengänge, Planung der Bestattung. Sie müssen sich um nichts kümmern." },
+      { q: "Sind Sie wirklich 24 Stunden erreichbar?", a: `Ja, ${COMPANY.phone} ist rund um die Uhr besetzt. Kein Anrufbeantworter, kein Callcenter. Sie sprechen direkt mit uns.` },
+      { q: "Wie schnell können Sie kommen?", a: "Wir sind in der Regel innerhalb weniger Stunden bei Ihnen, ob zu Hause, im Krankenhaus, im Pflegeheim oder an einem anderen Ort in der Region." },
       { q: "Was passiert mit dem Verstorbenen bis zur Bestattung?", a: "Wir überführen den Verstorbenen in unsere Räumlichkeiten und sorgen für eine würdevolle Aufbahrung. Auf Wunsch ermöglichen wir Ihnen eine persönliche Verabschiedung." },
       { q: "Kann ich den Verstorbenen zu Hause aufbahren?", a: "Ja, das ist in Deutschland möglich. Wir beraten Sie gerne zu den rechtlichen Voraussetzungen und unterstützen Sie dabei." },
     ],
@@ -40,7 +40,7 @@ const categories = [
     title: "Kosten & Finanzen",
     icon: "💰",
     faqs: [
-      { q: "Was kostet eine Bestattung?", a: "Die Kosten variieren je nach Bestattungsart, Friedhof und Ihren Wünschen. Eine einfache Feuerbestattung beginnt ab ca. 2.000 €, eine Erdbestattung ab ca. 3.500 €. Wir erstellen Ihnen immer ein transparentes, schriftliches Angebot — ohne versteckte Kosten." },
+      { q: "Was kostet eine Bestattung?", a: "Die Kosten variieren je nach Bestattungsart, Friedhof und Ihren Wünschen. Eine einfache Feuerbestattung beginnt ab ca. 2.000 €, eine Erdbestattung ab ca. 3.500 €. Wir erstellen Ihnen immer ein transparentes, schriftliches Angebot, ohne versteckte Kosten." },
       { q: "Übernimmt die Krankenkasse die Bestattungskosten?", a: "Nein, die gesetzliche Krankenversicherung übernimmt keine Bestattungskosten. Manche privaten Lebens- oder Sterbegeldversicherungen leisten jedoch einen Beitrag. Wir helfen Ihnen bei der Klärung." },
       { q: "Was ist Sterbegeld und wer bekommt es?", a: "Sterbegeld ist eine Leistung aus einer privaten Sterbegeldversicherung. Es gibt kein gesetzliches Sterbegeld mehr. Wenn der Verstorbene eine solche Versicherung hatte, helfen wir Ihnen bei der Abwicklung." },
       { q: "Kann ich Bestattungskosten steuerlich absetzen?", a: "Ja, Bestattungskosten können unter Umständen als außergewöhnliche Belastungen steuerlich geltend gemacht werden. Wir stellen Ihnen alle notwendigen Belege aus." },
@@ -51,8 +51,8 @@ const categories = [
     icon: "🌿",
     faqs: [
       { q: "Was ist der Unterschied zwischen Erd- und Feuerbestattung?", a: "Bei der Erdbestattung wird der Sarg auf einem Friedhof beigesetzt. Bei der Feuerbestattung (Kremation) wird der Verstorbene eingeäschert, die Urne kann dann auf einem Friedhof, im FriedWald® oder auf See beigesetzt werden." },
-      { q: "Was ist eine FriedWald®-Bestattung?", a: "FriedWald® ist eine naturnahe Bestattungsform im Wald. Die Urne wird an einem Baum beigesetzt — ohne Grabpflege, mitten in der Natur. Als FriedWald®-Partner begleiten wir Sie durch den gesamten Prozess." },
-      { q: "Ist eine anonyme Bestattung möglich?", a: "Ja, anonyme Bestattungen sind möglich — auf einem Friedhof ohne Grabstein oder im FriedWald®. Wir beraten Sie zu allen Möglichkeiten." },
+      { q: "Was ist eine FriedWald®-Bestattung?", a: "FriedWald® ist eine naturnahe Bestattungsform im Wald. Die Urne wird an einem Baum beigesetzt, ohne Grabpflege, mitten in der Natur. Als FriedWald®-Partner begleiten wir Sie durch den gesamten Prozess." },
+      { q: "Ist eine anonyme Bestattung möglich?", a: "Ja, anonyme Bestattungen sind möglich, auf einem Friedhof ohne Grabstein oder im FriedWald®. Wir beraten Sie zu allen Möglichkeiten." },
       { q: "Kann ich eine Bestattung im Ausland durchführen lassen?", a: "Ja, wir koordinieren auch internationale Überführungen und Bestattungen im Ausland. Sprechen Sie uns an." },
     ],
   },
@@ -61,7 +61,7 @@ const categories = [
     icon: "📋",
     faqs: [
       { q: "Was ist eine Bestattungsvorsorge?", a: "Mit einer Bestattungsvorsorge legen Sie Ihre Wünsche für die eigene Bestattung schriftlich fest und sichern die Finanzierung. So entlasten Sie Ihre Familie und stellen sicher, dass alles nach Ihren Vorstellungen geschieht." },
-      { q: "Ist mein Vorsorgekapital sicher?", a: "Ja — wir arbeiten mit der Bestattungstreuhand zusammen. Ihr Kapital wird treuhänderisch und insolvenzgeschützt verwaltet. Es steht ausschließlich für Ihre Bestattung zur Verfügung." },
+      { q: "Ist mein Vorsorgekapital sicher?", a: "Ja, Wir arbeiten mit der Bestattungstreuhand zusammen. Ihr Kapital wird treuhänderisch und insolvenzgeschützt verwaltet. Es steht ausschließlich für Ihre Bestattung zur Verfügung." },
       { q: "Kann ich einen Vorsorgevertrag kündigen?", a: "Ja, Vorsorgeverträge sind in der Regel jederzeit kündbar. Das angesparte Kapital wird Ihnen zurückerstattet." },
       { q: "Ab welchem Alter sollte ich vorsorgen?", a: "Es gibt kein falsches Alter für die Vorsorge. Je früher Sie vorsorgen, desto mehr entlasten Sie Ihre Familie und desto günstiger sind die gesicherten Preise." },
     ],
@@ -70,9 +70,9 @@ const categories = [
     title: "Trauerbegleitung",
     icon: "💛",
     faqs: [
-      { q: "Was ist Trauerbegleitung?", a: "Trauerbegleitung ist eine professionelle Unterstützung für Menschen, die einen Verlust erlebt haben. Sie hilft dabei, die Trauer zu verarbeiten und einen Weg zurück ins Leben zu finden — ohne Zeitdruck." },
-      { q: "Bieten Sie auch Trauerbegleitung für Kinder an?", a: "Ja — Leonie Vogt ist zertifizierte Trauerbegleiterin für Kinder und begleitet Kinder ab dem Vorschulalter einfühlsam und fachkundig durch ihre Trauer." },
-      { q: "Muss ich für Trauerbegleitung zahlen?", a: "Das erste Gespräch ist immer kostenlos. Die weiteren Kosten besprechen wir individuell — je nach Umfang und Bedarf." },
+      { q: "Was ist Trauerbegleitung?", a: "Trauerbegleitung ist eine professionelle Unterstützung für Menschen, die einen Verlust erlebt haben. Sie hilft dabei, die Trauer zu verarbeiten und einen Weg zurück ins Leben zu finden, ohne Zeitdruck." },
+      { q: "Bieten Sie auch Trauerbegleitung für Kinder an?", a: "Ja, Leonie Vogt ist zertifizierte Trauerbegleiterin für Kinder und begleitet Kinder ab dem Vorschulalter einfühlsam und fachkundig durch ihre Trauer." },
+      { q: "Muss ich für Trauerbegleitung zahlen?", a: "Das erste Gespräch ist immer kostenlos. Die weiteren Kosten besprechen wir individuell, je nach Umfang und Bedarf." },
     ],
   },
 ];
@@ -109,7 +109,7 @@ export default function FAQ() {
     <Layout>
       <SEO
         title="FAQ Bestattung Kirchheim Teck | Häufige Fragen | VOGT Bestattungen"
-        description="Antworten auf Ihre Fragen zur Bestattung: Kosten, Ablauf, Bestattungsarten, Vorsorge, Trauerbegleitung. VOGT Bestattungen Kirchheim/Teck — 24/7 erreichbar."
+        description="Antworten auf Ihre Fragen zur Bestattung: Kosten, Ablauf, Bestattungsarten, Vorsorge, Trauerbegleitung. VOGT Bestattungen Kirchheim/Teck, 24/7 erreichbar."
         canonical="/faq"
         jsonLd={[
           breadcrumbSchema([
@@ -127,7 +127,7 @@ export default function FAQ() {
             Antworten auf Ihre<br /><span style={{ color: C.gold }}>wichtigsten Fragen</span>
           </h1>
           <p className="text-base max-w-xl mx-auto" style={{ color: "rgba(255,255,255,0.6)" }}>
-            Wir beantworten die häufigsten Fragen rund um Bestattung, Vorsorge, Kosten und Trauerbegleitung — ehrlich und verständlich.
+            Wir beantworten die häufigsten Fragen rund um Bestattung, Vorsorge, Kosten und Trauerbegleitung, ehrlich und verständlich.
           </p>
         </div>
       </section>
@@ -156,7 +156,7 @@ export default function FAQ() {
       <section className="py-14 px-6 text-center" style={{ background: C.navy }}>
         <div className="max-w-xl mx-auto">
           <h2 className="text-2xl font-bold mb-3" style={{ color: C.white, fontFamily: "'Playfair Display', serif" }}>Noch Fragen?</h2>
-          <p className="text-base mb-6" style={{ color: "rgba(255,255,255,0.55)" }}>Rufen Sie uns einfach an — wir sind 24 Stunden für Sie da.</p>
+          <p className="text-base mb-6" style={{ color: "rgba(255,255,255,0.55)" }}>Rufen Sie uns einfach an, Wir sind 24 Stunden für Sie da.</p>
           <a href={`tel:${COMPANY.phoneTel}`} className="inline-flex items-center gap-2 px-8 py-4 rounded font-bold text-base transition-all hover:brightness-110" style={{ background: C.gold, color: C.navy }}>
             📞 {COMPANY.phone}
           </a>

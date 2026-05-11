@@ -1,7 +1,7 @@
 /**
  * VOGT Bestattungen – Trauerbegleitung (Kinder & Erwachsene)
  * SEO: "Trauerbegleitung Kinder Kirchheim Teck", "Trauerbegleitung Bestatter"
- * Design: editorial CSS system — scroll-fade-up, luxury-card, section-label, display-heading
+ * Design: editorial CSS system, scroll-fade-up, luxury-card, section-label, display-heading
  */
 import { Link } from "wouter";
 import Layout, { C } from "../../components/Layout";
@@ -50,7 +50,7 @@ export default function Trauerbegleitung() {
             className="text-lg max-w-2xl mx-auto mb-10 animate-hero-delay-2"
             style={{ color: "rgba(255,255,255,0.65)", fontFamily: "'DM Sans', sans-serif" }}
           >
-Als zertifizierte Trauerbegleiterin für Kinder begleite ich Familien durch den Verlust — einfühlsam, fachkundig und mit offenem Herzen.
+Als zertifizierte Trauerbegleiterin für Kinder begleite ich Familien durch den Verlust, einfühlsam, fachkundig und mit offenem Herzen.
           </p>
           <a
             href={`tel:${COMPANY.phoneTel}`}
@@ -67,10 +67,10 @@ Als zertifizierte Trauerbegleiterin für Kinder begleite ich Familien durch den 
           <div className="scroll-fade-left">
             <p className="section-label mb-3">Trauerbegleitung für Kinder</p>
             <h2 className="display-heading mb-6" style={{ fontSize: "clamp(1.75rem, 3.5vw, 2.75rem)", color: C.navy }}>
-              Auch Kinder trauern —<br />und brauchen Raum dafür
+              Auch Kinder trauern ,<br />und brauchen Raum dafür
             </h2>
             <p className="text-base leading-relaxed mb-4" style={{ color: C.anthracite, fontFamily: "'DM Sans', sans-serif" }}>
-              Kinder erleben Trauer anders als Erwachsene — oft intensiver, manchmal stiller. Sie brauchen
+              Kinder erleben Trauer anders als Erwachsene, oft intensiver, manchmal stiller. Sie brauchen
               altersgerechte Begleitung, die ihnen hilft, den Verlust zu verstehen und zu verarbeiten.
             </p>
             <p className="text-base leading-relaxed mb-4" style={{ color: C.stone, fontFamily: "'DM Sans', sans-serif" }}>
@@ -80,11 +80,11 @@ Als zertifizierte Trauerbegleiterin für Kinder begleite ich Familien durch den 
               Was erzähle ich meinem Kind? Was sage ich vor und was nach einem Sterbefall? Gibt es Dinge, die ich vermeiden sollte? Mit altersgerechter Zuwendung und sachbezogenen Materialien wie Kinderbüchern und Malvorlagen lassen sich viele Fragen selbstverständlich beantworten und der Tod wird natürlich begreifbar.
             </p>
             <p className="text-base leading-relaxed mb-4" style={{ color: C.stone, fontFamily: "'DM Sans', sans-serif" }}>
-              Bitte lassen Sie auch Ihren Kindern die Möglichkeit des Abschieds. Kinder wollen die Welt entdecken — und da gehört die Welt der Toten nun mal dazu. Lassen Sie mich Ihnen helfen, Ihre Kinder <strong>TRAUERMUTIG</strong> für das Leben zu machen.
+              Bitte lassen Sie auch Ihren Kindern die Möglichkeit des Abschieds. Kinder wollen die Welt entdecken und da gehört die Welt der Toten nun mal dazu. Lassen Sie mich Ihnen helfen, Ihre Kinder <strong>TRAUERMUTIG</strong> für das Leben zu machen.
             </p>
             <p className="text-base leading-relaxed mb-8" style={{ color: C.stone, fontFamily: "'DM Sans', sans-serif" }}>
               Gemeinsam mit den Eltern oder Bezugspersonen schaffe ich einen sicheren Raum, in dem Trauer
-              sein darf — ohne Druck, ohne Zeitlimit.
+              sein darf, ohne Druck, ohne Zeitlimit.
             </p>
             <div className="flex flex-col gap-3">
               {[
@@ -102,7 +102,7 @@ Als zertifizierte Trauerbegleiterin für Kinder begleite ich Familien durch den 
           <div className="scroll-fade-right">
             <LazyImg
               src={ASSETS.trosttiger}
-              alt="Trosttiger — individuelles Trauerbegleitungs-Angebot für Kinder von VOGT Bestattungen"
+              alt="Trosttiger, individuelles Trauerbegleitungs-Angebot für Kinder von VOGT Bestattungen"
               className="w-full rounded-2xl object-cover hover-reveal"
               style={{ maxHeight: "480px", boxShadow: "0 20px 60px rgba(0,0,0,0.1)" }}
               width="600"
@@ -118,7 +118,7 @@ Als zertifizierte Trauerbegleiterin für Kinder begleite ich Familien durch den 
           <div className="scroll-fade-left">
             <LazyImg
               src={ASSETS.treffTrauermutige}
-              alt="Treffen für Trauermutige — offene Trauergruppe von VOGT Bestattungen in Dettingen unter Teck"
+              alt="Treffen für Trauermutige, offene Trauergruppe von VOGT Bestattungen in Dettingen unter Teck"
               className="w-full rounded-2xl object-cover hover-reveal"
               style={{ maxHeight: "420px", boxShadow: "0 20px 60px rgba(0,0,0,0.08)" }}
               width="600"
@@ -128,15 +128,15 @@ Als zertifizierte Trauerbegleiterin für Kinder begleite ich Familien durch den 
           <div className="scroll-fade-right">
             <p className="section-label mb-3">Trauerbegleitung für Erwachsene</p>
             <h2 className="display-heading mb-6" style={{ fontSize: "clamp(1.75rem, 3.5vw, 2.75rem)", color: C.navy }}>
-              Trauer braucht Zeit —<br />und Begleitung
+              Trauer braucht Zeit ,<br />und Begleitung
             </h2>
             <p className="text-base leading-relaxed mb-4" style={{ color: C.anthracite, fontFamily: "'DM Sans', sans-serif" }}>
-              Trauer ist keine Krankheit — aber sie kann überwältigen. Manchmal hilft es, jemanden an der
+              Trauer ist keine Krankheit, aber sie kann überwältigen. Manchmal hilft es, jemanden an der
               Seite zu haben, der zuhört, ohne zu urteilen.
             </p>
             <p className="text-base leading-relaxed mb-8" style={{ color: C.stone, fontFamily: "'DM Sans', sans-serif" }}>
               Ich begleite Sie in Einzelgesprächen, bei der Gestaltung von Ritualen oder einfach als
-              Gesprächspartnerin — in Dettingen, Kirchheim oder bei Ihnen zu Hause.
+              Gesprächspartnerin, in Dettingen, Kirchheim oder bei Ihnen zu Hause.
             </p>
             <a
               href={`tel:${COMPANY.phoneTel}`}
@@ -158,7 +158,7 @@ Als zertifizierte Trauerbegleiterin für Kinder begleite ich Familien durch den 
             </h2>
             <p className="text-base max-w-2xl mx-auto" style={{ color: C.stone, fontFamily: "'DM Sans', sans-serif" }}>
               Der HERZLICHT-Treff ist eine offene Trauergruppe für Menschen, die einen geliebten Menschen
-              verloren haben. Keine Anmeldung nötig — einfach kommen.
+              verloren haben. Keine Anmeldung nötig, einfach kommen.
             </p>
           </div>
 
@@ -167,7 +167,7 @@ Als zertifizierte Trauerbegleiterin für Kinder begleite ich Familien durch den 
             {[
               { label: "KEINE VORSTELLUNGSRUNDE", sub: "Du musst dich nicht vorstellen oder erklären." },
               { label: "KEIN SITZEN IM KREIS", sub: "Kein Stuhlkreis, keine Gruppentherapie." },
-              { label: "NIEMAND MUSS REDEN", sub: "Du kannst einfach da sein — so wie du bist." },
+              { label: "NIEMAND MUSS REDEN", sub: "Du kannst einfach da sein, so wie du bist." },
             ].map((item) => (
               <div
                 key={item.label}
@@ -220,7 +220,7 @@ Als zertifizierte Trauerbegleiterin für Kinder begleite ich Familien durch den 
 
           <div className="rounded-2xl p-8 text-center scroll-fade-up" style={{ background: C.cream }}>
             <p className="text-base mb-2" style={{ color: C.anthracite, fontFamily: "'DM Sans', sans-serif" }}>
-              <strong>Keine Anmeldung erforderlich.</strong> Einfach vorbeikommen — mit Getränken und guter Musik in einer einladenden Atmosphäre.
+              <strong>Keine Anmeldung erforderlich.</strong> Einfach vorbeikommen, mit Getränken und guter Musik in einer einladenden Atmosphäre.
             </p>
             <p className="text-sm mb-6" style={{ color: C.stone, fontFamily: "'DM Sans', sans-serif" }}>
               Bei Fragen zum nächsten Termin oder für weitere Informationen rufen Sie uns gerne an.
@@ -282,7 +282,7 @@ Als zertifizierte Trauerbegleiterin für Kinder begleite ich Familien durch den 
             <em style={{ color: C.gold }}>Ich helfe ihr, einen zu finden.</em>"
           </blockquote>
           <p className="text-sm" style={{ color: "rgba(255,255,255,0.4)", fontFamily: "'DM Sans', sans-serif" }}>
-            — Leonie Vogt, Bestatterin & zertifizierte Trauerbegleiterin
+           , Leonie Vogt, Bestatterin & zertifizierte Trauerbegleiterin
           </p>
           <div className="divider-gold mt-10" />
         </div>
@@ -296,7 +296,7 @@ Als zertifizierte Trauerbegleiterin für Kinder begleite ich Familien durch den 
             Das erste Gespräch ist kostenlos
           </h2>
           <p className="text-base mb-8" style={{ color: C.stone, fontFamily: "'DM Sans', sans-serif" }}>
-            Per Telefon, WhatsApp oder persönlich — unverbindlich und vertraulich.
+            Per Telefon, WhatsApp oder persönlich, unverbindlich und vertraulich.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href={`tel:${COMPANY.phoneTel}`} className="btn-gold">

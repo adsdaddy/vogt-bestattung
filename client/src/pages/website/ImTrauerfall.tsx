@@ -28,20 +28,20 @@ function useFadeIn(delay = 0) {
 }
 
 const steps = [
-  { num: "01", title: "Sofort anrufen", desc: "Rufen Sie uns an — wir sind 24 Stunden am Tag, 7 Tage die Woche für Sie erreichbar. Kein Anrufbeantworter, kein Callcenter — nur wir persönlich.", icon: "📞" },
-  { num: "02", title: "Wir kommen zu Ihnen", desc: "Wir übernehmen die Überführung des Verstorbenen — aus der Wohnung, dem Krankenhaus, dem Pflegeheim oder dem Ausland.", icon: "🚗" },
-  { num: "03", title: "Gemeinsame Planung", desc: "In einem persönlichen Gespräch planen wir gemeinsam den Abschied — nach Ihren Wünschen, Ihrer Kultur und Ihrem Budget.", icon: "💬" },
+  { num: "01", title: "Sofort anrufen", desc: "Rufen Sie uns an, Wir sind 24 Stunden am Tag, 7 Tage die Woche für Sie erreichbar. Kein Anrufbeantworter, kein Callcenter, nur wir persönlich.", icon: "📞" },
+  { num: "02", title: "Wir kommen zu Ihnen", desc: "Wir übernehmen die Überführung des Verstorbenen, aus der Wohnung, dem Krankenhaus, dem Pflegeheim oder dem Ausland.", icon: "🚗" },
+  { num: "03", title: "Gemeinsame Planung", desc: "In einem persönlichen Gespräch planen wir gemeinsam den Abschied, nach Ihren Wünschen, Ihrer Kultur und Ihrem Budget.", icon: "💬" },
   { num: "04", title: "Behörden & Formalitäten", desc: "Wir kümmern uns um alle Formalitäten: Sterbeurkunde, Benachrichtigung von Behörden, Krankenversicherung und mehr.", icon: "📋" },
-  { num: "05", title: "Trauerfeier gestalten", desc: "Ob kirchlich, weltlich oder individuell — wir gestalten eine Trauerfeier, die dem Leben des Verstorbenen gerecht wird.", icon: "🕊️" },
-  { num: "06", title: "Nachsorge & Begleitung", desc: "Auch nach der Bestattung sind wir für Sie da — mit Trauerbegleitung, Beratung und einem offenen Ohr.", icon: "💛" },
+  { num: "05", title: "Trauerfeier gestalten", desc: "Ob kirchlich, weltlich oder individuell, Wir gestalten eine Trauerfeier, die dem Leben des Verstorbenen gerecht wird.", icon: "🕊️" },
+  { num: "06", title: "Nachsorge & Begleitung", desc: "Auch nach der Bestattung sind wir für Sie da, mit Trauerbegleitung, Beratung und einem offenen Ohr.", icon: "💛" },
 ];
 
 const checklist = [
   "Arzt oder Notarzt benachrichtigen (Todesfeststellung)",
-  "Bestattungsunternehmen anrufen — wir übernehmen alles Weitere",
+  "Bestattungsunternehmen anrufen, Wir übernehmen alles Weitere",
   "Angehörige und enge Freunde informieren",
   "Dokumente bereithalten: Personalausweis, Krankenversicherungskarte",
-  "Keine Eile bei der Planung — wir geben Ihnen Zeit",
+  "Keine Eile bei der Planung, Wir geben Ihnen Zeit",
 ];
 
 const leistungen = [
@@ -82,7 +82,7 @@ export default function ImTrauerfall() {
   return (
     <Layout>
       <SEO
-        title="Im Trauerfall — Was tun? | VOGT Bestattungen Kirchheim Teck"
+        title="Im Trauerfall, Was tun? | VOGT Bestattungen Kirchheim Teck"
         description="Was tun wenn jemand stirbt? VOGT Bestattungen begleitet Sie Schritt für Schritt. 24/7 erreichbar in Kirchheim unter Teck, Dettingen und der Teck-Region."
         canonical="/im-trauerfall"
         jsonLd={breadcrumbSchema([
@@ -101,14 +101,14 @@ export default function ImTrauerfall() {
             Wir sind sofort<br /><span style={{ color: C.gold }}>für Sie da.</span>
           </h1>
           <p className="text-lg max-w-2xl mx-auto mb-8" style={{ color: "rgba(255,255,255,0.65)" }}>
-            Ein Todesfall ist ein Schock. Sie müssen sich um nichts kümmern — rufen Sie uns an, wir übernehmen alles.
+            Ein Todesfall ist ein Schock. Sie müssen sich um nichts kümmern, rufen Sie uns an, wir übernehmen alles.
           </p>
           <a
             href={`tel:${COMPANY.phoneTel}`}
             className="inline-flex items-center gap-2 px-8 py-4 rounded font-bold text-lg transition-all hover:brightness-110"
             style={{ background: C.gold, color: C.navy, fontFamily: "'Source Sans 3', sans-serif" }}
           >
-            📞 {COMPANY.phone} — 24/7
+            📞 {COMPANY.phone}, 24/7
           </a>
         </div>
       </section>
@@ -152,7 +152,7 @@ export default function ImTrauerfall() {
             </div>
             <p className="text-sm mt-6" style={{ color: "rgba(255,255,255,0.6)" }}>
               Nach Feststellung des Todes stellt Ihr Arzt eine Todesbescheinigung aus. Diese verbleibt beim Verstorbenen.
-              Im Anschluss kontaktieren Sie uns — wir sind zu jeder Tages- und Nachtzeit für Sie erreichbar.
+              Im Anschluss kontaktieren Sie uns, Wir sind zu jeder Tages- und Nachtzeit für Sie erreichbar.
             </p>
           </div>
 
@@ -215,7 +215,7 @@ export default function ImTrauerfall() {
               Unsere Leistungen im Trauerfall
             </h2>
             <p className="text-base max-w-xl mx-auto" style={{ color: C.stone }}>
-              Wir sind da, wenn Sie uns brauchen — und kümmern uns um alles.
+              Wir sind da, wenn Sie uns brauchen und kümmern uns um alles.
             </p>
           </div>
           <div className="grid md:grid-cols-3 gap-8">
@@ -240,7 +240,7 @@ export default function ImTrauerfall() {
           </div>
           <div ref={useFadeIn(300)} className="mt-10 text-center">
             <p className="text-sm mb-4" style={{ color: C.stone }}>
-              Darüber hinaus bieten wir Ihnen Trauerbegleitung — speziell auch für Kinder.
+              Darüber hinaus bieten wir Ihnen Trauerbegleitung, speziell auch für Kinder.
             </p>
             <Link href="/trauerbegleitung">
               <span className="inline-flex items-center gap-2 px-6 py-3 rounded font-semibold text-sm cursor-pointer transition-all hover:brightness-110" style={{ background: C.navy, color: C.white }}>
@@ -285,7 +285,7 @@ export default function ImTrauerfall() {
               "Kein Mensch sollte allein durch einen Trauerfall gehen müssen."
             </blockquote>
             <p className="text-base leading-relaxed mb-6" style={{ color: "rgba(255,255,255,0.6)" }}>
-              Leonie Vogt steht Ihnen persönlich zur Seite — von der ersten Sekunde bis zum letzten Abschied und darüber hinaus.
+              Leonie Vogt steht Ihnen persönlich zur Seite, von der ersten Sekunde bis zum letzten Abschied und darüber hinaus.
             </p>
             <a href={`tel:${COMPANY.phoneTel}`} className="inline-flex items-center gap-2 px-6 py-3 rounded font-semibold text-sm transition-all hover:brightness-110" style={{ background: C.gold, color: C.navy }}>
               📞 Jetzt anrufen

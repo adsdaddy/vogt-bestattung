@@ -1,7 +1,7 @@
 /**
  * VOGT Bestattungen – Nachhaltigkeit
  * Click-A-Tree partnership, sustainability commitment
- * Design: Editorial Luxury — Cormorant Garamond + DM Sans
+ * Design: Editorial Luxury, Cormorant Garamond + DM Sans
  * Palette: Warm White + Navy + Gold + Forest Green
  */
 import { useEffect, useRef } from "react";
@@ -98,7 +98,7 @@ export default function Nachhaltigkeit() {
                   Wir sind der Überzeugung, dass eine bewusste Verbindung von Abschied und positivem Neubeginn Zukunft gestaltet und ihr eine sinnstiftende Wendung geben kann. Deshalb geben wir in Kooperation mit der weltweit operierenden Organisation <strong style={{ fontWeight: 600 }}>Click-A-Tree</strong> unseren Trauernden die Möglichkeit, im Namen des Verstorbenen Baumpflanzungen in <strong style={{ fontWeight: 600 }}>Ghana</strong> zu unterstützen.
                 </p>
                 <p style={{ marginBottom: "1rem" }}>
-                  Sprechen Sie uns einfach auf die Baumpflanzung an — ob einzelner Baum oder ein ganzer <strong style={{ fontWeight: 600 }}>Hain</strong>. Schon ein geringer Einsatz schafft großen Ertrag. Sie erhalten als Zeichen für Ihr Engagement ein <strong style={{ fontWeight: 600 }}>Zertifikat auf den Namen des Verstorbenen</strong>, auf dem die Pflanzung vermerkt ist.
+                  Sprechen Sie uns einfach auf die Baumpflanzung an, ob einzelner Baum oder ein ganzer <strong style={{ fontWeight: 600 }}>Hain</strong>. Schon ein geringer Einsatz schafft großen Ertrag. Sie erhalten als Zeichen für Ihr Engagement ein <strong style={{ fontWeight: 600 }}>Zertifikat auf den Namen des Verstorbenen</strong>, auf dem die Pflanzung vermerkt ist.
                 </p>
                 <p style={{ marginBottom: "1rem" }}>
                   Sie unterstützen damit aktiv Klimaschutz und bedrohte <strong style={{ fontWeight: 600 }}>Tierarten</strong> und schaffen Arbeitsplätze für lokale Kommunen.

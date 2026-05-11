@@ -1,6 +1,6 @@
 /**
  * VOGT Bestattungen – Shared Layout
- * Design: "Lebendige Würde" — Organisch-modernes Editorial
+ * Design: "Lebendige Würde", Organisch-modernes Editorial
  * Navy (#0D1B2A) + Gold (#DDAA2A) + Warmweiß (#FAF8F5) + Anthrazit
  * Playfair Display (headings) + Source Sans 3 (body)
  * SEO: Skip-to-content, ARIA landmarks, dropdown nav for Bestattungsarten
@@ -23,7 +23,7 @@ export const C = {
   warmWhite:  "#FAF8F5",
   cream:      "#F0EBE3",
   anthracite: "#1C1917",
-  stone:      "#5C5752",   // was #8A8580 — darkened for WCAG AA on cream bg
+  stone:      "#5C5752",   // was #8A8580, darkened for WCAG AA on cream bg
   stoneDark:  "#3D3A36",   // for small text on cream bg
   stoneLight: "#C8C3BC",
   green:      "#2D6A4F",

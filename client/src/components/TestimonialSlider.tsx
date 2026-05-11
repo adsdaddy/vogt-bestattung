@@ -1,7 +1,7 @@
 /**
- * TestimonialSlider — Bestattungsvorsorge trust section
+ * TestimonialSlider, Bestattungsvorsorge trust section
  * Auto-advances every 6 s; manual prev/next; keyboard accessible.
- * Design: Cream background, navy text, gold accents — matches VOGT editorial aesthetic.
+ * Design: Cream background, navy text, gold accents, matches VOGT editorial aesthetic.
  * Accessibility: pause on hover/focus, prefers-reduced-motion, focus-visible outlines.
  */
 import { useState, useEffect, useCallback, useRef } from "react";
@@ -26,7 +26,7 @@ interface Testimonial {
 const testimonials: Testimonial[] = [
   {
     quote:
-      "Wir haben die Vorsorge für meinen Mann gemeinsam mit Frau Vogt geplant. Es war ein ruhiges, würdevolles Gespräch — keine Verkaufsgespräche, nur echte Fürsorge. Jetzt weiß ich, dass alles geregelt ist.",
+      "Wir haben die Vorsorge für meinen Mann gemeinsam mit Frau Vogt geplant. Es war ein ruhiges, würdevolles Gespräch, keine Verkaufsgespräche, nur echte Fürsorge. Jetzt weiß ich, dass alles geregelt ist.",
     name: "Hildegard M.",
     relation: "Kundin aus Kirchheim unter Teck",
     stars: 5,
@@ -54,7 +54,7 @@ const testimonials: Testimonial[] = [
   },
   {
     quote:
-      "Ich bin froh, dass ich den Schritt gemacht habe. Jetzt liegt alles schriftlich fest — meine Wünsche, meine Vorstellungen. Meine Kinder werden es mir danken.",
+      "Ich bin froh, dass ich den Schritt gemacht habe. Jetzt liegt alles schriftlich fest, meine Wünsche, meine Vorstellungen. Meine Kinder werden es mir danken.",
     name: "Renate B.",
     relation: "Kundin aus Lenningen",
     stars: 5,
@@ -107,7 +107,7 @@ export default function TestimonialSlider() {
     go((active + 1) % testimonials.length, "right");
   }, [active, go]);
 
-  // Auto-advance every 6 s — paused on hover/focus or reduced-motion
+  // Auto-advance every 6 s, paused on hover/focus or reduced-motion
   useEffect(() => {
     if (paused || prefersReduced) return;
     timerRef.current = setTimeout(next, 6000);

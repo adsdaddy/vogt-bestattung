@@ -1,7 +1,7 @@
 /**
  * VOGT Bestattungen – Über uns
  * Design: Editorial-Grid (designer-website-styler skill)
- * No JS useFadeIn — CSS scroll-driven animations only
+ * No JS useFadeIn, CSS scroll-driven animations only
  */
 import { Link } from "wouter";
 import Layout, { C } from "../../components/Layout";
@@ -26,7 +26,7 @@ const team = [
     name: "Andrea Tick-Waider",
     role: "Buchhaltung",
     img: "",
-    bio: "Andrea Tick-Waider sorgt im Hintergrund dafür, dass alle kaufmännischen und buchhalterischen Abläufe reibungslos funktionieren — damit sich das Team voll auf die Begleitung der Familien konzentrieren kann.",
+    bio: "Andrea Tick-Waider sorgt im Hintergrund dafür, dass alle kaufmännischen und buchhalterischen Abläufe reibungslos funktionieren, damit sich das Team voll auf die Begleitung der Familien konzentrieren kann.",
   },
   {
     name: "Valentin Steinmann",
@@ -38,7 +38,7 @@ const team = [
     name: "Ronald Vogt",
     role: "Mann für alle Fälle",
     img: "",
-    bio: "Ronald Vogt steht uns in seinem Urlaub und am Feierabend tatkräftig zur Seite — ob als Sargträger, Fahrdienst, Ansprechpartner am Telefon oder als Seelenstütze bei Abschieden. Außerdem sorgt er beim HERZLICHT-Treff für kulinarische Überraschungen.",
+    bio: "Ronald Vogt steht uns in seinem Urlaub und am Feierabend tatkräftig zur Seite, ob als Sargträger, Fahrdienst, Ansprechpartner am Telefon oder als Seelenstütze bei Abschieden. Außerdem sorgt er beim HERZLICHT-Treff für kulinarische Überraschungen.",
   },
   {
     name: "Elif Demirkol",
@@ -61,18 +61,18 @@ const partners: { name: string; role: string; img: string; desc: string }[] = [
     name: "Regine Kübler-Probst",
     role: "Freie Trauerrednerin",
     img: ASSETS.regineKueblerProbst,
-    desc: "Regine Kübler-Probst ist Mutter von drei erwachsenen Kindern und Trauerrednerin mit langjähriger Erfahrung. Sie begleitet Hinterbliebene auf ihrem Weg des Abschieds — einfühlsam, würdevoll und mit dem tiefen Anliegen, die Lebensgeschichte jedes Menschen sichtbar und hörbar zu machen.",
+    desc: "Regine Kübler-Probst ist Mutter von drei erwachsenen Kindern und Trauerrednerin mit langjähriger Erfahrung. Sie begleitet Hinterbliebene auf ihrem Weg des Abschieds, einfühlsam, würdevoll und mit dem tiefen Anliegen, die Lebensgeschichte jedes Menschen sichtbar und hörbar zu machen.",
   },
   // Musiker
   { name: "Herzklänge", role: "Musik & Gesang", img: ASSETS.herzklange, desc: "Christian Melzer und seine Gesangspartnerin verleihen der Lebensabschiedsfeier mit gefühlvollen Liedern und abgestimmter Gitarrenbegleitung einen ganz besonderen Glanz." },
-  { name: "Rüdiger Husemeyer", role: "Ausgebildeter Tenor", img: ASSETS.rudigerHusemeyer, desc: "Begleitet Trauerfeiern mit einfühlsamem Gesang — von traditionellen Kirchenliedern über klassische Arien bis hin zu modernen, persönlich ausgewählten Stücken." },
+  { name: "Rüdiger Husemeyer", role: "Ausgebildeter Tenor", img: ASSETS.rudigerHusemeyer, desc: "Begleitet Trauerfeiern mit einfühlsamem Gesang, von traditionellen Kirchenliedern über klassische Arien bis hin zu modernen, persönlich ausgewählten Stücken." },
   // Musiker (alt)
-  { name: "Daniela Haug", role: "Trauersängerin & Rednerin", img: "", desc: "Daniela Haug ist als Trauersängerin — mit Gitarrenbegleitung oder ohne — und als ideenreiche Trauerrednerin mit Esprit in Vortrag und Auftritt tätig. Mehr Infos: gesang-danielahaug.de" },
+  { name: "Daniela Haug", role: "Trauersängerin & Rednerin", img: "", desc: "Daniela Haug ist als Trauersängerin, mit Gitarrenbegleitung oder ohne und als ideenreiche Trauerrednerin mit Esprit in Vortrag und Auftritt tätig. Mehr Infos: gesang-danielahaug.de" },
   // Schmuck & Trauerbegleitung
   { name: "Mein Herzjuwel", role: "Trauerbegleitung & Schmuck", img: ASSETS.meinHerzjuwel, desc: "Anja von Mein Herzjuwel schafft einzigartige Erinnerungsstücke und begleitet Trauernde mit feinsinniger Beratung und persönlichen Andenken." },
   // Räumlichkeiten & Dienstleistungen
-  { name: "farbtastisch Studio", role: "Räumlichkeiten & HERZLICHT-Treff", img: "", desc: "Grazia Piepers farbtastisch Studio stellt uns ihre Räumlichkeiten für den HERZLICHT-Treff zur Verfügung — mit leckeren Getränken und guter Musik in einer tollen Location. studio-farbtastisch.de" },
-  { name: "TDO Services", role: "Haushaltsauflösungen & Sanierung", img: "", desc: "TDO bietet Haushaltsauflösungen, Tatortreinigung und direkte Sanierung — ein verlässlicher Partner für alle Aufgaben rund um den Nachlass. tdo-services.de" },
+  { name: "farbtastisch Studio", role: "Räumlichkeiten & HERZLICHT-Treff", img: "", desc: "Grazia Piepers farbtastisch Studio stellt uns ihre Räumlichkeiten für den HERZLICHT-Treff zur Verfügung, mit leckeren Getränken und guter Musik in einer tollen Location. studio-farbtastisch.de" },
+  { name: "TDO Services", role: "Haushaltsauflösungen & Sanierung", img: "", desc: "TDO bietet Haushaltsauflösungen, Tatortreinigung und direkte Sanierung, ein verlässlicher Partner für alle Aufgaben rund um den Nachlass. tdo-services.de" },
 ];
 
 export default function UeberUns() {
@@ -121,13 +121,13 @@ export default function UeberUns() {
             className="mt-6 text-lg max-w-2xl mx-auto animate-hero-delay-2"
             style={{ color: "rgba(255,255,255,0.65)", fontFamily: "'DM Sans', sans-serif" }}
           >
-            Wir sind ein kleines, engagiertes Team aus der Teck-Region — mit dem Anspruch,
+            Wir sind ein kleines, engagiertes Team aus der Teck-Region, mit dem Anspruch,
             jeden Abschied so einzigartig zu gestalten wie das Leben, das er beendet.
           </p>
         </div>
       </section>
 
-      {/* -- STORY — Editorial Grid (2fr / 1fr) ----------------- */}
+      {/* -- STORY Editorial Grid (2fr / 1fr) ----------------- */}
       <section className="py-24 px-6 md:px-10" style={{ background: C.warmWhite }}>
         <div className="max-w-6xl mx-auto editorial-grid">
           {/* Main content */}
@@ -177,7 +177,7 @@ export default function UeberUns() {
             </div>
           </div>
 
-          {/* Sidebar — sticky portrait */}
+          {/* Sidebar sticky portrait */}
           <div className="sidebar scroll-fade-right">
             <div className="luxury-card overflow-hidden p-0">
               <LazyImg
@@ -273,7 +273,7 @@ export default function UeberUns() {
               className="display-heading"
               style={{ fontSize: "var(--text-3xl)", color: C.navy }}
             >
-              Unsere Arbeit —
+              Unsere Arbeit 
               <em style={{ fontStyle: "italic", color: C.gold }}> in Bildern</em>
             </h2>
           </div>
@@ -281,11 +281,11 @@ export default function UeberUns() {
           {/* 5-column photo strip */}
           <div className="grid grid-cols-2 md:grid-cols-5 gap-3 scroll-fade-up">
             {[
-              { src: ASSETS.arbeit, alt: "Leonie Vogt bei der Arbeit — Vorbereitung einer Trauerfeier" },
+              { src: ASSETS.arbeit, alt: "Leonie Vogt bei der Arbeit, Vorbereitung einer Trauerfeier" },
               { src: ASSETS.vogtOffice, alt: "VOGT Bestattungen Büro in Dettingen unter Teck" },
-              { src: ASSETS.dsc03902, alt: "Trauerfeier — Blumenschmuck und Kerzen" },
-              { src: ASSETS.dsc04303, alt: "Abschiedsfeier — persönliche Gestaltung" },
-              { src: ASSETS.dsc04308, alt: "Trauerbegleitung — stille Momente" },
+              { src: ASSETS.dsc03902, alt: "Trauerfeier, Blumenschmuck und Kerzen" },
+              { src: ASSETS.dsc04303, alt: "Abschiedsfeier, persönliche Gestaltung" },
+              { src: ASSETS.dsc04308, alt: "Trauerbegleitung, stille Momente" },
             ].map(({ src, alt }, i) => (
               <div
                 key={i}
@@ -307,11 +307,11 @@ export default function UeberUns() {
             ))}
           </div>
 
-          {/* Second row — wider landscape */}
+          {/* Second row wider landscape */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mt-3 scroll-fade-up">
             {[
-              { src: ASSETS.lebensabschied11, alt: "Lebensabschiedsfeier zu Hause — persönlicher Abschied im vertrauten Umfeld", ratio: "16/9" },
-              { src: ASSETS.abschiedKrematorium24, alt: "Abschied am Krematorium — stille Zeremonie", ratio: "16/9" },
+              { src: ASSETS.lebensabschied11, alt: "Lebensabschiedsfeier zu Hause, persönlicher Abschied im vertrauten Umfeld", ratio: "16/9" },
+              { src: ASSETS.abschiedKrematorium24, alt: "Abschied am Krematorium, stille Zeremonie", ratio: "16/9" },
               { src: ASSETS.friedhofBegegnung, alt: "Friedhof als Ort der Begegnung und Stille", ratio: "16/9" },
             ].map(({ src, alt, ratio }, i) => (
               <div
@@ -483,13 +483,13 @@ export default function UeberUns() {
                 className="text-base leading-relaxed mb-4"
                 style={{ color: C.anthracite, fontFamily: "'DM Sans', sans-serif" }}
               >
-                Leonie Vogt ist nicht nur Bestatterin, sondern auch ausgebildete Trauerrednerin. Sie schreibt jede Rede individuell — auf Basis eines ausführlichen Gesprächs mit den Angehörigen. Kein Baukasten, keine Standardfloskeln.
+                Leonie Vogt ist nicht nur Bestatterin, sondern auch ausgebildete Trauerrednerin. Sie schreibt jede Rede individuell, auf Basis eines ausführlichen Gesprächs mit den Angehörigen. Kein Baukasten, keine Standardfloskeln.
               </p>
               <p
                 className="text-base leading-relaxed mb-4"
                 style={{ color: C.stone, fontFamily: "'DM Sans', sans-serif" }}
               >
-                Sie darf niesen, husten oder weinen. Sie darf lachen, wenn es passt. Sie setzt Special Effects ein, wenn es gewünscht wird. Und sie begleitet auch Kinder — mit dem Programm TRAUERMUTIG, das Kinder in ihrer Trauer stärkt und ihnen zeigt: Trauer ist okay.
+                Sie darf niesen, husten oder weinen. Sie darf lachen, wenn es passt. Sie setzt Special Effects ein, wenn es gewünscht wird. Und sie begleitet auch Kinder, mit dem Programm TRAUERMUTIG, das Kinder in ihrer Trauer stärkt und ihnen zeigt: Trauer ist okay.
               </p>
               <p
                 className="text-base leading-relaxed mb-6"
@@ -530,7 +530,7 @@ export default function UeberUns() {
             className="text-base mb-8"
             style={{ color: C.stone, fontFamily: "'DM Sans', sans-serif" }}
           >
-            Wir sind für Sie da — persönlich, telefonisch oder per WhatsApp.
+            Wir sind für Sie da, persönlich, telefonisch oder per WhatsApp.
           </p>
           <Link href="/kontakt">
             <span className="btn-gold cursor-pointer">Kontakt aufnehmen</span>

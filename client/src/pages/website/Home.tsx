@@ -1,8 +1,8 @@
 /**
  * VOGT Bestattungen – Startseite
- * Design: Editorial Luxury — Cormorant Garamond display, DM Sans body
+ * Design: Editorial Luxury, Cormorant Garamond display, DM Sans body
  * Palette: Warm White (#FAF8F5) + Navy (#0D1B2A) + Gold (#DDAA2A) + Cream (#F0EBE3)
- * Layout: Asymmetric hero, stats bar, marquee testimonials — NO centered AI-slop
+ * Layout: Asymmetric hero, stats bar, marquee testimonials, NO centered AI-slop
  * SEO: LocalBusiness + WebSite JSON-LD, LCP fetchPriority, canonical
  */
 import { useEffect, useRef, useState, useCallback } from "react";
@@ -217,13 +217,13 @@ function ScrollStickyBar() {
 
 /* -- Data ------------------------------------------------------------------ */
 const bestattungsarten = [
-  { slug: "erdbestattung",       title: "Erdbestattung",       desc: "Klassische Beisetzung auf dem Friedhof — würdevoll und persönlich gestaltet.",   img: ASSETS.bestattungErdSm,           img300: ASSETS.bestattungErd300w },
+  { slug: "erdbestattung",       title: "Erdbestattung",       desc: "Klassische Beisetzung auf dem Friedhof, würdevoll und persönlich gestaltet.",   img: ASSETS.bestattungErdSm,           img300: ASSETS.bestattungErd300w },
   { slug: "feuerbestattung",     title: "Feuerbestattung",     desc: "Urnenbeisetzung auf dem Friedhof, im FriedWald® oder auf See.",                  img: ASSETS.bestattungFeuerSm,         img300: ASSETS.bestattungFeuer300w },
-  { slug: "baumbestattung",      title: "Baumbestattung",      desc: "Naturnahe Baumbestattung im FriedWald® — als offizieller Partner.",              img: ASSETS.bestattungBaumSm,          img300: ASSETS.bestattungBaum300w },
-  { slug: "seebestattung",       title: "Seebestattung",       desc: "Ein letzter Abschied auf dem Wasser — wir koordinieren alles.",                  img: ASSETS.bestattungSeeSm,           img300: ASSETS.bestattungSee300w },
-  { slug: "anonyme-bestattung",  title: "Anonyme Bestattung",  desc: "Würdevoll und diskret — ohne namentliche Kennzeichnung.",                        img: ASSETS.bestattungAnonymSm,        img300: ASSETS.bestattungAnonym300w },
+  { slug: "baumbestattung",      title: "Baumbestattung",      desc: "Naturnahe Baumbestattung im FriedWald®, als offizieller Partner.",              img: ASSETS.bestattungBaumSm,          img300: ASSETS.bestattungBaum300w },
+  { slug: "seebestattung",       title: "Seebestattung",       desc: "Ein letzter Abschied auf dem Wasser, Wir koordinieren alles.",                  img: ASSETS.bestattungSeeSm,           img300: ASSETS.bestattungSee300w },
+  { slug: "anonyme-bestattung",  title: "Anonyme Bestattung",  desc: "Würdevoll und diskret, ohne namentliche Kennzeichnung.",                        img: ASSETS.bestattungAnonymSm,        img300: ASSETS.bestattungAnonym300w },
   { slug: "einaescherung",       title: "Einäscherung",        desc: "Kremation mit anschließender Urnenbeisetzung nach Ihren Wünschen.",               img: ASSETS.bestattungEinaescherungSm, img300: ASSETS.bestattungEinaescherung300w },
-  { slug: "diamantbestattung",   title: "Diamantbestattung",   desc: "Aus der Asche wird ein echter Diamant — ein unvergängliches Andenken.",          img: ASSETS.bestattungDiamantSm,       img300: ASSETS.bestattungDiamant300w },
+  { slug: "diamantbestattung",   title: "Diamantbestattung",   desc: "Aus der Asche wird ein echter Diamant, ein unvergängliches Andenken.",          img: ASSETS.bestattungDiamantSm,       img300: ASSETS.bestattungDiamant300w },
 ];
 
 const reviews = [
@@ -245,11 +245,11 @@ const reviews = [
   },
   {
     name: "Thomas Richter", initials: "TR", date: "vor 4 Monaten",
-    text: "Frau Vogt hat uns durch einen sehr schwierigen Prozess geführt — immer ruhig, immer einfühlsam, immer erreichbar. Die Bestattung war genau so, wie meine Mutter es sich gewünscht hätte.",
+    text: "Frau Vogt hat uns durch einen sehr schwierigen Prozess geführt, immer ruhig, immer einfühlsam, immer erreichbar. Die Bestattung war genau so, wie meine Mutter es sich gewünscht hätte.",
   },
   {
     name: "Andrea Müller", initials: "AM", date: "vor 5 Monaten",
-    text: "Wir haben uns von Anfang an gut aufgehoben gefühlt. Leonie Vogt erklärt alles verständlich und nimmt sich wirklich Zeit. Keine Hektik, keine Kälte — nur echte menschliche Fürsorge.",
+    text: "Wir haben uns von Anfang an gut aufgehoben gefühlt. Leonie Vogt erklärt alles verständlich und nimmt sich wirklich Zeit. Keine Hektik, keine Kälte, nur echte menschliche Fürsorge.",
   },
 ];
 
@@ -265,10 +265,10 @@ const regions = [
 ];
 
 const processSteps = [
-  { step: "01", title: "Erster Anruf",         desc: "Sie rufen uns an — rund um die Uhr, persönlich. Kein Anrufbeantworter, keine Warteschleife. Wir sind sofort für Sie da." },
+  { step: "01", title: "Erster Anruf",         desc: "Sie rufen uns an, rund um die Uhr, persönlich. Kein Anrufbeantworter, keine Warteschleife. Wir sind sofort für Sie da." },
   { step: "02", title: "Persönliche Beratung", desc: "Ich komme zu Ihnen oder wir sprechen in Ruhe am Telefon. Kostenlos, unverbindlich, ohne Druck." },
-  { step: "03", title: "Gemeinsame Planung",   desc: "Wir gestalten den Abschied ganz nach Ihren Wünschen — von der Bestattungsart bis zu jedem Detail der Abschiednahme." },
-  { step: "04", title: "Würdevolle Begleitung",desc: "Wir übernehmen alle Formalitäten und begleiten Sie und Ihre Familie durch den gesamten Prozess — einfühlsam und zuverlässig." },
+  { step: "03", title: "Gemeinsame Planung",   desc: "Wir gestalten den Abschied ganz nach Ihren Wünschen, von der Bestattungsart bis zu jedem Detail der Abschiednahme." },
+  { step: "04", title: "Würdevolle Begleitung",desc: "Wir übernehmen alle Formalitäten und begleiten Sie und Ihre Familie durch den gesamten Prozess, einfühlsam und zuverlässig." },
 ];
 
 /* -- Review Card ----------------------------------------------------------- */
@@ -373,27 +373,27 @@ export default function Home() {
   const [einblickeLb, setEinblickeLb] = useState<number | null>(null);
   const [slideIndex, setSlideIndex] = useState(0);
   const einblickeImages = [
-    { src: ASSETS.lebensabschied11,      alt: "Lebensabschiedsfeier zu Hause — persönlicher Abschied im vertrauten Umfeld" },
-    { src: ASSETS.abschiedKrematorium24, alt: "Abschied am Krematorium — stille Zeremonie mit Blumenschmuck" },
-    { src: ASSETS.vogtOffice,            alt: "VOGT Bestattungen — Büro und Beratungsraum in Dettingen unter Teck" },
+    { src: ASSETS.lebensabschied11,      alt: "Lebensabschiedsfeier zu Hause, persönlicher Abschied im vertrauten Umfeld" },
+    { src: ASSETS.abschiedKrematorium24, alt: "Abschied am Krematorium, stille Zeremonie mit Blumenschmuck" },
+    { src: ASSETS.vogtOffice,            alt: "VOGT Bestattungen, Büro und Beratungsraum in Dettingen unter Teck" },
     { src: ASSETS.friedhofBegegnung,     alt: "Friedhof als Ort der Begegnung und Stille" },
-    { src: ASSETS.abschiedKrematorium1,  alt: "Persönlicher Abschied am Krematorium — Blumen und Kerzen" },
-    { src: ASSETS.erinnerungsglas,       alt: "Erinnerungsglas — individuelles Gedenkstück von VOGT Bestattungen" },
-    { src: ASSETS.pilzUrne,              alt: "Pilzurne — nachhaltige Bestattung in der Natur" },
-    { src: ASSETS.urnenKreativ,          alt: "Kreative Urnen — individuelle Bestattungsmöglichkeiten" },
-    { src: ASSETS.dsc03883,              alt: "Trauerfeier — persönliche Gestaltung" },
-    { src: ASSETS.dsc03902,              alt: "Abschied — Blumenschmuck und Kerzen" },
-    { src: ASSETS.dsc04303,              alt: "Trauerfeier — stille Momente" },
-    { src: ASSETS.dsc04308,              alt: "Abschiedsfeier — Würde und Wärme" },
-    { src: ASSETS.dsc04314,              alt: "Trauerbegleitung — Leonie Vogt" },
-    { src: ASSETS.dsc04367,              alt: "Bestattung — naturverbunden und würdevoll" },
-    { src: ASSETS.dsc07361,              alt: "Abschied — persönliche Handschrift" },
-    { src: ASSETS.arbeit,                alt: "Leonie Vogt bei der Arbeit — Vorbereitung einer Trauerfeier" },
+    { src: ASSETS.abschiedKrematorium1,  alt: "Persönlicher Abschied am Krematorium, Blumen und Kerzen" },
+    { src: ASSETS.erinnerungsglas,       alt: "Erinnerungsglas, individuelles Gedenkstück von VOGT Bestattungen" },
+    { src: ASSETS.pilzUrne,              alt: "Pilzurne, nachhaltige Bestattung in der Natur" },
+    { src: ASSETS.urnenKreativ,          alt: "Kreative Urnen, individuelle Bestattungsmöglichkeiten" },
+    { src: ASSETS.dsc03883,              alt: "Trauerfeier, persönliche Gestaltung" },
+    { src: ASSETS.dsc03902,              alt: "Abschied, Blumenschmuck und Kerzen" },
+    { src: ASSETS.dsc04303,              alt: "Trauerfeier, stille Momente" },
+    { src: ASSETS.dsc04308,              alt: "Abschiedsfeier, Würde und Wärme" },
+    { src: ASSETS.dsc04314,              alt: "Trauerbegleitung, Leonie Vogt" },
+    { src: ASSETS.dsc04367,              alt: "Bestattung, naturverbunden und würdevoll" },
+    { src: ASSETS.dsc07361,              alt: "Abschied, persönliche Handschrift" },
+    { src: ASSETS.arbeit,                alt: "Leonie Vogt bei der Arbeit, Vorbereitung einer Trauerfeier" },
     { src: ASSETS.abschiedsrituale,      alt: "Persönliche Abschiedsrituale an der Trauerfeier" },
-    { src: ASSETS.lebensabschied28,      alt: "Lebensabschied — würdevoller Abschied" },
-    { src: ASSETS.erinnerungen,          alt: "Erinnerungen — Gedenkstücke und Andenken" },
+    { src: ASSETS.lebensabschied28,      alt: "Lebensabschied, würdevoller Abschied" },
+    { src: ASSETS.erinnerungen,          alt: "Erinnerungen, Gedenkstücke und Andenken" },
   ];
-  const SLIDES_PER_VIEW = 3; // number of images visible at once — 3 cols, ~7 pages for 19 images
+  const SLIDES_PER_VIEW = 3; // number of images visible at once, 3 cols, ~7 pages for 19 images
   const maxSlide = Math.max(0, einblickeImages.length - SLIDES_PER_VIEW);
   const prevSlide = () => setSlideIndex(i => Math.max(0, i - 1));
   const nextSlide = () => setSlideIndex(i => Math.min(maxSlide, i + 1));
@@ -402,25 +402,25 @@ export default function Home() {
   /* Lightbox state for Oase gallery */
   const [oaseLb, setOaseLb] = useState<number | null>(null);
   const oaseImages = [
-    { src: ASSETS.oaseBergwiese, alt: "Bergwiese Schweizer Alpen — Oase der Ewigkeit" },
-    { src: ASSETS.oaseFrauAlpen, alt: "Frau in den Alpen — Oase der Ewigkeit" },
-    { src: ASSETS.oaseSeeAlpen, alt: "Alpensee — Oase der Ewigkeit" },
-    { src: ASSETS.oaseBegraebniswald, alt: "Begräbniswald — Oase der Ewigkeit" },
-    { src: ASSETS.oaseAscheWind, alt: "Asche im Wind — Oase der Ewigkeit" },
+    { src: ASSETS.oaseBergwiese, alt: "Bergwiese Schweizer Alpen, Oase der Ewigkeit" },
+    { src: ASSETS.oaseFrauAlpen, alt: "Frau in den Alpen, Oase der Ewigkeit" },
+    { src: ASSETS.oaseSeeAlpen, alt: "Alpensee, Oase der Ewigkeit" },
+    { src: ASSETS.oaseBegraebniswald, alt: "Begräbniswald, Oase der Ewigkeit" },
+    { src: ASSETS.oaseAscheWind, alt: "Asche im Wind, Oase der Ewigkeit" },
   ];
 
   return (
     <Layout>
       <SEO
         title="Bestatter Kirchheim Teck & Dettingen | VOGT Bestattungen"
-        description="Bestattungsunternehmen in Dettingen & Kirchheim/Teck. Leonie Vogt — persönlich, würdevoll, 24/7 erreichbar. Kostenlose Erstberatung."
+        description="Bestattungsunternehmen in Dettingen & Kirchheim/Teck. Leonie Vogt, persönlich, würdevoll, 24/7 erreichbar. Kostenlose Erstberatung."
         keywords="Bestatter Kirchheim Teck, Bestattungsunternehmen Dettingen, Bestatterin Leonie Vogt, Trauerbegleitung Kinder, Bestattungsvorsorge, Baumbestattung"
         canonical="/"
         jsonLd={[localBusinessSchema, websiteSchema]}
       />
 
       {/* ═══════════════════════════════════════════════════════════════════
-          HERO — Asymmetric split: copy left, portrait right
+          HERO, Asymmetric split: copy left, portrait right
       ═══════════════════════════════════════════════════════════════════ */}
       <section
         className="relative overflow-hidden"
@@ -440,14 +440,14 @@ export default function Home() {
             className="absolute inset-0 w-full h-full object-cover"
             style={{ opacity: 0.14, pointerEvents: "none" }}
           />
-        {/* Left gradient — keeps text readable */}
+        {/* Left gradient keeps text readable */}
         <div
           className="absolute inset-0"
           style={{ background: "linear-gradient(100deg, rgba(13,27,42,0.97) 42%, rgba(13,27,42,0.55) 68%, rgba(13,27,42,0.15) 100%)" }}
           aria-hidden="true"
         />
 
-        {/* Portrait — right column */}
+        {/* Portrait right column */}
         <div
           className="absolute right-0 top-0 bottom-0 hidden md:block"
           style={{ width: "50%", overflow: "hidden" }}
@@ -456,7 +456,7 @@ export default function Home() {
           <img
             src={ASSETS.leonieHQ}
             srcSet={`${ASSETS.leonieHQ400w} 400w, ${ASSETS.leonieHQ700w} 700w, ${ASSETS.leonieHQ} 944w`}
-            alt="Leonie Vogt — Bestatterin mit Herz, VOGT Bestattungen Dettingen unter Teck"
+            alt="Leonie Vogt, Bestatterin mit Herz, VOGT Bestattungen Dettingen unter Teck"
             className="h-full w-full object-cover object-top"
             fetchPriority="high"
             width={960}
@@ -472,7 +472,7 @@ export default function Home() {
           <div className="mb-6 animate-hero">
             <span style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", padding: "0.375rem 1rem", borderRadius: "9999px", background: "rgba(221,170,42,0.12)", border: "1px solid rgba(221,170,42,0.35)", fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.1em", textTransform: "uppercase", color: "rgba(221,170,42,0.9)" }}>
               <span style={{ width: "6px", height: "6px", borderRadius: "9999px", background: C.gold, animation: "pulse 2s ease-in-out infinite", flexShrink: 0 }} />
-              Kostenlose Erstberatung — 24/7 erreichbar
+              Kostenlose Erstberatung, 24/7 erreichbar
             </span>
           </div>
 
@@ -501,7 +501,7 @@ export default function Home() {
 
           {/* Body */}
           <p className="animate-hero-delay-2" style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "1.0625rem", lineHeight: 1.7, color: "rgba(245,245,247,0.65)", maxWidth: "32rem", marginBottom: "2.5rem" }}>
-Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich, würdevoll und rund um die Uhr — für Sie da, wo immer Sie uns brauchen.
+Bestatter, die Ihnen nah sind, sind nicht immer nah. Wir sind es. Persönlich, würdevoll und rund um die Uhr, für Sie da, wo immer Sie uns brauchen.
           </p>
 
           {/* CTAs */}
@@ -534,7 +534,7 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════════
-          DIAGONAL DIVIDER — Hero → Trust Badge
+          DIAGONAL DIVIDER, Hero → Trust Badge
       ═══════════════════════════════════════════════════════════════════ */}
       <div style={{ background: C.cream, marginTop: "-2px" }} aria-hidden="true">
         <svg viewBox="0 0 1440 48" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ display: "block", width: "100%" }}>
@@ -543,7 +543,7 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
       </div>
 
       {/* ═══════════════════════════════════════════════════════════════════
-          TRUST BADGE STRIP — 4 quick trust signals below hero
+          TRUST BADGE STRIP, 4 quick trust signals below hero
       ═══════════════════════════════════════════════════════════════════ */}
       <section style={{ background: C.cream, borderBottom: `1px solid rgba(221,170,42,0.12)` }}>
         <div className="max-w-6xl mx-auto px-6 md:px-10 py-5 flex flex-wrap justify-center md:justify-between gap-4">
@@ -565,29 +565,29 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════════
-          STATS BAR — 4 animated numbers on dark strip
+          STATS BAR, 4 animated numbers on dark strip
       ═══════════════════════════════════════════════════════════════════ */}
       <section style={{ background: "#0A1520", borderTop: `1px solid rgba(221,170,42,0.15)`, borderBottom: `1px solid rgba(221,170,42,0.15)` }}>
         <div className="max-w-6xl mx-auto px-6 md:px-10 py-10 grid grid-cols-2 md:grid-cols-4 gap-px" style={{ borderLeft: "1px solid rgba(221,170,42,0.08)" }}>
-          {/* 24/7 — static */}
+          {/* 24/7 static */}
           <div className="px-4 md:px-8 py-6 text-center" style={{ borderRight: "1px solid rgba(221,170,42,0.08)" }}>
             <div className="stat-number">24/7</div>
             <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(245,245,247,0.78)", marginTop: "0.5rem" }}>Erreichbarkeit</div>
-            <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: "rgba(245,245,247,0.78)", marginTop: "0.25rem" }}>Persönlich — kein Anrufbeantworter</div>
+            <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: "rgba(245,245,247,0.78)", marginTop: "0.25rem" }}>Persönlich, kein Anrufbeantworter</div>
           </div>
-          {/* 15+ — animated */}
+          {/* 15+ animated */}
           <div className="px-4 md:px-8 py-6 text-center" style={{ borderRight: "1px solid rgba(221,170,42,0.08)" }}>
             <div className="stat-number"><span ref={count15.ref}>{count15.display}</span>+</div>
             <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(245,245,247,0.78)", marginTop: "0.5rem" }}>Jahre Erfahrung</div>
             <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: "rgba(245,245,247,0.78)", marginTop: "0.25rem" }}>Überregional tätig</div>
           </div>
-          {/* 100% — static */}
+          {/* 100% static */}
           <div className="px-4 md:px-8 py-6 text-center" style={{ borderRight: "1px solid rgba(221,170,42,0.08)" }}>
             <div className="stat-number">100%</div>
             <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(245,245,247,0.78)", marginTop: "0.5rem" }}>Unabhängig</div>
-            <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: "rgba(245,245,247,0.78)", marginTop: "0.25rem" }}>Kein Konzern — echte Fürsorge</div>
+            <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: "rgba(245,245,247,0.78)", marginTop: "0.25rem" }}>Kein Konzern, echte Fürsorge</div>
           </div>
-          {/* 8 — animated */}
+          {/* 8 animated */}
           <div className="px-4 md:px-8 py-6 text-center" style={{ borderRight: "1px solid rgba(221,170,42,0.08)" }}>
             <div className="stat-number"><span ref={count9.ref}>{count9.display}</span></div>
             <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(245,245,247,0.78)", marginTop: "0.5rem" }}>Bestattungsarten</div>
@@ -597,11 +597,11 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════════
-          BESTATTUNGSARTEN — Editorial grid, no emojis
+          BESTATTUNGSARTEN, Editorial grid, no emojis
       ═══════════════════════════════════════════════════════════════════ */}
       <section className="py-24 px-6 md:px-10" style={{ background: C.warmWhite }}>
         <div className="max-w-6xl mx-auto">
-          {/* Section header — left-aligned, not centered */}
+          {/* Section header left-aligned, not centered */}
           <div ref={useReveal()} className="mb-14 max-w-xl">
             <p className="section-label mb-3">Unsere Leistungen</p>
             <h2 className="display-heading" style={{ fontSize: "clamp(2.2rem, 4.5vw, 3.5rem)" }}>
@@ -658,7 +658,7 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
                 </Link>
               );
             })}
-            {/* Overview card — 4-image collage */}
+            {/* Overview card 4-image collage */}
             <Link href="/bestattungsarten">
               <div
                 className="cursor-pointer flex flex-col justify-between h-full group overflow-hidden"
@@ -703,7 +703,7 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════════
-          DIAGONAL DIVIDER — Cards → Process
+          DIAGONAL DIVIDER, Cards → Process
       ═══════════════════════════════════════════════════════════════════ */}
       <div style={{ background: C.cream, marginTop: "-2px" }} aria-hidden="true">
         <svg viewBox="0 0 1440 48" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ display: "block", width: "100%" }}>
@@ -712,14 +712,14 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
       </div>
 
       {/* ═══════════════════════════════════════════════════════════════════
-          WIE ES FUNKTIONIERT — Pipeline Spine (desktop) + cards (mobile)
+          WIE ES FUNKTIONIERT, Pipeline Spine (desktop) + cards (mobile)
       ═══════════════════════════════════════════════════════════════════ */}
       <section className="py-24 px-6 md:px-10" style={{ background: C.cream }}>
         <div className="max-w-6xl mx-auto">
           <div ref={useReveal()} className="mb-16 max-w-xl">
             <p className="section-label mb-3">Unser Prozess</p>
             <h2 className="display-heading" style={{ fontSize: "clamp(2.2rem, 4.5vw, 3.5rem)" }}>
-              So begleiten wir Sie —<br /><em style={{ fontStyle: "italic", color: C.gold, fontWeight: 300 }}>Schritt für Schritt.</em>
+              So begleiten wir Sie ,<br /><em style={{ fontStyle: "italic", color: C.gold, fontWeight: 300 }}>Schritt für Schritt.</em>
             </h2>
           </div>
 
@@ -756,20 +756,20 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════════
-          LEONIE — Asymmetric: image right, editorial copy left
+          LEONIE, Asymmetric: image right, editorial copy left
       ═══════════════════════════════════════════════════════════════════ */}
       <section className="py-24 px-6 md:px-10 overflow-hidden" style={{ background: C.warmWhite }}>
         <div className="max-w-6xl mx-auto grid md:grid-cols-[1fr_420px] gap-16 items-center">
           <div ref={useReveal()}>
-            <p className="section-label mb-4">Leonie Vogt — Inhaberin</p>
+            <p className="section-label mb-4">Leonie Vogt, Inhaberin</p>
             <h2 className="display-heading mb-6" style={{ fontSize: "clamp(2.2rem, 4.5vw, 3.5rem)" }}>
               Bestatterin aus<br /><em style={{ fontStyle: "italic", color: C.gold, fontWeight: 300 }}>Berufung & Überzeugung</em>
             </h2>
             <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", lineHeight: 1.75, color: C.anthracite, marginBottom: "1rem" }}>
-              Ich glaube, dass jeder Mensch einen Abschied verdient, der seiner Einzigartigkeit gerecht wird. Als Bestatterin aus Dettingen unter Teck begleite ich mit echtem Einfühlungsvermögen — nicht als Dienstleisterin, sondern als Mensch.
+              Ich glaube, dass jeder Mensch einen Abschied verdient, der seiner Einzigartigkeit gerecht wird. Als Bestatterin aus Dettingen unter Teck begleite ich mit echtem Einfühlungsvermögen, nicht als Dienstleisterin, sondern als Mensch.
             </p>
             <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", lineHeight: 1.75, color: C.stone, marginBottom: "2.5rem" }}>
-"Bestatter in der Nähe" sind nicht zwangsläufig Bestatter, die Ihnen auch nahe sind. Ich bin nicht ortsgebunden und komme auch zu Ihnen — weit über die Region hinaus.
+"Bestatter in der Nähe" sind nicht zwangsläufig Bestatter, die Ihnen auch nahe sind. Ich bin nicht ortsgebunden und komme auch zu Ihnen, weit über die Region hinaus.
             </p>
 
             {/* Certifications as horizontal rule items */}
@@ -791,7 +791,7 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
               src={ASSETS.imgLeoniePortrait}
               srcSet={`${ASSETS.imgLeoniePortrait400w} 400w, ${ASSETS.imgLeoniePortrait640w} 640w, ${ASSETS.imgLeoniePortrait} 2048w`}
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 640px"
-              alt="Leonie Vogt — Inhaberin VOGT Bestattungen, Dettingen unter Teck"
+              alt="Leonie Vogt, Inhaberin VOGT Bestattungen, Dettingen unter Teck"
               className="w-full object-cover object-top"
               style={{ borderRadius: "1.5rem", maxHeight: "560px", boxShadow: "0 24px 64px rgba(13,27,42,0.16)" }}
               width={600}
@@ -803,12 +803,12 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════════
-          TRUST — Dark section, no emojis, editorial grid
+          TRUST, Dark section, no emojis, editorial grid
       ═══════════════════════════════════════════════════════════════════ */}
       <section className="py-24 px-6 md:px-10" style={{ background: C.navy }}>
         <div className="max-w-6xl mx-auto">
           <div ref={useReveal()} className="mb-14 max-w-xl">
-            <p className="section-label mb-3" style={{ color: "rgba(221,170,42,0.7)" }}>Warum Vogt Bestattungen — Ihre Bestatterin mit Herz</p>
+            <p className="section-label mb-3" style={{ color: "rgba(221,170,42,0.7)" }}>Warum Vogt Bestattungen, Ihre Bestatterin mit Herz</p>
             <h2 className="display-heading" style={{ color: "#F5F5F7", fontSize: "clamp(2.2rem, 4.5vw, 3.5rem)" }}>
               Persönlich.<br /><em style={{ fontStyle: "italic", color: C.gold, fontWeight: 300 }}>Nicht anonym.</em>
             </h2>
@@ -816,14 +816,14 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px" style={{ border: "1px solid rgba(221,170,42,0.08)", borderRadius: "1rem", overflow: "hidden" }}>
             {[
-              { label: "24/7 erreichbar",             desc: "Kein Anrufbeantworter — immer persönlich, immer für Sie da." },
-              { label: "Bestatterin mit Herz",         desc: "Leonie Vogt begleitet Sie persönlich — nicht anonym, nicht als Konzern." },
-              { label: "FriedWald®-Partner",           desc: "Naturnahe Bestattungen im Wald — offiziell zertifiziert." },
-              { label: "Ruheforst-Partner",             desc: "Naturnahe Waldbestattungen im Ruheforst — offiziell zertifiziert." },
+              { label: "24/7 erreichbar",             desc: "Kein Anrufbeantworter, immer persönlich, immer für Sie da." },
+              { label: "Bestatterin mit Herz",         desc: "Leonie Vogt begleitet Sie persönlich, nicht anonym, nicht als Konzern." },
+              { label: "FriedWald®-Partner",           desc: "Naturnahe Bestattungen im Wald, offiziell zertifiziert." },
+              { label: "Ruheforst-Partner",             desc: "Naturnahe Waldbestattungen im Ruheforst, offiziell zertifiziert." },
               { label: "Oase der Ewigkeit",             desc: "Einzigartiger Bestattungsort in den Schweizer Alpen." },
-              { label: "VuB-Mitglied",                 desc: "Verband unabhängiger Bestatter — für Qualität und Transparenz." },
+              { label: "VuB-Mitglied",                 desc: "Verband unabhängiger Bestatter, für Qualität und Transparenz." },
               { label: "Bestattungstreuhand",          desc: "Ihr Vorsorgekapital ist sicher und gesetzlich geschützt." },
-              { label: "Trauerbegleitung für Kinder",  desc: "Zertifizierte Trauerbegleitung für Kinder — einfühlsam und professionell." },
+              { label: "Trauerbegleitung für Kinder",  desc: "Zertifizierte Trauerbegleitung für Kinder, einfühlsam und professionell." },
             ].map((t, i) => {
               const ref = useReveal(i * 60);
               return (
@@ -839,7 +839,7 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════════
-          KUNDENSTIMMEN — Premium editorial testimonials
+          KUNDENSTIMMEN, Premium editorial testimonials
       ═══════════════════════════════════════════════════════════════════ */}
       <section className="py-24 overflow-hidden" style={{ background: C.warmWhite }}>
         <div className="max-w-6xl mx-auto px-6 md:px-10">
@@ -871,7 +871,7 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
             </a>
           </div>
 
-          {/* -- Featured quote — hero testimonial -- */}
+          {/* -- Featured quote hero testimonial -- */}
           <div
             className="relative rounded-2xl mb-10 px-8 md:px-14 py-12"
             style={{ background: C.navy, overflow: "hidden" }}
@@ -897,7 +897,7 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
                   <div style={{ color: C.gold, fontSize: "0.875rem", letterSpacing: "0.1em", marginLeft: "auto" }}>★★★★★</div>
                 </div>
               </div>
-              {/* Trust metrics column — hidden on mobile to avoid clutter */}
+              {/* Trust metrics column hidden on mobile to avoid clutter */}
               <div className="hidden md:flex flex-shrink-0 flex-col gap-5 md:border-l md:pl-10" style={{ borderColor: "rgba(221,170,42,0.2)" }}>
                 {[
                   { value: "5,0", label: "Durchschnitt" },
@@ -957,7 +957,7 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════════
-          REGION STRIP — Minimal pill tags
+          REGION STRIP, Minimal pill tags
       ═══════════════════════════════════════════════════════════════════ */}
       <section className="py-16 px-6 md:px-10" style={{ background: C.cream, borderTop: `1px solid rgba(221,170,42,0.1)` }}>
         <div className="max-w-4xl mx-auto">
@@ -965,10 +965,10 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
             <div className="flex-shrink-0">
               <p className="section-label mb-1">Unsere Region</p>
               <div style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "1.375rem", color: C.navy, marginBottom: "0.5rem" }}>
-                Ihr Bestatter — überregional für Sie da
+                Ihr Bestatter, überregional für Sie da
               </div>
               <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.8125rem", color: C.stone, maxWidth: "22rem", lineHeight: 1.6 }}>
-                Bestatter in der Nähe sind nicht immer wirklich nah. Wir sind es — persönlich und ohne Umwege, auch weit über die Teck-Region hinaus.
+                Bestatter in der Nähe sind nicht immer wirklich nah. Wir sind es, persönlich und ohne Umwege, auch weit über die Teck-Region hinaus.
               </p>
             </div>
             <div style={{ width: "1px", height: "3rem", background: "rgba(221,170,42,0.3)", flexShrink: 0 }} className="hidden md:block" />
@@ -994,7 +994,7 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════════
-          STANDORT — Google Maps
+          STANDORT, Google Maps
       ═══════════════════════════════════════════════════════════════════ */}
       <section style={{ background: C.warmWhite }} aria-label="Unser Standort">
         <div className="max-w-6xl mx-auto px-6 md:px-10 py-16">
@@ -1077,7 +1077,7 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
                   </div>
                 ))}
                 <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: C.stone, marginTop: "1rem", lineHeight: 1.6 }}>
-                  Auch überregional tätig — wir kommen zu Ihnen, wo immer Sie uns brauchen.
+                  Auch überregional tätig, Wir kommen zu Ihnen, wo immer Sie uns brauchen.
                 </p>
               </div>
             </div>
@@ -1091,7 +1091,7 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════════
-          EINBLICKE — Real photo gallery
+          EINBLICKE, Real photo gallery
       ═══════════════════════════════════════════════════════════════════ */}
       <section style={{ background: C.cream }} aria-label="Einblicke in unsere Arbeit">
         <div className="max-w-6xl mx-auto px-6 md:px-10 py-20">
@@ -1107,7 +1107,7 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
                 color: C.navy,
               }}
             >
-              Würdevolle Abschiede —
+              Würdevolle Abschiede 
               <br /><em style={{ fontStyle: "italic", color: C.gold }}>mit Herz gestaltet</em>
             </h2>
           </div>
@@ -1200,7 +1200,7 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════════
-          OASE DER EWIGKEIT — Naturnahe Bestattungen in der Schweiz
+          OASE DER EWIGKEIT, Naturnahe Bestattungen in der Schweiz
       ═══════════════════════════════════════════════════════════════════ */}
       <section className="py-24 px-6 md:px-10" style={{ background: C.cream }}>
         <div className="max-w-6xl mx-auto">
@@ -1219,13 +1219,13 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
               className="display-heading mb-4"
               style={{ fontSize: "clamp(2rem, 4vw, 3rem)" }}
             >
-              Oase der Ewigkeit —{" "}
+              Oase der Ewigkeit ,{" "}
               <em style={{ fontStyle: "italic", color: C.gold, fontWeight: 300 }}>Abschied in den Alpen.</em>
             </h2>
             <p
               style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "1rem", lineHeight: 1.8, color: C.stone, maxWidth: "600px", margin: "0 auto" }}
             >
-              Ein einzigartiger Bestattungsort in den Schweizer Alpen — naturverbunden, würdevoll und unvergesslich.
+              Ein einzigartiger Bestattungsort in den Schweizer Alpen, naturverbunden, würdevoll und unvergesslich.
             </p>
           </div>
 
@@ -1235,7 +1235,7 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
             ref={useReveal(100)}
             className="grid grid-cols-3 gap-2 mb-2"
           >
-            {/* Wide landscape hero — spans 2 of 3 columns, index 0 */}
+            {/* Wide landscape hero spans 2 of 3 columns, index 0 */}
             <div
               className="col-span-2 rounded-xl overflow-hidden cursor-zoom-in"
               style={{ height: "320px" }}
@@ -1244,7 +1244,7 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
             >
               <LazyImg
                 src={ASSETS.oaseBergwiese}
-                alt="Bergwiese Schweizer Alpen — Oase der Ewigkeit"
+                alt="Bergwiese Schweizer Alpen, Oase der Ewigkeit"
                 className="w-full h-full object-cover block transition-transform duration-500 hover:scale-105"
                 width={800}
                 height={600}
@@ -1259,7 +1259,7 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
             >
               <LazyImg
                 src={ASSETS.oaseFrauAlpen}
-                alt="Frau in den Alpen — Oase der Ewigkeit"
+                alt="Frau in den Alpen, Oase der Ewigkeit"
                 className="w-full h-full object-cover block transition-transform duration-500 hover:scale-105"
                 style={{ objectPosition: "top center" }}
                 width={800}
@@ -1281,7 +1281,7 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
             >
               <LazyImg
                 src={ASSETS.oaseSeeAlpen}
-                alt="Alpensee — Oase der Ewigkeit"
+                alt="Alpensee, Oase der Ewigkeit"
                 className="w-full h-full object-cover block transition-transform duration-500 hover:scale-105"
                 width={800}
                 height={600}
@@ -1295,7 +1295,7 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
             >
               <LazyImg
                 src={ASSETS.oaseBegraebniswald}
-                alt="Begräbniswald — Oase der Ewigkeit"
+                alt="Begräbniswald, Oase der Ewigkeit"
                 className="w-full h-full object-cover block transition-transform duration-500 hover:scale-105"
                 width={800}
                 height={600}
@@ -1309,7 +1309,7 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
             >
               <LazyImg
                 src={ASSETS.oaseAscheWind}
-                alt="Asche im Wind — Oase der Ewigkeit"
+                alt="Asche im Wind, Oase der Ewigkeit"
                 className="w-full h-full object-cover block transition-transform duration-500 hover:scale-105"
                 width={800}
                 height={600}
@@ -1322,7 +1322,7 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
             <p
               style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", lineHeight: 1.8, color: C.stone, marginBottom: "1.5rem" }}
             >
-              VOGT Bestattungen begleitet Sie auf diesem besonderen Weg — von der ersten Beratung bis zur Beisetzung in den Alpen.
+              VOGT Bestattungen begleitet Sie auf diesem besonderen Weg, von der ersten Beratung bis zur Beisetzung in den Alpen.
             </p>
             <Link href="/oase-der-ewigkeit">
               <span className="btn-gold cursor-pointer">Mehr erfahren</span>
@@ -1333,7 +1333,7 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════════
-          FINAL CTA — Dark, editorial
+          FINAL CTA, Dark, editorial
       ═══════════════════════════════════════════════════════════════════ */}
       <section className="relative py-28 px-6 overflow-hidden" style={{ background: C.navy }}>
         <div
@@ -1349,7 +1349,7 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
               <em style={{ fontStyle: "italic", color: C.gold, fontWeight: 300 }}>Jetzt und jederzeit.</em>
             </h2>
             <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: "rgba(245,245,247,0.5)", lineHeight: 1.7, maxWidth: "32rem" }}>
-              Rufen Sie uns an — rund um die Uhr, persönlich, ohne Wartezeit. Kein Anrufbeantworter, keine Warteschleife.
+              Rufen Sie uns an, rund um die Uhr, persönlich, ohne Wartezeit. Kein Anrufbeantworter, keine Warteschleife.
             </p>
           </div>
           <div ref={useReveal(150)} className="flex flex-col gap-4 items-start md:items-end">
@@ -1367,7 +1367,7 @@ Bestatter, die Ihnen nah sind — sind nicht immer nah. Wir sind es. Persönlich
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════════
-          SCROLL STICKY BAR — Desktop pill, appears at 35% scroll depth
+          SCROLL STICKY BAR, Desktop pill, appears at 35% scroll depth
       ═══════════════════════════════════════════════════════════════════ */}
       <ScrollStickyBar />
 
