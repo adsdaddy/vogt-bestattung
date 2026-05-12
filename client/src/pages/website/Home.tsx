@@ -468,18 +468,10 @@ export default function Home() {
 
         {/* Copy */}
         <div className="relative z-10 flex flex-col justify-center min-h-[85vh] sm:min-h-[94vh] px-6 md:px-16 lg:px-24 max-w-2xl py-8 md:py-16 sm:py-28">
-          {/* Urgency chip */}
-          <div className="mb-6 animate-hero">
-            <span style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", padding: "0.375rem 1rem", borderRadius: "9999px", background: "rgba(221,170,42,0.12)", border: "1px solid rgba(221,170,42,0.35)", fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.1em", textTransform: "uppercase", color: "rgba(221,170,42,0.9)" }}>
-              <span style={{ width: "6px", height: "6px", borderRadius: "9999px", background: C.gold, animation: "pulse 2s ease-in-out infinite", flexShrink: 0 }} />
-              Kostenlose Erstberatung, 24/7 erreichbar
-            </span>
-          </div>
-
           {/* Overline */}
-          <div className="flex items-center gap-3 mb-8 animate-hero-delay-1">
+          <div className="flex items-center gap-3 mb-10 animate-hero">
             <div style={{ width: "2.5rem", height: "1px", background: C.gold }} />
-            <span className="section-label" style={{ color: "rgba(221,170,42,0.8)" }}>Bestattungsunternehmen · Dettingen unter Teck & Umgebung</span>
+            <span className="section-label" style={{ color: "rgba(221,170,42,0.7)" }}>Bestattungsunternehmen · Dettingen unter Teck & Umgebung</span>
           </div>
 
           {/* Display heading */}
@@ -512,18 +504,6 @@ export default function Home() {
             <Link href="/im-trauerfall">
               <span className="btn-ghost-light cursor-pointer">Im Trauerfall</span>
             </Link>
-          </div>
-          <div className="animate-hero-delay-3" style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: "rgba(245,245,247,0.65)", marginTop: "0.75rem" }}>
-            {COMPANY.phone} · Kostenlos · Persönlich
-          </div>
-
-          {/* Trust pills */}
-          <div className="flex flex-wrap gap-2 mt-10 animate-hero-delay-3">
-            {COMPANY.certifications.map(c => (
-              <span key={c} style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "0.625rem", fontWeight: 500, letterSpacing: "0.12em", textTransform: "uppercase", padding: "0.375rem 0.875rem", borderRadius: "9999px", background: "rgba(221,170,42,0.1)", border: "1px solid rgba(221,170,42,0.25)", color: "rgba(221,170,42,0.85)" }}>
-                {c}
-              </span>
-            ))}
           </div>
         </div>
 
