@@ -514,37 +514,6 @@ export default function Home() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════════
-          DIAGONAL DIVIDER, Hero → Trust Badge
-      ═══════════════════════════════════════════════════════════════════ */}
-      <div style={{ background: C.cream, marginTop: "-2px" }} aria-hidden="true">
-        <svg viewBox="0 0 1440 48" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ display: "block", width: "100%" }}>
-          <path d="M0 0L1440 0L1440 48L0 0Z" fill="#0D1B2A"/>
-        </svg>
-      </div>
-
-      {/* ═══════════════════════════════════════════════════════════════════
-          TRUST BADGE STRIP, 4 quick trust signals below hero
-      ═══════════════════════════════════════════════════════════════════ */}
-      <section style={{ background: C.cream, borderBottom: `1px solid rgba(221,170,42,0.12)` }}>
-        <div className="max-w-6xl mx-auto px-6 md:px-10 py-5 flex flex-wrap justify-center md:justify-between gap-4">
-          {[
-            { label: "24/7 Erreichbar",        sub: "Kein Anrufbeantworter" },
-            { label: "15+ Jahre Erfahrung",    sub: "Überregional tätig" },
-            { label: "Kostenlose Beratung",    sub: "Unverbindlich & diskret" },
-            { label: "Vertrauensvoll & persönlich",   sub: "Kein Konzern" },
-          ].map(b => (
-            <div key={b.label} className="flex items-center gap-3">
-              <div style={{ width: "8px", height: "8px", borderRadius: "9999px", background: C.gold, flexShrink: 0 }} />
-              <div>
-                <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.8125rem", color: C.navy, lineHeight: 1.2 }}>{b.label}</div>
-                <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 400, fontSize: "0.6875rem", color: "rgba(13,27,42,0.72)" }}>{b.sub}</div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════════════════════════════════════
           PARTNER LOGOS, VuB + FriedWald + Bestattungstreuhand
       ═══════════════════════════════════════════════════════════════════ */}
       <section style={{ background: C.warmWhite, borderBottom: `1px solid rgba(221,170,42,0.10)` }}>
