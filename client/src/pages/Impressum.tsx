@@ -119,7 +119,7 @@ export default function Impressum() {
               Gestaltung und Umsetzung
             </h2>
             <p>
-              Gestaltung und Umsetzung: <a href="https://www.disegno.biz" target="_blank" rel="noopener noreferrer" style={{ color: "#0D1B2A", textDecoration: "underline" }}>www.disegno.biz</a>
+              Gestaltung und Umsetzung: <a href="https://www.bestatter-marketer.de" target="_blank" rel="noopener noreferrer" style={{ color: "#0D1B2A", textDecoration: "underline" }}>www.bestatter-marketer.de</a> – eine Marke der Ads and Ventures Gruppe: <a href="https://www.adsandventures.com" target="_blank" rel="noopener noreferrer" style={{ color: "#0D1B2A", textDecoration: "underline" }}>adsandventures.com</a>
             </p>
           </section>
 
