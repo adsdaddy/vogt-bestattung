@@ -436,6 +436,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 24/7 Erreichbar<br />
                 Termine nach Absprache
               </p>
+              <div className="flex gap-4 pt-3 text-sm">
+                <Link href="/impressum" className="hover:text-white transition-colors" style={{ color: C.goldLight }}>Impressum</Link>
+                <Link href="/datenschutz" className="hover:text-white transition-colors" style={{ color: C.goldLight }}>Datenschutz</Link>
+              </div>
             </address>
           </div>
         </div>
@@ -463,8 +467,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <div className="px-6 py-4 flex flex-col md:flex-row items-center justify-between gap-2 text-xs" style={{ borderTop: `1px solid rgba(255,255,255,0.08)`, color: "rgba(255,255,255,0.72)" }}>
           <span>© {COMPANY.year} {COMPANY.legalName} · Alle Rechte vorbehalten</span>
           <div className="flex gap-4">
-            <Link href="/impressum" className="transition-colors underline underline-offset-2" style={{ color: C.goldLight }} onMouseEnter={e => (e.currentTarget.style.color = '#fff')} onMouseLeave={e => (e.currentTarget.style.color = C.goldLight)}>Impressum</Link>
-            <Link href="/datenschutz" className="transition-colors underline underline-offset-2" style={{ color: C.goldLight }} onMouseEnter={e => (e.currentTarget.style.color = '#fff')} onMouseLeave={e => (e.currentTarget.style.color = C.goldLight)}>Datenschutz</Link>
             <button
               onClick={() => { localStorage.removeItem("vogt_cookie_consent"); window.location.reload(); }}
               className="hover:text-white transition-colors cursor-pointer"

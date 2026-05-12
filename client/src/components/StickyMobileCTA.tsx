@@ -64,7 +64,7 @@ export default function StickyMobileCTA() {
           display: "inline-block",
           animation: "pulse-dot 2s ease-in-out infinite",
         }} />
-        Jetzt erreichbar · 24/7 persoenlich
+        Jetzt erreichbar · 24/7 persönlich
       </div>
 
       {/* Dual CTA row */}
@@ -116,7 +116,7 @@ export default function StickyMobileCTA() {
             textDecoration: "none",
             letterSpacing: "-0.01em",
           }}
-          aria-label="Kontaktformular oeffnen"
+          aria-label="Kontaktformular öffnen"
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
