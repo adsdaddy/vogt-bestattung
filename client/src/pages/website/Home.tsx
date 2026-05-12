@@ -501,7 +501,7 @@ export default function Home() {
 
           {/* Body */}
           <p className="animate-hero-delay-2" style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "1.0625rem", lineHeight: 1.7, color: "rgba(245,245,247,0.65)", maxWidth: "32rem", marginBottom: "2.5rem" }}>
-Wenn jemand stirbt, brauchen Sie keinen Dienstleister. Sie brauchen jemanden, der wirklich da ist. Ich bin rund um die Uhr erreichbar, komme zu Ihnen und begleite Sie durch alles.
+„Bestatter in der Nähe“ sind nicht zwangsläufig Bestatter, die Ihnen auch nahe sind. Lernen Sie uns kennen! Wir sind nicht ortsgebunden und kommen auch zu Ihnen.
           </p>
 
           {/* CTAs */}
