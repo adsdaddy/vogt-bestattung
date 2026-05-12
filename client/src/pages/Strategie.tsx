@@ -125,7 +125,7 @@ const sitemap = [
     icon: "★",
     pages: [
       { path: "/", title: "Startseite", desc: "Hero, USPs, Leistungsübersicht, Leonie-Portrait, CTA, Bewertungen", priority: "P0", keyword: "Bestatter Dettingen unter Teck" },
-      { path: "/ueber-uns", title: "Über uns / Leonie Vogt", desc: "Gründerin, Team, Werte, Zertifikate, Herzjuwel-Konzept", priority: "P0", keyword: "Bestatterin mit Herz Dettingen" },
+      { path: "/ueber-mich", title: "Über uns / Leonie Vogt", desc: "Gründerin, Team, Werte, Zertifikate, Herzjuwel-Konzept", priority: "P0", keyword: "Bestatterin mit Herz Dettingen" },
       { path: "/kontakt", title: "Kontakt & Notfall", desc: "24/7 Telefon prominent, Karte, Formular, WhatsApp-Button", priority: "P0", keyword: "Bestatter Notfall 24/7 Kirchheim" },
     ],
   },

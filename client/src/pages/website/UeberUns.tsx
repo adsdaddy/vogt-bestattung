@@ -34,18 +34,7 @@ const team = [
     img: "",
     bio: "Valentin Steinmann unterstützt das Team bei der Bestattungsbegleitung und ist für die Angehörigen da.",
   },
-  {
-    name: "Ronald Vogt",
-    role: "Mann für alle Fälle",
-    img: "",
-    bio: "Ronald Vogt steht uns in seinem Urlaub und am Feierabend tatkräftig zur Seite, ob als Sargträger, Fahrdienst, Ansprechpartner am Telefon oder als Seelenstütze bei Abschieden. Außerdem sorgt er beim HERZLICHT-Treff für kulinarische Überraschungen.",
-  },
-  {
-    name: "Elif Demirkol",
-    role: "Praktikantin",
-    img: "",
-    bio: "Elif Demirkol unterstützt das Team tatkräftig und bringt frische Energie mit. Wir freuen uns, sie bald bei ihrer Ausbildung im Unternehmen zu begleiten.",
-  },
+
   {
     name: "Fluxy & Poppy",
     role: "Unsere Seelentröster",
@@ -81,10 +70,10 @@ export default function UeberUns() {
       <SEO
         title="Über uns | VOGT Bestattungen Dettingen unter Teck"
         description="Leonie Vogt und ihr Team sind für Familien in der Teck-Region da. Zertifizierte Bestatterin, Trauerbegleiterin für Kinder, FriedWald®-Partnerin."
-        canonical="/ueber-uns"
+        canonical="/ueber-mich"
         jsonLd={breadcrumbSchema([
           { name: "Startseite", url: "/" },
-          { name: "Über uns", url: "/ueber-uns" },
+          { name: "Über uns", url: "/ueber-mich" },
         ])}
       />
 

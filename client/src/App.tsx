@@ -50,7 +50,7 @@ function Router() {
       <Switch>
         {/* -- MAIN WEBSITE ------------------------------------------- */}
         <Route path="/" component={Home} />
-        <Route path="/ueber-uns" component={UeberUns} />
+        <Route path="/ueber-mich" component={UeberUns} />
         <Route path="/im-trauerfall" component={ImTrauerfall} />
         <Route path="/vorsorge" component={Vorsorge} />
         <Route path="/bestattungsvorsorge" component={Bestattungsvorsorge} />

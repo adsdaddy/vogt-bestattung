@@ -7,9 +7,6 @@ import { Express } from "express";
 export function registerRedirects(app: Express) {
   // ── Page redirects ──────────────────────────────────────────────────────
 
-  // Old /ueber-mich → new /ueber-uns
-  app.get("/ueber-mich", (_req, res) => res.redirect(301, "/ueber-uns"));
-
   // Old /kontakt-impressum → new /kontakt
   app.get("/kontakt-impressum", (_req, res) => res.redirect(301, "/kontakt"));
 
@@ -59,7 +56,7 @@ export function registerRedirects(app: Express) {
     res.redirect(301, "/trauerbegleitung")
   );
   app.get("/images/Banner_Bilder/pdf-dateien/Vogt_Eroeffnungs*", (_req, res) =>
-    res.redirect(301, "/ueber-uns")
+    res.redirect(301, "/ueber-mich")
   );
   // Herzlicht August WELCOME.pdf (old URL from screenshot 1)
   app.get("/images/Herzlicht August WELCOME.pdf", (_req, res) =>
@@ -68,7 +65,7 @@ export function registerRedirects(app: Express) {
   app.get("/images/12.07.pdf", (_req, res) => res.redirect(301, "/trauerbegleitung"));
 
   // Leonie Vogt Sternenkinder PDF → Über uns
-  app.get("/images/Leonie Vogt*", (_req, res) => res.redirect(301, "/ueber-uns"));
+  app.get("/images/Leonie Vogt*", (_req, res) => res.redirect(301, "/ueber-mich"));
 
   // Kunstausstellung PDF → Presse
   app.get("/images/Kunstausstellung*", (_req, res) => res.redirect(301, "/presse"));

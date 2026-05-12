@@ -46,7 +46,7 @@ const navLinks = [
   { href: "/bestattungsarten",    label: "Leistungen", hasDropdown: true },
   { href: "/bestattungsvorsorge",  label: "Bestattungsvorsorge" },
   { href: "/trauerbegleitung",    label: "Trauerbegleitung" },
-  { href: "/ueber-uns",           label: "Über uns" },
+  { href: "/ueber-mich",           label: "Über uns" },
   { href: "/kontakt",             label: "Kontakt" },
 ];
 

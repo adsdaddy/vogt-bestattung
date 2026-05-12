@@ -767,7 +767,7 @@ export default function Home() {
               ))}
             </div>
 
-            <Link href="/ueber-uns">
+            <Link href="/ueber-mich">
               <span className="btn-ghost-dark cursor-pointer">Mehr über uns</span>
             </Link>
           </div>
