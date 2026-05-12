@@ -565,6 +565,43 @@ export default function Home() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════════
+          PARTNER LOGOS, VuB + FriedWald + Bestattungstreuhand
+      ═══════════════════════════════════════════════════════════════════ */}
+      <section style={{ background: C.warmWhite, borderBottom: `1px solid rgba(221,170,42,0.10)` }}>
+        <div className="max-w-5xl mx-auto px-6 md:px-10 py-6">
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 400, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(13,27,42,0.45)", textAlign: "center", marginBottom: "1.25rem" }}>Mitgliedschaften &amp; Partnerschaften</p>
+          <div className="flex flex-wrap items-center justify-center gap-8 md:gap-14">
+            {/* VuB */}
+            <a href="https://www.vub-bestatter.de" target="_blank" rel="noopener noreferrer" aria-label="VuB – Verband unabhängiger Bestatter">
+              <img
+                src="/manus-storage/logo-vub_a81179d4.png"
+                alt="VuB – Verband unabhängiger Bestatter"
+                style={{ height: "44px", width: "auto", objectFit: "contain", opacity: 0.85, filter: "none" }}
+                loading="lazy"
+              />
+            </a>
+            {/* FriedWald */}
+            <a href="https://www.friedwald.de" target="_blank" rel="noopener noreferrer" aria-label="FriedWald® – offizieller Partner">
+              <img
+                src="/manus-storage/logo-friedwald_87953400.png"
+                alt="FriedWald® – offizieller Partner"
+                style={{ height: "44px", width: "auto", objectFit: "contain", opacity: 0.85 }}
+                loading="lazy"
+              />
+            </a>
+            {/* Bestattungstreuhand */}
+            <a href="https://www.bestattungstreuhand.de" target="_blank" rel="noopener noreferrer" aria-label="Bestattungstreuhand – Vorsorgekapital sicher und geschützt">
+              <img
+                src="/manus-storage/logo-bestattungstreuhand_8325c039.png"
+                alt="Bestattungstreuhand"
+                style={{ height: "52px", width: "auto", objectFit: "contain", opacity: 0.85 }}
+                loading="lazy"
+              />
+            </a>
+          </div>
+        </div>
+      </section>
+      {/* ═══════════════════════════════════════════════════════════════════
           STATS BAR, 4 animated numbers on dark strip
       ═══════════════════════════════════════════════════════════════════ */}
       <section style={{ background: "#0A1520", borderTop: `1px solid rgba(221,170,42,0.15)`, borderBottom: `1px solid rgba(221,170,42,0.15)` }}>
