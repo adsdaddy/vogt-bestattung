@@ -14,14 +14,23 @@ function useFadeIn(delay = 0) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = ref.current; if (!el) return;
+    // Set initial state only after mount to avoid SSR/hydration mismatch
+    el.style.opacity = "0";
+    el.style.transform = "translateY(28px)";
+    el.style.transition = "opacity 0.7s ease, transform 0.7s ease";
     const obs = new IntersectionObserver(([e]) => {
       if (e.isIntersecting) {
         setTimeout(() => { el.style.opacity = "1"; el.style.transform = "translateY(0)"; }, delay);
         obs.disconnect();
       }
-    }, { threshold: 0.08 });
-    el.style.cssText = `opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease`;
-    obs.observe(el);
+    }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
+    // If already in viewport on mount, reveal immediately
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.92) {
+      setTimeout(() => { el.style.opacity = "1"; el.style.transform = "translateY(0)"; }, delay);
+    } else {
+      obs.observe(el);
+    }
     return () => obs.disconnect();
   }, [delay]);
   return ref;

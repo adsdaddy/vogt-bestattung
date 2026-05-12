@@ -465,3 +465,4 @@
 - [x] AggregateRating JSON-LD zu Bewertungen.tsx hinzufügen
 - [x] Non-www → www Redirect im Server einrichten
 - [x] sitemap.xml mit www-Prefix und lastmod 2026-05-11 aktualisiert
+- [x] Fix: /im-trauerfall – weißer Text auf hellem Hintergrund (Cream-Hintergrund), Kontrast nicht lesbar
