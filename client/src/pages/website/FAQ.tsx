@@ -3,6 +3,7 @@
  * SEO: Rich snippets target, "Bestattung Kosten", "Trauerfall was tun", "Bestatter Kirchheim"
  */
 import { useEffect, useRef, useState } from "react";
+import { Feather, Banknote, Leaf, ClipboardList, Heart, Phone } from "lucide-react";
 import Layout, { C } from "../../components/Layout";
 import { COMPANY } from "../../../../shared/company";
 import SEO, { breadcrumbSchema, faqSchema } from "../../components/SEO";
@@ -27,7 +28,7 @@ function useFadeIn(delay = 0) {
 const categories = [
   {
     title: "Im Trauerfall",
-    icon: "🕊️",
+    Icon: Feather,
     faqs: [
       { q: "Was muss ich tun, wenn jemand gestorben ist?", a: "Rufen Sie zunächst einen Arzt oder Notarzt, der den Tod feststellt und den Totenschein ausstellt. Danach können Sie uns jederzeit anrufen, Wir übernehmen alle weiteren Schritte: Überführung, Behördengänge, Planung der Bestattung. Sie müssen sich um nichts kümmern." },
       { q: "Sind Sie wirklich 24 Stunden erreichbar?", a: `Ja, ${COMPANY.phone} ist rund um die Uhr besetzt. Kein Anrufbeantworter, kein Callcenter. Sie sprechen direkt mit uns.` },
@@ -38,7 +39,7 @@ const categories = [
   },
   {
     title: "Kosten & Finanzen",
-    icon: "💰",
+    Icon: Banknote,
     faqs: [
       { q: "Was kostet eine Bestattung?", a: "Die Kosten variieren je nach Bestattungsart, Friedhof und Ihren Wünschen. Eine einfache Feuerbestattung beginnt ab ca. 2.000 €, eine Erdbestattung ab ca. 3.500 €. Wir erstellen Ihnen immer ein schriftliches Angebot, ohne versteckte Kosten." },
       { q: "Übernimmt die Krankenkasse die Bestattungskosten?", a: "Nein, die gesetzliche Krankenversicherung übernimmt keine Bestattungskosten. Manche privaten Lebens- oder Sterbegeldversicherungen leisten jedoch einen Beitrag. Wir helfen Ihnen bei der Klärung." },
@@ -48,7 +49,7 @@ const categories = [
   },
   {
     title: "Bestattungsarten",
-    icon: "🌿",
+    Icon: Leaf,
     faqs: [
       { q: "Was ist der Unterschied zwischen Erd- und Feuerbestattung?", a: "Bei der Erdbestattung wird der Sarg auf einem Friedhof beigesetzt. Bei der Feuerbestattung (Kremation) wird der Verstorbene eingeäschert, die Urne kann dann auf einem Friedhof, im FriedWald® oder auf See beigesetzt werden." },
       { q: "Was ist eine FriedWald®-Bestattung?", a: "FriedWald® ist eine naturnahe Bestattungsform im Wald. Die Urne wird an einem Baum beigesetzt, ohne Grabpflege, mitten in der Natur. Als FriedWald®-Partner begleiten wir Sie durch den gesamten Prozess." },
@@ -58,7 +59,7 @@ const categories = [
   },
   {
     title: "Vorsorge",
-    icon: "📋",
+    Icon: ClipboardList,
     faqs: [
       { q: "Was ist eine Bestattungsvorsorge?", a: "Mit einer Bestattungsvorsorge legen Sie Ihre Wünsche für die eigene Bestattung schriftlich fest und sichern die Finanzierung. So entlasten Sie Ihre Familie und legen fest, wie alles ablaufen soll." },
       { q: "Ist mein Vorsorgekapital sicher?", a: "Ja, Wir arbeiten mit der Bestattungstreuhand zusammen. Ihr Kapital wird treuhänderisch und insolvenzgeschützt verwaltet. Es steht ausschließlich für Ihre Bestattung zur Verfügung." },
@@ -68,7 +69,7 @@ const categories = [
   },
   {
     title: "Trauerbegleitung",
-    icon: "💛",
+    Icon: Heart,
     faqs: [
       { q: "Was ist Trauerbegleitung?", a: "Trauerbegleitung ist eine Begleitung für Menschen, die einen Verlust erlebt haben. Sie gibt Raum für die Trauer, ohne Zeitdruck und ohne Erwartungen." },
       { q: "Bieten Sie auch Trauerbegleitung für Kinder an?", a: "Ja, Leonie Vogt ist zertifizierte Trauerbegleiterin für Kinder und begleitet Kinder ab dem Vorschulalter." },
@@ -140,7 +141,7 @@ export default function FAQ() {
             return (
               <div key={cat.title} ref={ref}>
                 <div className="flex items-center gap-3 mb-6">
-                  <span className="text-2xl">{cat.icon}</span>
+                  <span className="text-2xl"><cat.Icon size={32} style={{ color: C.gold }} /></span>
                   <h2 className="text-2xl font-bold" style={{ color: C.navy, fontFamily: "'Playfair Display', serif" }}>{cat.title}</h2>
                 </div>
                 <div className="space-y-3">
@@ -158,7 +159,7 @@ export default function FAQ() {
           <h2 className="text-2xl font-bold mb-3" style={{ color: C.white, fontFamily: "'Playfair Display', serif" }}>Noch Fragen?</h2>
           <p className="text-base mb-6" style={{ color: "rgba(255,255,255,0.55)" }}>Rufen Sie uns einfach an, Wir sind 24 Stunden für Sie da.</p>
           <a href={`tel:${COMPANY.phoneTel}`} className="inline-flex items-center gap-2 px-8 py-4 rounded font-bold text-base transition-all hover:brightness-110" style={{ background: C.gold, color: C.navy }}>
-            📞 {COMPANY.phone}
+            <Phone size={16} className="inline-block mr-1.5" style={{ verticalAlign: "middle" }} />{COMPANY.phone}
           </a>
         </div>
       </section>

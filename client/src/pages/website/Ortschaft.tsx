@@ -4,6 +4,7 @@
  * Route: /bestatter/:ort
  */
 import { useEffect, useRef } from "react";
+import { Phone, Feather, Flame, TreePine, Waves, Heart, ClipboardList } from "lucide-react";
 import { Link, useParams } from "wouter";
 import Layout, { C } from "../../components/Layout";
 import { COMPANY, ASSETS } from "../../../../shared/company";
@@ -175,7 +176,7 @@ export default function Ortschaft() {
             {ort.description}
           </p>
           <a href={`tel:${COMPANY.phoneTel}`} className="inline-flex items-center gap-2 px-8 py-4 rounded font-bold text-base transition-all hover:brightness-110" style={{ background: C.gold, color: C.navy }}>
-            📞 {COMPANY.phone}, 24/7
+            <Phone size={16} className="inline-block mr-1.5" style={{ verticalAlign: "middle" }} />{COMPANY.phone}, 24/7
           </a>
         </div>
       </section>
@@ -215,18 +216,18 @@ export default function Ortschaft() {
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {[
-              { icon: "🕊️", title: "Erdbestattung", href: "/bestattungsarten/erdbestattung" },
-              { icon: "🔥", title: "Feuerbestattung", href: "/bestattungsarten/feuerbestattung" },
-              { icon: "🌲", title: "Baumbestattung (FriedWald®)", href: "/bestattungsarten/baumbestattung" },
-              { icon: "🌊", title: "Seebestattung", href: "/bestattungsarten/seebestattung" },
-              { icon: "💛", title: "Trauerbegleitung Kinder", href: "/trauerbegleitung" },
-              { icon: "📋", title: "Bestattungsvorsorge", href: "/vorsorge" },
+              { Icon: Feather, title: "Erdbestattung", href: "/bestattungsarten/erdbestattung" },
+              { Icon: Flame, title: "Feuerbestattung", href: "/bestattungsarten/feuerbestattung" },
+              { Icon: TreePine, title: "Baumbestattung (FriedWald®)", href: "/bestattungsarten/baumbestattung" },
+              { Icon: Waves, title: "Seebestattung", href: "/bestattungsarten/seebestattung" },
+              { Icon: Heart, title: "Trauerbegleitung Kinder", href: "/trauerbegleitung" },
+              { Icon: ClipboardList, title: "Bestattungsvorsorge", href: "/vorsorge" },
             ].map((s, i) => {
               const ref = useFadeIn(i * 60);
               return (
                 <Link key={s.title} href={s.href}>
                   <div ref={ref} className="flex items-center gap-3 p-4 rounded-xl cursor-pointer transition-all hover:-translate-y-0.5 hover:shadow-md" style={{ background: C.white, border: `1px solid ${C.cream}` }}>
-                    <span className="text-2xl">{s.icon}</span>
+                    <s.Icon size={20} style={{ color: C.gold, flexShrink: 0 }} />
                     <span className="text-sm font-semibold" style={{ color: C.navy }}>{s.title}</span>
                   </div>
                 </Link>
@@ -260,7 +261,7 @@ export default function Ortschaft() {
           <p className="text-base mb-6" style={{ color: C.stone }}>Wir sind 24 Stunden für Sie erreichbar, auch in {ort.name}.</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href={`tel:${COMPANY.phoneTel}`} className="inline-flex items-center gap-2 px-6 py-3 rounded font-semibold text-sm transition-all hover:brightness-110" style={{ background: C.gold, color: C.navy }}>
-              📞 Anrufen
+              <Phone size={16} className="inline-block mr-1.5" style={{ verticalAlign: "middle" }} /> Anrufen
             </a>
             <Link href="/kontakt">
               <span className="inline-flex items-center gap-2 px-6 py-3 rounded font-semibold text-sm cursor-pointer" style={{ background: C.navy, color: C.white }}>

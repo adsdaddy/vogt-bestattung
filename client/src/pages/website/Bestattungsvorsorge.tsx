@@ -7,6 +7,7 @@
  */
 import { useEffect, useRef } from "react";
 import { Link } from "wouter";
+import { ShieldCheck, ClipboardList, Heart, Lock } from "lucide-react";
 import Layout, { C } from "../../components/Layout";
 import { COMPANY, ASSETS } from "../../../../shared/company";
 import { LazyImg } from "../../components/LazyImg";
@@ -41,22 +42,22 @@ function useReveal(delay = 0) {
 // -- Data ---------------------------------------------------------------------
 const vorteile = [
   {
-    icon: "🛡️",
+    Icon: ShieldCheck,
     title: "Finanzielle Sicherheit",
     desc: "Ihre Familie wird vor unerwarteten Kosten geschützt. Die Vorsorge deckt alle Bestattungsleistungen ab, von der Beisetzung bis zur Grabpflege.",
   },
   {
-    icon: "📋",
+    Icon: ClipboardList,
     title: "Selbstbestimmt entscheiden",
     desc: "Sie legen heute fest, wie Ihre Bestattung aussehen soll, nach Ihren persönlichen Wünschen, ohne Kompromisse.",
   },
   {
-    icon: "💛",
+    Icon: Heart,
     title: "Entlastung für Angehörige",
     desc: "In einer emotional schweren Zeit müssen Ihre Liebsten keine schwierigen Entscheidungen unter Zeitdruck treffen.",
   },
   {
-    icon: "🔒",
+    Icon: Lock,
     title: "Treuhänderisch gesichert",
     desc: "Ihr Vorsorgekapital wird treuhänderisch verwaltet, sicher, zweckgebunden und unabhängig von der wirtschaftlichen Lage des Bestattungsunternehmens.",
   },
@@ -190,7 +191,7 @@ export default function Bestattungsvorsorge() {
                 ref={rCards[i]}
                 style={{ background: C.white, borderRadius: "1.25rem", padding: "2rem", border: `1px solid ${C.cream}`, boxShadow: "0 2px 16px rgba(13,27,42,0.05)" }}
               >
-                <div style={{ fontSize: "2rem", marginBottom: "1rem" }}>{v.icon}</div>
+                <div style={{ fontSize: "2rem", marginBottom: "1rem" }}><v.Icon size={28} style={{ color: C.gold }} /></div>
                 <h3 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 500, fontSize: "1.125rem", color: C.navy, marginBottom: "0.625rem" }}>{v.title}</h3>
                 <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.875rem", color: C.stone, lineHeight: 1.7 }}>{v.desc}</p>
               </div>

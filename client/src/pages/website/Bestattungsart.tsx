@@ -10,6 +10,7 @@ import Layout, { C } from "../../components/Layout";
 import { COMPANY, ASSETS } from "../../../../shared/company";
 import SEO, { breadcrumbSchema, faqSchema } from "../../components/SEO";
 import { LazyImg } from "../../components/LazyImg";
+import { Phone, Lock, ShieldCheck, Star, Heart as HeartIcon, Leaf, TreePine, Flame, Feather, Waves, Gem } from "lucide-react";
 
 // -- Reveal hook (Inline-Styles, kein CSS-Klassen-System) ---------------------
 function useReveal(delay = 0) {
@@ -61,7 +62,7 @@ const arten: Record<string, BestattungsartData> = {
     heroImg: ASSETS.bestattungAnonym,
     heroImg300w: ASSETS.bestattungAnonym300w,
     seoTitle: "Anonyme Bestattung Kirchheim Teck | Vogt Bestattungen",
-    icon: "🌿",
+    icon: "Leaf",
     color: "#2D6A4F",
     intro: "Eine anonyme Bestattung bedeutet nicht, dass der Abschied würdelos ist. Im Gegenteil: Wir gestalten jeden Abschied mit der gleichen Sorgfalt und Herzlichkeit, auch wenn kein Grabstein den Namen trägt.",
     description: [
@@ -103,7 +104,7 @@ const arten: Record<string, BestattungsartData> = {
     heroImg: ASSETS.bestattungBaum,
     heroImg300w: ASSETS.bestattungBaum300w,
     seoTitle: "Baumbestattung FriedWald BaumFrieden Kirchheim Teck | Vogt Bestattungen",
-    icon: "🌲",
+    icon: "TreePine",
     color: "#2D6A4F",
     intro: "Als Partner von FriedWald, RuheForst und BaumFrieden begleiten wir Sie bei der naturnahen Baumbestattung. Vier verschiedene Wege, einen persönlichen Erinnerungsort in der Natur zu schaffen.",
     description: [
@@ -148,7 +149,7 @@ const arten: Record<string, BestattungsartData> = {
     heroImg: ASSETS.bestattungEinaescherung,
     heroImg300w: ASSETS.bestattungEinaescherung300w,
     seoTitle: "Einäscherung Kremation Kirchheim Teck | Vogt Bestattungen",
-    icon: "🔥",
+    icon: "Flame",
     color: "#B45309",
     intro: "Die Einäscherung ist heute die häufigste Bestattungsform in Deutschland. Sie bietet maximale Flexibilität bei der Wahl des Beisetzungsortes und wir begleiten Sie durch jeden Schritt.",
     description: [
@@ -190,7 +191,7 @@ const arten: Record<string, BestattungsartData> = {
     heroImg: ASSETS.bestattungErd,
     heroImg300w: ASSETS.bestattungErd300w,
     seoTitle: "Erdbestattung Kirchheim Teck | Vogt Bestattungen",
-    icon: "🕊️",
+    icon: "Feather",
     color: "#0D1B2A",
     intro: "Die Erdbestattung ist die älteste und traditionellste Form der Bestattung. Wir begleiten Sie mit persönlichem Einsatz durch jeden Schritt, von der Überführung bis zur Trauerfeier.",
     description: [
@@ -232,7 +233,7 @@ const arten: Record<string, BestattungsartData> = {
     heroImg: ASSETS.bestattungFeuer,
     heroImg300w: ASSETS.bestattungFeuer300w,
     seoTitle: "Feuerbestattung Kirchheim Teck | Vogt Bestattungen",
-    icon: "🔥",
+    icon: "Flame",
     color: "#B45309",
     intro: "Die Feuerbestattung ist heute die häufigste Bestattungsform in Deutschland. Sie bietet Flexibilität, ist kostengünstiger als die Erdbestattung und ermöglicht vielfältige Beisetzungsoptionen.",
     description: [
@@ -276,7 +277,7 @@ const arten: Record<string, BestattungsartData> = {
     heroImg: ASSETS.bestattungSee,
     heroImg300w: ASSETS.bestattungSee300w,
     seoTitle: "Seebestattung Kirchheim Teck | Vogt Bestattungen",
-    icon: "🌊",
+    icon: "Waves",
     color: "#1E40AF",
     intro: "Die Seebestattung ist eine der romantischsten und symbolreichsten Abschiedsformen. Die Asche wird auf See verstreut, ein letzter Abschied auf dem Wasser, das so viele Menschen ihr Leben lang liebten.",
     description: [
@@ -319,7 +320,7 @@ const arten: Record<string, BestattungsartData> = {
     heroImg: ASSETS.diamantbestattung,
     heroImg300w: ASSETS.bestattungDiamant300w,
     seoTitle: "Diamantbestattung Kirchheim Teck | Vogt Bestattungen",
-    icon: "💎",
+    icon: "Gem",
     color: "#1E3A5F",
     intro: "Bei der Diamantbestattung wird der verbliebene Kohlenstoff der Asche Ihrer Liebsten nach der Einäscherung zu einem echten Diamanten gepresst, ein unvergängliches, einzigartiges Andenken, das Sie immer bei sich tragen können.",
     description: [
@@ -509,7 +510,7 @@ export default function Bestattungsart() {
                   href={`tel:${COMPANY.phoneTel}`}
                   style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "0.5rem", marginTop: "1.25rem", background: C.navy, color: "#F5F5F7", fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.875rem", padding: "0.875rem 1.25rem", borderRadius: "0.75rem", textDecoration: "none" }}
                 >
-                  📞 {COMPANY.phone}
+                  <Phone size={15} style={{ display: "inline", verticalAlign: "middle", marginRight: "0.375rem" }} />{COMPANY.phone}
                 </a>
                 <Link href="/kontakt">
                   <span style={{ display: "flex", alignItems: "center", justifyContent: "center", marginTop: "0.625rem", background: "transparent", color: C.navy, fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.8125rem", padding: "0.75rem 1.25rem", borderRadius: "0.75rem", border: `1px solid rgba(13,27,42,0.15)`, cursor: "pointer", textDecoration: "none" }}>
@@ -621,7 +622,7 @@ export default function Bestattungsart() {
                 href={`tel:${COMPANY.phoneTel}`}
                 style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "#DDAA2A", color: "#0D1B2A", fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.875rem", padding: "0.75rem 1.5rem", borderRadius: "9999px", textDecoration: "none" }}
               >
-                📞 Jetzt anrufen
+                <Phone size={15} style={{ display: "inline", verticalAlign: "middle", marginRight: "0.375rem" }} /> Jetzt anrufen
               </a>
               <a
                 href={COMPANY.whatsapp}
@@ -695,17 +696,13 @@ export default function Bestattungsart() {
           {/* Trust badges */}
           <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0.75rem", marginTop: "1.5rem" }}>
             {[
-              { icon: "🔒", label: "SSL-gesichert" },
-              { icon: "🛡️", label: "DSGVO-konform" },
-              { icon: "⭐", label: "5,0 / 24 Bewertungen" },
-              { icon: "heart-svg", label: "24/7 persönlich erreichbar" },
+              { Icon: Lock, label: "SSL-gesichert" },
+              { Icon: ShieldCheck, label: "DSGVO-konform" },
+              { Icon: Star, label: "5,0 / 24 Bewertungen" },
+              { Icon: HeartIcon, label: "24/7 persönlich erreichbar" },
             ].map(b => (
               <div key={b.label} style={{ display: "flex", alignItems: "center", gap: "0.375rem", padding: "0.375rem 0.875rem", borderRadius: "9999px", border: "1px solid rgba(13,27,42,0.12)", background: "rgba(13,27,42,0.03)" }}>
-                {b.icon === "heart-svg" ? (
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="#DDAA2A" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-              ) : (
-                <span style={{ fontSize: "0.8125rem" }}>{b.icon}</span>
-              )}
+                <b.Icon size={13} style={{ color: "#DDAA2A", flexShrink: 0 }} />
                 <span style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 400, fontSize: "0.6875rem", letterSpacing: "0.05em", color: "#6B7280" }}>{b.label}</span>
               </div>
             ))}

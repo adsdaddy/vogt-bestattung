@@ -5,6 +5,7 @@
  * Palette: Warm White + Navy + Gold + Forest Green
  */
 import { useEffect, useRef } from "react";
+import { Sprout, Globe, HeartHandshake } from "lucide-react";
 import { Link } from "wouter";
 import Layout from "../../components/Layout";
 import { ASSETS } from "../../../../shared/company";
@@ -196,23 +197,23 @@ export default function Nachhaltigkeit() {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "2rem" }}>
             {[
               {
-                icon: "🌱",
+                Icon: Sprout,
                 title: "Neues Leben",
                 text: "Jeder Baum, den wir pflanzen, ist ein Symbol für den Kreislauf des Lebens – ein neuer Anfang aus jedem Abschied.",
               },
               {
-                icon: "🌍",
+                Icon: Globe,
                 title: "Globale Wirkung",
                 text: "Durch Click-A-Tree entstehen Wälder in Regionen, wo Aufforstung am dringendsten gebraucht wird.",
               },
               {
-                icon: "💚",
+                Icon: HeartHandshake,
                 title: "Bewusste Entscheidung",
                 text: "Nachhaltigkeit ist für uns kein Trend, sondern eine Haltung – gegenüber der Natur und gegenüber den Menschen, die wir begleiten.",
               },
             ].map((item, i) => (
               <div key={i} style={{ textAlign: "center", padding: "1.5rem" }}>
-                <div style={{ fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)", marginBottom: "1rem" }}>{item.icon}</div>
+                <div style={{ marginBottom: "1rem" }}><item.Icon size={28} style={{ color: "#DDAA2A" }} /></div>
                 <h3 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "1.5rem", color: "#0D1B2A", marginBottom: "0.75rem" }}>
                   {item.title}
                 </h3>

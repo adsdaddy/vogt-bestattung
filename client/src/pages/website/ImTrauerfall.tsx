@@ -4,6 +4,7 @@
  * Content: Vollständig aus alter Website übernommen + erweitert
  */
 import { useEffect, useRef } from "react";
+import { Phone, Car, MessageCircle, ClipboardList, Feather, Heart } from "lucide-react";
 import { Link } from "wouter";
 import Layout, { C } from "../../components/Layout";
 import { COMPANY, ASSETS } from "../../../../shared/company";
@@ -37,12 +38,12 @@ function useFadeIn(delay = 0) {
 }
 
 const steps = [
-  { num: "01", title: "Sofort anrufen", desc: "Rufen Sie uns an, Wir sind 24 Stunden am Tag, 7 Tage die Woche für Sie erreichbar. Kein Anrufbeantworter, kein Callcenter, nur wir persönlich.", icon: "📞" },
-  { num: "02", title: "Wir kommen zu Ihnen", desc: "Wir übernehmen die Überführung des Verstorbenen, aus der Wohnung, dem Krankenhaus, dem Pflegeheim oder dem Ausland.", icon: "🚗" },
-  { num: "03", title: "Gemeinsame Planung", desc: "In einem persönlichen Gespräch planen wir gemeinsam den Abschied, nach Ihren Wünschen, Ihrer Kultur und Ihrem Budget.", icon: "💬" },
-  { num: "04", title: "Behörden & Formalitäten", desc: "Wir kümmern uns um alle Formalitäten: Sterbeurkunde, Benachrichtigung von Behörden, Krankenversicherung und mehr.", icon: "📋" },
-  { num: "05", title: "Trauerfeier gestalten", desc: "Ob kirchlich, weltlich oder ganz persönlich, wir gestalten eine Feier, die zu dem Menschen passt, der gegangen ist.", icon: "🕊️" },
-  { num: "06", title: "Nachsorge & Begleitung", desc: "Auch nach der Bestattung sind wir für Sie da, mit Trauerbegleitung, Beratung und einem offenen Ohr.", icon: "💛" },
+  { num: "01", title: "Sofort anrufen", desc: "Rufen Sie uns an, Wir sind 24 Stunden am Tag, 7 Tage die Woche für Sie erreichbar. Kein Anrufbeantworter, kein Callcenter, nur wir persönlich.", Icon: Phone },
+  { num: "02", title: "Wir kommen zu Ihnen", desc: "Wir übernehmen die Überführung des Verstorbenen, aus der Wohnung, dem Krankenhaus, dem Pflegeheim oder dem Ausland.", Icon: Car },
+  { num: "03", title: "Gemeinsame Planung", desc: "In einem persönlichen Gespräch planen wir gemeinsam den Abschied, nach Ihren Wünschen, Ihrer Kultur und Ihrem Budget.", Icon: MessageCircle },
+  { num: "04", title: "Behörden & Formalitäten", desc: "Wir kümmern uns um alle Formalitäten: Sterbeurkunde, Benachrichtigung von Behörden, Krankenversicherung und mehr.", Icon: ClipboardList },
+  { num: "05", title: "Trauerfeier gestalten", desc: "Ob kirchlich, weltlich oder ganz persönlich, wir gestalten eine Feier, die zu dem Menschen passt, der gegangen ist.", Icon: Feather },
+  { num: "06", title: "Nachsorge & Begleitung", desc: "Auch nach der Bestattung sind wir für Sie da, mit Trauerbegleitung, Beratung und einem offenen Ohr.", Icon: Heart },
 ];
 
 const checklist = [
@@ -117,7 +118,7 @@ export default function ImTrauerfall() {
             className="inline-flex items-center gap-2 px-8 py-4 rounded font-bold text-lg transition-all hover:brightness-110"
             style={{ background: C.gold, color: C.navy, fontFamily: "'Source Sans 3', sans-serif" }}
           >
-            📞 {COMPANY.phone}, 24/7
+            <Phone size={16} className="inline-block mr-1.5" style={{ verticalAlign: "middle" }} />{COMPANY.phone}, 24/7
           </a>
         </div>
       </section>
@@ -201,7 +202,9 @@ export default function ImTrauerfall() {
               return (
                 <div key={s.num} ref={ref} className="p-6 rounded-xl" style={{ background: C.white, border: `1px solid ${C.cream}`, boxShadow: "0 2px 8px rgba(0,0,0,0.05)" }}>
                   <div className="flex items-start gap-4">
-                    <div className="text-3xl">{s.icon}</div>
+                    <div className="flex items-center justify-center rounded-full flex-shrink-0" style={{ width: "2.5rem", height: "2.5rem", background: "rgba(221,170,42,0.1)" }}>
+                      <s.Icon size={18} style={{ color: C.gold }} />
+                    </div>
                     <div>
                       <div className="text-xs font-bold tracking-widest mb-1" style={{ color: C.gold }}>SCHRITT {s.num}</div>
                       <h3 className="text-lg font-bold mb-2" style={{ color: C.navy, fontFamily: "'Playfair Display', serif" }}>{s.title}</h3>
@@ -297,7 +300,7 @@ export default function ImTrauerfall() {
               Leonie Vogt steht Ihnen persönlich zur Seite, von der ersten Sekunde bis zum letzten Abschied und darüber hinaus.
             </p>
             <a href={`tel:${COMPANY.phoneTel}`} className="inline-flex items-center gap-2 px-6 py-3 rounded font-semibold text-sm transition-all hover:brightness-110" style={{ background: C.gold, color: C.navy }}>
-              📞 Jetzt anrufen
+              <Phone size={15} className="inline-block mr-1.5" style={{ verticalAlign: "middle" }} /> Jetzt anrufen
             </a>
           </div>
         </div>

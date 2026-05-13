@@ -12,6 +12,7 @@ import { COMPANY, ASSETS } from "../../../shared/company";
 import StickyMobileCTA from "./StickyMobileCTA";
 import SocialProofToast from "./SocialProofToast";
 import WhatsAppFloat from "./WhatsAppFloat";
+import { MapPin, Phone, Mail, Feather, Flame, TreePine, Sparkles, Waves, Leaf, Gem } from "lucide-react";
 
 export const C = {
   navy:       "#0D1B2A",
@@ -31,13 +32,13 @@ export const C = {
 };
 
 const bestattungsartenLinks = [
-  { href: "/bestattungsarten/erdbestattung",      label: "Erdbestattung",       icon: "🕊️" },
-  { href: "/bestattungsarten/feuerbestattung",    label: "Feuerbestattung",     icon: "🔥" },
-  { href: "/bestattungsarten/baumbestattung",     label: "Baumbestattung",      icon: "🌲" },
-  { href: "/bestattungsarten/einaescherung",      label: "Einäscherung",        icon: "✨" },
-  { href: "/bestattungsarten/seebestattung",      label: "Seebestattung",       icon: "🌊" },
-  { href: "/bestattungsarten/anonyme-bestattung", label: "Anonyme Bestattung",  icon: "🌿" },
-  { href: "/bestattungsarten/diamantbestattung",   label: "Diamantbestattung",    icon: "💎" },
+  { href: "/bestattungsarten/erdbestattung",      label: "Erdbestattung",       Icon: Feather },
+  { href: "/bestattungsarten/feuerbestattung",    label: "Feuerbestattung",     Icon: Flame },
+  { href: "/bestattungsarten/baumbestattung",     label: "Baumbestattung",      Icon: TreePine },
+  { href: "/bestattungsarten/einaescherung",      label: "Einäscherung",        Icon: Sparkles },
+  { href: "/bestattungsarten/seebestattung",      label: "Seebestattung",       Icon: Waves },
+  { href: "/bestattungsarten/anonyme-bestattung", label: "Anonyme Bestattung",  Icon: Leaf },
+  { href: "/bestattungsarten/diamantbestattung",   label: "Diamantbestattung",    Icon: Gem },
 ];
 
 const navLinks = [
@@ -104,13 +105,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
       {/* -- TOP BAR ------------------------------------------------------- */}
       <div className="hidden md:flex items-center justify-between px-8 py-2 text-xs" style={{ background: C.navy, color: "rgba(255,255,255,0.55)", fontFamily: "'DM Sans', sans-serif", letterSpacing: "0.02em" }}>
-        <span>📍 {COMPANY.address}, {COMPANY.postcode} {COMPANY.city}</span>
+        <span className="flex items-center gap-1.5"><MapPin size={12} style={{ flexShrink: 0 }} /> {COMPANY.address}, {COMPANY.postcode} {COMPANY.city}</span>
         <div className="flex items-center gap-6">
           <a href={`tel:${COMPANY.phoneTel}`} className="hover:text-white transition-colors" style={{ color: C.gold }}>
-            📞 {COMPANY.phone}
+            <Phone size={12} className="inline-block mr-1" style={{ verticalAlign: "middle" }} />{COMPANY.phone}
           </a>
           <a href={`mailto:${COMPANY.email}`} className="hover:text-white transition-colors">
-            ✉ {COMPANY.email}
+            <Mail size={12} className="inline-block mr-1" style={{ verticalAlign: "middle" }} />{COMPANY.email}
           </a>
           <a href={COMPANY.whatsapp} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors" style={{ color: C.greenLight }}>
             WhatsApp
@@ -188,6 +189,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                                 className="flex items-center gap-3 px-5 py-2.5 cursor-pointer hover:bg-amber-50 transition-colors"
                                 style={{ color: location === b.href ? C.gold : "rgba(13,27,42,0.75)", fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.8125rem" }}
                               >
+                                <b.Icon size={14} style={{ flexShrink: 0, opacity: 0.7 }} />
                                 {b.label}
                               </span>
                             </Link>
