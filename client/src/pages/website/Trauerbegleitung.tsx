@@ -187,36 +187,7 @@ Als zertifizierte Trauerbegleiterin für Kinder begleite ich Familien durch den 
             ))}
           </div>
 
-          {/* Termin + Ort */}
-          <div className="grid md:grid-cols-2 gap-8 mb-10">
-            <div className="luxury-card p-8 text-center scroll-scale-in hover-lift">
-              <div className="section-label mb-4">Wann</div>
-              <p
-                className="mb-1"
-                style={{ color: C.navy, fontFamily: "'Cormorant Garamond', serif", fontWeight: 500, fontSize: "1.4rem" }}
-              >
-                2. Freitag des Monats
-              </p>
-              <p className="text-sm mb-1" style={{ color: C.anthracite, fontFamily: "'DM Sans', sans-serif" }}>17:00 – 19:00 Uhr</p>
-              <div
-                className="text-xs px-3 py-1 rounded-full inline-block mt-2"
-                style={{ background: "rgba(221,170,42,0.12)", border: "1px solid rgba(221,170,42,0.3)", color: C.gold, fontFamily: "'DM Sans', sans-serif" }}
-              >
-                Aktueller Termin auf Anfrage
-              </div>
-            </div>
-            <div className="luxury-card p-8 text-center scroll-scale-in hover-lift">
-              <div className="section-label mb-4">Wo</div>
-              <p
-                className="mb-1"
-                style={{ color: C.navy, fontFamily: "'Cormorant Garamond', serif", fontWeight: 500, fontSize: "1.4rem" }}
-              >
-                Studio farbtastisch
-              </p>
-              <p className="text-sm mb-1" style={{ color: C.anthracite, fontFamily: "'DM Sans', sans-serif" }}>Kirchheimer Straße 83</p>
-              <p className="text-sm" style={{ color: C.stone, fontFamily: "'DM Sans', sans-serif" }}>73265 Dettingen unter Teck</p>
-            </div>
-          </div>
+          {/* Termin + Ort - TODO: Add when available */}
 
           <div className="rounded-2xl p-8 text-center scroll-fade-up" style={{ background: C.cream }}>
             <p className="text-base mb-2" style={{ color: C.anthracite, fontFamily: "'DM Sans', sans-serif" }}>
