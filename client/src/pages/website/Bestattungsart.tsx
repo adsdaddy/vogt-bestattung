@@ -698,7 +698,7 @@ export default function Bestattungsart() {
             {[
               { Icon: Lock, label: "SSL-gesichert" },
               { Icon: ShieldCheck, label: "DSGVO-konform" },
-              { Icon: Star, label: "5,0 / 24 Bewertungen" },
+              { Icon: Star, label: "5,0 / 31 Bewertungen" },
               { Icon: HeartIcon, label: "24/7 persönlich erreichbar" },
             ].map(b => (
               <div key={b.label} style={{ display: "flex", alignItems: "center", gap: "0.375rem", padding: "0.375rem 0.875rem", borderRadius: "9999px", border: "1px solid rgba(13,27,42,0.12)", background: "rgba(13,27,42,0.03)" }}>

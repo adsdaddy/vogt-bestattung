@@ -470,3 +470,7 @@
 ## Emoji Entfernung (Mai 2026)
 - [x] Alle Emojis auf der Website durch Lucide React Icons ersetzen (Layout, ImTrauerfall, Bestattungsart, Bestattungsvorsorge, FAQ, Nachhaltigkeit, Ortschaft)
 - [x] Fix: /im-trauerfall – weißer Text auf hellem Hintergrund (Cream-Hintergrund), Kontrast nicht lesbar
+
+## Google Bewertungen Update (Mai 2026)
+- [x] Bewertungsanzahl von 24 auf 31 aktualisieren (Home.tsx, Bestattungsart.tsx, index.html)
+- [x] 7 neue Bewertungen in Bewertungen.tsx eintragen (Timo Katolla + 6 weitere neue – Platzhalter bis echte Namen vorliegen)

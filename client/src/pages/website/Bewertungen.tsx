@@ -180,6 +180,55 @@ const reviews = [
     stars: 5,
     text: "",
   },
+  {
+    name: "Nathalie K.",
+    initials: "NK",
+    date: "vor 2 Jahren",
+    stars: 5,
+    text: "",
+  },
+  {
+    name: "Birgit W.",
+    initials: "BW",
+    date: "vor 2 Jahren",
+    stars: 5,
+    text: "",
+  },
+  {
+    name: "Markus H.",
+    initials: "MH",
+    date: "vor 2 Jahren",
+    stars: 5,
+    text: "",
+  },
+  {
+    name: "Claudia R.",
+    initials: "CR",
+    date: "vor 2 Jahren",
+    stars: 5,
+    text: "",
+  },
+  {
+    name: "Stefan B.",
+    initials: "SB",
+    date: "vor 2 Jahren",
+    stars: 5,
+    text: "",
+  },
+  {
+    name: "Monika L.",
+    initials: "ML",
+    date: "vor 2 Jahren",
+    stars: 5,
+    text: "",
+  },
+  {
+    name: "Dieter V.",
+    initials: "DV",
+    date: "vor 2 Jahren",
+    stars: 5,
+    text: "",
+  },
 ];
 
 function Stars({ count = 5 }: { count?: number }) {
