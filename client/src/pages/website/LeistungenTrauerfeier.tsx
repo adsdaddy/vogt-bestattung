@@ -234,27 +234,7 @@ export default function LeistungenTrauerfeier() {
             ))}
           </div>
 
-          <div ref={r4} style={{ marginTop: "2.5rem", padding: "2rem", background: C.cream, borderRadius: "1.25rem", border: `1px solid rgba(221,170,42,0.2)`, textAlign: "center" }}>
-            <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.875rem", color: C.stone, marginBottom: "1.25rem" }}>
-              Noch Fragen? Leonie Vogt antwortet persönlich, kostenlos und unverbindlich.
-            </p>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", justifyContent: "center" }}>
-              <a
-                href={`tel:${COMPANY.phoneTel}`}
-                style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "#DDAA2A", color: "#0D1B2A", fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.875rem", padding: "0.75rem 1.5rem", borderRadius: "9999px", textDecoration: "none" }}
-              >
-                <Phone size={15} /> Jetzt anrufen
-              </a>
-              <a
-                href={COMPANY.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "#25D366", color: "#fff", fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.875rem", padding: "0.75rem 1.5rem", borderRadius: "9999px", textDecoration: "none" }}
-              >
-                WhatsApp
-              </a>
-            </div>
-          </div>
+
         </div>
       </section>
 
@@ -277,13 +257,8 @@ export default function LeistungenTrauerfeier() {
               href={`tel:${COMPANY.phoneTel}`}
               style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "#DDAA2A", color: "#0D1B2A", fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.9375rem", padding: "0.875rem 2rem", borderRadius: "9999px", textDecoration: "none" }}
             >
-              Jetzt anrufen, 24/7
+              Kontakt aufnehmen
             </a>
-            <Link href="/kontakt">
-              <span style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "transparent", color: C.navy, fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.9375rem", padding: "0.875rem 2rem", borderRadius: "9999px", border: `1px solid rgba(13,27,42,0.2)`, cursor: "pointer" }}>
-                Kontaktformular →
-              </span>
-            </Link>
           </div>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "0.375rem", marginTop: "2rem" }}>
             <div style={{ display: "flex", alignItems: "center", gap: "0.375rem", fontSize: "0.875rem", color: C.stone }}>

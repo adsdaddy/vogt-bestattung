@@ -137,10 +137,10 @@ export default function LeistungenTrauerrede() {
             style={{ width: "4.5rem", height: "4.5rem", borderRadius: "9999px", objectFit: "cover", objectPosition: "top", border: `2px solid #DDAA2A`, margin: "0 auto 1.25rem", display: "block" }}
           />
           <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)", color: C.white, marginBottom: "0.75rem", lineHeight: 1.15 }}>
-            Anfrage Trauerrede
+            Fragen zur Trauerrede?
           </h2>
           <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: "rgba(255,255,255,0.85)", lineHeight: 1.75, marginBottom: "2rem" }}>
-            Kontaktieren Sie mich für eine persönliche Begleitung durch Seelenklang_Worte.
+            Worte, die das Wesen eines Menschen widerspiegeln und den Abschied lebendig werden lassen.
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", justifyContent: "center" }}>
             <a
