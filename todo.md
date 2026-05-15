@@ -8,6 +8,8 @@
 - [x] Redesign Bestattungsvorsorge.tsx to editorial CSS system (remove useFadeIn JS hooks)
 - [x] Redesign Bestattungsart.tsx to editorial CSS system
 - [x] Write vitest for contact form backend procedure (contact.submit) — 5/5 tests passing
+- [x] Complete design refactor for all 6 Leistungen (Services) pages with full-width parallax hero sections
+- [x] Fix syntax errors in LeistungenTrauerrede, LeistungenTrauerfeier, LeistungenTrauerbegleitung
 - [x] Save final checkpoint
 
 ## Still Waiting
