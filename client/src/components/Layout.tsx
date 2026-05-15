@@ -31,20 +31,19 @@ export const C = {
   greenLight: "#52B788",
 };
 
-const bestattungsartenLinks = [
-  { href: "/bestattungsarten/erdbestattung",      label: "Erdbestattung",       Icon: Feather },
-  { href: "/bestattungsarten/feuerbestattung",    label: "Feuerbestattung",     Icon: Flame },
-  { href: "/bestattungsarten/baumbestattung",     label: "Baumbestattung",      Icon: TreePine },
-  { href: "/bestattungsarten/einaescherung",      label: "Einäscherung",        Icon: Sparkles },
-  { href: "/bestattungsarten/seebestattung",      label: "Seebestattung",       Icon: Waves },
-  { href: "/bestattungsarten/anonyme-bestattung", label: "Anonyme Bestattung",  Icon: Leaf },
-  { href: "/bestattungsarten/diamantbestattung",   label: "Diamantbestattung",    Icon: Gem },
+const leistungenLinks = [
+  { href: "/leistungen/bestattung",       label: "Bestattung",       Icon: Feather },
+  { href: "/leistungen/vorsorge",         label: "Vorsorge",         Icon: Flame },
+  { href: "/leistungen/ueberfuehrung",    label: "Überführung",      Icon: TreePine },
+  { href: "/leistungen/trauerfeier",      label: "Trauerfeier",      Icon: Sparkles },
+  { href: "/leistungen/trauerrede",       label: "Trauerrede",       Icon: Waves },
+  { href: "/leistungen/trauerbegleitung", label: "Trauerbegleitung", Icon: Leaf },
 ];
 
 const navLinks = [
-  { href: "/bestattungsarten",    label: "Leistungen", hasDropdown: true },
+  { href: "/leistungen",          label: "Leistungen", hasDropdown: true },
   { href: "/im-trauerfall",       label: "Informationen" },
-  { href: "/ueber-mich",           label: "Über uns" },
+  { href: "/ueber-mich",          label: "Über uns" },
   { href: "/kontakt",             label: "Kontakt" },
 ];
 
@@ -94,7 +93,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     return () => document.removeEventListener("mousedown", handler);
   }, []);
 
-  const isLeistungenActive = location.startsWith("/bestattungsarten");
+  const isLeistungenActive = location.startsWith("/leistungen");
   const isMoreActive = moreLinks.some(l => location === l.href);
 
   return (
@@ -181,14 +180,14 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                         }}
                         onMouseLeave={() => setDropdownOpen(false)}
                       >
-                        <Link href="/bestattungsarten">
+                        <Link href="/leistungen">
                           <span className="flex items-center justify-between px-5 py-3.5 cursor-pointer hover:bg-amber-50 transition-colors" style={{ borderBottom: `1px solid rgba(221,170,42,0.12)` }}>
-                            <span style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.625rem", letterSpacing: "0.2em", textTransform: "uppercase", color: C.gold }}>Alle Bestattungsarten</span>
+                            <span style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.625rem", letterSpacing: "0.2em", textTransform: "uppercase", color: C.gold }}>Alle Leistungen</span>
                             <span style={{ color: C.gold, fontSize: "0.75rem" }}>&#8594;</span>
                           </span>
                         </Link>
                         <div className="py-2">
-                          {bestattungsartenLinks.map(b => (
+                          {leistungenLinks.map(b => (
                             <Link key={b.href} href={b.href}>
                               <span
                                 className="flex items-center gap-3 px-5 py-2.5 cursor-pointer hover:bg-amber-50 transition-colors"
@@ -304,7 +303,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 </Link>
                 {l.hasDropdown && (
                   <div className="ml-4 flex flex-col gap-0.5 mb-1">
-                    {bestattungsartenLinks.map(b => (
+                    {leistungenLinks.map(b => (
                       <Link key={b.href} href={b.href}>
                         <span
                           className="block px-4 py-2 rounded text-xs cursor-pointer transition-colors"
