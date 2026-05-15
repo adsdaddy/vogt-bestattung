@@ -10,7 +10,7 @@ import Layout, { C } from "../../components/Layout";
 import { COMPANY, ASSETS } from "../../../../shared/company";
 import SEO, { breadcrumbSchema, faqSchema } from "../../components/SEO";
 import { LazyImg } from "../../components/LazyImg";
-import { Phone, Lock, ShieldCheck, Star, Heart as HeartIcon, Leaf, TreePine, Flame, Feather, Waves, Gem } from "lucide-react";
+import { Phone, Star, Heart as HeartIcon, Leaf, TreePine, Flame, Feather, Waves, Gem } from "lucide-react";
 
 // -- Reveal hook (Inline-Styles, kein CSS-Klassen-System) ---------------------
 function useReveal(delay = 0) {
@@ -664,19 +664,17 @@ export default function Bestattungsart() {
           <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: C.stone, marginTop: "1.25rem" }}>
             Kostenlose Erstberatung · Kein Anrufbeantworter · Persönlich
           </p>
-          {/* Trust badges */}
-          <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0.75rem", marginTop: "1.5rem" }}>
-            {[
-              { Icon: Lock, label: "SSL-gesichert" },
-              { Icon: ShieldCheck, label: "DSGVO-konform" },
-              { Icon: Star, label: "5,0 / 31 Bewertungen" },
-              { Icon: HeartIcon, label: "24/7 persönlich erreichbar" },
-            ].map(b => (
-              <div key={b.label} style={{ display: "flex", alignItems: "center", gap: "0.375rem", padding: "0.375rem 0.875rem", borderRadius: "9999px", border: "1px solid rgba(13,27,42,0.12)", background: "rgba(13,27,42,0.03)" }}>
-                <b.Icon size={13} style={{ color: "#DDAA2A", flexShrink: 0 }} />
-                <span style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 400, fontSize: "0.6875rem", letterSpacing: "0.05em", color: "#6B7280" }}>{b.label}</span>
+          {/* Trust badge: 5.0 Google Rating */}
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "0.375rem", marginTop: "1.5rem" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "0.375rem", fontSize: "0.875rem", color: C.stone }}>
+              <div style={{ display: "flex", gap: "0.125rem" }}>
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} size={14} fill={C.gold} stroke={C.gold} />
+                ))}
               </div>
-            ))}
+              <span style={{ fontWeight: 600, color: C.navy }}>5.0</span>
+              <span>Google Bewertung</span>
+            </div>
           </div>
         </div>
       </section>

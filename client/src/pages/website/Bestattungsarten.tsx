@@ -9,6 +9,7 @@ import Layout, { C } from "../../components/Layout";
 import { COMPANY, ASSETS } from "../../../../shared/company";
 import SEO, { breadcrumbSchema } from "../../components/SEO";
 import { useImgLoad } from "../../hooks/useImgLoad";
+import { Star } from "lucide-react";
 
 const arten = [
   {
@@ -216,6 +217,17 @@ export default function Bestattungsarten() {
             <Link href="/kontakt">
               <span className="btn-ghost-light cursor-pointer">Kontaktformular</span>
             </Link>
+          </div>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "0.375rem", marginTop: "1.5rem" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "0.375rem", fontSize: "0.875rem" }}>
+              <div style={{ display: "flex", gap: "0.125rem" }}>
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} size={14} fill={C.gold} stroke={C.gold} />
+                ))}
+              </div>
+              <span style={{ fontWeight: 600, color: C.white }}>5.0</span>
+              <span style={{ color: "rgba(255,255,255,0.65)" }}>Google Bewertung</span>
+            </div>
           </div>
         </div>
       </section>

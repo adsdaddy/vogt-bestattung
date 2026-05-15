@@ -515,3 +515,12 @@
 - [ ] Verify no TypeScript errors or console warnings
 - [ ] Check mobile responsiveness of all updated pages
 - [ ] Verify all links and CTAs are functional
+
+
+## Trust Element Updates (Mai 2026)
+- [ ] Replace SSL/DSGVO badges with 5.0 Google rating in CTA sections
+  - Bestattungsart.tsx
+  - Bestattungsarten.tsx
+  - LeistungenBestattung.tsx
+  - LeistungenVorsorge.tsx
+  - LeistungenTrauerfeier.tsx
