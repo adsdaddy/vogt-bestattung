@@ -487,7 +487,10 @@ export default function Home() {
           {/* Overline */}
           <div className="flex items-center gap-3 mb-10 animate-hero">
             <div style={{ width: "2.5rem", height: "1px", background: C.gold }} />
-            <span className="section-label" style={{ color: "rgba(221,170,42,0.7)" }}>Bestattungsunternehmen · Dettingen unter Teck & Umgebung</span>
+            <span className="section-label" style={{ color: "rgba(221,170,42,0.7)" }}>
+              Bestattungsunternehmen<br />
+              Dettingen unter Teck &amp; Umgebung
+            </span>
           </div>
 
           {/* Display heading */}
