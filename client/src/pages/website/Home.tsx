@@ -451,10 +451,10 @@ export default function Home() {
             className="absolute inset-0 w-full h-full object-cover hidden md:block"
             style={{ opacity: 0.14, pointerEvents: "none" }}
           />
-        {/* Mobile gradient: dark on left (text readable), lighter on right (portrait visible) */}
+        {/* Mobile gradient: strong dark on left for text, lighter on right for portrait */}
         <div
           className="absolute inset-0 md:hidden"
-          style={{ background: "linear-gradient(to right, rgba(13,27,42,0.92) 0%, rgba(13,27,42,0.75) 40%, rgba(13,27,42,0.35) 70%, rgba(13,27,42,0.10) 100%)" }}
+          style={{ background: "linear-gradient(to right, rgba(13,27,42,0.97) 0%, rgba(13,27,42,0.90) 45%, rgba(13,27,42,0.55) 70%, rgba(13,27,42,0.20) 100%)" }}
           aria-hidden="true"
         />
         {/* Desktop gradient */}
@@ -520,6 +520,30 @@ export default function Home() {
             <Link href="/im-trauerfall">
               <span className="btn-ghost-light cursor-pointer">Im Trauerfall</span>
             </Link>
+          </div>
+
+          {/* Trust badges */}
+          <div className="flex flex-wrap gap-2 mt-5 animate-hero-delay-2">
+            {/* Google Rating */}
+            <a
+              href="https://g.page/r/vogt-bestattungen/review"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full"
+              style={{ background: "rgba(255,255,255,0.10)", border: "1px solid rgba(255,255,255,0.18)", backdropFilter: "blur(8px)", textDecoration: "none" }}
+              aria-label="Google Bewertung 5.0"
+            >
+              <span style={{ fontSize: "0.75rem" }}>⭐⭐⭐⭐⭐</span>
+              <span style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.75rem", color: "rgba(245,245,247,0.90)", letterSpacing: "0.01em" }}>5,0 Google</span>
+            </a>
+            {/* Überregional */}
+            <div
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full"
+              style={{ background: "rgba(255,255,255,0.10)", border: "1px solid rgba(255,255,255,0.18)", backdropFilter: "blur(8px)" }}
+            >
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(221,170,42,0.9)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <span style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.75rem", color: "rgba(245,245,247,0.90)", letterSpacing: "0.01em" }}>Überregional tätig</span>
+            </div>
           </div>
         </div>
 
