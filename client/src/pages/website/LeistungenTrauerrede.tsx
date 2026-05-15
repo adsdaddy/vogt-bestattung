@@ -52,33 +52,27 @@ export default function LeistungenTrauerrede() {
       {/* -- HERO SECTION ---------------------------------------------------- */}
       <section
         style={{
-          background: `linear-gradient(135deg, ${C.navy} 0%, ${C.navyLight} 100%)`,
-          padding: "6rem 1.5rem",
           position: "relative",
           overflow: "hidden",
+          minHeight: "60vh",
+          backgroundImage: `url(${ASSETS.leistungenTrauerrede})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundAttachment: "fixed",
         }}
       >
-        <div style={{ maxWidth: "72rem", margin: "0 auto" }}>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "3rem", alignItems: "center" }}>
-            <div ref={r1}>
-              <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(221,170,42,0.8)", marginBottom: "1rem" }}>
-                Unsere Leistungen
-              </p>
-              <h1 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(2.5rem, 5vw, 3.5rem)", color: C.white, lineHeight: 1.1, marginBottom: "1.25rem" }}>
-                Trauerrede
-              </h1>
-              <p style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "1.5rem", color: C.gold, fontStyle: "italic", lineHeight: 1.4 }}>
-                Persönliche Worte für einen würdevollen Abschied
-              </p>
-            </div>
-
-            <div style={{ borderRadius: "1rem", overflow: "hidden", aspectRatio: "16/9" }}>
-              <LazyImg
-                src={ASSETS.leistungenTrauerrede}
-                alt="Trauerrede - VOGT Bestattungen"
-                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
-              />
-            </div>
+        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(135deg, rgba(13,27,42,0.85) 0%, rgba(13,27,42,0.65) 100%)" }} />
+        <div style={{ position: "relative", zIndex: 10, maxWidth: "56rem", margin: "0 auto", padding: "6rem 1.5rem 5rem", textAlign: "center" }}>
+          <div ref={r1}>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(221,170,42,0.8)", marginBottom: "1rem" }}>
+              Unsere Leistungen
+            </p>
+            <h1 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(2.5rem, 5vw, 3.5rem)", color: C.white, lineHeight: 1.1, marginBottom: "1.25rem" }}>
+              Trauerrede
+            </h1>
+            <p style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "1.5rem", color: C.gold, fontStyle: "italic", lineHeight: 1.4 }}>
+              Persönliche Worte für einen würdevollen Abschied
+            </p>
           </div>
         </div>
       </section>
