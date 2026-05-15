@@ -43,7 +43,7 @@ const leistungenLinks = [
 const navLinks = [
   { href: "/leistungen",          label: "Leistungen", hasDropdown: true },
   { href: "/informationen",       label: "Informationen" },
-  { href: "/ueber-mich",          label: "Über uns", hasDropdown: true },
+  { href: "/ueber-mich",          label: "Über mich", hasDropdown: true },
   { href: "/kontakt",             label: "Kontakt" },
 ];
 
@@ -200,10 +200,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                           {leistungenLinks.map(b => (
                             <Link key={b.href} href={b.href}>
                               <span
-                                className="flex items-center gap-3 px-5 py-2.5 cursor-pointer hover:bg-amber-50 transition-colors"
+                                className="flex items-center px-5 py-2.5 cursor-pointer hover:bg-amber-50 transition-colors"
                                 style={{ color: location === b.href ? C.gold : "rgba(13,27,42,0.75)", fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.8125rem" }}
                               >
-                                <b.Icon size={14} style={{ flexShrink: 0, opacity: 0.7 }} />
                                 {b.label}
                               </span>
                             </Link>
@@ -375,7 +374,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </p>
         </div>
 
-        <div className="max-w-6xl mx-auto px-6 md:px-10 py-14 grid md:grid-cols-4 gap-10">
+        <div className="max-w-6xl mx-auto px-6 md:px-10 py-14 grid md:grid-cols-5 gap-8">
           {/* Brand */}
           <div className="md:col-span-1">
             <div className="flex items-center gap-2 mb-4">
@@ -404,6 +403,28 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 ["Bestattungsvorsorge", "/bestattungsvorsorge"],
                 ["Trauerbegleitung", "/trauerbegleitung"],
                 ["FAQ", "/faq"],
+              ].map(([label, href]) => (
+                <li key={href}>
+                  <Link href={href}>
+                    <span className="text-sm hover:text-white transition-colors cursor-pointer" style={{ color: "rgba(255,255,255,0.72)" }}>{label}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Bestattungsarten */}
+          <div>
+            <h3 className="text-sm font-semibold tracking-wider uppercase mb-4" style={{ color: C.gold }}>Bestattungsarten</h3>
+            <ul className="space-y-2">
+              {[
+                ["Erdbestattung", "/bestattungsarten/erdbestattung"],
+                ["Feuerbestattung", "/bestattungsarten/feuerbestattung"],
+                ["Baumbestattung", "/bestattungsarten/baumbestattung"],
+                ["Ein\u00e4scherung", "/bestattungsarten/einaescherung"],
+                ["Seebestattung", "/bestattungsarten/seebestattung"],
+                ["Anonyme Bestattung", "/bestattungsarten/anonyme-bestattung"],
+                ["Diamantbestattung", "/bestattungsarten/diamantbestattung"],
               ].map(([label, href]) => (
                 <li key={href}>
                   <Link href={href}>
