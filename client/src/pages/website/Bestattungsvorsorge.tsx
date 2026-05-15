@@ -282,9 +282,9 @@ export default function Bestattungsvorsorge() {
             <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
               <a
                 href={`tel:${COMPANY.phoneTel}`}
-                style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "#DDAA2A", color: "#0D1B2A", fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.9375rem", padding: "0.875rem 2rem", borderRadius: "9999px", textDecoration: "none" }}
+                className="btn-gold"
               >
-                {COMPANY.phone}
+                Jetzt anrufen, 24/7
               </a>
               <Link href="/kontakt">
                 <span style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "transparent", color: C.navy, fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.9375rem", padding: "0.875rem 2rem", borderRadius: "9999px", border: `1px solid rgba(13,27,42,0.2)`, cursor: "pointer" }}>

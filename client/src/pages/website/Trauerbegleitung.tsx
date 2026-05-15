@@ -127,9 +127,9 @@ export default function Trauerbegleitung() {
             </p>
             <a
               href={`tel:${COMPANY.phoneTel}`}
-              className="btn-ghost-dark"
+              className="btn-gold"
             >
-              Erstes Gespräch vereinbaren
+              Jetzt anrufen, 24/7
             </a>
           </div>
         </div>

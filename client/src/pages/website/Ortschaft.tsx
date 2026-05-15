@@ -267,8 +267,8 @@ export default function Ortschaft() {
           <h2 className="text-2xl font-bold mb-3" style={{ color: C.navy, fontFamily: "'Playfair Display', serif" }}>Jetzt Kontakt aufnehmen</h2>
           <p className="text-base mb-6" style={{ color: C.stone }}>Wir sind 24 Stunden für Sie erreichbar, auch in {ort.name}.</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href={`tel:${COMPANY.phoneTel}`} className="inline-flex items-center gap-2 px-6 py-3 rounded font-semibold text-sm transition-all hover:brightness-110" style={{ background: C.gold, color: C.navy }}>
-              <Phone size={16} className="inline-block mr-1.5" style={{ verticalAlign: "middle" }} /> Anrufen
+            <a href={`tel:${COMPANY.phoneTel}`} className="btn-gold">
+              Jetzt anrufen, 24/7
             </a>
             <Link href="/kontakt">
               <span className="inline-flex items-center gap-2 px-6 py-3 rounded font-semibold text-sm cursor-pointer" style={{ background: C.navy, color: C.white }}>

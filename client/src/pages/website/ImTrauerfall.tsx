@@ -126,10 +126,9 @@ export default function ImTrauerfall() {
           </p>
           <a
             href={`tel:${COMPANY.phoneTel}`}
-            className="inline-flex items-center gap-2 px-8 py-4 rounded font-bold text-lg transition-all hover:brightness-110"
-            style={{ background: C.gold, color: C.navy, fontFamily: "'DM Sans', sans-serif" }}
+            className="btn-gold"
           >
-            <Phone size={16} className="inline-block mr-1.5" style={{ verticalAlign: "middle" }} />{COMPANY.phone}, 24/7
+            Jetzt anrufen, 24/7
           </a>
         </div>
       </section>
@@ -310,8 +309,8 @@ export default function ImTrauerfall() {
             <p className="text-base leading-relaxed mb-6" style={{ color: "rgba(255,255,255,0.6)" }}>
               Leonie Vogt steht Ihnen persönlich zur Seite, von der ersten Sekunde bis zum letzten Abschied und darüber hinaus.
             </p>
-            <a href={`tel:${COMPANY.phoneTel}`} className="inline-flex items-center gap-2 px-6 py-3 rounded font-semibold text-sm transition-all hover:brightness-110" style={{ background: C.gold, color: C.navy }}>
-              <Phone size={15} className="inline-block mr-1.5" style={{ verticalAlign: "middle" }} /> Jetzt anrufen
+            <a href={`tel:${COMPANY.phoneTel}`} className="btn-gold">
+              Jetzt anrufen, 24/7
             </a>
           </div>
         </div>

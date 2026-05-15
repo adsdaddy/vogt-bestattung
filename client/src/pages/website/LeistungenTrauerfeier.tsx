@@ -154,9 +154,9 @@ export default function LeistungenTrauerfeier() {
 
               <a
                 href={`tel:${COMPANY.phoneTel}`}
-                style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "0.5rem", marginTop: "1.5rem", background: C.navy, color: "#F5F5F7", fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.875rem", padding: "0.875rem 1.5rem", borderRadius: "0.75rem", textDecoration: "none" }}
+                className="btn-gold"
               >
-                <Phone size={15} />{COMPANY.phone}
+                Jetzt anrufen, 24/7
               </a>
               <Link href="/kontakt">
                 <span style={{ display: "flex", alignItems: "center", justifyContent: "center", marginTop: "0.625rem", background: "transparent", color: C.navy, fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.8125rem", padding: "0.75rem 1.5rem", borderRadius: "0.75rem", border: `1px solid rgba(13,27,42,0.15)`, cursor: "pointer", textDecoration: "none" }}>
@@ -256,9 +256,9 @@ export default function LeistungenTrauerfeier() {
           <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", justifyContent: "center" }}>
             <a
               href={`tel:${COMPANY.phoneTel}`}
-              style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "#DDAA2A", color: "#0D1B2A", fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.9375rem", padding: "0.875rem 2rem", borderRadius: "9999px", textDecoration: "none" }}
+              className="btn-gold"
             >
-              Kontakt aufnehmen
+              Jetzt anrufen, 24/7
             </a>
           </div>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "0.375rem", marginTop: "2rem" }}>

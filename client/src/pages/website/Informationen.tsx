@@ -255,9 +255,9 @@ export default function Informationen() {
           </p>
           <a
             href={`tel:${COMPANY.phoneTel}`}
-            style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "1.5rem", color: C.gold, textDecoration: "none", display: "inline-block" }}
+            className="btn-gold"
           >
-            Tel: {COMPANY.phone}
+            Jetzt anrufen, 24/7
           </a>
         </div>
       </section>

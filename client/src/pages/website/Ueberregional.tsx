@@ -92,9 +92,9 @@ export default function Ueberregional() {
           </p>
           <a
             href={`tel:${COMPANY.phoneTel}`}
-            style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "#DDAA2A", color: "#0D1B2A", fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.9375rem", padding: "0.875rem 2rem", borderRadius: "9999px", textDecoration: "none" }}
+            className="btn-gold"
           >
-            <Phone size={16} style={{ verticalAlign: "middle" }} /> {COMPANY.phone}, 24/7
+            Jetzt anrufen, 24/7
           </a>
         </div>
       </section>
@@ -202,9 +202,9 @@ export default function Ueberregional() {
           </p>
           <a
             href={`tel:${COMPANY.phoneTel}`}
-            style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: C.gold, color: C.navy, fontFamily: "'DM Sans', sans-serif", fontWeight: 700, fontSize: "1.125rem", padding: "1rem 2.5rem", borderRadius: "9999px", textDecoration: "none" }}
+            className="btn-gold"
           >
-            <Phone size={18} /> {COMPANY.phone}
+            Jetzt anrufen, 24/7
           </a>
         </div>
       </section>
