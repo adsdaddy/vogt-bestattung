@@ -570,5 +570,5 @@
 - [ ] Verify all pages match HTML templates 100% exactly
 
 ## Startseite Fixes (Mai 2026)
-- [ ] Replace Bestattungsarten card images with hero images (all 7 cards + 4-image collage)
-- [ ] Fix Hero-Bild auf Startseite nicht sichtbar auf Mobile
+- [x] Replace Bestattungsarten card images with hero images (all 7 cards + 4-image collage)
+- [x] Fix Hero-Bild auf Startseite nicht sichtbar auf Mobile
