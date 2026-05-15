@@ -132,7 +132,7 @@ export default function ImTrauerfall() {
               Wenn ein Mensch verstirbt
             </h2>
             <p className="text-base leading-relaxed max-w-2xl mx-auto" style={{ color: C.stone }}>
-              Wenn ein Mensch im eigenen Zuhause verstirbt, stellt Sie das vor eine schwierige und belastende Situation.
+              Wenn ein Mensch verstirbt, stellt Sie das vor eine schwierige und belastende Situation.
               In solch einem Moment sind Papiere und Prozeduren das letzte, das Ihnen in den Kopf kommt.
               Deshalb möchten wir Ihnen bereits im Vorfeld ein paar wichtige Hinweise mitgeben.
             </p>
@@ -175,7 +175,7 @@ export default function ImTrauerfall() {
                 "Verstorbene dürfen nach gesetzlicher Regelung in Baden-Württemberg bis zu 36 Stunden zu Hause bleiben.",
                 "Danach müssen sie vom Bestatter in geeignete Räumlichkeiten beim Bestattungsinstitut oder auf dem Friedhof überführt werden.",
                 "Die Bestattung darf frühestens nach 48 Stunden erfolgen.",
-                "Die Bestattung soll spätestens vier Werktage nach Todeseintritt erfolgt sein (mit Genehmigung bis zu sechs Tage).",
+                "Die Bestattung soll spätestens 6 - 10 Werktage nach Todeseintritt erfolgt sein (Genehmigungen für Verlängerung möglich).",
               ].map((item, i) => (
                 <div key={i} className="flex items-start gap-3">
                   <span style={{ color: C.gold, marginTop: "2px", flexShrink: 0 }}>✦</span>
