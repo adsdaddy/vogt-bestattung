@@ -372,9 +372,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </p>
         </div>
 
-        <div className="max-w-6xl mx-auto px-6 md:px-10 py-14 grid md:grid-cols-5 gap-8">
+        <div className="max-w-6xl mx-auto px-6 md:px-10 py-14 grid grid-cols-2 md:grid-cols-6 gap-8">
           {/* Brand */}
-          <div className="md:col-span-1">
+          <div className="col-span-2 md:col-span-1">
             <div className="flex items-center gap-2 mb-4">
               <img src={ASSETS.logoHeartSmall} alt="VOGT Bestattungen" className="h-12 w-auto object-contain" width={48} height={48} loading="lazy" />
             </div>
@@ -384,10 +384,31 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <div className="flex flex-col gap-1 text-xs" style={{ color: "rgba(255,255,255,0.78)" }}>
               {COMPANY.certifications.map(c => (
                 <span key={c} className="flex items-center gap-1.5">
-                  <span style={{ color: C.gold }} aria-hidden="true">✦</span> {c}
+                  <span style={{ color: C.gold }} aria-hidden="true">❖</span> {c}
                 </span>
               ))}
             </div>
+          </div>
+
+          {/* Unternehmen */}
+          <div>
+            <h3 className="text-sm font-semibold tracking-wider uppercase mb-4" style={{ color: C.gold }}>Unternehmen</h3>
+            <ul className="space-y-2">
+              {[
+                ["Über mich", "/ueber-mich"],
+                ["Nachhaltigkeit", "/nachhaltigkeit"],
+                ["Oase der Ewigkeit", "/oase-der-ewigkeit"],
+                ["Bewertungen", "/bewertungen"],
+                ["Presse", "/presse"],
+                ["Kontakt", "/kontakt"],
+              ].map(([label, href]) => (
+                <li key={href}>
+                  <Link href={href}>
+                    <span className="text-sm hover:text-white transition-colors cursor-pointer" style={{ color: "rgba(255,255,255,0.72)" }}>{label}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* Leistungen */}
@@ -396,10 +417,15 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <ul className="space-y-2">
               {[
                 ["Im Trauerfall", "/im-trauerfall"],
-                ["Bestattungsarten", "/bestattungsarten"],
+                ["Informationen", "/informationen"],
                 ["Bestattungsvorsorge", "/bestattungsvorsorge"],
                 ["Trauerbegleitung", "/trauerbegleitung"],
                 ["FAQ", "/faq"],
+                ["Bestattung", "/leistungen/bestattung"],
+                ["Vorsorge", "/leistungen/vorsorge"],
+                ["Überführung", "/leistungen/ueberfuehrung"],
+                ["Trauerfeier", "/leistungen/trauerfeier"],
+                ["Trauerrede", "/leistungen/trauerrede"],
               ].map(([label, href]) => (
                 <li key={href}>
                   <Link href={href}>

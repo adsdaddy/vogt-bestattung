@@ -345,35 +345,6 @@ export default function Bestattungsvorsorge() {
       <TestimonialSlider />
 
       {/* -- FINAL CTA ------------------------------------------------------ */}
-      <section style={{ padding: "clamp(3.5rem, 7vw, 7rem) 1.5rem", textAlign: "center", background: C.navy }}>
-        <div ref={rCta} style={{ maxWidth: "36rem", margin: "0 auto" }}>
-          <LazyImg
-            src={ASSETS.leonieHQ}
-            alt="Leonie Vogt"
-            style={{ width: "4.5rem", height: "4.5rem", borderRadius: "9999px", objectFit: "cover", objectPosition: "top", border: "2px solid #DDAA2A", margin: "0 auto 1.5rem", display: "block" }}
-          />
-          <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)", color: "#F5F5F7", marginBottom: "1rem", lineHeight: 1.15 }}>
-            Sprechen Sie uns an.<br />
-            <em style={{ color: "#DDAA2A", fontStyle: "italic" }}>Wir nehmen uns Zeit für Sie.</em>
-          </h2>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: "rgba(245,245,247,0.58)", lineHeight: 1.75, marginBottom: "2.5rem" }}>
-            Wir sind für Ihre Fragen da. Rufen Sie uns an oder schreiben Sie uns.
-          </p>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", justifyContent: "center" }}>
-            <a
-              href={`tel:${COMPANY.phoneTel}`}
-              style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "#DDAA2A", color: "#0D1B2A", fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.9375rem", padding: "0.875rem 2rem", borderRadius: "9999px", textDecoration: "none" }}
-            >
-              {COMPANY.phone}
-            </a>
-            <Link href="/kontakt">
-              <span style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "transparent", color: "rgba(245,245,247,0.8)", fontFamily: "'DM Sans', sans-serif", fontWeight: 400, fontSize: "0.9375rem", padding: "0.875rem 2rem", borderRadius: "9999px", border: "1px solid rgba(245,245,247,0.2)", cursor: "pointer" }}>
-                Kontakt aufnehmen →
-              </span>
-            </Link>
-          </div>
-        </div>
-      </section>
       <CtaSection />
     </Layout>
   );

@@ -474,26 +474,6 @@ export default function UeberUns() {
       </section>
 
       {/* -- CTA ------------------------------------------------ */}
-      <section className="py-20 px-6 text-center" style={{ background: C.warmWhite }}>
-        <div className="max-w-xl mx-auto scroll-fade-up">
-          <span className="section-label mb-4 block">Kontakt</span>
-          <h2
-            className="display-heading mb-5"
-            style={{ fontSize: "var(--text-3xl)", color: C.navy }}
-          >
-            Sprechen Sie uns an
-          </h2>
-          <p
-            className="text-base mb-8"
-            style={{ color: C.stone, fontFamily: "'DM Sans', sans-serif" }}
-          >
-            Wir sind für Sie da, persönlich, telefonisch oder per WhatsApp.
-          </p>
-          <Link href="/kontakt">
-            <span className="btn-gold cursor-pointer">Kontakt aufnehmen</span>
-          </Link>
-        </div>
-      </section>
       <CtaSection />
     </Layout>
   );

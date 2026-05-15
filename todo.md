@@ -589,3 +589,7 @@
 - [ ] Add "Überregional tätig" as first entry in footer Regionen column
 - [ ] Add route /bestatter/ueberregional to App.tsx
 - [ ] Add to sitemap.xml
+
+## Footer Vollständigkeit & Hero-Einheitlichkeit (Mai 2026)
+- [x] Footer: Alle Seiten verlinken - fehlende Links ergänzen (Leistungen-Unterseiten, Nachhaltigkeit, Oase, Presse, Bewertungen, Informationen, Vorsorge, Über mich, Kontakt, FAQ)
+- [x] Hero-Sektionen einheitlich: Leistungen Hub (45vh, Playfair → Standard), Kontakt (zweispaltig → Standard), Ortschaft (Playfair → Standard), Bestattungsart (60vh → Standard), OaseDerEwigkeit (85vh → Standard)

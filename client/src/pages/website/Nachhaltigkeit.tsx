@@ -230,36 +230,6 @@ export default function Nachhaltigkeit() {
       </section>
 
       {/* -- CTA ------------------------------------------------------------ */}
-      <section style={{ background: "#0D1B2A", padding: "clamp(3rem, 8vw, 5rem) 0" }}>
-        <div className="max-w-3xl mx-auto px-6 md:px-10 text-center">
-          <div ref={ctaRef}>
-            <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(1.75rem, 4vw, 2.5rem)", color: "#FAF8F5", lineHeight: 1.2, letterSpacing: "-0.02em", marginBottom: "1rem" }}>
-              Gemeinsam Verantwortung übernehmen
-            </h2>
-            <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "1rem", color: "rgba(255,255,255,0.75)", lineHeight: 1.75, marginBottom: "2rem" }}>
-              Sprechen Sie uns an – wir beraten Sie gerne über nachhaltige Bestattungsoptionen und unser Engagement für die Natur.
-            </p>
-            <Link
-              href="/kontakt"
-              style={{
-                display: "inline-block",
-                background: "#DDAA2A",
-                color: "#0D1B2A",
-                fontFamily: "'DM Sans', sans-serif",
-                fontWeight: 600,
-                fontSize: "0.875rem",
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
-                padding: "0.875rem 2.5rem",
-                borderRadius: "0.5rem",
-                textDecoration: "none",
-              }}
-            >
-              Kontakt aufnehmen
-            </Link>
-          </div>
-        </div>
-      </section>
       <CtaSection />
     </Layout>
   );

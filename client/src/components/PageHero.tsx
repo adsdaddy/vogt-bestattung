@@ -1,7 +1,9 @@
 /**
  * PageHero – Reusable hero banner used on all content pages.
- * Matches the Leistungen hero layout: full-width background image with
- * dark gradient overlay, overline label, h1 title and italic subtitle.
+ * Matches the Bestattungsarten/Leistungen hero layout exactly:
+ * - minHeight: clamp(30vh, 40vh, 47vh)
+ * - Full-width background image with dark gradient overlay
+ * - Centered content: overline label, h1 title, italic gold subtitle
  */
 
 import { C } from "./Layout";
@@ -15,9 +17,11 @@ interface PageHeroProps {
   title: string;
   /** Italic gold subtitle */
   subtitle?: string;
+  /** Background position, defaults to "center" */
+  backgroundPosition?: string;
 }
 
-export default function PageHero({ image, label, title, subtitle }: PageHeroProps) {
+export default function PageHero({ image, label, title, subtitle, backgroundPosition = "center" }: PageHeroProps) {
   return (
     <section
       style={{
@@ -26,7 +30,7 @@ export default function PageHero({ image, label, title, subtitle }: PageHeroProp
         minHeight: "clamp(30vh, 40vh, 47vh)",
         backgroundImage: `url(${image})`,
         backgroundSize: "cover",
-        backgroundPosition: "center",
+        backgroundPosition,
       }}
     >
       {/* Dark gradient overlay */}
@@ -34,7 +38,7 @@ export default function PageHero({ image, label, title, subtitle }: PageHeroProp
         style={{
           position: "absolute",
           inset: 0,
-          background: "linear-gradient(135deg, rgba(13,27,42,0.85) 0%, rgba(13,27,42,0.65) 100%)",
+          background: "linear-gradient(135deg, rgba(13,27,42,0.88) 0%, rgba(13,27,42,0.60) 100%)",
         }}
       />
       {/* Content */}

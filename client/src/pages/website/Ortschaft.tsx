@@ -164,22 +164,27 @@ export default function Ortschaft() {
         ]}
       />
       {/* Hero */}
-      <section className="relative overflow-hidden" style={{ minHeight: "clamp(30vh, 40vh, 47vh)" }}>
-        <div className="absolute inset-0" style={{ backgroundImage: `url(${ort.img})`, backgroundSize: "cover", backgroundPosition: "center" }} />
-        <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, rgba(13,27,42,0.55) 0%, rgba(13,27,42,0.75) 100%)" }} />
-        <div className="relative z-10 flex flex-col items-center justify-center text-center px-6 md:px-10" style={{ minHeight: "clamp(30vh, 40vh, 47vh)" }}>
-          <p className="text-xs font-semibold tracking-widest uppercase mb-3" style={{ color: C.gold }}>
+      <section
+        style={{
+          position: "relative",
+          overflow: "hidden",
+          minHeight: "clamp(30vh, 40vh, 47vh)",
+          backgroundImage: `url(${ort.img})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
+      >
+        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(135deg, rgba(13,27,42,0.88) 0%, rgba(13,27,42,0.60) 100%)" }} />
+        <div style={{ position: "relative", zIndex: 10, maxWidth: "56rem", margin: "0 auto", padding: "clamp(3rem, 6rem, 6rem) 1.5rem clamp(2rem, 5rem, 5rem)", textAlign: "center" }}>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "clamp(0.6rem, 0.6875rem, 0.75rem)", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(221,170,42,0.8)", marginBottom: "1rem" }}>
             Bestatter in {ort.name} · {ort.km} Entfernung
           </p>
-          <h1 className="text-4xl md:text-5xl font-bold mb-4" style={{ color: C.white, fontFamily: "'Playfair Display', serif" }}>
-            Ihr Bestatter in<br /><span style={{ color: C.gold }}>{ort.name}</span>
+          <h1 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(2.5rem, 5vw, 3.5rem)", color: C.white, lineHeight: 1.1, marginBottom: "1.25rem" }}>
+            Ihr Bestatter in {ort.name}
           </h1>
-          <p className="text-lg max-w-2xl mx-auto mb-6" style={{ color: "rgba(255,255,255,0.8)" }}>
+          <p style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "clamp(1rem, 2.5vw, 1.5rem)", color: C.gold, fontStyle: "italic", lineHeight: 1.4 }}>
             {ort.description}
           </p>
-          <a href={`tel:${COMPANY.phoneTel}`} className="inline-flex items-center gap-2 px-8 py-4 rounded font-bold text-base transition-all hover:brightness-110" style={{ background: C.gold, color: C.navy }}>
-            <Phone size={16} className="inline-block mr-1.5" style={{ verticalAlign: "middle" }} />{COMPANY.phone}, 24/7
-          </a>
         </div>
       </section>
 

@@ -415,26 +415,20 @@ export default function Bestattungsart() {
       />
 
       {/* -- HERO ----------------------------------------------------------- */}
-      <section style={{ position: "relative", overflow: "hidden", minHeight: "60vh", backgroundImage: art.heroImg ? `url(${art.heroImg})` : "none", backgroundSize: "cover", backgroundPosition: "center", backgroundAttachment: "fixed" }}>
-        <div style={{ position: "absolute", inset: 0, background: `linear-gradient(135deg, rgba(13,27,42,0.85) 0%, rgba(13,27,42,0.65) 100%)` }} />
-        <div style={{ position: "relative", zIndex: 10, maxWidth: "56rem", margin: "0 auto", padding: "6rem 1.5rem 5rem", textAlign: "center" }}>
+      <section style={{ position: "relative", overflow: "hidden", minHeight: "clamp(30vh, 40vh, 47vh)", backgroundImage: art.heroImg ? `url(${art.heroImg})` : "none", backgroundSize: "cover", backgroundPosition: "center" }}>
+        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(135deg, rgba(13,27,42,0.88) 0%, rgba(13,27,42,0.60) 100%)" }} />
+        <div style={{ position: "relative", zIndex: 10, maxWidth: "56rem", margin: "0 auto", padding: "clamp(3rem, 6rem, 6rem) 1.5rem clamp(2rem, 5rem, 5rem)", textAlign: "center" }}>
           <Link href="/bestattungsarten">
-            <span style={{ display: "inline-flex", alignItems: "center", gap: "0.25rem", fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.75rem", letterSpacing: "0.12em", textTransform: "uppercase", color: "rgba(221,170,42,0.8)", marginBottom: "1.5rem", cursor: "pointer" }}>
+            <span style={{ display: "inline-flex", alignItems: "center", gap: "0.25rem", fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "clamp(0.6rem, 0.6875rem, 0.75rem)", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(221,170,42,0.8)", marginBottom: "1rem", cursor: "pointer" }}>
               ← Alle Bestattungsarten
             </span>
           </Link>
-          <h1 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "clamp(3rem, 7vw, 5.5rem)", letterSpacing: "-0.03em", lineHeight: 1.05, color: "#F5F5F7", marginBottom: "1rem" }}>
+          <h1 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(2.5rem, 5vw, 3.5rem)", color: "#F5F5F7", lineHeight: 1.1, marginBottom: "1.25rem" }}>
             {art.title}
           </h1>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "1.0625rem", color: "rgba(245,245,247,0.6)", maxWidth: "32rem", margin: "0 auto 2rem", lineHeight: 1.7 }}>
+          <p style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "clamp(1rem, 2.5vw, 1.5rem)", color: "#DDAA2A", fontStyle: "italic", lineHeight: 1.4 }}>
             {art.subtitle}
           </p>
-          <a
-            href={`tel:${COMPANY.phoneTel}`}
-            style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "#DDAA2A", color: "#0D1B2A", fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.9375rem", letterSpacing: "0.04em", padding: "0.875rem 2rem", borderRadius: "9999px", textDecoration: "none", transition: "filter 0.2s" }}
-          >
-            Jetzt kostenlos beraten lassen
-          </a>
         </div>
       </section>
 

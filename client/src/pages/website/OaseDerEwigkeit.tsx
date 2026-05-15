@@ -11,6 +11,7 @@ import { ASSETS, COMPANY } from "../../../../shared/company";
 import SEO, { breadcrumbSchema } from "../../components/SEO";
 import { LazyImg } from "../../components/LazyImg";
 import CtaSection from "../../components/CtaSection";
+import PageHero from "../../components/PageHero";
 
 /* -- Reveal hook ----------------------------------------------------------- */
 function useReveal(delay = 0) {
@@ -45,103 +46,13 @@ export default function OaseDerEwigkeit() {
         ])}
       />
 
-      {/* ═══════════════════════════════════════════════════════════════════
-          HERO, Full-bleed alpine image with overlay
-      ═══════════════════════════════════════════════════════════════════ */}
-      <section
-        className="relative overflow-hidden"
-        style={{ minHeight: "85vh", display: "flex", alignItems: "center" }}
-      >
-        {/* Background: alpine meadow */}
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage: `url(${ASSETS.oaseBergwiese})`,
-            backgroundSize: "cover",
-            backgroundPosition: "center 40%",
-          }}
-          aria-hidden="true"
-        />
-        {/* Gradient overlay */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background: "linear-gradient(160deg, rgba(13,27,42,0.82) 0%, rgba(13,27,42,0.55) 50%, rgba(13,27,42,0.35) 100%)",
-          }}
-          aria-hidden="true"
-        />
-
-        <div className="relative z-10 max-w-6xl mx-auto px-6 md:px-10 py-28">
-          <div className="max-w-2xl">
-            {/* Logo */}
-            <div ref={useReveal()} className="mb-8">
-              <img
-                src={ASSETS.oaseLogo}
-                alt="Oase der Ewigkeit Logo"
-                style={{ height: "80px", width: "auto", objectFit: "contain" }}
-                loading="eager"
-                width={320}
-                height={80}
-              />
-            </div>
-
-            <div ref={useReveal(100)}>
-              <p
-                style={{
-                  fontFamily: "'DM Sans', sans-serif",
-                  fontWeight: 500,
-                  fontSize: "0.6875rem",
-                  letterSpacing: "0.18em",
-                  textTransform: "uppercase",
-                  color: "rgba(221,170,42,0.85)",
-                  marginBottom: "1rem",
-                }}
-              >
-                Naturnahe Bestattungen · Schweizer Alpen
-              </p>
-              <h1
-                style={{
-                  fontFamily: "'Cormorant Garamond', serif",
-                  fontWeight: 400,
-                  fontSize: "clamp(3rem, 7vw, 5.5rem)",
-                  lineHeight: 1.05,
-                  letterSpacing: "-0.02em",
-                  color: "#F5F5F7",
-                  marginBottom: "1.5rem",
-                }}
-              >
-                Oase der<br />
-                <em style={{ fontStyle: "italic", color: "#DDAA2A" }}>Ewigkeit</em>
-              </h1>
-              <p
-                style={{
-                  fontFamily: "'DM Sans', sans-serif",
-                  fontWeight: 300,
-                  fontSize: "1.0625rem",
-                  lineHeight: 1.75,
-                  color: "rgba(245,245,247,0.72)",
-                  maxWidth: "32rem",
-                  marginBottom: "2.5rem",
-                }}
-              >
-                Ein letzter Abschied inmitten der Schweizer Bergwelt, naturverbunden, würdevoll und unvergesslich. VOGT Bestattungen begleitet Sie auf diesem besonderen Weg.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-3">
-                <a
-                  href={`tel:${COMPANY.phoneTel}`}
-                  className="btn-gold"
-                  aria-label="Jetzt beraten lassen"
-                >
-                  Jetzt beraten lassen
-                </a>
-                <Link href="/kontakt">
-                  <span className="btn-ghost-light cursor-pointer">Mehr erfahren</span>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        image={ASSETS.oaseBergwiese}
+        label="Naturnahe Bestattungen · Schweizer Alpen"
+        title="Oase der Ewigkeit"
+        subtitle="Ein letzter Abschied inmitten der Schweizer Bergwelt."
+        backgroundPosition="center 40%"
+      />
 
       {/* ═══════════════════════════════════════════════════════════════════
           INTRO, Was ist die Oase der Ewigkeit?
@@ -555,66 +466,6 @@ export default function OaseDerEwigkeit() {
         </div>
       </section>
 
-      {/* ═══════════════════════════════════════════════════════════════════
-          FINAL CTA
-      ═══════════════════════════════════════════════════════════════════ */}
-      <section
-        className="relative py-28 px-6 overflow-hidden"
-        style={{ background: C.navy }}
-      >
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage: `url(${ASSETS.oaseBegraebniswald})`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            opacity: 0.1,
-          }}
-          aria-hidden="true"
-        />
-        <div className="relative z-10 max-w-3xl mx-auto text-center">
-          <div ref={useReveal()}>
-            <p
-              className="section-label mb-4"
-              style={{ color: "rgba(221,170,42,0.7)" }}
-            >
-              Oase der Ewigkeit · VOGT Bestattungen
-            </p>
-            <h2
-              className="display-heading mb-6"
-              style={{ color: "#F5F5F7", fontSize: "clamp(2.5rem, 5vw, 4rem)" }}
-            >
-              Ein Abschied,<br />
-              <em style={{ fontStyle: "italic", color: C.gold, fontWeight: 300 }}>der bleibt.</em>
-            </h2>
-            <p
-              style={{
-                fontFamily: "'DM Sans', sans-serif",
-                fontWeight: 300,
-                fontSize: "0.9375rem",
-                color: "rgba(245,245,247,0.55)",
-                lineHeight: 1.75,
-                maxWidth: "32rem",
-                margin: "0 auto 2.5rem",
-              }}
-            >
-              Sprechen Sie mit uns über die Möglichkeiten einer naturnahen Bestattung in der Oase der Ewigkeit. Wir beraten Sie kostenlos und persönlich.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <a
-                href={`tel:${COMPANY.phoneTel}`}
-                className="btn-gold"
-                aria-label="Jetzt kostenlos beraten lassen"
-              >
-                {COMPANY.phone}
-              </a>
-              <Link href="/kontakt">
-                <span className="btn-ghost-light cursor-pointer">Kontaktformular</span>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
       <CtaSection />
     </Layout>
   );

@@ -165,17 +165,6 @@ export default function FAQ() {
           })}
         </div>
       </section>
-
-      {/* CTA */}
-      <section className="py-14 px-6 text-center" style={{ background: C.navy }}>
-        <div className="max-w-xl mx-auto">
-          <h2 className="text-2xl font-bold mb-3" style={{ color: C.white, fontFamily: "'Playfair Display', serif" }}>Noch Fragen?</h2>
-          <p className="text-base mb-6" style={{ color: "rgba(255,255,255,0.55)" }}>Rufen Sie uns einfach an, Wir sind 24 Stunden für Sie da.</p>
-          <a href={`tel:${COMPANY.phoneTel}`} className="inline-flex items-center gap-2 px-8 py-4 rounded font-bold text-base transition-all hover:brightness-110" style={{ background: C.gold, color: C.navy }}>
-            <Phone size={16} className="inline-block mr-1.5" style={{ verticalAlign: "middle" }} />{COMPANY.phone}
-          </a>
-        </div>
-      </section>
       <CtaSection />
     </Layout>
   );
