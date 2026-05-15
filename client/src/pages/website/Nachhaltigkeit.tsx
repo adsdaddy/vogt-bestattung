@@ -11,6 +11,7 @@ import Layout from "../../components/Layout";
 import { ASSETS } from "../../../../shared/company";
 import { LazyImg } from "../../components/LazyImg";
 import SEO, { breadcrumbSchema } from "../../components/SEO";
+import CtaSection from "../../components/CtaSection";
 
 /* -- Reveal hook ----------------------------------------------------------- */
 function useReveal(delay = 0) {
@@ -79,23 +80,25 @@ export default function Nachhaltigkeit() {
       {/* -- Hero ----------------------------------------------------------- */}
       <section
         style={{
-          background: "linear-gradient(135deg, #F0EBE3 0%, #FAF8F5 60%, #EBF0E8 100%)",
-          paddingTop: "clamp(5rem, 10vw, 8rem)",
-          paddingBottom: "clamp(3rem, 6vw, 5rem)",
+          position: "relative",
+          overflow: "hidden",
+          minHeight: "clamp(30vh, 40vh, 47vh)",
+          backgroundImage: `url(${ASSETS.nachhaltigkeitGroup})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
         }}
       >
-        <div className="max-w-5xl mx-auto px-6 md:px-10">
-          <div ref={heroRef}>
-            <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.75rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "#5A7A4A", marginBottom: "1rem" }}>
-              Unser Engagement
-            </p>
-            <h1 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(2.25rem, 6vw, 3.75rem)", color: "#0D1B2A", lineHeight: 1.15, letterSpacing: "-0.02em", marginBottom: "1.5rem", maxWidth: "700px" }}>
-              Bestattung mit Verantwortung für die Natur
-            </h1>
-            <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "clamp(1rem, 2vw, 1.125rem)", color: "#4A4A4A", lineHeight: 1.75, maxWidth: "600px" }}>
-              Wir bei VOGT Bestattungen glauben, dass Abschied und Verantwortung für unsere Erde Hand in Hand gehen können. Deshalb haben wir uns entschieden, aktiv etwas zurückzugeben.
-            </p>
-          </div>
+        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(135deg, rgba(13,27,42,0.88) 0%, rgba(13,27,42,0.60) 100%)" }} />
+        <div style={{ position: "relative", zIndex: 10, maxWidth: "56rem", margin: "0 auto", padding: "clamp(3rem, 6rem, 6rem) 1.5rem clamp(2rem, 5rem, 5rem)", textAlign: "center" }}>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "clamp(0.6rem, 0.6875rem, 0.75rem)", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(221,170,42,0.8)", marginBottom: "1rem" }}>
+            Unser Engagement
+          </p>
+          <h1 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(2.5rem, 5vw, 3.5rem)", color: "#FFFFFF", lineHeight: 1.1, marginBottom: "1.25rem" }}>
+            Bestattung mit Verantwortung für die Natur
+          </h1>
+          <p style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "clamp(1rem, 2.5vw, 1.5rem)", color: "rgba(221,170,42,0.9)", fontStyle: "italic", lineHeight: 1.4 }}>
+            Abschied und Verantwortung für unsere Erde.
+          </p>
         </div>
       </section>
 
@@ -257,6 +260,7 @@ export default function Nachhaltigkeit() {
           </div>
         </div>
       </section>
+      <CtaSection />
     </Layout>
   );
 }

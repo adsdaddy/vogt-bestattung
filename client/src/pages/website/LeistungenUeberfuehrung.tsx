@@ -1,3 +1,4 @@
+import CtaSection from "../../components/CtaSection";
 /*
  * VOGT Bestattungen - Leistung: Überführung
  * 100% Text aus HTML-Template ubernommen
@@ -168,6 +169,7 @@ export default function LeistungenUeberfuehrung() {
           </div>
         </div>
       </section>
+      <CtaSection />
     </Layout>
   );
 }

@@ -10,6 +10,7 @@ import { COMPANY, ASSETS } from "../../../../shared/company";
 import SEO, { breadcrumbSchema } from "../../components/SEO";
 import { useImgLoad } from "../../hooks/useImgLoad";
 import { Star } from "lucide-react";
+import CtaSection from "../../components/CtaSection";
 
 const arten = [
   {
@@ -101,37 +102,25 @@ export default function Bestattungsarten() {
 
       {/* -- HERO ----------------------------------------------- */}
       <section
-        className="relative overflow-hidden texture-noise"
-        style={{ background: C.navy, minHeight: "44vh", display: "flex", alignItems: "center" }}
+        style={{
+          position: "relative",
+          overflow: "hidden",
+          minHeight: "clamp(30vh, 40vh, 47vh)",
+          backgroundImage: `url(${ASSETS.imgFoggyForest})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
       >
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage: `url(${ASSETS.imgFoggyForest})`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            opacity: 0.15,
-          }}
-        />
-        <div
-          className="absolute inset-0"
-          style={{ background: "linear-gradient(160deg, rgba(13,27,42,0.95) 0%, rgba(13,27,42,0.70) 100%)" }}
-        />
-        <div className="relative z-10 max-w-4xl mx-auto px-6 md:px-10 py-24 text-center">
-          <span className="section-label mb-5 block">Vogt Bestattungen</span>
-          <h1
-            className="display-heading animate-hero"
-            style={{ color: C.white, fontSize: "var(--text-hero)" }}
-          >
+        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(135deg, rgba(13,27,42,0.88) 0%, rgba(13,27,42,0.60) 100%)" }} />
+        <div style={{ position: "relative", zIndex: 10, maxWidth: "56rem", margin: "0 auto", padding: "clamp(3rem, 6rem, 6rem) 1.5rem clamp(2rem, 5rem, 5rem)", textAlign: "center" }}>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "clamp(0.6rem, 0.6875rem, 0.75rem)", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(221,170,42,0.8)", marginBottom: "1rem" }}>
+            Vogt Bestattungen
+          </p>
+          <h1 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(2.5rem, 5vw, 3.5rem)", color: C.white, lineHeight: 1.1, marginBottom: "1.25rem" }}>
             Bestattungsarten
           </h1>
-          <p
-            className="mt-5 text-lg max-w-2xl mx-auto animate-hero-delay-2"
-            style={{ color: "rgba(255,255,255,0.65)", fontFamily: "'DM Sans', sans-serif" }}
-          >
-            Unterschiedliche Kulturen haben eine Vielzahl von Bestattungsformen hervorgebracht.
-            Was im jeweiligen Kulturraum zulässig ist, hängt von den gesetzlichen Regelungen ab.
-            Wir informieren Sie und weisen Ihnen Wege, damit Sie Ihren Angehörigen mit unserer Hilfe den gewünschten Abschied ermöglichen können.
+          <p style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "clamp(1rem, 2.5vw, 1.5rem)", color: C.gold, fontStyle: "italic", lineHeight: 1.4 }}>
+            Jeder Abschied ist einzigartig.
           </p>
         </div>
       </section>
@@ -231,6 +220,7 @@ export default function Bestattungsarten() {
           </div>
         </div>
       </section>
+      <CtaSection />
     </Layout>
   );
 }

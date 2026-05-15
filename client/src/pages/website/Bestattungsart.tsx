@@ -1,3 +1,4 @@
+import CtaSection from "../../components/CtaSection";
 /**
  * VOGT Bestattungen – Bestattungsarten Unterseiten (dynamisch)
  * Routen: /bestattungsarten/:art
@@ -392,7 +393,8 @@ export default function Bestattungsart() {
             </Link>
           </div>
         </div>
-      </Layout>
+        <CtaSection />
+    </Layout>
     );
   }
 

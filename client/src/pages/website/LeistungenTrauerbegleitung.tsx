@@ -1,3 +1,4 @@
+import CtaSection from "../../components/CtaSection";
 /*
  * VOGT Bestattungen - Leistung: Trauerbegleitung
  * 100% Text aus HTML-Template ubernommen
@@ -182,6 +183,7 @@ export default function LeistungenTrauerbegleitung() {
           </div>
         </div>
       </section>
+      <CtaSection />
     </Layout>
   );
 }

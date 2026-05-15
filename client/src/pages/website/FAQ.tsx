@@ -1,3 +1,4 @@
+import CtaSection from "../../components/CtaSection";
 /**
  * VOGT Bestattungen – FAQ
  * SEO: Rich snippets target, "Bestattung Kosten", "Trauerfall was tun", "Bestatter Kirchheim"
@@ -5,7 +6,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Feather, Banknote, Leaf, ClipboardList, Heart, Phone } from "lucide-react";
 import Layout, { C } from "../../components/Layout";
-import { COMPANY } from "../../../../shared/company";
+import { COMPANY, ASSETS } from "../../../../shared/company";
 import SEO, { breadcrumbSchema, faqSchema } from "../../components/SEO";
 
 function useFadeIn(delay = 0) {
@@ -121,14 +122,26 @@ export default function FAQ() {
         ]}
       />
       {/* Hero */}
-      <section className="relative py-10 md:py-20 px-6 md:px-10 text-center" style={{ background: C.navy }}>
-        <div className="relative z-10 max-w-3xl mx-auto">
-          <p className="text-xs font-semibold tracking-widest uppercase mb-3" style={{ color: C.gold }}>Häufige Fragen</p>
-          <h1 className="text-4xl md:text-5xl font-bold mb-6" style={{ color: C.white, fontFamily: "'Playfair Display', serif" }}>
-            Antworten auf Ihre<br /><span style={{ color: C.gold }}>wichtigsten Fragen</span>
+      <section
+        style={{
+          position: "relative",
+          overflow: "hidden",
+          minHeight: "clamp(30vh, 40vh, 47vh)",
+          backgroundImage: `url(${ASSETS.imgFoggyForest})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
+      >
+        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(135deg, rgba(13,27,42,0.85) 0%, rgba(13,27,42,0.65) 100%)" }} />
+        <div style={{ position: "relative", zIndex: 10, maxWidth: "56rem", margin: "0 auto", padding: "clamp(3rem, 6rem, 6rem) 1.5rem clamp(2rem, 5rem, 5rem)", textAlign: "center" }}>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "clamp(0.6rem, 0.6875rem, 0.75rem)", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(221,170,42,0.8)", marginBottom: "1rem" }}>
+            Häufige Fragen
+          </p>
+          <h1 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(2.5rem, 5vw, 3.5rem)", color: C.white, lineHeight: 1.1, marginBottom: "1.25rem" }}>
+            Antworten auf Ihre wichtigsten Fragen
           </h1>
-          <p className="text-base max-w-xl mx-auto" style={{ color: "rgba(255,255,255,0.6)" }}>
-            Wir beantworten die häufigsten Fragen rund um Bestattung, Vorsorge, Kosten und Trauerbegleitung, ehrlich und verständlich.
+          <p style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "clamp(1rem, 2.5vw, 1.5rem)", color: C.gold, fontStyle: "italic", lineHeight: 1.4 }}>
+            Ehrlich und verständlich erklärt.
           </p>
         </div>
       </section>
@@ -163,6 +176,7 @@ export default function FAQ() {
           </a>
         </div>
       </section>
+      <CtaSection />
     </Layout>
   );
 }

@@ -1,3 +1,4 @@
+import CtaSection from "../../components/CtaSection";
 /**
  * VOGT Bestattungen – Ortschafts-Landingpages
  * SEO: Lokale Keywords für 7 Ortschaften im 10km-Umkreis
@@ -43,7 +44,7 @@ const ortschaften: Record<string, {
     km: "4 km",
     description: "Als Bestatterin aus der Region sind wir für Familien aus Kirchheim unter Teck und Umgebung da, Wärme und persönlichem Engagement.",
     seoText: "Vogt Bestattungen ist Ihr Bestatter in Kirchheim unter Teck. Wir bieten alle Bestattungsarten an, Erdbestattung, Feuerbestattung, FriedWald® und Seebestattung, sowie zertifizierte Trauerbegleitung für Kinder und Erwachsene. Rufen Sie uns an: 24 Stunden, 7 Tage die Woche.",
-    img: ASSETS.imgLightForest,
+    img: "https://d2xsxph8kpxj0f.cloudfront.net/310519663451841155/V2n7PhE4HHx92aTiXbF8Ev/region-kirchheim-unter-teck-bptspgpzQAjqbyJSPSWvnJ.webp",
     keywords: ["Bestatter Kirchheim Teck", "Bestattung Kirchheim", "Trauerbegleitung Kirchheim"],
   },
   "dettingen": {
@@ -52,7 +53,7 @@ const ortschaften: Record<string, {
     km: "0 km (Heimatort)",
     description: "Vogt Bestattungen hat seinen Sitz in Dettingen unter Teck, mitten in der Gemeinde, nah bei den Menschen.",
     seoText: "Vogt Bestattungen ist in Dettingen unter Teck zu Hause. Als lokales Bestattungsunternehmen kennen wir die Region, die Friedhöfe und die Menschen. Wir begleiten Familien aus Dettingen und der gesamten Teck-Region mit persönlichem Einsatz und 24/7-Erreichbarkeit.",
-    img: ASSETS.imgFoggyForest,
+    img: "https://d2xsxph8kpxj0f.cloudfront.net/310519663451841155/V2n7PhE4HHx92aTiXbF8Ev/region-dettingen-unter-teck-miafoKpAfxp5XkZKc7aoLo.webp",
     keywords: ["Bestatter Dettingen", "Bestattung Dettingen Teck", "Bestattungsunternehmen Dettingen"],
   },
   "weilheim-teck": {
@@ -61,7 +62,7 @@ const ortschaften: Record<string, {
     km: "5 km",
     description: "Für Familien aus Weilheim an der Teck sind wir der persönliche Ansprechpartner in allen Fragen rund um Bestattung und Trauerbegleitung.",
     seoText: "Vogt Bestattungen begleitet Familien aus Weilheim an der Teck durch den Trauerfall, von der ersten Stunde bis zur letzten Verabschiedung. Wir sind 24 Stunden erreichbar und kommen direkt zu Ihnen.",
-    img: ASSETS.imgLeafRock,
+    img: "https://d2xsxph8kpxj0f.cloudfront.net/310519663451841155/V2n7PhE4HHx92aTiXbF8Ev/region-weilheim-an-der-teck-ePgv9EcRBmn7i7BtTchzGo.webp",
     keywords: ["Bestatter Weilheim Teck", "Bestattung Weilheim", "Trauerbegleitung Weilheim"],
   },
   "bissingen": {
@@ -70,7 +71,7 @@ const ortschaften: Record<string, {
     km: "7 km",
     description: "Auch Familien aus Bissingen an der Teck können sich auf die persönliche Begleitung von Vogt Bestattungen verlassen.",
     seoText: "Vogt Bestattungen ist Ihr Bestatter für Bissingen an der Teck und Umgebung. Wir übernehmen alle Formalitäten, gestalten die Trauerfeier nach Ihren Wünschen und begleiten Sie auch nach der Bestattung.",
-    img: ASSETS.imgHeartBalloon,
+    img: "https://d2xsxph8kpxj0f.cloudfront.net/310519663451841155/V2n7PhE4HHx92aTiXbF8Ev/region-bissingen-an-der-teck-5nYxDbqJWMvTt2NgXVUhok.webp",
     keywords: ["Bestatter Bissingen", "Bestattung Bissingen Teck"],
   },
   "lenningen": {
@@ -79,7 +80,7 @@ const ortschaften: Record<string, {
     km: "8 km",
     description: "Vogt Bestattungen ist für Familien aus Lenningen und dem Lenninger Tal da, persönlich und ohne Umwegetreuung.",
     seoText: "Als Bestatter für Lenningen und das Lenninger Tal bieten wir alle Bestattungsarten an, von der klassischen Erdbestattung bis zur naturnahen FriedWald®-Bestattung. Wir sind rund um die Uhr für Sie da.",
-    img: ASSETS.imgPoppyField,
+    img: "https://d2xsxph8kpxj0f.cloudfront.net/310519663451841155/V2n7PhE4HHx92aTiXbF8Ev/region-lenningen-4nidAoya3pMWmvTKJZbymv.webp",
     keywords: ["Bestatter Lenningen", "Bestattung Lenningen", "Bestatter Lenninger Tal"],
   },
   "owen": {
@@ -88,7 +89,7 @@ const ortschaften: Record<string, {
     km: "6 km",
     description: "Für Familien aus Owen sind wir der nahegelegene, persönliche Bestatter mit Herz.",
     seoText: "Vogt Bestattungen ist für Familien aus Owen (Teck) da, von der Überführung über die Trauerfeier bis zur Nachsorge. Persönlich, würdevoll und 24/7 erreichbar.",
-    img: ASSETS.imgSeagull,
+    img: "https://d2xsxph8kpxj0f.cloudfront.net/310519663451841155/V2n7PhE4HHx92aTiXbF8Ev/region-owen-teck-kzPM94fPXM9b5GujLxBUBm.webp",
     keywords: ["Bestatter Owen", "Bestattung Owen Teck"],
   },
   "holzmaden": {
@@ -97,7 +98,7 @@ const ortschaften: Record<string, {
     km: "9 km",
     description: "Auch Familien aus Holzmaden können sich auf die persönliche Begleitung von Vogt Bestattungen verlassen.",
     seoText: "Vogt Bestattungen ist Ihr Bestatter für Holzmaden und Umgebung. Wir bieten alle Bestattungsarten an und begleiten Sie persönlich durch den Trauerfall, von der ersten Stunde bis zum letzten Abschied.",
-    img: ASSETS.imgWhiteBlossoms,
+    img: "https://d2xsxph8kpxj0f.cloudfront.net/310519663451841155/V2n7PhE4HHx92aTiXbF8Ev/region-holzmaden-d9Ezwyk76zcbiEAN8v7eeA.webp",
     keywords: ["Bestatter Holzmaden", "Bestattung Holzmaden"],
   },
 };
@@ -115,7 +116,8 @@ export default function Ortschaft() {
             <Link href="/"><span className="text-sm cursor-pointer" style={{ color: C.gold }}>← Zur Startseite</span></Link>
           </div>
         </div>
-      </Layout>
+        <CtaSection />
+    </Layout>
     );
   }
 
@@ -162,17 +164,17 @@ export default function Ortschaft() {
         ]}
       />
       {/* Hero */}
-      <section className="relative py-24 px-6 md:px-10 overflow-hidden" style={{ background: C.navy, minHeight: "45vh" }}>
-        <div className="absolute inset-0" style={{ backgroundImage: `url(${ort.img})`, backgroundSize: "cover", backgroundPosition: "center", opacity: 0.15 }} />
-        <div className="absolute inset-0" style={{ background: `linear-gradient(to bottom, ${C.navy} 0%, rgba(13,27,42,0.9) 100%)` }} />
-        <div className="relative z-10 max-w-4xl mx-auto text-center">
+      <section className="relative overflow-hidden" style={{ minHeight: "clamp(30vh, 40vh, 47vh)" }}>
+        <div className="absolute inset-0" style={{ backgroundImage: `url(${ort.img})`, backgroundSize: "cover", backgroundPosition: "center" }} />
+        <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, rgba(13,27,42,0.55) 0%, rgba(13,27,42,0.75) 100%)" }} />
+        <div className="relative z-10 flex flex-col items-center justify-center text-center px-6 md:px-10" style={{ minHeight: "clamp(30vh, 40vh, 47vh)" }}>
           <p className="text-xs font-semibold tracking-widest uppercase mb-3" style={{ color: C.gold }}>
             Bestatter in {ort.name} · {ort.km} Entfernung
           </p>
-          <h1 className="text-4xl md:text-5xl font-bold mb-6" style={{ color: C.white, fontFamily: "'Playfair Display', serif" }}>
+          <h1 className="text-4xl md:text-5xl font-bold mb-4" style={{ color: C.white, fontFamily: "'Playfair Display', serif" }}>
             Ihr Bestatter in<br /><span style={{ color: C.gold }}>{ort.name}</span>
           </h1>
-          <p className="text-lg max-w-2xl mx-auto mb-8" style={{ color: "rgba(255,255,255,0.65)" }}>
+          <p className="text-lg max-w-2xl mx-auto mb-6" style={{ color: "rgba(255,255,255,0.8)" }}>
             {ort.description}
           </p>
           <a href={`tel:${COMPANY.phoneTel}`} className="inline-flex items-center gap-2 px-8 py-4 rounded font-bold text-base transition-all hover:brightness-110" style={{ background: C.gold, color: C.navy }}>

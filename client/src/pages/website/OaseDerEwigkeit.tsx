@@ -10,6 +10,7 @@ import Layout, { C } from "../../components/Layout";
 import { ASSETS, COMPANY } from "../../../../shared/company";
 import SEO, { breadcrumbSchema } from "../../components/SEO";
 import { LazyImg } from "../../components/LazyImg";
+import CtaSection from "../../components/CtaSection";
 
 /* -- Reveal hook ----------------------------------------------------------- */
 function useReveal(delay = 0) {
@@ -614,6 +615,7 @@ export default function OaseDerEwigkeit() {
           </div>
         </div>
       </section>
+      <CtaSection />
     </Layout>
   );
 }

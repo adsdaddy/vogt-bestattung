@@ -7,6 +7,7 @@ import { C } from "../../components/Layout";
 import { COMPANY, ASSETS } from "../../../../shared/company";
 import SEO, { breadcrumbSchema } from "../../components/SEO";
 import Layout from "../../components/Layout";
+import CtaSection from "../../components/CtaSection";
 
 const GOOGLE_REVIEW_URL = "https://g.page/r/CdFqhKhVogtBestattungen/review";
 const GOOGLE_MAPS_URL = "https://maps.google.com/?q=Vogt+Bestattungen+Dettingen+unter+Teck";
@@ -426,6 +427,7 @@ export default function Bewertungen() {
           </div>
         </section>
       </main>
+      <CtaSection />
     </Layout>
   );
 }

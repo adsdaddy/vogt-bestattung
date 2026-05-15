@@ -8,6 +8,7 @@ import Layout, { C } from "../../components/Layout";
 import { COMPANY, ASSETS } from "../../../../shared/company";
 import { LazyImg } from "../../components/LazyImg";
 import SEO, { breadcrumbSchema } from "../../components/SEO";
+import CtaSection from "../../components/CtaSection";
 
 export default function Trauerbegleitung() {
   return (
@@ -265,6 +266,7 @@ export default function Trauerbegleitung() {
           </div>
         </div>
       </section>
+      <CtaSection />
     </Layout>
   );
 }

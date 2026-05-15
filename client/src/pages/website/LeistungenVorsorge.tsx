@@ -1,3 +1,4 @@
+import CtaSection from "../../components/CtaSection";
 /*
  * VOGT Bestattungen – Leistung: Vorsorge
  * Design: Bestattungsart-Pattern mit Hero, Intro, Details, Process, FAQ, CTA
@@ -273,6 +274,7 @@ export default function LeistungenVorsorge() {
           </div>
         </div>
       </section>
+      <CtaSection />
     </Layout>
   );
 }

@@ -1,3 +1,4 @@
+import CtaSection from "../../components/CtaSection";
 /*
  * VOGT Bestattungen - Leistung: Bestattung
  * 100% Text aus HTML-Template ubernommen
@@ -169,6 +170,7 @@ export default function LeistungenBestattung() {
           </div>
         </div>
       </section>
+      <CtaSection />
     </Layout>
   );
 }

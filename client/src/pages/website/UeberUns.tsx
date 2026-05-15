@@ -1,3 +1,4 @@
+import CtaSection from "../../components/CtaSection";
 /**
  * VOGT Bestattungen – Über uns
  * Design: Editorial-Grid (designer-website-styler skill)
@@ -78,37 +79,24 @@ export default function UeberUns() {
 
       {/* -- HERO ----------------------------------------------- */}
       <section
-        className="relative py-28 px-6 md:px-10 overflow-hidden texture-noise"
-        style={{ background: C.navy, minHeight: "45vh", display: "flex", alignItems: "center" }}
+        style={{
+          position: "relative",
+          overflow: "hidden",
+          minHeight: "clamp(30vh, 40vh, 47vh)",
+          backgroundImage: `url(${ASSETS.leonieHQ})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center top",
+        }}
       >
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage: `url(${ASSETS.imgFoggyForest})`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            opacity: 0.14,
-          }}
-        />
-        <div
-          className="absolute inset-0"
-          style={{ background: `linear-gradient(160deg, ${C.navy} 0%, rgba(13,27,42,0.80) 100%)` }}
-        />
-        <div className="relative z-10 max-w-4xl mx-auto text-center">
-          <span className="section-label mb-4 block" style={{ color: "rgba(221,170,42,0.7)" }}>
-            Über uns
-          </span>
-          <h1
-            className="display-heading animate-hero"
-            style={{ color: C.white, fontSize: "var(--text-hero)" }}
-          >
-            Bestattungen mit<br />
-            <em style={{ color: C.gold, fontStyle: "italic" }}>Herz & Haltung</em>
+        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(135deg, rgba(13,27,42,0.85) 0%, rgba(13,27,42,0.55) 100%)" }} />
+        <div style={{ position: "relative", zIndex: 10, maxWidth: "56rem", margin: "0 auto", padding: "clamp(3rem, 6rem, 6rem) 1.5rem clamp(2rem, 5rem, 5rem)", textAlign: "center" }}>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "clamp(0.6rem, 0.6875rem, 0.75rem)", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(221,170,42,0.8)", marginBottom: "1rem" }}>
+            Über mich
+          </p>
+          <h1 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(2.5rem, 5vw, 3.5rem)", color: C.white, lineHeight: 1.1, marginBottom: "1.25rem" }}>
+            Bestattungen mit Herz & Haltung
           </h1>
-          <p
-            className="mt-6 text-lg max-w-2xl mx-auto animate-hero-delay-2"
-            style={{ color: "rgba(255,255,255,0.65)", fontFamily: "'DM Sans', sans-serif" }}
-          >
+          <p style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "clamp(1rem, 2.5vw, 1.5rem)", color: C.gold, fontStyle: "italic", lineHeight: 1.4 }}>
             Wir nehmen uns Zeit für jeden Menschen und jeden Abschied.
           </p>
         </div>
@@ -506,6 +494,7 @@ export default function UeberUns() {
           </Link>
         </div>
       </section>
+      <CtaSection />
     </Layout>
   );
 }

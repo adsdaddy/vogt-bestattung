@@ -9,6 +9,7 @@ import Layout, { C } from "../../components/Layout";
 import { COMPANY, ASSETS } from "../../../../shared/company";
 import SEO, { breadcrumbSchema } from "../../components/SEO";
 import { trpc } from "../../lib/trpc";
+import CtaSection from "../../components/CtaSection";
 
 function useReveal(delay = 0) {
   const ref = useRef<HTMLDivElement>(null);
@@ -253,9 +254,8 @@ export default function Kontakt() {
       />
 
       {/* -- HERO Phone-first ----------------------------------------------- */}
-      <section className="relative overflow-hidden" style={{ background: C.navy, minHeight: "52vh" }}>
-        <div className="absolute inset-0" style={{ backgroundImage: `url(${ASSETS.imgLightForest})`, backgroundSize: "cover", backgroundPosition: "center", opacity: 0.12 }} aria-hidden="true" />
-        <div className="absolute inset-0" style={{ background: `linear-gradient(to bottom, rgba(13,27,42,0.95) 0%, rgba(13,27,42,0.85) 100%)` }} aria-hidden="true" />
+      <section className="relative overflow-hidden" style={{ minHeight: "clamp(30vh, 40vh, 47vh)", backgroundImage: `url(${ASSETS.imgLightForest})`, backgroundSize: "cover", backgroundPosition: "center" }}>
+        <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, rgba(13,27,42,0.88) 0%, rgba(13,27,42,0.60) 100%)" }} aria-hidden="true" />
         <div className="relative z-10 max-w-5xl mx-auto px-6 md:px-10 py-12 md:py-24 flex flex-col md:flex-row items-center gap-12">
           {/* Copy */}
           <div className="flex-1">
@@ -532,6 +532,7 @@ export default function Kontakt() {
           </div>
         </div>
       </section>
+      <CtaSection />
     </Layout>
   );
 }

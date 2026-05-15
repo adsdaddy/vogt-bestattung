@@ -2,6 +2,7 @@ import { Link } from "wouter";
 import Layout, { C } from "../../components/Layout";
 import SEO from "../../components/SEO";
 import { ASSETS } from "../../../../shared/company";
+import CtaSection from "../../components/CtaSection";
 
 const services = [
   {
@@ -154,6 +155,7 @@ export default function Leistungen() {
           </Link>
         </div>
       </section>
+      <CtaSection />
     </Layout>
   );
 }

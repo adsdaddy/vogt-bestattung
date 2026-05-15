@@ -4,8 +4,9 @@
  */
 import { useEffect, useRef } from "react";
 import Layout, { C } from "../../components/Layout";
-import { COMPANY } from "../../../../shared/company";
+import { COMPANY, ASSETS } from "../../../../shared/company";
 import SEO from "../../components/SEO";
+import CtaSection from "../../components/CtaSection";
 
 function useReveal(delay = 0) {
   const ref = useRef<HTMLDivElement>(null);
@@ -45,16 +46,27 @@ export default function Informationen() {
       />
 
       {/* HERO */}
-      <section style={{ background: C.navy, padding: "4rem 1.5rem", textAlign: "center" }}>
-        <div style={{ maxWidth: "56rem", margin: "0 auto" }}>
-          <div ref={r1}>
-            <h1 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(2.5rem, 5vw, 3.5rem)", color: C.white, lineHeight: 1.1, marginBottom: "1.25rem" }}>
-              Informationen
-            </h1>
-            <p style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "clamp(1rem, 2.5vw, 1.5rem)", color: C.gold, fontStyle: "italic", lineHeight: 1.4 }}>
-              Wissenswertes rund um den Abschied
-            </p>
-          </div>
+      <section
+        style={{
+          position: "relative",
+          overflow: "hidden",
+          minHeight: "clamp(30vh, 40vh, 47vh)",
+          backgroundImage: `url(${ASSETS.imgLightForest})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
+      >
+        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(135deg, rgba(13,27,42,0.88) 0%, rgba(13,27,42,0.60) 100%)" }} />
+        <div ref={r1} style={{ position: "relative", zIndex: 10, maxWidth: "56rem", margin: "0 auto", padding: "clamp(3rem, 6rem, 6rem) 1.5rem clamp(2rem, 5rem, 5rem)", textAlign: "center" }}>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "clamp(0.6rem, 0.6875rem, 0.75rem)", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(221,170,42,0.8)", marginBottom: "1rem" }}>
+            Vogt Bestattungen
+          </p>
+          <h1 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(2.5rem, 5vw, 3.5rem)", color: C.white, lineHeight: 1.1, marginBottom: "1.25rem" }}>
+            Informationen
+          </h1>
+          <p style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "clamp(1rem, 2.5vw, 1.5rem)", color: "rgba(221,170,42,0.9)", fontStyle: "italic", lineHeight: 1.4 }}>
+            Wissenswertes rund um den Abschied
+          </p>
         </div>
       </section>
 
@@ -249,6 +261,7 @@ export default function Informationen() {
           </a>
         </div>
       </section>
+      <CtaSection />
     </Layout>
   );
 }

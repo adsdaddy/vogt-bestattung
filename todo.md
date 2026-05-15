@@ -572,3 +572,20 @@
 ## Startseite Fixes (Mai 2026)
 - [x] Replace Bestattungsarten card images with hero images (all 7 cards + 4-image collage)
 - [x] Fix Hero-Bild auf Startseite nicht sichtbar auf Mobile
+
+## Regionen Hero-Bilder (Mai 2026)
+- [ ] Generate AI hero image for Dettingen unter Teck
+- [ ] Generate AI hero image for Kirchheim unter Teck
+- [ ] Generate AI hero image for Weilheim an der Teck
+- [ ] Generate AI hero image for Bissingen an der Teck
+- [ ] Generate AI hero image for Lenningen
+- [ ] Generate AI hero image for Owen / Teck
+- [ ] Generate AI hero image for Holzmaden
+- [ ] Upload all 7 regional images to CDN
+- [ ] Integrate regional images into Ortschaft pages (hero + content section)
+
+## Überregional Landing Page (Mai 2026)
+- [ ] Create /bestatter/ueberregional landing page (SEO-optimized for "überregionaler Bestatter")
+- [ ] Add "Überregional tätig" as first entry in footer Regionen column
+- [ ] Add route /bestatter/ueberregional to App.tsx
+- [ ] Add to sitemap.xml

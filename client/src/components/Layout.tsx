@@ -437,6 +437,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <h3 className="text-sm font-semibold tracking-wider uppercase mb-4" style={{ color: C.gold }}>Regionen</h3>
             <ul className="space-y-2">
               {[
+                ["Überregional tätig", "/bestatter/ueberregional"],
                 ["Dettingen unter Teck", "/bestatter/dettingen"],
                 ["Kirchheim unter Teck", "/bestatter/kirchheim-teck"],
                 ["Weilheim an der Teck", "/bestatter/weilheim-teck"],

@@ -1,3 +1,4 @@
+import CtaSection from "../../components/CtaSection";
 /*
  * VOGT Bestattungen - Leistung: Trauerrede
  * 100% Text aus HTML-Template ubernommen
@@ -163,6 +164,7 @@ export default function LeistungenTrauerrede() {
           </div>
         </div>
       </section>
+      <CtaSection />
     </Layout>
   );
 }

@@ -1,3 +1,4 @@
+import CtaSection from "../../components/CtaSection";
 /**
  * VOGT Bestattungen – Bestattungsvorsorge
  * Design: Editorial luxury, Navy + Gold + Warmweiß
@@ -134,37 +135,27 @@ export default function Bestattungsvorsorge() {
       />
 
       {/* -- HERO ----------------------------------------------------------- */}
-      <section style={{ position: "relative", padding: "clamp(4rem, 8vw, 8rem) 1.5rem", overflow: "hidden", background: C.navy, minHeight: "52vh" }}>
-        <div
-          style={{ position: "absolute", inset: 0, backgroundImage: `url(${ASSETS.imgFoggyForest})`, backgroundSize: "cover", backgroundPosition: "center", opacity: 0.1 }}
-          aria-hidden="true"
-        />
-        <div style={{ position: "absolute", inset: 0, background: `linear-gradient(135deg, ${C.navy} 0%, rgba(13,27,42,0.82) 100%)` }} />
-        <div ref={rHero} style={{ position: "relative", zIndex: 10, maxWidth: "56rem", margin: "0 auto" }}>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(221,170,42,0.8)", marginBottom: "1rem" }}>
+      <section
+        style={{
+          position: "relative",
+          overflow: "hidden",
+          minHeight: "clamp(30vh, 40vh, 47vh)",
+          backgroundImage: `url(${ASSETS.leistungenVorsorge})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
+      >
+        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(135deg, rgba(13,27,42,0.88) 0%, rgba(13,27,42,0.60) 100%)" }} />
+        <div ref={rHero} style={{ position: "relative", zIndex: 10, maxWidth: "56rem", margin: "0 auto", padding: "clamp(3rem, 6rem, 6rem) 1.5rem clamp(2rem, 5rem, 5rem)", textAlign: "center" }}>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "clamp(0.6rem, 0.6875rem, 0.75rem)", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(221,170,42,0.8)", marginBottom: "1rem" }}>
             Bestattungsvorsorge
           </p>
-          <h1 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "clamp(3rem, 7vw, 5.5rem)", letterSpacing: "-0.03em", lineHeight: 1.05, color: "#F5F5F7", marginBottom: "1.5rem" }}>
-            Gut vorbereitet sein<br />
-            <em style={{ color: "#DDAA2A", fontStyle: "italic" }}>schafft Sicherheit.</em>
+          <h1 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(2.5rem, 5vw, 3.5rem)", color: "#FFFFFF", lineHeight: 1.1, marginBottom: "1.25rem" }}>
+            Gut vorbereitet sein schafft Sicherheit.
           </h1>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "1.0625rem", color: "rgba(245,245,247,0.65)", maxWidth: "38rem", marginBottom: "2.5rem", lineHeight: 1.75 }}>
-            Treffen Sie heute Ihre Entscheidungen in Ruhe, damit Ihre Familie morgen entlastet ist.
-            Wir begleiten Sie persönlich bei der Planung Ihrer Bestattungsvorsorge.
+          <p style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "clamp(1rem, 2.5vw, 1.5rem)", color: "rgba(221,170,42,0.9)", fontStyle: "italic", lineHeight: 1.4 }}>
+            Treffen Sie heute Ihre Entscheidungen in Ruhe.
           </p>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem" }}>
-            <a
-              href={`tel:${COMPANY.phoneTel}`}
-              style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "#DDAA2A", color: "#0D1B2A", fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.9375rem", padding: "0.875rem 2rem", borderRadius: "9999px", textDecoration: "none" }}
-            >
-              Jetzt kostenlos beraten lassen
-            </a>
-            <Link href="/kontakt">
-              <span style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "transparent", color: "rgba(245,245,247,0.8)", fontFamily: "'DM Sans', sans-serif", fontWeight: 400, fontSize: "0.9375rem", padding: "0.875rem 2rem", borderRadius: "9999px", border: "1px solid rgba(245,245,247,0.2)", cursor: "pointer" }}>
-                Rückruf anfragen →
-              </span>
-            </Link>
-          </div>
         </div>
       </section>
 
@@ -383,6 +374,7 @@ export default function Bestattungsvorsorge() {
           </div>
         </div>
       </section>
+      <CtaSection />
     </Layout>
   );
 }
