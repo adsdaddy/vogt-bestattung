@@ -1,14 +1,13 @@
 /*
- * VOGT Bestattungen – Leistung: Trauerrede
- * Design: Bestattungsart-Pattern mit Hero, Intro, Details, Process, FAQ, CTA
+ * VOGT Bestattungen - Leistung: Trauerrede
+ * 100% Text aus HTML-Template ubernommen
  */
 import { useEffect, useRef } from "react";
-import { Link } from "wouter";
 import Layout, { C } from "../../components/Layout";
 import { COMPANY, ASSETS } from "../../../../shared/company";
 import SEO from "../../components/SEO";
 import { LazyImg } from "../../components/LazyImg";
-import { Phone, Lock, ShieldCheck } from "lucide-react";
+import { Lock, ShieldCheck } from "lucide-react";
 
 function useReveal(delay = 0) {
   const ref = useRef<HTMLDivElement>(null);
@@ -38,7 +37,6 @@ export default function LeistungenTrauerrede() {
   const r1 = useReveal(0);
   const r2 = useReveal(100);
   const r3 = useReveal(200);
-  const r4 = useReveal(300);
   const r5 = useReveal(400);
 
   return (
@@ -49,7 +47,7 @@ export default function LeistungenTrauerrede() {
         canonical="/leistungen/trauerrede"
       />
 
-      {/* -- HERO SECTION ---------------------------------------------------- */}
+      {/* HERO */}
       <section
         style={{
           position: "relative",
@@ -71,231 +69,98 @@ export default function LeistungenTrauerrede() {
               Trauerrede
             </h1>
             <p style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "clamp(1rem, 2.5vw, 1.5rem)", color: C.gold, fontStyle: "italic", lineHeight: 1.4 }}>
-              Persönliche Worte für einen würdevollenAbschied
+              Worte, die das Wesen eines Menschen widerspiegeln
             </p>
           </div>
         </div>
       </section>
 
-      {/* -- INTRO ------------------------------------------------------------ */}
+      {/* INTRO */}
       <section style={{ padding: "4rem 1.5rem", background: C.warmWhite }}>
         <div style={{ maxWidth: "56rem", margin: "0 auto" }}>
           <div ref={r2}>
             <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "1.0625rem", color: C.stone, lineHeight: 1.8, marginBottom: "2rem", borderLeft: `4px solid ${C.gold}`, paddingLeft: "1.5rem" }}>
-              Eine Trauerrede ist mehr als nur Worte – sie ist ein Tribut an ein gelebtes Leben. Sie würdigt die Persönlichkeit, die Leidenschaft und die Liebe des Verstorbenen und hilft den Hinterbliebenen, sich ihrer gemeinsamen Erinnerungen bewusst zu werden.
+              Es ist mir eine Herzensangelegenheit, Sie nicht nur als Bestatterin zu begleiten. Unter meinem Projekt Seelenklang_Worte bin ich jederzeit bereit, als Ihre freie Rednerin die passenden Worte für einen würdevollen Abschied zu finden.
             </p>
 
             <div style={{ height: "2px", width: "60px", background: C.gold, margin: "2rem 0" }} />
 
-            <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
-              {[
-                {
-                  title: "Worte mit Herz",
-                  desc: "Eine gute Trauerrede berührt die Herzen der Trauernden. Sie erzählt von besonderen Momenten, Leidenschaften und dem, was den Verstorbenen ausmachte.",
-                },
-                {
-                  title: "Professionelle Redner",
-                  desc: "Unsere erfahrenen Trauerreder verstehen es, die Persönlichkeit des Verstorbenen in Worte zu fassen und dabei Würde und Respekt zu wahren.",
-                },
-              ].map((item, i) => (
-                <div
-                  key={i}
-                  style={{
-                    background: C.white,
-                    borderLeft: `6px solid ${i === 0 ? C.gold : C.navy}`,
-                    padding: "1.5rem",
-                    borderRadius: "0.5rem",
-                    boxShadow: "0 2px 8px rgba(13,27,42,0.04)",
-                  }}
-                >
-                  <h3 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 500, fontSize: "1.25rem", color: C.navy, marginBottom: "0.75rem", marginTop: 0 }}>
-                    {item.title}
-                  </h3>
-                  <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: C.stone, lineHeight: 1.7 }}>
-                    {item.desc}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+            <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "1.25rem", color: C.navy, marginBottom: "1rem" }}>
+              Meine Arbeit ist eine Berufung
+            </h2>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: C.stone, lineHeight: 1.6, marginBottom: "2rem" }}>
+              Für mich ist meine Arbeit eine Berufung. Es ist jedes Mal ein besonderer Moment, wenn ich durch Ihre Erzählungen den verstorbenen Menschen ein Stück weit kennenlernen darf. Da jeder Mensch, den ich begleiten darf, auch für mich einen persönlichen Abschied bedeutet, hilft mir dieses Wissen sehr: Zu wissen, wer der Mensch war, um den ich mich kümmere, macht meine Arbeit erst vollständig.
+            </p>
 
-      {/* -- DETAILS ---------------------------------------------------------- */}
-      <section style={{ padding: "4rem 1.5rem", background: C.white }}>
-        <div style={{ maxWidth: "72rem", margin: "0 auto" }}>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "3rem", alignItems: "start" }}>
-            <div ref={r3}>
-              <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(221,170,42,0.8)", marginBottom: "1rem" }}>
-                Leistungen im Überblick
+            <div style={{ background: C.navy, color: C.white, padding: "1.875rem", marginBottom: "2rem", borderLeft: `6px solid ${C.gold}` }}>
+              <h3 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "1.125rem", color: C.gold, marginTop: 0, marginBottom: "0.75rem" }}>
+                Bestatterunabhängige Begleitung
+              </h3>
+              <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: "rgba(255,255,255,0.85)", lineHeight: 1.6, margin: 0 }}>
+                Ganz gleich, für welches Bestattungshaus Sie sich entscheiden: Sie können mich jederzeit und unabhängig als freie Rednerin für Ihre Abschiedsfeier buchen. Fragen Sie Ihren Bestatter einfach nach einer Begleitung durch Seelenklang_Worte.
               </p>
-              <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)", color: C.navy, lineHeight: 1.15, marginBottom: "2rem" }}>
-                Was wir für Sie tun
-              </h2>
-
-              <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
-                {[
-                  "Persönliche Gespräche zur Erfassung der Lebensgeschichte",
-                  "Erstellung einer individuellen, würdevollen Trauerrede",
-                  "Anpassung an religiöse oder weltliche Kontexte",
-                  "Proben und Abstimmung vor der Trauerfeier",
-                  "Professionelle Vortragsweise und Modulation",
-                  "Begleitung während der Trauerfeier",
-                ].map((item, i) => (
-                  <div key={i} style={{ paddingBottom: "0.75rem", borderBottom: `1px solid rgba(0,0,0,0.06)`, display: "flex", gap: "0.75rem" }}>
-                    <span style={{ color: C.gold, fontWeight: "bold", flexShrink: 0 }}>♥</span>
-                    <span style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: C.stone, lineHeight: 1.6 }}>
-                      {item}
-                    </span>
-                  </div>
-                ))}
-              </div>
-
-              <a
-                href={`tel:${COMPANY.phoneTel}`}
-                style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "0.5rem", marginTop: "1.5rem", background: C.navy, color: "#F5F5F7", fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.875rem", padding: "0.875rem 1.5rem", borderRadius: "0.75rem", textDecoration: "none" }}
-              >
-                <Phone size={15} />{COMPANY.phone}
-              </a>
-              <Link href="/kontakt">
-                <span style={{ display: "flex", alignItems: "center", justifyContent: "center", marginTop: "0.625rem", background: "transparent", color: C.navy, fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.8125rem", padding: "0.75rem 1.5rem", borderRadius: "0.75rem", border: `1px solid rgba(13,27,42,0.15)`, cursor: "pointer", textDecoration: "none" }}>
-                  Kontaktformular →
-                </span>
-              </Link>
             </div>
 
-            <div style={{ borderRadius: "1rem", overflow: "hidden", aspectRatio: "16/9" }}>
-              <LazyImg
-                src={ASSETS.leistungenTrauerrede}
-                alt="Trauerrede-Leistungen - VOGT Bestattungen"
-                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* -- PROCESS -------------------------------------------------------- */}
-      <section style={{ padding: "4rem 1.5rem", background: C.cream }}>
-        <div style={{ maxWidth: "56rem", margin: "0 auto" }}>
-          <div ref={r2} style={{ textAlign: "center", marginBottom: "3rem" }}>
-            <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(221,170,42,0.8)", marginBottom: "0.75rem" }}>
-              So läuft es ab
-            </p>
-            <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)", color: C.navy, lineHeight: 1.15 }}>
-              Ihr Weg mit uns, Schritt für Schritt
+            <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "1.25rem", color: C.navy, marginBottom: "1rem" }}>
+              Die Liebe zum geschriebenen Wort
             </h2>
-          </div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "1.5rem" }}>
-            {[
-              { step: "01", label: "Gespräch", desc: "Wir führen ein ausführliches Gespräch über den Verstorbenen, seine Leidenschaft und sein Leben." },
-              { step: "02", label: "Recherche", desc: "Wir sammeln Informationen und Geschichten, um die Trauerrede persönlich zu gestalten." },
-              { step: "03", label: "Schreiben", desc: "Wir verfassen eine Trauerrede, die das Leben würdigt und die Herzen berührt." },
-              { step: "04", label: "Vortrag", desc: "Wir tragen die Trauerrede mit Würde und Gefühl vor." },
-            ].map((item, i) => (
-              <div
-                key={i}
-                style={{ background: C.white, borderRadius: "1rem", padding: "1.5rem", border: `1px solid rgba(221,170,42,0.15)`, boxShadow: "0 2px 12px rgba(13,27,42,0.05)" }}
-              >
-                <div style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "clamp(1.5rem, 3vw, 2.25rem)", color: "rgba(180,120,0,0.55)", lineHeight: 1, marginBottom: "0.75rem" }}>{item.step}</div>
-                <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.9375rem", color: C.navy, marginBottom: "0.5rem" }}>{item.label}</div>
-                <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 400, fontSize: "0.8125rem", color: C.stoneDark, lineHeight: 1.65 }}>{item.desc}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* -- FAQ ---------------------------------------------------- */}
-      <section style={{ padding: "5rem 1.5rem", background: C.warmWhite }}>
-        <div style={{ maxWidth: "48rem", margin: "0 auto" }}>
-          <div ref={r3} style={{ textAlign: "center", marginBottom: "2.5rem" }}>
-            <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(221,170,42,0.8)", marginBottom: "0.75rem" }}>
-              Häufige Fragen
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: C.stone, lineHeight: 1.6, marginBottom: "2rem" }}>
+              Schon als Kind liebte ich es zu schreiben und Geschichten lebendig wirken zu lassen. In der Schule konnte ich bereits den ersten Platz mit einer eigenen Geschichte und deren Vortrag gewinnen. Wenn ich heute eine Rede halte und die Abschiedszeremonie leite, ist es mir wichtig, dass Raum für echte Menschlichkeit bleibt.
             </p>
-            <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)", color: C.navy, lineHeight: 1.15 }}>
-              Ihre Fragen zur Trauerrede
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: C.stone, lineHeight: 1.6, marginBottom: "2rem" }}>
+              Bei mir gibt es einen "Special Effekt": Man darf niesen, man darf husten. Ein Abschied darf echt sein, mit allem, was dazugehört.
+            </p>
+
+            <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "1.25rem", color: C.navy, marginBottom: "1rem" }}>
+              Trauermut für unsere Kinder
             </h2>
-          </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
-            {[
-              { q: "Wie lange sollte eine Trauerrede sein?", a: "Eine Trauerrede dauert in der Regel 5 bis 10 Minuten. Das ist ausreichend, um das Leben würdevoll zu würdigen, ohne zu lang zu werden." },
-              { q: "Kann ich Angehörige in die Trauerrede einbeziehen?", a: "Ja, absolut. Wir können Zitate, Anekdoten und Wünsche von Angehörigen in die Trauerrede einweben." },
-              { q: "Müssen Sie den Verstorbenen gekannt haben?", a: "Nein. Durch persönliche Gespräche mit Angehörigen lernen wir den Verstorbenen kennen und können eine authentische Trauerrede verfassen." },
-              { q: "Kann die Trauerrede religiös oder weltlich sein?", a: "Ja, wir passen die Trauerrede an Ihre Wünsche an – religiös, weltlich oder eine Mischung aus beidem." },
-            ].map((item, i) => (
-              <div
-                key={i}
-                style={{ background: C.white, borderRadius: "1rem", padding: "1.5rem", border: `1px solid ${C.cream}`, boxShadow: "0 2px 8px rgba(13,27,42,0.04)" }}
-              >
-                <h3 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 500, fontSize: "1.125rem", color: C.navy, marginBottom: "0.625rem", lineHeight: 1.35 }}>{item.q}</h3>
-                <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9rem", color: C.stone, lineHeight: 1.75 }}>{item.a}</p>
-              </div>
-            ))}
-          </div>
-
-          <div ref={r4} style={{ marginTop: "2.5rem", padding: "2rem", background: C.cream, borderRadius: "1.25rem", border: `1px solid rgba(221,170,42,0.2)`, textAlign: "center" }}>
-            <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.875rem", color: C.stone, marginBottom: "1.25rem" }}>
-              Noch Fragen? Leonie Vogt antwortet persönlich, kostenlos und unverbindlich.
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: C.stone, lineHeight: 1.6, marginBottom: "2rem" }}>
+              Ein Thema liegt mir besonders am Herzen: Lassen Sie Ihren Kindern die Möglichkeit des Abschieds. Ich beziehe Kinder sowohl im Vorfeld als auch während der Abschiedsfeier aktiv mit ein. Kinder wollen die Welt entdecken - und die Welt der Toten gehört von Beginn an dazu.
             </p>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", justifyContent: "center" }}>
-              <a
-                href={`tel:${COMPANY.phoneTel}`}
-                style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "#DDAA2A", color: "#0D1B2A", fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.875rem", padding: "0.75rem 1.5rem", borderRadius: "9999px", textDecoration: "none" }}
-              >
-                <Phone size={15} /> Jetzt anrufen
-              </a>
-              <a
-                href={COMPANY.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "#25D366", color: "#fff", fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.875rem", padding: "0.75rem 1.5rem", borderRadius: "9999px", textDecoration: "none" }}
-              >
-                WhatsApp
-              </a>
-            </div>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: C.stone, lineHeight: 1.6, marginBottom: "2rem" }}>
+              Lassen Sie mich Ihnen helfen, Ihre Kinder TRAUERMUTIG für das Leben zu machen. Denn Trauer bedeutet weit mehr als nur den Abschied durch den Tod.
+            </p>
+
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: C.stone, lineHeight: 1.6, fontStyle: "italic" }}>
+              Danke für Ihr Vertrauen in meine Worte und meine Begleitung.
+            </p>
           </div>
         </div>
       </section>
 
-      {/* -- FINAL CTA ------------------------------------------------------ */}
-      <section style={{ padding: "5rem 1.5rem", background: C.warmWhite, textAlign: "center" }}>
+      {/* CTA */}
+      <section style={{ padding: "5rem 1.5rem", background: C.navy, textAlign: "center" }}>
         <div ref={r5} style={{ maxWidth: "36rem", margin: "0 auto" }}>
           <LazyImg
             src={ASSETS.leonieHQ}
             alt="Leonie Vogt"
             style={{ width: "4.5rem", height: "4.5rem", borderRadius: "9999px", objectFit: "cover", objectPosition: "top", border: `2px solid #DDAA2A`, margin: "0 auto 1.25rem", display: "block" }}
           />
-          <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)", color: C.navy, marginBottom: "0.75rem", lineHeight: 1.15 }}>
-            Fragen zur Trauerrede?
+          <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)", color: C.white, marginBottom: "0.75rem", lineHeight: 1.15 }}>
+            Anfrage Trauerrede
           </h2>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: C.stone, lineHeight: 1.75, marginBottom: "2rem" }}>
-            Leonie Vogt berät Sie persönlich, kostenlos, unverbindlich und 24 Stunden erreichbar.
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: "rgba(255,255,255,0.85)", lineHeight: 1.75, marginBottom: "2rem" }}>
+            Kontaktieren Sie mich für eine persönliche Begleitung durch Seelenklang_Worte.
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", justifyContent: "center" }}>
             <a
               href={`tel:${COMPANY.phoneTel}`}
               style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "#DDAA2A", color: "#0D1B2A", fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.9375rem", padding: "0.875rem 2rem", borderRadius: "9999px", textDecoration: "none" }}
             >
-              Jetzt anrufen, 24/7
+              Kontakt aufnehmen
             </a>
-            <Link href="/kontakt">
-              <span style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "transparent", color: C.navy, fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.9375rem", padding: "0.875rem 2rem", borderRadius: "9999px", border: `1px solid rgba(13,27,42,0.2)`, cursor: "pointer" }}>
-                Kontaktformular →
-              </span>
-            </Link>
           </div>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: C.stone, marginTop: "1.25rem" }}>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: "rgba(255,255,255,0.7)", marginTop: "1.25rem" }}>
             Kostenlose Erstberatung · Kein Anrufbeantworter · Persönlich
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0.75rem", marginTop: "1.5rem" }}>
             {[
               { Icon: Lock, label: "SSL-gesichert" },
               { Icon: ShieldCheck, label: "DSGVO-konform" },
-            ].map(({ Icon, label }) => (
-              <div key={label} style={{ display: "flex", alignItems: "center", gap: "0.375rem", fontFamily: "'DM Sans', sans-serif", fontWeight: 400, fontSize: "0.75rem", color: C.stone }}>
-                <Icon size={12} />
-                {label}
+            ].map((b, i) => (
+              <div key={i} style={{ display: "flex", alignItems: "center", gap: "0.375rem", fontSize: "0.75rem", color: "rgba(255,255,255,0.7)" }}>
+                <b.Icon size={14} style={{ color: C.gold }} />
+                {b.label}
               </div>
             ))}
           </div>
