@@ -15,6 +15,12 @@
 - [x] Remove all emojis from codebase (replace with text or professional icons)
 - [x] Save final checkpoint
 
+## Kontakt & Informationen Pages (Mai 2026)
+- [x] Remove DIREKTKONTAKT section from Kontakt page (phone, emergency, WhatsApp, email, hours)
+- [x] Create new Informationen page with 100% HTML template content
+- [x] Add Informationen route to App.tsx and navigation menu
+- [x] Update nav links: /im-trauerfall → /informationen
+
 ## Still Waiting
 - [ ] Photos for Andrea Tick-Waider and Valentin Steinmann (awaiting photos)
 - [ ] Real HERZLICHT-Treff dates (awaiting confirmation)

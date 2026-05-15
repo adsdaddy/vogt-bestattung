@@ -270,7 +270,7 @@ export default function LeistungenVorsorge() {
             Fragen zur Bestattungsvorsorge?
           </h2>
           <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: C.stone, lineHeight: 1.75, marginBottom: "2rem" }}>
-            Leonie Vogt berät Sie persönlich, kostenlos, unverbindlich und 24 Stunden erreichbar.
+            Leonie Vogt berät Sie persönlich, kostenlos, unverbindlich.
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", justifyContent: "center" }}>
             <a

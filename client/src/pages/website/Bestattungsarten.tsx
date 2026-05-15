@@ -207,7 +207,7 @@ export default function Bestattungsarten() {
             className="text-base mb-8"
             style={{ color: "rgba(255,255,255,0.65)", fontFamily: "'DM Sans', sans-serif" }}
           >
-            Leonie Vogt berät Sie persönlich, kostenlos, unverbindlich und 24 Stunden erreichbar.
+            Leonie Vogt berät Sie persönlich, kostenlos, unverbindlich.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href={`tel:${COMPANY.phoneTel}`} className="btn-gold">
