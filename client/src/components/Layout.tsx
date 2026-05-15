@@ -378,8 +378,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           {/* Brand */}
           <div className="md:col-span-1">
             <div className="flex items-center gap-2 mb-4">
-              <img src={ASSETS.logoHeartSmall} alt="VOGT Bestattungen" className="h-9 w-auto object-contain" width={36} height={36} loading="lazy" />
-              <span className="font-bold" style={{ color: C.white, fontFamily: "'Cormorant Garamond', serif", letterSpacing: "0.06em", fontWeight: 600 }}>VOGT BESTATTUNGEN</span>
+              <img src={ASSETS.logoHeartSmall} alt="VOGT Bestattungen" className="h-12 w-auto object-contain" width={48} height={48} loading="lazy" />
             </div>
             <p className="text-sm leading-relaxed mb-4" style={{ color: "rgba(255,255,255,0.7)" }}>
               {COMPANY.slogan}

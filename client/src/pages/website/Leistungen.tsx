@@ -8,37 +8,37 @@ const services = [
     title: "Bestattung",
     description: "Individuelle Erd-, Feuer- oder Seebestattungen, die das Leben des Verstorbenen ehren.",
     href: "/leistungen/bestattung",
-    image: ASSETS.imgFoggyForest,
+    image: ASSETS.leistungenBestattung,
   },
   {
     title: "Vorsorge",
     description: "Sicherheit für die Angehörigen schaffen und eigene Wünsche rechtzeitig festlegen.",
     href: "/leistungen/vorsorge",
-    image: ASSETS.imgFoggyForest,
+    image: ASSETS.leistungenVorsorge,
   },
   {
     title: "Überführung",
     description: "Pietätvolle Überführungen im In- und Ausland mit höchster Sorgfalt und Diskretion.",
     href: "/leistungen/ueberfuehrung",
-    image: ASSETS.imgFoggyForest,
+    image: ASSETS.leistungenUeberfuehrung,
   },
   {
     title: "Trauerfeier",
     description: "Gestaltung eines würdevollen Rahmens für den gemeinsamen Abschied und das Gedenken.",
     href: "/leistungen/trauerfeier",
-    image: ASSETS.imgFoggyForest,
+    image: ASSETS.leistungenTrauerfeier,
   },
   {
     title: "Trauerrede",
     description: "Persönliche Worte, die das Leben würdigen und den Hinterbliebenen Trost spenden.",
     href: "/leistungen/trauerrede",
-    image: ASSETS.imgFoggyForest,
+    image: ASSETS.leistungenTrauerrede,
   },
   {
     title: "Trauerbegleitung",
     description: "Wir lassen Sie nicht allein und begleiten Sie einfühlsam durch die Zeit der Trauer.",
     href: "/leistungen/trauerbegleitung",
-    image: ASSETS.imgFoggyForest,
+    image: ASSETS.leistungenTrauerbegleitung,
   },
 ];
 
