@@ -4,7 +4,7 @@
  */
 
 import { C } from "../../components/Layout";
-import { COMPANY } from "../../../../shared/company";
+import { COMPANY, ASSETS } from "../../../../shared/company";
 import SEO, { breadcrumbSchema } from "../../components/SEO";
 import Layout from "../../components/Layout";
 
@@ -331,51 +331,26 @@ export default function Bewertungen() {
       <main id="main-content">
         {/* Hero */}
         <section
-          className="py-20 md:py-28 text-center"
-          style={{ background: `linear-gradient(180deg, ${C.navy} 0%, #162435 100%)` }}
+          style={{
+            position: "relative",
+            overflow: "hidden",
+            minHeight: "clamp(30vh, 40vh, 47vh)",
+            backgroundImage: `url(${ASSETS.leistungenBestattung})`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+          }}
         >
-          <div className="max-w-3xl mx-auto px-6">
-            <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.625rem", letterSpacing: "0.28em", textTransform: "uppercase", color: C.gold, marginBottom: "1rem" }}>
+          <div style={{ position: "absolute", inset: 0, background: "linear-gradient(135deg, rgba(13,27,42,0.85) 0%, rgba(13,27,42,0.65) 100%)" }} />
+          <div style={{ position: "relative", zIndex: 10, maxWidth: "56rem", margin: "0 auto", padding: "clamp(3rem, 6rem, 6rem) 1.5rem clamp(2rem, 5rem, 5rem)", textAlign: "center" }}>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "clamp(0.6rem, 0.6875rem, 0.75rem)", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(221,170,42,0.8)", marginBottom: "1rem" }}>
               Kundenstimmen
             </p>
-            <h1 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(2.25rem, 5vw, 3.5rem)", lineHeight: 1.15, color: C.white, marginBottom: "1.25rem" }}>
-              Was Familien<br /><em style={{ fontStyle: "italic", color: C.gold }}>wirklich sagen.</em>
+            <h1 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(2.5rem, 5vw, 3.5rem)", color: C.white, lineHeight: 1.1, marginBottom: "1.25rem" }}>
+              Was Familien wirklich sagen.
             </h1>
-            <p style={{ fontFamily: "'Source Sans 3', sans-serif", fontSize: "1.0625rem", lineHeight: 1.7, color: "rgba(255,255,255,0.7)", marginBottom: "2.5rem" }}>
-              Echte Erfahrungen von Familien, die wir in ihrer schwersten Zeit begleiten durften.
+            <p style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "clamp(1rem, 2.5vw, 1.5rem)", color: C.gold, fontStyle: "italic", lineHeight: 1.4 }}>
+              Echte Erfahrungen von Familien, die wir begleiten durften.
             </p>
-
-            {/* Rating summary */}
-            <div
-              className="inline-flex items-center gap-5 px-8 py-5 rounded-2xl"
-              style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(221,170,42,0.2)" }}
-            >
-              <div className="text-center">
-                <div style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(2rem, 4vw, 3rem)", lineHeight: 1, color: C.gold }}>{avgRating}</div>
-                <Stars count={5} />
-                <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "0.75rem", color: "rgba(255,255,255,0.5)", marginTop: "0.375rem" }}>
-                  {totalReviews} Bewertungen
-                </div>
-              </div>
-              <div style={{ width: "1px", height: "60px", background: "rgba(221,170,42,0.2)" }} />
-              <div className="text-left">
-                <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.8125rem", color: "rgba(255,255,255,0.9)", marginBottom: "0.25rem" }}>
-                  Google Bewertungen
-                </div>
-                <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "0.75rem", color: "rgba(255,255,255,0.5)" }}>
-                  Vogt Bestattungen · Dettingen
-                </div>
-                <a
-                  href={GOOGLE_MAPS_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 mt-2 text-xs hover:underline"
-                  style={{ color: C.gold, fontFamily: "'DM Sans', sans-serif" }}
-                >
-                  Auf Google ansehen &#8594;
-                </a>
-              </div>
-            </div>
           </div>
         </section>
 

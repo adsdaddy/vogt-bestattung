@@ -1,7 +1,8 @@
 import { Toaster } from "@/components/ui/sonner";
 import { HelmetProvider } from "react-helmet-async";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { Route, Switch } from "wouter";
+import { Route, Switch, useLocation } from "wouter";
+import { useEffect } from "react";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { lazy, Suspense } from "react";
@@ -41,6 +42,15 @@ const Datenschutz = lazy(() => import("./pages/Datenschutz"));
 const BrandGuide = lazy(() => import("./pages/BrandGuide"));
 const Presse = lazy(() => import("./pages/Presse"));
 const Strategie = lazy(() => import("./pages/Strategie"));
+
+// Scroll to top on every route change
+function ScrollToTop() {
+  const [location] = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [location]);
+  return null;
+}
 
 // Minimal loading fallback — invisible spinner to avoid layout shift
 function PageLoader() {
@@ -110,6 +120,7 @@ function App() {
           <TooltipProvider>
             <Toaster />
             <CookieBanner />
+            <ScrollToTop />
             <Router />
           </TooltipProvider>
         </ThemeProvider>

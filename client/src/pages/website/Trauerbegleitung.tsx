@@ -24,40 +24,26 @@ export default function Trauerbegleitung() {
 
       {/* -- Hero ------------------------------------------------------- */}
       <section
-        className="relative py-28 px-6 md:px-10 overflow-hidden"
-        style={{ background: C.navy, minHeight: "52vh" }}
+        style={{
+          position: "relative",
+          overflow: "hidden",
+          minHeight: "clamp(30vh, 40vh, 47vh)",
+          backgroundImage: `url(${ASSETS.leistungenTrauerfeier})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
       >
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage: `url(${ASSETS.imgWhiteBlossoms})`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            opacity: 0.1,
-          }}
-        />
-        <div
-          className="absolute inset-0"
-          style={{ background: `linear-gradient(to bottom, ${C.navy} 0%, rgba(13,27,42,0.88) 100%)` }}
-        />
-        <div className="relative z-10 max-w-4xl mx-auto text-center animate-hero">
-          <p className="section-label mb-4" style={{ color: C.gold }}>Trauerbegleitung in der Teck-Region</p>
-          <h1 className="display-heading mb-6" style={{ color: C.white }}>
-            Trauerbegleitung<br />
-            <em style={{ color: C.gold }}>für Kinder & Familien</em>
-          </h1>
-          <p
-            className="text-lg max-w-2xl mx-auto mb-10 animate-hero-delay-2"
-            style={{ color: "rgba(255,255,255,0.65)", fontFamily: "'DM Sans', sans-serif" }}
-          >
-Als zertifizierte Trauerbegleiterin für Kinder begleite ich Familien durch den Verlust. Mit Erfahrung, Ruhe und einem offenen Ohr.
+        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(135deg, rgba(13,27,42,0.85) 0%, rgba(13,27,42,0.65) 100%)" }} />
+        <div style={{ position: "relative", zIndex: 10, maxWidth: "56rem", margin: "0 auto", padding: "clamp(3rem, 6rem, 6rem) 1.5rem clamp(2rem, 5rem, 5rem)", textAlign: "center" }}>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "clamp(0.6rem, 0.6875rem, 0.75rem)", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(221,170,42,0.8)", marginBottom: "1rem" }}>
+            Trauerbegleitung in der Teck-Region
           </p>
-          <a
-            href={`tel:${COMPANY.phoneTel}`}
-            className="btn-gold animate-hero-delay-3"
-          >
-            Jetzt Gespräch vereinbaren
-          </a>
+          <h1 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(2.5rem, 5vw, 3.5rem)", color: C.white, lineHeight: 1.1, marginBottom: "1.25rem" }}>
+            Trauerbegleitung
+          </h1>
+          <p style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "clamp(1rem, 2.5vw, 1.5rem)", color: C.gold, fontStyle: "italic", lineHeight: 1.4 }}>
+            für Kinder & Familien
+          </p>
         </div>
       </section>
 
