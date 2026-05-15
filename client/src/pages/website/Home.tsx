@@ -451,10 +451,10 @@ export default function Home() {
             className="absolute inset-0 w-full h-full object-cover hidden md:block"
             style={{ opacity: 0.14, pointerEvents: "none" }}
           />
-        {/* Mobile gradient: dark at top (nav area) + dark at bottom (text area), portrait visible in middle */}
+        {/* Mobile gradient: dark on left (text readable), lighter on right (portrait visible) */}
         <div
           className="absolute inset-0 md:hidden"
-          style={{ background: "linear-gradient(to bottom, rgba(13,27,42,0.72) 0%, rgba(13,27,42,0.15) 30%, rgba(13,27,42,0.25) 55%, rgba(13,27,42,0.88) 80%, rgba(13,27,42,0.97) 100%)" }}
+          style={{ background: "linear-gradient(to right, rgba(13,27,42,0.92) 0%, rgba(13,27,42,0.75) 40%, rgba(13,27,42,0.35) 70%, rgba(13,27,42,0.10) 100%)" }}
           aria-hidden="true"
         />
         {/* Desktop gradient */}
