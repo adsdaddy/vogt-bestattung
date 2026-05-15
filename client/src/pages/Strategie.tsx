@@ -475,7 +475,7 @@ export default function Strategie() {
             {/* Key insight box */}
             <div className="mt-10 p-6 rounded-xl" style={{ background: C.navy }}>
               <h3 className="text-xl font-bold mb-3" style={{ color: C.gold, fontFamily: "'Playfair Display', serif" }}>
-                🎯 Größte Einzelchance
+                Größte Einzelchance
               </h3>
               <p className="text-base leading-relaxed" style={{ color: "rgba(255,255,255,0.85)" }}>
                 <strong style={{ color: C.white }}>Trauerbegleitung für Kinder</strong> — VOGT ist der <strong style={{ color: C.gold }}>einzige zertifizierte Anbieter</strong> für Trauerbegleitung bei Kindern im gesamten 10km-Umkreis. Kein einziger Konkurrent bietet das an. Eine dedizierte Seite mit diesem Keyword kann innerhalb von 4–8 Wochen auf Platz 1 ranken und ist ein starkes Alleinstellungsmerkmal in der Kommunikation.
