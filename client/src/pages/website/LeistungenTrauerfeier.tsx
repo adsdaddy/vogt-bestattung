@@ -285,10 +285,7 @@ export default function LeistungenTrauerfeier() {
               </span>
             </Link>
           </div>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: C.stone, marginTop: "1.25rem" }}>
-            Kostenlose Erstberatung · Kein Anrufbeantworter · Persönlich
-          </p>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "0.375rem", marginTop: "1.5rem" }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "0.375rem", marginTop: "2rem" }}>
             <div style={{ display: "flex", alignItems: "center", gap: "0.375rem", fontSize: "0.875rem", color: C.stone }}>
               <div style={{ display: "flex", gap: "0.125rem" }}>
                 {[...Array(5)].map((_, i) => (

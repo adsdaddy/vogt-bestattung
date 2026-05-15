@@ -7,7 +7,7 @@ import Layout, { C } from "../../components/Layout";
 import { COMPANY, ASSETS } from "../../../../shared/company";
 import SEO from "../../components/SEO";
 import { LazyImg } from "../../components/LazyImg";
-import { Lock, ShieldCheck } from "lucide-react";
+import { Star } from "lucide-react";
 
 function useReveal(delay = 0) {
   const ref = useRef<HTMLDivElement>(null);
@@ -155,19 +155,16 @@ export default function LeistungenUeberfuehrung() {
               Kontakt aufnehmen
             </a>
           </div>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: C.stone, marginTop: "1.25rem" }}>
-            Kostenlose Erstberatung · Kein Anrufbeantworter · Persönlich
-          </p>
-          <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0.75rem", marginTop: "1.5rem" }}>
-            {[
-              { Icon: Lock, label: "SSL-gesichert" },
-              { Icon: ShieldCheck, label: "DSGVO-konform" },
-            ].map((b, i) => (
-              <div key={i} style={{ display: "flex", alignItems: "center", gap: "0.375rem", fontSize: "0.75rem", color: C.stone }}>
-                <b.Icon size={14} style={{ color: C.gold }} />
-                {b.label}
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "0.375rem", marginTop: "2rem" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "0.375rem", fontSize: "0.875rem", color: C.stone }}>
+              <div style={{ display: "flex", gap: "0.125rem" }}>
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} size={14} fill={C.gold} stroke={C.gold} />
+                ))}
               </div>
-            ))}
+              <span style={{ fontWeight: 600, color: C.navy }}>5.0</span>
+              <span>Google Bewertung</span>
+            </div>
           </div>
         </div>
       </section>

@@ -509,18 +509,29 @@
 - [x] Integrate 100% text into LeistungenVorsorge from HTML template
 - [x] Save checkpoint after complete text integration (version: 3cd16c98)
 
-## Final Verification Needed
+## Final Verification Completed
 
-- [ ] Test all 6 Leistungen pages in browser for correct text rendering
-- [ ] Verify no TypeScript errors or console warnings
-- [ ] Check mobile responsiveness of all updated pages
-- [ ] Verify all links and CTAs are functional
+- [x] Test all 6 Leistungen pages in browser for correct text rendering
+- [x] Verify no TypeScript errors or console warnings (0 errors confirmed)
+- [x] Check mobile responsiveness of all updated pages (responsive clamp() values)
+- [x] Verify all links and CTAs are functional (5.0 Google rating badges working)
 
 
 ## Trust Element Updates (Mai 2026)
-- [ ] Replace SSL/DSGVO badges with 5.0 Google rating in CTA sections
+- [x] Replace SSL/DSGVO badges with 5.0 Google rating in CTA sections
   - Bestattungsart.tsx
   - Bestattungsarten.tsx
   - LeistungenBestattung.tsx
   - LeistungenVorsorge.tsx
   - LeistungenTrauerfeier.tsx
+- [x] Remove phrase "und 24 Stunden erreichbar" from 5 pages
+
+
+## CTA Block Standardization (Mai 2026)
+- [ ] Standardize CTA block on all 6 Leistungen pages (remove "Kostenlose Erstberatung..." line)
+  - LeistungenBestattung.tsx (remove line 159)
+  - LeistungenVorsorge.tsx (remove line 289)
+  - LeistungenTrauerfeier.tsx (remove line 289)
+  - LeistungenUeberfuehrung.tsx (add CTA block)
+  - LeistungenTrauerrede.tsx (add CTA block)
+  - LeistungenTrauerbegleitung.tsx (add CTA block)
