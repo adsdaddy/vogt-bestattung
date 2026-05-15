@@ -543,3 +543,15 @@
   - LeistungenUeberfuehrung.tsx (add CTA block)
   - LeistungenTrauerrede.tsx (add CTA block)
   - LeistungenTrauerbegleitung.tsx (add CTA block)
+
+
+## Navigation & Contact Section Updates (Mai 2026)
+- [x] Add Presse as dropdown under Über uns
+- [x] Remove Weitere Bestattungsarten from main nav (keep in footer)
+- [x] Update Über mich section with complete text
+- [ ] Standardize Contact Section on all pages (match Bestattung page format)
+  - [ ] Bestattungsarten pages (6 pages)
+  - [ ] Informationen page
+  - [ ] Über uns page
+  - [ ] Kontakt page
+  - [ ] Other pages needing standardization

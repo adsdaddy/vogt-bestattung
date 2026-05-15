@@ -162,7 +162,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           {/* Desktop pill nav */}
           <div className="hidden lg:flex items-center gap-0.5 px-3 py-1.5 pill-nav">
             {navLinks.filter(l => l.href !== "/").map(l => {
-              if (l.hasDropdown) {
+              if (l.href === "/leistungen") {
                 return (
                   <div key={l.href} className="relative" ref={dropdownRef}>
                     <button
@@ -205,6 +205,49 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                               >
                                 <b.Icon size={14} style={{ flexShrink: 0, opacity: 0.7 }} />
                                 {b.label}
+                              </span>
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              } else if (l.href === "/ueber-mich" && l.hasDropdown) {
+                return (
+                  <div key={l.href} className="relative" ref={ueberUnsDropdownRef}>
+                    <button
+                      onClick={() => setUeberUnsDropdownOpen(v => !v)}
+                      onMouseEnter={() => setUeberUnsDropdownOpen(true)}
+                      className={`nav-link flex items-center gap-1 ${isUeberUnsActive ? "active" : ""}`}
+                      aria-expanded={ueberUnsDropdownOpen}
+                      aria-haspopup="true"
+                    >
+                      {l.label}
+                      <svg width="8" height="5" viewBox="0 0 8 5" fill="none" style={{ opacity: 0.5, transition: "transform 0.2s", transform: ueberUnsDropdownOpen ? "rotate(180deg)" : "none" }}>
+                        <path d="M1 1l3 3 3-3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                      </svg>
+                    </button>
+                    {ueberUnsDropdownOpen && (
+                      <div
+                        className="absolute top-full right-0 mt-3 rounded-2xl overflow-hidden"
+                        style={{
+                          background: C.warmWhite,
+                          border: `1px solid rgba(221,170,42,0.18)`,
+                          boxShadow: "0 16px 48px rgba(13,27,42,0.14), 0 1px 0 rgba(255,255,255,0.9) inset",
+                          minWidth: "200px",
+                          zIndex: 100,
+                        }}
+                        onMouseLeave={() => setUeberUnsDropdownOpen(false)}
+                      >
+                        <div className="py-2">
+                          {ueberUnsLinks.map(m => (
+                            <Link key={m.href} href={m.href}>
+                              <span
+                                className="flex items-center px-5 py-2.5 cursor-pointer hover:bg-amber-50 transition-colors"
+                                style={{ color: location === m.href ? C.gold : "rgba(13,27,42,0.75)", fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.8125rem" }}
+                              >
+                                {m.label}
                               </span>
                             </Link>
                           ))}
