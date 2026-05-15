@@ -463,24 +463,7 @@ export default function UeberUns() {
               >
                 Worte, die bleiben
               </h2>
-              <p
-                className="text-base leading-relaxed mb-4"
-                style={{ color: C.anthracite, fontFamily: "'DM Sans', sans-serif" }}
-              >
-                Leonie Vogt ist auch ausgebildete Trauerrednerin. Sie schreibt jede Rede selbst, auf Basis eines ausführlichen Gesprächs mit den Angehörigen. Kein Baukasten, keine Standardfloskeln.
-              </p>
-              <p
-                className="text-base leading-relaxed mb-4"
-                style={{ color: C.stone, fontFamily: "'DM Sans', sans-serif" }}
-              >
-                Sie darf niesen, husten oder weinen. Sie darf lachen, wenn es passt. Sie setzt Special Effects ein, wenn es gewünscht wird. Und sie begleitet auch Kinder, mit dem Programm TRAUERMUTIG, das Kinder in ihrer Trauer stärkt und ihnen zeigt: Trauer ist okay.
-              </p>
-              <p
-                className="text-base leading-relaxed mb-6"
-                style={{ color: C.stone, fontFamily: "'DM Sans', sans-serif" }}
-              >
-                Wenn Sie ihr einen geliebten Menschen anvertrauen, nimmt sie das ernst. Das war schon immer so.
-              </p>
+
               <a
                 href={`tel:${COMPANY.phoneTel}`}
                 className="btn-gold inline-block"

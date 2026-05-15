@@ -217,13 +217,13 @@ function ScrollStickyBar() {
 
 /* -- Data ------------------------------------------------------------------ */
 const bestattungsarten = [
-  { slug: "erdbestattung",       title: "Erdbestattung",       desc: "Klassische Beisetzung auf dem Friedhof, würdevoll und persönlich gestaltet.",   img: ASSETS.bestattungErdSm,           img300: ASSETS.bestattungErd300w },
-  { slug: "feuerbestattung",     title: "Feuerbestattung",     desc: "Urnenbeisetzung auf dem Friedhof, im FriedWald® oder auf See.",                  img: ASSETS.bestattungFeuerSm,         img300: ASSETS.bestattungFeuer300w },
-  { slug: "baumbestattung",      title: "Baumbestattung",      desc: "Naturnahe Baumbestattung im FriedWald®, als offizieller Partner.",              img: ASSETS.bestattungBaumSm,          img300: ASSETS.bestattungBaum300w },
-  { slug: "seebestattung",       title: "Seebestattung",       desc: "Ein letzter Abschied auf dem Wasser, Wir koordinieren alles.",                  img: ASSETS.bestattungSeeSm,           img300: ASSETS.bestattungSee300w },
-  { slug: "anonyme-bestattung",  title: "Anonyme Bestattung",  desc: "Würdevoll und diskret, ohne namentliche Kennzeichnung.",                        img: ASSETS.bestattungAnonymSm,        img300: ASSETS.bestattungAnonym300w },
-  { slug: "einaescherung",       title: "Einäscherung",        desc: "Kremation mit anschließender Urnenbeisetzung nach Ihren Wünschen.",               img: ASSETS.bestattungEinaescherungSm, img300: ASSETS.bestattungEinaescherung300w },
-  { slug: "diamantbestattung",   title: "Diamantbestattung",   desc: "Aus der Asche wird ein echter Diamant, ein unvergängliches Andenken.",          img: ASSETS.bestattungDiamantSm,       img300: ASSETS.bestattungDiamant300w },
+  { slug: "erdbestattung",       title: "Erdbestattung",       desc: "Klassische Beisetzung auf dem Friedhof, würdevoll und persönlich gestaltet.",   img: ASSETS.bestattungErdHero,           img300: ASSETS.bestattungErd300w },
+  { slug: "feuerbestattung",     title: "Feuerbestattung",     desc: "Urnenbeisetzung auf dem Friedhof, im FriedWald® oder auf See.",                  img: ASSETS.bestattungFeuerHero,         img300: ASSETS.bestattungFeuer300w },
+  { slug: "baumbestattung",      title: "Baumbestattung",      desc: "Naturnahe Baumbestattung im FriedWald®, als offizieller Partner.",              img: ASSETS.bestattungBaumHero,          img300: ASSETS.bestattungBaum300w },
+  { slug: "seebestattung",       title: "Seebestattung",       desc: "Ein letzter Abschied auf dem Wasser, Wir koordinieren alles.",                  img: ASSETS.bestattungSeeHero,           img300: ASSETS.bestattungSee300w },
+  { slug: "anonyme-bestattung",  title: "Anonyme Bestattung",  desc: "Würdevoll und diskret, ohne namentliche Kennzeichnung.",                        img: ASSETS.bestattungAnonymHero,        img300: ASSETS.bestattungAnonym300w },
+  { slug: "einaescherung",       title: "Einäscherung",        desc: "Kremation mit anschließender Urnenbeisetzung nach Ihren Wünschen.",               img: ASSETS.bestattungEinaescherungHero, img300: ASSETS.bestattungEinaescherung300w },
+  { slug: "diamantbestattung",   title: "Diamantbestattung",   desc: "Aus der Asche wird ein echter Diamant, ein unvergängliches Andenken.",          img: ASSETS.bestattungDiamantHero,     img300: ASSETS.bestattungDiamant300w },
 ];
 
 const reviews = [
@@ -427,27 +427,43 @@ export default function Home() {
         style={{ background: C.navy, minHeight: "94vh" }}
         aria-label="Hero"
       >
-        {/* Subtle texture - real img for LCP discoverability */}
-          <img
+        {/* Mobile: Leonie portrait as full background */}
+        <img
+          src={ASSETS.leonieHQ}
+          srcSet={`${ASSETS.leonieHQ400w} 400w, ${ASSETS.leonieHQ700w} 700w, ${ASSETS.leonieHQ} 944w`}
+          alt=""
+          aria-hidden="true"
+          fetchPriority="high"
+          width={960}
+          height={1200}
+          className="absolute inset-0 w-full h-full object-cover object-top md:hidden"
+          style={{ opacity: 0.4, pointerEvents: "none" }}
+        />
+        {/* Desktop: Subtle foggy forest texture */}
+        <img
             src={ASSETS.imgFoggyForest}
             srcSet={`${ASSETS.imgFoggyForest800w} 800w, ${ASSETS.imgFoggyForest1440w} 1440w, ${ASSETS.imgFoggyForest} 2048w`}
             sizes="100vw"
             alt=""
             aria-hidden="true"
-            fetchPriority="high"
             width={1920}
             height={1080}
-            className="absolute inset-0 w-full h-full object-cover"
+            className="absolute inset-0 w-full h-full object-cover hidden md:block"
             style={{ opacity: 0.14, pointerEvents: "none" }}
           />
-        {/* Left gradient keeps text readable */}
+        {/* Gradient overlay - stronger on mobile bottom for text readability */}
         <div
-          className="absolute inset-0"
+          className="absolute inset-0 md:hidden"
+          style={{ background: "linear-gradient(to bottom, rgba(13,27,42,0.75) 0%, rgba(13,27,42,0.92) 60%, rgba(13,27,42,0.98) 100%)" }}
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-0 hidden md:block"
           style={{ background: "linear-gradient(100deg, rgba(13,27,42,0.97) 42%, rgba(13,27,42,0.55) 68%, rgba(13,27,42,0.15) 100%)" }}
           aria-hidden="true"
         />
 
-        {/* Portrait right column */}
+        {/* Portrait right column - desktop only */}
         <div
           className="absolute right-0 top-0 bottom-0 hidden md:block"
           style={{ width: "50%", overflow: "hidden" }}
@@ -458,7 +474,6 @@ export default function Home() {
             srcSet={`${ASSETS.leonieHQ400w} 400w, ${ASSETS.leonieHQ700w} 700w, ${ASSETS.leonieHQ} 944w`}
             alt="Leonie Vogt, Bestatterin mit Herz, VOGT Bestattungen Dettingen unter Teck"
             className="h-full w-full object-cover object-top"
-            fetchPriority="high"
             width={960}
             height={1200}
             sizes="(max-width: 768px) 0px, (max-width: 1280px) 50vw, 700px"
@@ -653,10 +668,10 @@ export default function Home() {
                 {/* 2×2 image grid */}
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gridTemplateRows: "1fr 1fr", height: "100%", minHeight: "180px", borderRadius: "1.25rem", overflow: "hidden" }}>
                   {[
-                    { src: ASSETS.bestattungErdSm,     src300: ASSETS.bestattungErd300w },
-                    { src: ASSETS.bestattungBaumSm,    src300: ASSETS.bestattungBaum300w },
-                    { src: ASSETS.bestattungSeeSm,     src300: ASSETS.bestattungSee300w },
-                    { src: ASSETS.bestattungDiamantSm, src300: ASSETS.bestattungDiamant300w },
+                    { src: ASSETS.bestattungErdHero,     src300: ASSETS.bestattungErd300w },
+                    { src: ASSETS.bestattungBaumHero,    src300: ASSETS.bestattungBaum300w },
+                    { src: ASSETS.bestattungSeeHero,     src300: ASSETS.bestattungSee300w },
+                    { src: ASSETS.bestattungDiamantHero, src300: ASSETS.bestattungDiamant300w },
                   ].map(({ src, src300 }, i) => (
                     <div key={i} style={{ overflow: "hidden", position: "relative" }}>
                       <img

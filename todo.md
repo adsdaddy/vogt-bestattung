@@ -549,9 +549,26 @@
 - [x] Add Presse as dropdown under Über uns
 - [x] Remove Weitere Bestattungsarten from main nav (keep in footer)
 - [x] Update Über mich section with complete text
+- [x] Fix duplicate Leistungen dropdown bug (separate Leistungen and Über uns dropdowns)
 - [ ] Standardize Contact Section on all pages (match Bestattung page format)
   - [ ] Bestattungsarten pages (6 pages)
   - [ ] Informationen page
   - [ ] Über uns page
   - [ ] Kontakt page
   - [ ] Other pages needing standardization
+
+
+## Text Cleanup (Mai 2026)
+- [ ] Remove self-added text from UeberUns.tsx: "Leonie Vogt ist auch ausgebildete Trauerrednerin. Sie schreibt jede Rede selbst..."
+- [ ] Audit all other pages for self-added text not in HTML templates
+- [ ] Verify all pages match HTML templates 100% exactly
+
+
+## Text Cleanup – Remove Self-Added Content (Mai 2026)
+- [x] Remove self-added text from UeberUns.tsx: "Leonie Vogt ist auch ausgebildete Trauerrednerin. Sie schreibt jede Rede selbst..."
+- [ ] Audit all other pages for self-added text not in HTML templates
+- [ ] Verify all pages match HTML templates 100% exactly
+
+## Startseite Fixes (Mai 2026)
+- [ ] Replace Bestattungsarten card images with hero images (all 7 cards + 4-image collage)
+- [ ] Fix Hero-Bild auf Startseite nicht sichtbar auf Mobile
