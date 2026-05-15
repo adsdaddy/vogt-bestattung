@@ -1,14 +1,13 @@
 /*
- * VOGT Bestattungen – Leistung: Überführung
- * Design: Bestattungsart-Pattern mit Hero, Intro, Details, Process, FAQ, CTA
+ * VOGT Bestattungen - Leistung: Überführung
+ * 100% Text aus HTML-Template ubernommen
  */
 import { useEffect, useRef } from "react";
-import { Link } from "wouter";
 import Layout, { C } from "../../components/Layout";
 import { COMPANY, ASSETS } from "../../../../shared/company";
 import SEO from "../../components/SEO";
 import { LazyImg } from "../../components/LazyImg";
-import { Phone, Lock, ShieldCheck } from "lucide-react";
+import { Lock, ShieldCheck } from "lucide-react";
 
 function useReveal(delay = 0) {
   const ref = useRef<HTMLDivElement>(null);
@@ -38,7 +37,6 @@ export default function LeistungenUeberfuehrung() {
   const r1 = useReveal(0);
   const r2 = useReveal(100);
   const r3 = useReveal(200);
-  const r4 = useReveal(300);
   const r5 = useReveal(400);
 
   return (
@@ -46,10 +44,10 @@ export default function LeistungenUeberfuehrung() {
       <SEO
         title="Überführung | VOGT Bestattungen"
         description="Pietätvolle Überführungen im In- und Ausland mit höchster Sorgfalt und Diskretion."
-        canonical="/leistungen/ueberfuehrung"
+        canonical="/leistungen/uberfuehrung"
       />
 
-      {/* -- HERO SECTION ---------------------------------------------------- */}
+      {/* HERO */}
       <section
         style={{
           position: "relative",
@@ -71,194 +69,71 @@ export default function LeistungenUeberfuehrung() {
               Überführung
             </h1>
             <p style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "clamp(1rem, 2.5vw, 1.5rem)", color: C.gold, fontStyle: "italic", lineHeight: 1.4 }}>
-              Pietätvolle Begleitung in jeder Situation
+              Ein würdevoller Weg in achtsamen Händen
             </p>
           </div>
         </div>
       </section>
 
-      {/* -- INTRO ------------------------------------------------------------ */}
+      {/* INTRO */}
       <section style={{ padding: "4rem 1.5rem", background: C.warmWhite }}>
         <div style={{ maxWidth: "56rem", margin: "0 auto" }}>
           <div ref={r2}>
             <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "1.0625rem", color: C.stone, lineHeight: 1.8, marginBottom: "2rem", borderLeft: `4px solid ${C.gold}`, paddingLeft: "1.5rem" }}>
-              Die Überführung eines geliebten Menschen ist eine sensible Aufgabe, die höchste Sorgfalt, Diskretion und Professionalität erfordert. Wir bei Vogt Bestattungen sind rund um die Uhr für Sie da – ob im In- oder Ausland.
+              Vertrauen von der ersten Sekunde an. Wir sind immer dort für Sie da, wo Sie uns brauchen - rund um die Uhr.
+            </p>
+
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: C.stone, lineHeight: 1.8, marginBottom: "2rem" }}>
+              Die würdevolle Abholung eines Verstorbenen markiert den Beginn eines Weges, den wir mit größter Empathie und Professionalität gemeinsam mit Ihnen gehen. Unser erfahrenes Team garantiert einen respektvollen Umgang und achtsame Schritte in dieser sensiblen Phase der ersten Abschiednahme.
             </p>
 
             <div style={{ height: "2px", width: "60px", background: C.gold, margin: "2rem 0" }} />
 
-            <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
-              {[
-                {
-                  title: "Überführung im In- und Ausland",
-                  desc: "Ob der Verstorbene in der Region bleiben soll oder ins Ausland überführt werden muss – wir kümmern uns um alle erforderlichen Formalitäten, Transporte und Koordinationen.",
-                },
-                {
-                  title: "Diskretion und Würde",
-                  desc: "Jede Überführung wird mit größter Sorgfalt und Diskretion durchgeführt. Wir respektieren die Würde des Verstorbenen und die Gefühle der Angehörigen in jeder Situation.",
-                },
-              ].map((item, i) => (
-                <div
-                  key={i}
-                  style={{
-                    background: C.white,
-                    borderLeft: `6px solid ${i === 0 ? C.gold : C.navy}`,
-                    padding: "1.5rem",
-                    borderRadius: "0.5rem",
-                    boxShadow: "0 2px 8px rgba(13,27,42,0.04)",
-                  }}
-                >
-                  <h3 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 500, fontSize: "1.25rem", color: C.navy, marginBottom: "0.75rem", marginTop: 0 }}>
-                    {item.title}
-                  </h3>
-                  <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: C.stone, lineHeight: 1.7 }}>
-                    {item.desc}
-                  </p>
-                </div>
-              ))}
+            <div style={{ background: C.white, borderLeft: `6px solid ${C.gold}`, padding: "1.875rem", marginBottom: "2rem", boxShadow: "0 10px 30px rgba(0,0,0,0.05)" }}>
+              <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "1.25rem", color: C.navy, marginTop: 0, marginBottom: "0.75rem" }}>
+                Weltweite Verbundenheit: Auslandsüberführungen
+              </h2>
+              <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: C.stone, lineHeight: 1.6, margin: 0 }}>
+                Heimat ist oft ein Ort über Grenzen hinweg. Wir organisieren und führen <strong>Überführungen ins Ausland</strong> komplett für Sie durch - inklusive aller bürokratischen Formalitäten, damit Ihr geliebter Mensch sicher an seinen Bestimmungsort zurückkehrt.
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* -- DETAILS ---------------------------------------------------------- */}
-      <section style={{ padding: "4rem 1.5rem", background: C.white }}>
-        <div style={{ maxWidth: "72rem", margin: "0 auto" }}>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "3rem", alignItems: "start" }}>
-            <div ref={r3}>
-              <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(221,170,42,0.8)", marginBottom: "1rem" }}>
-                Leistungen im Überblick
-              </p>
-              <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)", color: C.navy, lineHeight: 1.15, marginBottom: "2rem" }}>
-                Was wir für Sie tun
-              </h2>
+      {/* DETAILS */}
+      <section style={{ padding: "4rem 1.5rem", background: C.navy }}>
+        <div style={{ maxWidth: "56rem", margin: "0 auto" }}>
+          <div ref={r3}>
+            <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)", color: C.white, marginBottom: "2rem", textAlign: "center" }}>
+              Unsere Leistungen
+            </h2>
 
-              <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
-                {[
-                  "Überführung innerhalb Deutschlands",
-                  "Internationale Überführungen ins Ausland",
-                  "Abwicklung aller erforderlichen Formalitäten",
-                  "Koordination mit Behörden und Fluggesellschaften",
-                  "Versicherung und Dokumentation",
-                  "24/7 Erreichbarkeit und schnelle Reaktion",
-                ].map((item, i) => (
-                  <div key={i} style={{ paddingBottom: "0.75rem", borderBottom: `1px solid rgba(0,0,0,0.06)`, display: "flex", gap: "0.75rem" }}>
-                    <span style={{ color: C.gold, fontWeight: "bold", flexShrink: 0 }}>♥</span>
-                    <span style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: C.stone, lineHeight: 1.6 }}>
-                      {item}
+            <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
+              {[
+                { title: "24/7 Bereitschaft", desc: "Rund um die Uhr für Abhol- und Überführungsdienste verfügbar." },
+                { title: "Globale Logistik", desc: "Komplette Abwicklung von Auslandsüberführungen weltweit." },
+                { title: "Professionelle Abholung", desc: "Durchführung durch geschultes Fachpersonal mit höchster Sorgfalt und Diskretion." },
+                { title: "Achtsamkeit", desc: "Ein tief respektvoller Umgang mit dem Verstorbenen und den Angehörigen in jeder Situation." },
+              ].map((item, i) => (
+                <li key={i} style={{ padding: "1rem 0", borderBottom: "1px solid rgba(255,255,255,0.1)", display: "flex", alignItems: "flex-start", gap: "1rem" }}>
+                  <div style={{ width: "24px", height: "20px", background: "url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22%23c7a046%22%3E%3Cpath d=%22M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z%22/%3E%3C/svg%3E')", backgroundRepeat: "no-repeat", backgroundSize: "contain", flexShrink: 0 }} />
+                  <div>
+                    <strong style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.9375rem", color: C.gold, display: "block", marginBottom: "0.25rem" }}>
+                      {item.title}
+                    </strong>
+                    <span style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: "rgba(255,255,255,0.85)", lineHeight: 1.6 }}>
+                      {item.desc}
                     </span>
                   </div>
-                ))}
-              </div>
-
-              <a
-                href={`tel:${COMPANY.phoneTel}`}
-                style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "0.5rem", marginTop: "1.5rem", background: C.navy, color: "#F5F5F7", fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.875rem", padding: "0.875rem 1.5rem", borderRadius: "0.75rem", textDecoration: "none" }}
-              >
-                <Phone size={15} />{COMPANY.phone}
-              </a>
-              <Link href="/kontakt">
-                <span style={{ display: "flex", alignItems: "center", justifyContent: "center", marginTop: "0.625rem", background: "transparent", color: C.navy, fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.8125rem", padding: "0.75rem 1.5rem", borderRadius: "0.75rem", border: `1px solid rgba(13,27,42,0.15)`, cursor: "pointer", textDecoration: "none" }}>
-                  Kontaktformular →
-                </span>
-              </Link>
-            </div>
-
-            <div style={{ borderRadius: "1rem", overflow: "hidden", aspectRatio: "16/9" }}>
-              <LazyImg
-                src={ASSETS.leistungenUeberfuehrung}
-                alt="Überführungs-Leistungen - VOGT Bestattungen"
-                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
-              />
-            </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
-      {/* -- PROCESS -------------------------------------------------------- */}
-      <section style={{ padding: "4rem 1.5rem", background: C.cream }}>
-        <div style={{ maxWidth: "56rem", margin: "0 auto" }}>
-          <div ref={r2} style={{ textAlign: "center", marginBottom: "3rem" }}>
-            <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(221,170,42,0.8)", marginBottom: "0.75rem" }}>
-              So läuft es ab
-            </p>
-            <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)", color: C.navy, lineHeight: 1.15 }}>
-              Ihr Weg mit uns, Schritt für Schritt
-            </h2>
-          </div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "1.5rem" }}>
-            {[
-              { step: "01", label: "Anruf & Beratung", desc: "Wir nehmen den Anruf entgegen und besprechen alle Details der Überführung." },
-              { step: "02", label: "Formalitäten", desc: "Wir kümmern uns um alle erforderlichen Dokumente und Genehmigungen." },
-              { step: "03", label: "Transport", desc: "Der Verstorbene wird sicher und würdevoll transportiert." },
-              { step: "04", label: "Ankunft", desc: "Wir koordinieren die Ankunft und übergabe am Zielort." },
-            ].map((item, i) => (
-              <div
-                key={i}
-                style={{ background: C.white, borderRadius: "1rem", padding: "1.5rem", border: `1px solid rgba(221,170,42,0.15)`, boxShadow: "0 2px 12px rgba(13,27,42,0.05)" }}
-              >
-                <div style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "clamp(1.5rem, 3vw, 2.25rem)", color: "rgba(180,120,0,0.55)", lineHeight: 1, marginBottom: "0.75rem" }}>{item.step}</div>
-                <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.9375rem", color: C.navy, marginBottom: "0.5rem" }}>{item.label}</div>
-                <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 400, fontSize: "0.8125rem", color: C.stoneDark, lineHeight: 1.65 }}>{item.desc}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* -- FAQ ---------------------------------------------------- */}
-      <section style={{ padding: "5rem 1.5rem", background: C.warmWhite }}>
-        <div style={{ maxWidth: "48rem", margin: "0 auto" }}>
-          <div ref={r3} style={{ textAlign: "center", marginBottom: "2.5rem" }}>
-            <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(221,170,42,0.8)", marginBottom: "0.75rem" }}>
-              Häufige Fragen
-            </p>
-            <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)", color: C.navy, lineHeight: 1.15 }}>
-              Ihre Fragen zur Überführung
-            </h2>
-          </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
-            {[
-              { q: "Wie lange dauert eine Überführung ins Ausland?", a: "Das hängt vom Zielland ab. Wir kümmern uns um alle Formalitäten und halten Sie über den Fortschritt informiert." },
-              { q: "Welche Kosten entstehen bei einer Überführung?", a: "Die Kosten hängen von der Entfernung und den erforderlichen Formalitäten ab. Wir erstellen Ihnen gerne ein Angebot." },
-              { q: "Kann der Verstorbene vor der Überführung noch gesehen werden?", a: "Ja, das ist möglich. Wir koordinieren einen Abschied in unserem Haus oder an einem anderen Ort." },
-              { q: "Wer kümmert sich um die Versicherung?", a: "Wir kümmern uns um die Versicherung des Transports und alle erforderlichen Dokumentationen." },
-            ].map((item, i) => (
-              <div
-                key={i}
-                style={{ background: C.white, borderRadius: "1rem", padding: "1.5rem", border: `1px solid ${C.cream}`, boxShadow: "0 2px 8px rgba(13,27,42,0.04)" }}
-              >
-                <h3 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 500, fontSize: "1.125rem", color: C.navy, marginBottom: "0.625rem", lineHeight: 1.35 }}>{item.q}</h3>
-                <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9rem", color: C.stone, lineHeight: 1.75 }}>{item.a}</p>
-              </div>
-            ))}
-          </div>
-
-          <div ref={r4} style={{ marginTop: "2.5rem", padding: "2rem", background: C.cream, borderRadius: "1.25rem", border: `1px solid rgba(221,170,42,0.2)`, textAlign: "center" }}>
-            <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.875rem", color: C.stone, marginBottom: "1.25rem" }}>
-              Noch Fragen? Leonie Vogt antwortet persönlich, kostenlos und unverbindlich.
-            </p>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", justifyContent: "center" }}>
-              <a
-                href={`tel:${COMPANY.phoneTel}`}
-                style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "#DDAA2A", color: "#0D1B2A", fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.875rem", padding: "0.75rem 1.5rem", borderRadius: "9999px", textDecoration: "none" }}
-              >
-                <Phone size={15} /> Jetzt anrufen
-              </a>
-              <a
-                href={COMPANY.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "#25D366", color: "#fff", fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.875rem", padding: "0.75rem 1.5rem", borderRadius: "9999px", textDecoration: "none" }}
-              >
-                WhatsApp
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* -- FINAL CTA ------------------------------------------------------ */}
+      {/* CTA */}
       <section style={{ padding: "5rem 1.5rem", background: C.warmWhite, textAlign: "center" }}>
         <div ref={r5} style={{ maxWidth: "36rem", margin: "0 auto" }}>
           <LazyImg
@@ -267,23 +142,18 @@ export default function LeistungenUeberfuehrung() {
             style={{ width: "4.5rem", height: "4.5rem", borderRadius: "9999px", objectFit: "cover", objectPosition: "top", border: `2px solid #DDAA2A`, margin: "0 auto 1.25rem", display: "block" }}
           />
           <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)", color: C.navy, marginBottom: "0.75rem", lineHeight: 1.15 }}>
-            Fragen zur Überführung?
+            Wir sind im Sterbefall Tag und Nacht für Sie erreichbar.
           </h2>
           <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: C.stone, lineHeight: 1.75, marginBottom: "2rem" }}>
-            Leonie Vogt berät Sie persönlich, kostenlos, unverbindlich und 24 Stunden erreichbar.
+            Kontaktieren Sie uns jederzeit für eine schnelle und pietätvolle Überführung.
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", justifyContent: "center" }}>
             <a
               href={`tel:${COMPANY.phoneTel}`}
               style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "#DDAA2A", color: "#0D1B2A", fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "0.9375rem", padding: "0.875rem 2rem", borderRadius: "9999px", textDecoration: "none" }}
             >
-              Jetzt anrufen, 24/7
+              Kontakt aufnehmen
             </a>
-            <Link href="/kontakt">
-              <span style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "transparent", color: C.navy, fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.9375rem", padding: "0.875rem 2rem", borderRadius: "9999px", border: `1px solid rgba(13,27,42,0.2)`, cursor: "pointer" }}>
-                Kontaktformular →
-              </span>
-            </Link>
           </div>
           <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: C.stone, marginTop: "1.25rem" }}>
             Kostenlose Erstberatung · Kein Anrufbeantworter · Persönlich
@@ -292,10 +162,10 @@ export default function LeistungenUeberfuehrung() {
             {[
               { Icon: Lock, label: "SSL-gesichert" },
               { Icon: ShieldCheck, label: "DSGVO-konform" },
-            ].map(({ Icon, label }) => (
-              <div key={label} style={{ display: "flex", alignItems: "center", gap: "0.375rem", fontFamily: "'DM Sans', sans-serif", fontWeight: 400, fontSize: "0.75rem", color: C.stone }}>
-                <Icon size={12} />
-                {label}
+            ].map((b, i) => (
+              <div key={i} style={{ display: "flex", alignItems: "center", gap: "0.375rem", fontSize: "0.75rem", color: C.stone }}>
+                <b.Icon size={14} style={{ color: C.gold }} />
+                {b.label}
               </div>
             ))}
           </div>

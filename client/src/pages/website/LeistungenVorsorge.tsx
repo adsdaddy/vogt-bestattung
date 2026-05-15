@@ -82,40 +82,40 @@ export default function LeistungenVorsorge() {
         <div style={{ maxWidth: "56rem", margin: "0 auto" }}>
           <div ref={r2}>
             <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "1.0625rem", color: C.stone, lineHeight: 1.8, marginBottom: "2rem", borderLeft: `4px solid ${C.gold}`, paddingLeft: "1.5rem" }}>
-              Vorsorge bedeutet Verantwortung zu übernehmen – für sich selbst und für die Menschen, die man liebt. Mit einer Bestattungsvorsorge treffen Sie schon heute die wichtigsten Entscheidungen für Ihren Abschied und entlasten Ihre Angehörigen.
+              Vorsorge bedeutet Verantwortung zu übernehmen – für sich selbst und für die Menschen, die man liebt.
+            </p>
+
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: C.stone, lineHeight: 1.8, marginBottom: "2rem" }}>
+              Oft schieben wir Gedanken an die eigene Bestattung beiseite. Doch tritt der Ernstfall ein, stehen Angehörige neben der tiefen Trauer häufig vor schwierigen Entscheidungen und unerwarteten finanziellen Belastungen. Eine vorausschauende Planung entlastet Ihre Familie emotional sowie finanziell und schafft wertvollen Raum für den Abschied.
             </p>
 
             <div style={{ height: "2px", width: "60px", background: C.gold, margin: "2rem 0" }} />
 
-            <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
-              {[
-                {
-                  title: "Ihre Wünsche im Fokus",
-                  desc: "Sie entscheiden, wie Ihr Abschied aussehen soll. Welche Bestattungsart? Welche Musik? Welche Blumen? Wir halten Ihre Wünsche fest und setzen sie später um – exakt so, wie Sie es sich vorstellen.",
-                },
-                {
-                  title: "Finanzielle Sicherheit",
-                  desc: "Mit einer Bestattungsvorsorge sichern Sie die Kosten ab. Ihre Angehörigen werden nicht mit unerwarteten Ausgaben belastet. Die Bestattung ist bezahlt, bevor sie stattfindet.",
-                },
-              ].map((item, i) => (
-                <div
-                  key={i}
-                  style={{
-                    background: C.white,
-                    borderLeft: `6px solid ${i === 0 ? C.gold : C.navy}`,
-                    padding: "1.5rem",
-                    borderRadius: "0.5rem",
-                    boxShadow: "0 2px 8px rgba(13,27,42,0.04)",
-                  }}
-                >
-                  <h3 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 500, fontSize: "1.25rem", color: C.navy, marginBottom: "0.75rem", marginTop: 0 }}>
-                    {item.title}
-                  </h3>
-                  <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: C.stone, lineHeight: 1.7 }}>
-                    {item.desc}
-                  </p>
-                </div>
-              ))}
+            <div style={{ background: C.white, borderLeft: `6px solid ${C.gold}`, padding: "1.875rem", marginBottom: "1.5rem", boxShadow: "0 10px 30px rgba(0,0,0,0.05)" }}>
+              <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "1.25rem", color: C.navy, marginTop: 0, marginBottom: "0.75rem" }}>
+                Finanzielle Absicherung & Treuhand
+              </h2>
+              <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: C.stone, lineHeight: 1.6, margin: 0 }}>
+                Um Ihre persönlichen Wünsche rechtlich und finanziell abzusichern, arbeiten wir mit starken Partnern zusammen. Gemeinsam mit der <strong>Baden-Württembergischen Treuhandstelle (WÜRTTEMBERGISCHE FRIEDHOFSGÄRTNER EG)</strong> bieten wir Ihnen eine sichere treuhänderische Verwaltung Ihrer Vorsorgegelder.
+              </p>
+            </div>
+
+            <div style={{ background: "#fafafa", borderLeft: `6px solid ${C.navy}`, padding: "1.875rem", marginBottom: "1.5rem", boxShadow: "0 10px 30px rgba(0,0,0,0.05)" }}>
+              <h3 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "1.125rem", color: C.navy, marginTop: 0, marginBottom: "0.75rem" }}>
+                Umfassender Schutz durch Treuhandverträge
+              </h3>
+              <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: C.stone, lineHeight: 1.6, margin: 0 }}>
+                Ein Treuhandvertrag garantiert die Durchführung aller vereinbarten Leistungen – von der Bestattungsart über die individuelle Grabgestaltung bis hin zur langfristigen Grabpflege. Auch die <strong>Bestattungs Treuhand</strong> steht uns als zuverlässiger Partner für die treuhänderische Verwaltung zur Seite.
+              </p>
+            </div>
+
+            <div style={{ background: C.white, borderLeft: `6px solid ${C.gold}`, padding: "1.875rem", marginBottom: "2rem", boxShadow: "0 10px 30px rgba(0,0,0,0.05)" }}>
+              <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "1.25rem", color: C.navy, marginTop: 0, marginBottom: "0.75rem" }}>
+                Alternative Sterbegeldversicherung
+              </h2>
+              <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: C.stone, lineHeight: 1.6, margin: 0 }}>
+                Als wirksame Alternative zur Treuhandeinlage bieten sich Sterbegeldversicherungen an, wie sie beispielsweise durch die <strong>BVaG</strong> bereitgestellt werden. Diese Versicherungen nehmen in einer emotional herausfordernden Zeit den unmittelbaren Kostendruck von den Hinterbliebenen und stellen sicher, dass die Beisetzung in dem von Ihnen gewünschten, würdevollen Rahmen stattfinden kann.
+              </p>
             </div>
           </div>
         </div>

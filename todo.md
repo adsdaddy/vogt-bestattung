@@ -10,6 +10,9 @@
 - [x] Write vitest for contact form backend procedure (contact.submit) — 5/5 tests passing
 - [x] Complete design refactor for all 6 Leistungen (Services) pages with full-width parallax hero sections
 - [x] Fix syntax errors in LeistungenTrauerrede, LeistungenTrauerfeier, LeistungenTrauerbegleitung
+- [x] Mobile optimization: responsive clamp() values for all 6 Leistungen pages
+- [x] Disable parallax on mobile (backgroundAttachment: fixed → scroll on mobile)
+- [x] Remove all emojis from codebase (replace with text or professional icons)
 - [x] Save final checkpoint
 
 ## Still Waiting
@@ -476,3 +479,13 @@
 ## Google Bewertungen Update (Mai 2026)
 - [x] Bewertungsanzahl von 24 auf 31 aktualisieren (Home.tsx, Bestattungsart.tsx, index.html)
 - [x] 7 neue Bewertungen in Bewertungen.tsx eintragen (Timo Katolla + 6 weitere neue – Platzhalter bis echte Namen vorliegen)
+
+
+## Text Integration Audit (May 2026) – CRITICAL
+
+- [ ] LeistungenBestattung: Replace intro and details with complete HTML template text (Liebesdienst, Abschiednahme, Versprechen, Leistungen)
+- [ ] LeistungenVorsorge: Replace intro and details with complete HTML template text (Verantwortung, Treuhand, BVaG, Vorteile)
+- [ ] LeistungenÜberführung: Replace intro and details with complete HTML template text (Vertrauen, Auslandsüberführungen, Leistungen)
+- [ ] LeistungenTrauerfeier: Replace intro and details with complete HTML template text (Gestaltung, Koordination, Leistungen)
+- [ ] LeistungenTrauerrede: Replace intro and details with complete HTML template text (Seelenklang_Worte, Liebe zum Wort, Trauermut für Kinder)
+- [ ] LeistungenTrauerbegleitung: Replace intro and details with complete HTML template text (Halt & Orientierung, Zertifizierte Trauerbegleitung, HERZLICHT Treff)
