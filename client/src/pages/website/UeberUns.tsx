@@ -55,12 +55,11 @@ const partners: { name: string; role: string; img: string; desc: string }[] = [
   // Musiker
   { name: "Herzklänge", role: "Musik & Gesang", img: ASSETS.herzklange, desc: "Christian Melzer und seine Gesangspartnerin verleihen der Lebensabschiedsfeier mit gefühlvollen Liedern und abgestimmter Gitarrenbegleitung einen ganz besonderen Glanz." },
   { name: "Rüdiger Husemeyer", role: "Ausgebildeter Tenor", img: ASSETS.rudigerHusemeyer, desc: "Begleitet Trauerfeiern mit einfühlsamem Gesang, von traditionellen Kirchenliedern über klassische Arien bis hin zu modernen, persönlich ausgewählten Stücken." },
-  // Musiker (alt)
-  { name: "Daniela Haug", role: "Trauersängerin & Rednerin", img: "", desc: "Daniela Haug ist als Trauersängerin, mit Gitarrenbegleitung oder ohne und als ideenreiche Trauerrednerin mit Esprit in Vortrag und Auftritt tätig. Mehr Infos: gesang-danielahaug.de" },
+
   // Schmuck & Trauerbegleitung
   { name: "Mein Herzjuwel", role: "Trauerbegleitung & Schmuck", img: ASSETS.meinHerzjuwel, desc: "Anja von Mein Herzjuwel fertigt persönliche Erinnerungsstücke und begleitet Trauernde bei der Auswahl eines bleibenden Andenkens." },
   // Räumlichkeiten & Dienstleistungen
-  { name: "farbtastisch Studio", role: "Räumlichkeiten & HERZLICHT-Treff", img: "", desc: "Grazia Piepers farbtastisch Studio stellt uns ihre Räumlichkeiten für den HERZLICHT-Treff zur Verfügung, mit leckeren Getränken und guter Musik in einer tollen Location. studio-farbtastisch.de" },
+
   { name: "TDO Services", role: "Haushaltsauflösungen & Sanierung", img: "", desc: "TDO bietet Haushaltsauflösungen, Tatortreinigung und direkte Sanierung, ein verlässlicher Partner für alle Aufgaben rund um den Nachlass. tdo-services.de" },
 ];
 
