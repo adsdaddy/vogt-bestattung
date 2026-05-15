@@ -109,7 +109,7 @@ export default function UeberUns() {
             className="mt-6 text-lg max-w-2xl mx-auto animate-hero-delay-2"
             style={{ color: "rgba(255,255,255,0.65)", fontFamily: "'DM Sans', sans-serif" }}
           >
-            Wir sind ein Team aus der Teck-Region. Wir nehmen uns Zeit für jeden Menschen und jeden Abschied.
+            Wir nehmen uns Zeit für jeden Menschen und jeden Abschied.
           </p>
         </div>
       </section>
