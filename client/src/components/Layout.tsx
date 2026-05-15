@@ -165,18 +165,18 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               if (l.href === "/leistungen") {
                 return (
                   <div key={l.href} className="relative" ref={dropdownRef}>
-                    <button
-                      onClick={() => setDropdownOpen(v => !v)}
-                      onMouseEnter={() => setDropdownOpen(true)}
-                      className={`nav-link flex items-center gap-1 ${isLeistungenActive ? "active" : ""}`}
-                      aria-expanded={dropdownOpen}
-                      aria-haspopup="true"
-                    >
-                      {l.label}
-                      <svg width="8" height="5" viewBox="0 0 8 5" fill="none" style={{ opacity: 0.5, transition: "transform 0.2s", transform: dropdownOpen ? "rotate(180deg)" : "none" }}>
-                        <path d="M1 1l3 3 3-3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                      </svg>
-                    </button>
+                    <Link href="/leistungen">
+                      <span
+                        onMouseEnter={() => setDropdownOpen(true)}
+                        className={`nav-link flex items-center gap-1 cursor-pointer ${isLeistungenActive ? "active" : ""}`}
+                        aria-haspopup="true"
+                      >
+                        {l.label}
+                        <svg width="8" height="5" viewBox="0 0 8 5" fill="none" style={{ opacity: 0.5, transition: "transform 0.2s", transform: dropdownOpen ? "rotate(180deg)" : "none" }}>
+                          <path d="M1 1l3 3 3-3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                        </svg>
+                      </span>
+                    </Link>
                     {dropdownOpen && (
                       <div
                         className="absolute top-full left-1/2 mt-3 rounded-2xl overflow-hidden"
