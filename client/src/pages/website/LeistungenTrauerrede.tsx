@@ -52,7 +52,7 @@ export default function LeistungenTrauerrede() {
         style={{
           position: "relative",
           overflow: "hidden",
-          minHeight: "clamp(45vh, 60vh, 70vh)",
+          minHeight: "clamp(30vh, 40vh, 47vh)",
           backgroundImage: `url(${ASSETS.leistungenTrauerrede})`,
           backgroundSize: "cover",
           backgroundPosition: "center",
