@@ -130,6 +130,14 @@ export const ASSETS = {
   bestattungLuftSm:          `${M}/YpFyMAeqfGgKChCj.webp`,
   bestattungDiamantSm:       `${M}/KWpelyRhPjjfyXLP.webp`,
 
+  // ── Leistungen hero images ──────────────────────────────────────────────────
+  leistungenBestattung:        `/manus-storage/hero-leonie-arbeit_6e4dcfa3.png`,
+  leistungenVorsorge:          `/manus-storage/hero-red-roses_4e97db54.png`,
+  leistungenUeberfuehrung:     `/manus-storage/hero-dsc07361_e911ce12.png`,
+  leistungenTrauerfeier:       `/manus-storage/hero-grief-support-circle_f3b4f39c.png`,
+  leistungenTrauerrede:        `/manus-storage/hero-memorial-ribbon_20f204e7.png`,
+  leistungenTrauerbegleitung:  `/manus-storage/hero-comfort-tiger_01da9176.png`,
+
   // ── Bestattungsart card images (300w optimized for responsive srcset) ───────
   bestattungErd300w:           `/manus-storage/card-erd-300w_d6299b3a.webp`,
   bestattungFeuer300w:         `/manus-storage/card-feuer-300w_fd8e4692.webp`,
