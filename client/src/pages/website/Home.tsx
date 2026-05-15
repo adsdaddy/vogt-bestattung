@@ -427,7 +427,7 @@ export default function Home() {
         style={{ background: C.navy, minHeight: "94vh" }}
         aria-label="Hero"
       >
-        {/* Mobile: Leonie portrait as full background */}
+        {/* Mobile: Leonie portrait as full background – clearly visible */}
         <img
           src={ASSETS.leonieHQ}
           srcSet={`${ASSETS.leonieHQ400w} 400w, ${ASSETS.leonieHQ700w} 700w, ${ASSETS.leonieHQ} 944w`}
@@ -437,7 +437,7 @@ export default function Home() {
           width={960}
           height={1200}
           className="absolute inset-0 w-full h-full object-cover object-top md:hidden"
-          style={{ opacity: 0.4, pointerEvents: "none" }}
+          style={{ opacity: 1, pointerEvents: "none" }}
         />
         {/* Desktop: Subtle foggy forest texture */}
         <img
@@ -451,12 +451,13 @@ export default function Home() {
             className="absolute inset-0 w-full h-full object-cover hidden md:block"
             style={{ opacity: 0.14, pointerEvents: "none" }}
           />
-        {/* Gradient overlay - stronger on mobile bottom for text readability */}
+        {/* Mobile gradient: dark at top (nav area) + dark at bottom (text area), portrait visible in middle */}
         <div
           className="absolute inset-0 md:hidden"
-          style={{ background: "linear-gradient(to bottom, rgba(13,27,42,0.75) 0%, rgba(13,27,42,0.92) 60%, rgba(13,27,42,0.98) 100%)" }}
+          style={{ background: "linear-gradient(to bottom, rgba(13,27,42,0.72) 0%, rgba(13,27,42,0.15) 30%, rgba(13,27,42,0.25) 55%, rgba(13,27,42,0.88) 80%, rgba(13,27,42,0.97) 100%)" }}
           aria-hidden="true"
         />
+        {/* Desktop gradient */}
         <div
           className="absolute inset-0 hidden md:block"
           style={{ background: "linear-gradient(100deg, rgba(13,27,42,0.97) 42%, rgba(13,27,42,0.55) 68%, rgba(13,27,42,0.15) 100%)" }}
