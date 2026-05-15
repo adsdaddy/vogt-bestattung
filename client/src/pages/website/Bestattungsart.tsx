@@ -59,7 +59,7 @@ const arten: Record<string, BestattungsartData> = {
   "anonyme-bestattung": {
     title: "Anonyme Bestattung",
     subtitle: "Diskret, ohne namentliche Kennzeichnung",
-    heroImg: ASSETS.bestattungAnonym,
+    heroImg: ASSETS.bestattungAnonymHero,
     heroImg300w: ASSETS.bestattungAnonym300w,
     seoTitle: "Anonyme Bestattung Kirchheim Teck | Vogt Bestattungen",
     icon: "Leaf",
@@ -101,7 +101,7 @@ const arten: Record<string, BestattungsartData> = {
   "baumbestattung": {
     title: "Baumbestattung",
     subtitle: "FriedWald, RuheForst, BaumFrieden & Naturfrieden",
-    heroImg: ASSETS.bestattungBaum,
+    heroImg: ASSETS.bestattungBaumHero,
     heroImg300w: ASSETS.bestattungBaum300w,
     seoTitle: "Baumbestattung FriedWald BaumFrieden Kirchheim Teck | Vogt Bestattungen",
     icon: "TreePine",
@@ -146,7 +146,7 @@ const arten: Record<string, BestattungsartData> = {
   "einaescherung": {
     title: "Einäscherung",
     subtitle: "Feuerbestattung, modern und flexibel",
-    heroImg: ASSETS.bestattungEinaescherung,
+    heroImg: ASSETS.bestattungEinaescherungHero,
     heroImg300w: ASSETS.bestattungEinaescherung300w,
     seoTitle: "Einäscherung Kremation Kirchheim Teck | Vogt Bestattungen",
     icon: "Flame",
@@ -188,7 +188,7 @@ const arten: Record<string, BestattungsartData> = {
   "erdbestattung": {
     title: "Erdbestattung",
     subtitle: "Die klassische Bestattung, traditionell und würdevoll",
-    heroImg: ASSETS.bestattungErd,
+    heroImg: ASSETS.bestattungErdHero,
     heroImg300w: ASSETS.bestattungErd300w,
     seoTitle: "Erdbestattung Kirchheim Teck | Vogt Bestattungen",
     icon: "Feather",
@@ -230,7 +230,7 @@ const arten: Record<string, BestattungsartData> = {
   "feuerbestattung": {
     title: "Feuerbestattung",
     subtitle: "Modern, flexibel und zunehmend beliebt",
-    heroImg: ASSETS.bestattungFeuer,
+    heroImg: ASSETS.bestattungFeuerHero,
     heroImg300w: ASSETS.bestattungFeuer300w,
     seoTitle: "Feuerbestattung Kirchheim Teck | Vogt Bestattungen",
     icon: "Flame",
@@ -274,7 +274,7 @@ const arten: Record<string, BestattungsartData> = {
   "seebestattung": {
     title: "Seebestattung",
     subtitle: "Ein letzter Abschied auf dem Wasser",
-    heroImg: ASSETS.bestattungSee,
+    heroImg: ASSETS.bestattungSeeHero,
     heroImg300w: ASSETS.bestattungSee300w,
     seoTitle: "Seebestattung Kirchheim Teck | Vogt Bestattungen",
     icon: "Waves",
@@ -317,7 +317,7 @@ const arten: Record<string, BestattungsartData> = {
   "diamantbestattung": {
     title: "Diamantbestattung",
     subtitle: "Ein unvergängliches Andenken, für die Ewigkeit",
-    heroImg: ASSETS.diamantbestattung,
+    heroImg: ASSETS.bestattungDiamantHero,
     heroImg300w: ASSETS.bestattungDiamant300w,
     seoTitle: "Diamantbestattung Kirchheim Teck | Vogt Bestattungen",
     icon: "Gem",
@@ -413,11 +413,8 @@ export default function Bestattungsart() {
       />
 
       {/* -- HERO ----------------------------------------------------------- */}
-      <section style={{ position: "relative", overflow: "hidden", background: C.navy, minHeight: "52vh" }}>
-        {art.heroImg && (
-          <div style={{ position: "absolute", inset: 0, backgroundImage: `url(${art.heroImg})`, backgroundSize: "cover", backgroundPosition: "center", opacity: 0.22 }} />
-        )}
-        <div style={{ position: "absolute", inset: 0, background: `linear-gradient(to bottom, rgba(13,27,42,0.92) 0%, rgba(13,27,42,0.72) 100%)` }} />
+      <section style={{ position: "relative", overflow: "hidden", minHeight: "60vh", backgroundImage: art.heroImg ? `url(${art.heroImg})` : "none", backgroundSize: "cover", backgroundPosition: "center", backgroundAttachment: "fixed" }}>
+        <div style={{ position: "absolute", inset: 0, background: `linear-gradient(135deg, rgba(13,27,42,0.85) 0%, rgba(13,27,42,0.65) 100%)` }} />
         <div style={{ position: "relative", zIndex: 10, maxWidth: "56rem", margin: "0 auto", padding: "6rem 1.5rem 5rem", textAlign: "center" }}>
           <Link href="/bestattungsarten">
             <span style={{ display: "inline-flex", alignItems: "center", gap: "0.25rem", fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.75rem", letterSpacing: "0.12em", textTransform: "uppercase", color: "rgba(221,170,42,0.8)", marginBottom: "1.5rem", cursor: "pointer" }}>

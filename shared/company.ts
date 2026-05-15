@@ -138,6 +138,15 @@ export const ASSETS = {
   leistungenTrauerrede:        `/manus-storage/hero-memorial-ribbon_20f204e7.png`,
   leistungenTrauerbegleitung:  `/manus-storage/hero-comfort-tiger_01da9176.png`,
 
+  // ── Bestattungsarten hero images (new) ───────────────────────────────────────
+  bestattungErdHero:           `/manus-storage/hero-erdbestattung_4e8a5b67.png`,
+  bestattungFeuerHero:         `/manus-storage/hero-feuerbestattung_3dfb2e3d.png`,
+  bestattungBaumHero:          `/manus-storage/hero-baumbestattung_8ddcd46e.png`,
+  bestattungEinaescherungHero: `/manus-storage/hero-einaescherung_273096c3.png`,
+  bestattungSeeHero:           `/manus-storage/hero-seebestattung_febf139b.png`,
+  bestattungAnonymHero:        `/manus-storage/hero-anonyme-bestattung_ad7ddeb1.png`,
+  bestattungDiamantHero:       `/manus-storage/hero-diamantbestattung_8a72d9a0.png`,
+
   // ── Bestattungsart card images (300w optimized for responsive srcset) ───────
   bestattungErd300w:           `/manus-storage/card-erd-300w_d6299b3a.webp`,
   bestattungFeuer300w:         `/manus-storage/card-feuer-300w_fd8e4692.webp`,
