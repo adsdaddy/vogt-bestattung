@@ -42,16 +42,21 @@ const bestattungsartenLinks = [
 ];
 
 const navLinks = [
-  { href: "/",                    label: "Startseite" },
-  { href: "/im-trauerfall",       label: "Im Trauerfall" },
   { href: "/bestattungsarten",    label: "Leistungen", hasDropdown: true },
-  { href: "/bestattungsvorsorge",  label: "Bestattungsvorsorge" },
-  { href: "/trauerbegleitung",    label: "Trauerbegleitung" },
+  { href: "/im-trauerfall",       label: "Informationen" },
   { href: "/ueber-mich",           label: "Über uns" },
   { href: "/kontakt",             label: "Kontakt" },
 ];
 
 const moreLinks = [
+  { href: "/bestattungsarten/erdbestattung", label: "Erdbestattung" },
+  { href: "/bestattungsarten/feuerbestattung", label: "Feuerbestattung" },
+  { href: "/bestattungsarten/baumbestattung", label: "Baumbestattung" },
+  { href: "/bestattungsarten/einaescherung", label: "Einäscherung" },
+  { href: "/bestattungsarten/seebestattung", label: "Seebestattung" },
+  { href: "/bestattungsarten/anonyme-bestattung", label: "Anonyme Bestattung" },
+  { href: "/bestattungsarten/diamantbestattung", label: "Diamantbestattung" },
+  { href: "/bestattungsvorsorge", label: "Bestattungsvorsorge" },
   { href: "/bewertungen",    label: "Bewertungen" },
   { href: "/nachhaltigkeit", label: "Nachhaltigkeit" },
   { href: "/oase-der-ewigkeit", label: "Oase der Ewigkeit" },
@@ -218,7 +223,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 aria-expanded={moreDropdownOpen}
                 aria-haspopup="true"
               >
-                Mehr
+                Weitere Bestattungsarten
                 <svg width="8" height="5" viewBox="0 0 8 5" fill="none" style={{ opacity: 0.5, transition: "transform 0.2s", transform: moreDropdownOpen ? "rotate(180deg)" : "none" }}>
                   <path d="M1 1l3 3 3-3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
@@ -236,7 +241,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                   onMouseLeave={() => setMoreDropdownOpen(false)}
                 >
                   <div className="py-2">
-                    {moreLinks.map(m => (
+                    {moreLinks.slice(0, 7).map(m => (
                       <Link key={m.href} href={m.href}>
                         <span
                           className="flex items-center px-5 py-2.5 cursor-pointer hover:bg-amber-50 transition-colors"
@@ -313,9 +318,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 )}
               </div>
             ))}
-            {/* Mehr links in mobile drawer */}
+            {/* Weitere Bestattungsarten in mobile drawer */}
             <div style={{ borderTop: `1px solid rgba(221,170,42,0.08)`, paddingTop: "0.25rem", marginTop: "0.25rem" }}>
-              <span className="block px-4 py-1.5 text-xs uppercase tracking-widest" style={{ color: C.gold, fontFamily: "'DM Sans', sans-serif", fontWeight: 500 }}>Mehr</span>
+              <span className="block px-4 py-1.5 text-xs uppercase tracking-widest" style={{ color: C.gold, fontFamily: "'DM Sans', sans-serif", fontWeight: 500 }}>Weitere Bestattungsarten</span>
               {moreLinks.map(m => (
                 <Link key={m.href} href={m.href}>
                   <span
@@ -386,15 +391,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               {[
                 ["Im Trauerfall", "/im-trauerfall"],
                 ["Bestattungsarten", "/bestattungsarten"],
-                ["Erdbestattung", "/bestattungsarten/erdbestattung"],
-                ["Feuerbestattung", "/bestattungsarten/feuerbestattung"],
-                ["Baumbestattung", "/bestattungsarten/baumbestattung"],
                 ["Bestattungsvorsorge", "/bestattungsvorsorge"],
-                ["Oase der Ewigkeit", "/oase-der-ewigkeit"],
-                ["Nachhaltigkeit", "/nachhaltigkeit"],
                 ["Trauerbegleitung", "/trauerbegleitung"],
                 ["FAQ", "/faq"],
-                ["Presse", "/presse"],
               ].map(([label, href]) => (
                 <li key={href}>
                   <Link href={href}>

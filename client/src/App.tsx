@@ -26,6 +26,13 @@ const Bestattungsvorsorge = lazy(() => import("./pages/website/Bestattungsvorsor
 const OaseDerEwigkeit = lazy(() => import("./pages/website/OaseDerEwigkeit"));
 const Nachhaltigkeit = lazy(() => import("./pages/website/Nachhaltigkeit"));
 const Bewertungen = lazy(() => import("./pages/website/Bewertungen"));
+const Leistungen = lazy(() => import("./pages/website/Leistungen"));
+const LeistungenBestattung = lazy(() => import("./pages/website/LeistungenBestattung"));
+const LeistungenVorsorge = lazy(() => import("./pages/website/LeistungenVorsorge"));
+const LeistungenUeberfuehrung = lazy(() => import("./pages/website/LeistungenUeberfuehrung"));
+const LeistungenTrauerfeier = lazy(() => import("./pages/website/LeistungenTrauerfeier"));
+const LeistungenTrauerrede = lazy(() => import("./pages/website/LeistungenTrauerrede"));
+const LeistungenTrauerbegleitung = lazy(() => import("./pages/website/LeistungenTrauerbegleitung"));
 const Impressum = lazy(() => import("./pages/Impressum"));
 const Datenschutz = lazy(() => import("./pages/Datenschutz"));
 
@@ -66,6 +73,15 @@ function Router() {
         {/* -- BESTATTUNGSARTEN ---------------------------------------- */}
         <Route path="/bestattungsarten" component={Bestattungsarten} />
         <Route path="/bestattungsarten/:art" component={Bestattungsart} />
+
+        {/* -- LEISTUNGEN -------------------------------------------- */}
+        <Route path="/leistungen" component={Leistungen} />
+        <Route path="/leistungen/bestattung" component={LeistungenBestattung} />
+        <Route path="/leistungen/vorsorge" component={LeistungenVorsorge} />
+        <Route path="/leistungen/ueberfuehrung" component={LeistungenUeberfuehrung} />
+        <Route path="/leistungen/trauerfeier" component={LeistungenTrauerfeier} />
+        <Route path="/leistungen/trauerrede" component={LeistungenTrauerrede} />
+        <Route path="/leistungen/trauerbegleitung" component={LeistungenTrauerbegleitung} />
 
         {/* -- LOCAL LANDING PAGES ------------------------------------ */}
         <Route path="/bestatter/:ort" component={Ortschaft} />
