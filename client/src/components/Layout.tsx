@@ -43,8 +43,13 @@ const leistungenLinks = [
 const navLinks = [
   { href: "/leistungen",          label: "Leistungen", hasDropdown: true },
   { href: "/informationen",       label: "Informationen" },
-  { href: "/ueber-mich",          label: "Über uns" },
+  { href: "/ueber-mich",          label: "Über uns", hasDropdown: true },
   { href: "/kontakt",             label: "Kontakt" },
+];
+
+const ueberUnsLinks = [
+  { href: "/ueber-mich",  label: "Über mich" },
+  { href: "/presse",      label: "Presse" },
 ];
 
 const moreLinks = [
@@ -68,8 +73,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [moreDropdownOpen, setMoreDropdownOpen] = useState(false);
+  const [ueberUnsDropdownOpen, setUeberUnsDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const moreDropdownRef = useRef<HTMLDivElement>(null);
+  const ueberUnsDropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 40);
@@ -77,7 +84,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener("scroll", handler);
   }, []);
 
-  useEffect(() => { setMenuOpen(false); setDropdownOpen(false); setMoreDropdownOpen(false); }, [location]);
+  useEffect(() => { setMenuOpen(false); setDropdownOpen(false); setMoreDropdownOpen(false); setUeberUnsDropdownOpen(false); }, [location]);
 
   // Close dropdowns on outside click
   useEffect(() => {
@@ -88,13 +95,16 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       if (moreDropdownRef.current && !moreDropdownRef.current.contains(e.target as Node)) {
         setMoreDropdownOpen(false);
       }
+      if (ueberUnsDropdownRef.current && !ueberUnsDropdownRef.current.contains(e.target as Node)) {
+        setUeberUnsDropdownOpen(false);
+      }
     };
     document.addEventListener("mousedown", handler);
     return () => document.removeEventListener("mousedown", handler);
   }, []);
 
   const isLeistungenActive = location.startsWith("/leistungen");
-  const isMoreActive = moreLinks.some(l => location === l.href);
+  const isUeberUnsActive = ueberUnsLinks.some(l => location === l.href);
 
   return (
     <div style={{ background: C.warmWhite, minHeight: "100vh", fontFamily: "'DM Sans', sans-serif" }}>
@@ -212,48 +222,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 </Link>
               );
             })}
-
-            {/* Mehr dropdown */}
-            <div className="relative" ref={moreDropdownRef}>
-              <button
-                onClick={() => setMoreDropdownOpen(v => !v)}
-                onMouseEnter={() => setMoreDropdownOpen(true)}
-                className={`nav-link flex items-center gap-1 ${isMoreActive ? "active" : ""}`}
-                aria-expanded={moreDropdownOpen}
-                aria-haspopup="true"
-              >
-                Weitere Bestattungsarten
-                <svg width="8" height="5" viewBox="0 0 8 5" fill="none" style={{ opacity: 0.5, transition: "transform 0.2s", transform: moreDropdownOpen ? "rotate(180deg)" : "none" }}>
-                  <path d="M1 1l3 3 3-3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                </svg>
-              </button>
-              {moreDropdownOpen && (
-                <div
-                  className="absolute top-full right-0 mt-3 rounded-2xl overflow-hidden"
-                  style={{
-                    background: C.warmWhite,
-                    border: `1px solid rgba(221,170,42,0.18)`,
-                    boxShadow: "0 16px 48px rgba(13,27,42,0.14), 0 1px 0 rgba(255,255,255,0.9) inset",
-                    minWidth: "200px",
-                    zIndex: 100,
-                  }}
-                  onMouseLeave={() => setMoreDropdownOpen(false)}
-                >
-                  <div className="py-2">
-                    {moreLinks.slice(0, 7).map(m => (
-                      <Link key={m.href} href={m.href}>
-                        <span
-                          className="flex items-center px-5 py-2.5 cursor-pointer hover:bg-amber-50 transition-colors"
-                          style={{ color: location === m.href ? C.gold : "rgba(13,27,42,0.75)", fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.8125rem" }}
-                        >
-                          {m.label}
-                        </span>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
           </div>
 
           {/* CTA + mobile toggle */}

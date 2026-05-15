@@ -119,49 +119,44 @@ export default function UeberUns() {
         <div className="max-w-6xl mx-auto editorial-grid">
           {/* Main content */}
           <div className="scroll-fade-left">
-            <span className="section-label mb-4 block">Meine Geschichte</span>
+            <span className="section-label mb-4 block">Über mich</span>
             <h2
               className="display-heading mb-8"
               style={{ fontSize: "var(--text-3xl)", color: C.navy }}
             >
-              Warum ich Bestatterin wurde
+              Über mich
             </h2>
             <p
               className="text-base leading-relaxed mb-5"
               style={{ color: C.anthracite, fontFamily: "'DM Sans', sans-serif" }}
             >
-              „Ihre Bestatterin mit Herz“ ist mein Herzensprojekt. Ich verfolge es, seit ich mit 15 Jahren das erste Mal ein Praktikum in einem Bestattungsunternehmen machte. Damals merkte ich, wie viel das Leben eigentlich wert ist und, dass mit dem Tod nicht einfach alles vorbei ist.
+              "Ihre Bestatterin mit Herz" ist mein Herzensprojekt. Ich verfolge es, seit ich mit 15 Jahren das erste Mal ein Praktikum in einem Bestattungsunternehmen machte. Damals merkte ich, wie viel das Leben eigentlich wert ist und, dass mit dem Tod nicht einfach alles vorbei ist.
             </p>
             <p
               className="text-base leading-relaxed mb-5"
               style={{ color: C.stone, fontFamily: "'DM Sans', sans-serif" }}
             >
-              Der richtige Abschied ist wichtig – denn bereits bei der Abholung des Verstorbenen bis hin zur Trauerfeier beginnen wir mit dem Prozess der Trauerverarbeitung. Auch in meinem freiwilligen sozialen Jahr (FSJ) war der Kreislauf von Leben und Sterben bereits mein Thema: Als erste FSJ-Mitarbeiterin durfte ich meinen sozialen Dienst im Hospiz in Bietigheim-Bissingen leisten.
+              Der richtige Abschied ist wichtig – denn bereits bei der Abholung des Verstorbenen bis hin zur Trauerfeier beginnen wir mit dem Prozess der Trauerverarbeitung.
             </p>
             <p
               className="text-base leading-relaxed mb-5"
               style={{ color: C.stone, fontFamily: "'DM Sans', sans-serif" }}
             >
-              Meinen Wunsch, Bestatterin und Trauerbegleiterin zu werden, habe ich auch neben meiner Ausbildung zur Zahnmedizinischen Fachangestellten weiterverfolgt. In der Arbeit bei verschiedenen Bestattungsunternehmen habe ich schließlich die Grundlagen geschaffen, meine Berufung auch als eingetragene Bestatterin bei der Handwerkskammer zum Beruf zu machen.
+              Auch in meinem freiwilligen sozialen Jahr (FSJ) war der Kreislauf von Leben und Sterben bereits mein Thema: Als erste FSJ-Mitarbeiterin durfte ich meinen sozialen Dienst im Hospiz in Bietigheim-Bissingen leisten <Link href="#"><span style={{ color: C.gold, textDecoration: "underline" }}>(Mehr…)</span></Link>.
+            </p>
+            <p
+              className="text-base leading-relaxed mb-5"
+              style={{ color: C.stone, fontFamily: "'DM Sans', sans-serif" }}
+            >
+              Meinen Wunsch, Bestatterin und Trauerbegleiterin zu werden, habe ich auch neben meiner Ausbildung zur Zahnmedizinischen Fachangestellten weiterverfolgt. In der Arbeit bei verschiedenen Bestattungsunternehmen habe ich schließlich die Grundlagen geschaffen, meine Berufung auch als eingetragene Bestatterin bei der Handwerkskammer zum Beruf zu machen. Ein Jahr lang durfte ich bereits selbstständig die Führung eines Bestattungsunternehmen tragen und weitere wichtige Erfahrungen sammeln. Dadurch konnte ich zudem viele besondere Trauerfeiern ermöglichen.
             </p>
             <p
               className="text-base leading-relaxed mb-10"
               style={{ color: C.stone, fontFamily: "'DM Sans', sans-serif" }}
             >
-              Ich würde mich freuen, auch Sie und Ihre Familie begleiten zu dürfen. Rufen Sie mich einfach an.
+              Und mir wurde klar, die Zeit für Ihre Bestatterin mit Herz ist gekommen. Den Bericht des Teckboten anlässlich der Unternehmensgründung finden Sie <Link href="#"><span style={{ color: C.gold, textDecoration: "underline" }}>hier</span></Link>.
             </p>
-            <div className="flex flex-col gap-3">
-              {COMPANY.certifications.map(cert => (
-                <div
-                  key={cert}
-                  className="flex items-center gap-3 text-sm"
-                  style={{ color: C.anthracite, fontFamily: "'DM Sans', sans-serif" }}
-                >
-                  <span style={{ color: C.gold, fontSize: "0.75rem" }}>✦</span>
-                  {cert}
-                </div>
-              ))}
-            </div>
+
           </div>
 
           {/* Sidebar sticky portrait */}

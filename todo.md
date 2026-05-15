@@ -21,6 +21,14 @@
 - [x] Add Informationen route to App.tsx and navigation menu
 - [x] Update nav links: /im-trauerfall → /informationen
 
+## CTA Block Standardization (Mai 2026)
+- [x] Standardize all 6 Leistungen CTA blocks with unified structure
+- [x] Remove duplicate "Noch Fragen?" CTA blocks from Vorsorge and Trauerfeier pages
+- [x] Update LeistungenTrauerrede heading and description text
+- [x] Remove "Kontaktformular" button - keep only one CTA per page
+- [x] Ensure all 6 pages have 5.0 Google rating badge
+- [x] Remove sentence "Wir sind ein Team aus der Teck-Region." from Über uns page
+
 ## Still Waiting
 - [ ] Photos for Andrea Tick-Waider and Valentin Steinmann (awaiting photos)
 - [ ] Real HERZLICHT-Treff dates (awaiting confirmation)
