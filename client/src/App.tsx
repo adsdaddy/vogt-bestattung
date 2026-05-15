@@ -33,6 +33,7 @@ const LeistungenUeberfuehrung = lazy(() => import("./pages/website/LeistungenUeb
 const LeistungenTrauerfeier = lazy(() => import("./pages/website/LeistungenTrauerfeier"));
 const LeistungenTrauerrede = lazy(() => import("./pages/website/LeistungenTrauerrede"));
 const LeistungenTrauerbegleitung = lazy(() => import("./pages/website/LeistungenTrauerbegleitung"));
+const Informationen = lazy(() => import("./pages/website/Informationen"));
 const Impressum = lazy(() => import("./pages/Impressum"));
 const Datenschutz = lazy(() => import("./pages/Datenschutz"));
 
@@ -82,6 +83,7 @@ function Router() {
         <Route path="/leistungen/trauerfeier" component={LeistungenTrauerfeier} />
         <Route path="/leistungen/trauerrede" component={LeistungenTrauerrede} />
         <Route path="/leistungen/trauerbegleitung" component={LeistungenTrauerbegleitung} />
+        <Route path="/informationen" component={Informationen} />
 
         {/* -- LOCAL LANDING PAGES ------------------------------------ */}
         <Route path="/bestatter/:ort" component={Ortschaft} />

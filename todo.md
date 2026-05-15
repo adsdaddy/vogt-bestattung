@@ -489,3 +489,23 @@
 - [ ] LeistungenTrauerfeier: Replace intro and details with complete HTML template text (Gestaltung, Koordination, Leistungen)
 - [ ] LeistungenTrauerrede: Replace intro and details with complete HTML template text (Seelenklang_Worte, Liebe zum Wort, Trauermut für Kinder)
 - [ ] LeistungenTrauerbegleitung: Replace intro and details with complete HTML template text (Halt & Orientierung, Zertifizierte Trauerbegleitung, HERZLICHT Treff)
+
+
+## Text Integration from HTML Templates (May 15, 2026)
+
+- [x] Audit all 6 HTML templates for complete text content
+- [x] Create TEXT_MAPPING.md document with extracted text from all templates
+- [x] Integrate 100% text into LeistungenBestattung from HTML template
+- [x] Integrate 100% text into LeistungenUeberfuehrung from HTML template
+- [x] Integrate 100% text into LeistungenTrauerfeier from HTML template
+- [x] Integrate 100% text into LeistungenTrauerrede from HTML template (Seelenklang_Worte sections)
+- [x] Integrate 100% text into LeistungenTrauerbegleitung from HTML template (HERZLICHT Treff details)
+- [x] Integrate 100% text into LeistungenVorsorge from HTML template
+- [x] Save checkpoint after complete text integration (version: 3cd16c98)
+
+## Final Verification Needed
+
+- [ ] Test all 6 Leistungen pages in browser for correct text rendering
+- [ ] Verify no TypeScript errors or console warnings
+- [ ] Check mobile responsiveness of all updated pages
+- [ ] Verify all links and CTAs are functional

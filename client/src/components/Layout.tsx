@@ -42,7 +42,7 @@ const leistungenLinks = [
 
 const navLinks = [
   { href: "/leistungen",          label: "Leistungen", hasDropdown: true },
-  { href: "/im-trauerfall",       label: "Informationen" },
+  { href: "/informationen",       label: "Informationen" },
   { href: "/ueber-mich",          label: "Über uns" },
   { href: "/kontakt",             label: "Kontakt" },
 ];
