@@ -39,11 +39,11 @@ function useFadeIn(delay = 0) {
 }
 
 const steps = [
-  { num: "01", title: "Sofort anrufen", desc: "Rufen Sie uns an, Wir sind 24 Stunden am Tag, 7 Tage die Woche für Sie erreichbar. Kein Anrufbeantworter, kein Callcenter, nur wir persönlich.", Icon: Phone },
-  { num: "02", title: "Wir kommen zu Ihnen", desc: "Wir übernehmen die Überführung des Verstorbenen, aus der Wohnung, dem Krankenhaus, dem Pflegeheim oder dem Ausland.", Icon: Car },
+  { num: "01", title: "Rufen Sie uns an", desc: "Wir sind 24/7 persönlich für Sie erreichbar. Auch an Feiertagen.", Icon: Phone },
+  { num: "02", title: "Wir kommen zu Ihnen", desc: "Wir übernehmen die Überführung des Verstorbenen, aus der Wohnung, dem Krankenhaus, dem Pflegeheim. Auch im Ausland.", Icon: Car },
   { num: "03", title: "Gemeinsame Planung", desc: "In einem persönlichen Gespräch planen wir gemeinsam den Abschied, nach Ihren Wünschen, Ihrer Kultur und Ihrem Budget.", Icon: MessageCircle },
   { num: "04", title: "Behörden & Formalitäten", desc: "Wir kümmern uns um alle Formalitäten: Sterbeurkunde, Benachrichtigung von Behörden, Krankenversicherung und mehr.", Icon: ClipboardList },
-  { num: "05", title: "Trauerfeier gestalten", desc: "Ob kirchlich, weltlich oder ganz persönlich, wir gestalten eine Feier, die zu dem Menschen passt, der gegangen ist.", Icon: Feather },
+  { num: "05", title: "Trauerfeier gestalten", desc: "Ob kirchlich, weltlich oder ganz individuell, gemeinsam gestalten wir einen Abschied, der so einzigartig ist wie der Mensch selbst.", Icon: Feather },
   { num: "06", title: "Nachsorge & Begleitung", desc: "Auch nach der Bestattung sind wir für Sie da, mit Trauerbegleitung, Beratung und einem offenen Ohr.", Icon: Heart },
 ];
 
@@ -75,13 +75,13 @@ const leistungen = [
       "Kontakt zu Pfarrer:in oder Trauerredner:in",
       "Musikalische Umrahmung (live oder per Einspielung)",
       "Blumenschmuck und Dekoration (am Grab / in der Trauerhalle)",
-      "Unterstützung bei der Bewirtung der Trauergäste",
+      "Unterstützung bei Organisation des Abschiedsessens",
     ],
   },
   {
     heading: "Trauerdruck & Kommunikation",
     items: [
-      "Todesanzeige (Gestaltung und Veröffentlichung)",
+      "Traueranzeige und Danksagung (Gestaltung und Veröffentlichung)",
       "Trauerkarten und Danksagungskarten nach Ihren Wünschen",
       "Information über zu erledigende Aufgaben: Verträge, Versicherungen, Renten, Mitgliedschaften, Digitaler Nachlass",
       "Informationen und Kontakte hinsichtlich Nachlassregelung und Haushaltsauflösung",
@@ -150,11 +150,10 @@ export default function ImTrauerfall() {
 
           <div ref={useFadeIn(100)} className="rounded-2xl p-8 mb-8" style={{ background: C.navy, color: C.white }}>
             <h3 className="text-xl font-bold mb-4" style={{ color: C.gold, fontFamily: "'Playfair Display', serif" }}>
-              Rufen Sie zuerst über die 112 den Notarzt an.
+              Rufen Sie zuerst den Hausarzt oder den ärztlichen Bereitschaftsdienst unter 116 117 an.
             </h3>
             <p className="text-base leading-relaxed mb-6" style={{ color: "rgba(255,255,255,0.75)" }}>
-              Nur der:die Notärzt:in kann und darf den Tod eines Menschen mit Sicherheit feststellen.
-              Bitte denken Sie daran, dass der Notruf bestimmte Informationen enthalten sollte:
+              Nur ein Arzt kann und darf den Tod eines Menschen offiziell feststellen. Bitte denken Sie daran, dass der Notruf in dieser Situation bestimmte Informationen enthalten sollte:
             </p>
             <div className="grid sm:grid-cols-2 gap-3">
               {[
@@ -203,7 +202,7 @@ export default function ImTrauerfall() {
           <div ref={useFadeIn()} className="text-center mb-14">
             <p className="text-xs font-semibold tracking-widest uppercase mb-2" style={{ color: C.gold }}>Unser Ablauf</p>
             <h2 className="text-3xl md:text-4xl font-bold" style={{ color: C.navy, fontFamily: "'Playfair Display', serif" }}>
-              Was passiert nach dem Anruf?
+              Die nächsten Schritte im Überblick
             </h2>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -273,28 +272,7 @@ export default function ImTrauerfall() {
         </div>
       </section>
 
-      {/* Checklist */}
-      <section className="py-16 px-6 md:px-10" style={{ background: C.warmWhite }}>
-        <div className="max-w-3xl mx-auto">
-          <div ref={useFadeIn()} className="text-center mb-10">
-            <p className="text-xs font-semibold tracking-widest uppercase mb-2" style={{ color: C.gold }}>Erste Schritte</p>
-            <h2 className="text-2xl font-bold" style={{ color: C.navy, fontFamily: "'Playfair Display', serif" }}>
-              Was Sie sofort tun können
-            </h2>
-          </div>
-          <div className="space-y-3">
-            {checklist.map((item, i) => {
-              const ref = useFadeIn(i * 80);
-              return (
-                <div key={i} ref={ref} className="flex items-start gap-3 p-4 rounded-lg" style={{ background: C.white, border: `1px solid ${C.cream}` }}>
-                  <span className="text-lg mt-0.5" style={{ color: C.gold }}>✦</span>
-                  <p className="text-sm leading-relaxed" style={{ color: C.anthracite }}>{item}</p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+
 
       {/* Image + quote */}
       <section className="py-20 px-6 md:px-10" style={{ background: C.navy }}>

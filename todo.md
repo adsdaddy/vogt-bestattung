@@ -593,3 +593,33 @@
 ## Footer Vollständigkeit & Hero-Einheitlichkeit (Mai 2026)
 - [x] Footer: Alle Seiten verlinken - fehlende Links ergänzen (Leistungen-Unterseiten, Nachhaltigkeit, Oase, Presse, Bewertungen, Informationen, Vorsorge, Über mich, Kontakt, FAQ)
 - [x] Hero-Sektionen einheitlich: Leistungen Hub (45vh, Playfair → Standard), Kontakt (zweispaltig → Standard), Ortschaft (Playfair → Standard), Bestattungsart (60vh → Standard), OaseDerEwigkeit (85vh → Standard)
+
+## Pending Changes Batch (Mai 2026)
+- [ ] Microsoft Clarity Script in index.html einbinden (ID: wt1ei047ug)
+- [ ] FAQ.tsx: "ab dem Vorschulalter" → "in jedem Alter"
+- [ ] FAQ.tsx: "Die Kosten variieren..." → neuer Klarheits-Text
+- [ ] FAQ.tsx: "Wenn" → "wenn" (Kleinschreibung)
+- [ ] Bewertungen.tsx: "Was Familien wirklich sagen." → "Was Familien sagen."
+- [ ] Bewertungen.tsx: "Echte Erfahrungen..." → "Erfahrungen von Familien, die wir begleiten durften."
+- [ ] Bewertungen.tsx: Google-Button-URL → https://g.page/r/Caf3Tr_vfCXCEBM/review
+- [ ] Bewertungen.tsx: Sortierung neueste/satzstärkste zuerst
+- [ ] ImTrauerfall.tsx: Step 01 Titel + Beschreibung
+- [ ] ImTrauerfall.tsx: Step 02 Beschreibung
+- [ ] ImTrauerfall.tsx: Step 05 Beschreibung
+- [ ] ImTrauerfall.tsx: "Bewirtung" → "Abschiedsessen"
+- [ ] ImTrauerfall.tsx: "Todesanzeige" → "Traueranzeige und Danksagung"
+- [ ] ImTrauerfall.tsx: "Was Sie sofort tun können" Sektion entfernen
+- [ ] ImTrauerfall.tsx: Notarzt-Abschnitt → Hausarzt/116 117
+- [ ] ImTrauerfall.tsx: "Was passiert nach dem Anruf?" → "Die nächsten Schritte im Überblick"
+- [ ] Home.tsx: "Was Familien wirklich sagen." → "Stimmen & Feedback."
+- [ ] Home.tsx: VuB-Link → https://www.bestatterverband.de/
+- [ ] Home.tsx: Oase-Sektion entfernen
+- [ ] UeberUns.tsx: "Menschen, die für Sie da sind" → "Wir sind für Sie da!"
+- [ ] UeberUns.tsx: Kaputte Links fixen
+- [ ] UeberUns.tsx: Partner-Text hinzufügen
+- [ ] Kontakt.tsx: "Kein Anrufbeantworter..." entfernen
+- [ ] Kontakt.tsx: "Kostenlose Erstberatung" → "Kostenlose Beratung"
+- [ ] Layout.tsx: "Kostenlose Erstberatung" → "Kostenlose Beratung" (Trust Strip)
+- [ ] Layout.tsx: Mobiles Menü "Weitere Bestattungsarten" bereinigen
+- [ ] Bestattungsart.tsx: "Kostenlose Erstberatung" → "Kostenlose Beratung"
+- [ ] shared/company.ts: leistungenVorsorge + leistungenUeberfuehrung → neue Bild-URL

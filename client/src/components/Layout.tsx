@@ -59,12 +59,6 @@ const moreLinks = [
   { href: "/bestattungsarten/einaescherung", label: "Einäscherung" },
   { href: "/bestattungsarten/seebestattung", label: "Seebestattung" },
   { href: "/bestattungsarten/anonyme-bestattung", label: "Anonyme Bestattung" },
-  { href: "/bestattungsarten/diamantbestattung", label: "Diamantbestattung" },
-  { href: "/bestattungsvorsorge", label: "Bestattungsvorsorge" },
-  { href: "/bewertungen",    label: "Bewertungen" },
-  { href: "/nachhaltigkeit", label: "Nachhaltigkeit" },
-  { href: "/oase-der-ewigkeit", label: "Oase der Ewigkeit" },
-  { href: "/presse",         label: "Presse" },
 ];
 
 export default function Layout({ children }: { children: React.ReactNode }) {
@@ -151,7 +145,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             {navLinks.filter(l => l.href !== "/").map(l => {
               if (l.href === "/leistungen") {
                 return (
-                  <div key={l.href} className="relative" ref={dropdownRef}>
+                  <div key={l.href} className="relative" ref={dropdownRef} onMouseLeave={() => setDropdownOpen(false)}>
                     <Link href="/leistungen">
                       <span
                         onMouseEnter={() => setDropdownOpen(true)}
@@ -201,7 +195,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 );
               } else if (l.href === "/ueber-mich" && l.hasDropdown) {
                 return (
-                  <div key={l.href} className="relative" ref={ueberUnsDropdownRef}>
+                  <div key={l.href} className="relative" ref={ueberUnsDropdownRef} onMouseLeave={() => setUeberUnsDropdownOpen(false)}>
                     <Link href="/ueber-mich">
                       <span
                         onMouseEnter={() => setUeberUnsDropdownOpen(true)}
@@ -384,7 +378,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <div className="flex flex-col gap-1 text-xs" style={{ color: "rgba(255,255,255,0.78)" }}>
               {COMPANY.certifications.map(c => (
                 <span key={c} className="flex items-center gap-1.5">
-                  <span style={{ color: C.gold }} aria-hidden="true">❖</span> {c}
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style={{ color: C.gold, flexShrink: 0 }} aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> {c}
                 </span>
               ))}
             </div>
@@ -396,10 +390,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <ul className="space-y-2">
               {[
                 ["Über mich", "/ueber-mich"],
-                ["Nachhaltigkeit", "/nachhaltigkeit"],
-                ["Oase der Ewigkeit", "/oase-der-ewigkeit"],
                 ["Bewertungen", "/bewertungen"],
-                ["Presse", "/presse"],
                 ["Kontakt", "/kontakt"],
               ].map(([label, href]) => (
                 <li key={href}>
@@ -418,7 +409,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               {[
                 ["Im Trauerfall", "/im-trauerfall"],
                 ["Informationen", "/informationen"],
-                ["Bestattungsvorsorge", "/bestattungsvorsorge"],
                 ["Trauerbegleitung", "/trauerbegleitung"],
                 ["FAQ", "/faq"],
                 ["Bestattung", "/leistungen/bestattung"],
@@ -447,7 +437,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 ["Ein\u00e4scherung", "/bestattungsarten/einaescherung"],
                 ["Seebestattung", "/bestattungsarten/seebestattung"],
                 ["Anonyme Bestattung", "/bestattungsarten/anonyme-bestattung"],
-                ["Diamantbestattung", "/bestattungsarten/diamantbestattung"],
               ].map(([label, href]) => (
                 <li key={href}>
                   <Link href={href}>

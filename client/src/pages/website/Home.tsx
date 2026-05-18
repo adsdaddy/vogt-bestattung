@@ -399,22 +399,11 @@ export default function Home() {
   const nextSlide = () => setSlideIndex(i => Math.min(maxSlide, i + 1));
   const visibleImages = einblickeImages.slice(slideIndex, slideIndex + SLIDES_PER_VIEW);
 
-  /* Lightbox state for Oase gallery */
-  const [oaseLb, setOaseLb] = useState<number | null>(null);
-  const oaseImages = [
-    { src: ASSETS.oaseBergwiese, alt: "Bergwiese Schweizer Alpen, Oase der Ewigkeit" },
-    { src: ASSETS.oaseFrauAlpen, alt: "Frau in den Alpen, Oase der Ewigkeit" },
-    { src: ASSETS.oaseSeeAlpen, alt: "Alpensee, Oase der Ewigkeit" },
-    { src: ASSETS.oaseBegraebniswald, alt: "Begräbniswald, Oase der Ewigkeit" },
-    { src: ASSETS.oaseAscheWind, alt: "Asche im Wind, Oase der Ewigkeit" },
-  ];
-
   return (
     <Layout>
       <SEO
         title="Bestatter Kirchheim Teck & Dettingen | VOGT Bestattungen"
-        description="Bestattungsunternehmen in Dettingen & Kirchheim/Teck. Leonie Vogt, persönlich, würdevoll, 24/7 erreichbar. Kostenlose Erstberatung."
-        keywords="Bestatter Kirchheim Teck, Bestattungsunternehmen Dettingen, Bestatterin Leonie Vogt, Trauerbegleitung Kinder, Bestattungsvorsorge, Baumbestattung"
+        description="Bestattungsunternehmen in Dettingen & Kirchheim/Teck. Leonie Vogt, persönlich, würdevolll, 24/7 erreichbar. Kostenlose Beratung."        keywords="Bestatter Kirchheim Teck, Bestattungsunternehmen Dettingen, Bestatterin Leonie Vogt, Trauerbegleitung Kinder, Bestattungsvorsorge, Baumbestattung"
         canonical="/"
         jsonLd={[localBusinessSchema, websiteSchema]}
       />
@@ -564,7 +553,7 @@ export default function Home() {
           <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 400, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(13,27,42,0.45)", textAlign: "center", marginBottom: "1.25rem" }}>Mitgliedschaften &amp; Partnerschaften</p>
           <div className="flex flex-wrap items-center justify-center gap-8 md:gap-14">
             {/* VuB */}
-            <a href="https://www.vub-bestatter.de" target="_blank" rel="noopener noreferrer" aria-label="VuB – Verband unabhängiger Bestatter">
+            <a href="https://www.bestatterverband.de/" target="_blank" rel="noopener noreferrer" aria-label="VuB – Verband unabhängiger Bestatter">
               <img
                 src="/manus-storage/logo-vub_a81179d4.png"
                 alt="VuB – Verband unabhängiger Bestatter"
@@ -875,15 +864,15 @@ export default function Home() {
             <div>
               <p className="section-label mb-3">Kundenstimmen</p>
               <h2 className="display-heading" style={{ fontSize: "clamp(2.2rem, 4.5vw, 3.5rem)" }}>
-                Was Familien<br /><em style={{ fontStyle: "italic", color: C.gold, fontWeight: 300 }}>wirklich sagen.</em>
+                Stimmen &amp; Feedback.
               </h2>
               <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", lineHeight: 1.8, color: C.stone, marginTop: "1rem", maxWidth: "38ch" }}>
-                Was Familien über uns sagen, die wir begleiten durften.
+                Was Menschen sagen, die ich begleiten durfte.
               </p>
             </div>
             {/* Google Rating Badge */}
             <a
-              href="https://maps.app.goo.gl/dukyEBnEEe54GWbi9"
+              href="https://g.page/r/Caf3Tr_vfCXCEBM/review"
               target="_blank"
               rel="noopener noreferrer"
               className="flex-shrink-0 flex flex-col items-center gap-2 luxury-card px-8 py-6 cursor-pointer hover:shadow-lg transition-shadow"
@@ -970,7 +959,7 @@ export default function Home() {
           {/* -- CTA -- */}
           <div ref={useReveal(160)} className="text-center">
             <a
-              href="https://maps.app.goo.gl/dukyEBnEEe54GWbi9"
+              href="https://maps.app.goo.gl/hRbkxwNhWrGevoYZ9"
               target="_blank"
               rel="noopener noreferrer"
               className="btn-ghost-dark"
@@ -1068,7 +1057,7 @@ export default function Home() {
                   {COMPANY.phone}
                 </a>
                 <a
-                  href="https://maps.app.goo.gl/dukyEBnEEe54GWbi9"
+                  href="https://maps.app.goo.gl/hRbkxwNhWrGevoYZ9"
                   target="_blank"
                   rel="noopener noreferrer"
                   style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.875rem", color: C.gold, textDecoration: "none", marginTop: "0.25rem" }}
@@ -1225,138 +1214,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ═══════════════════════════════════════════════════════════════════
-          OASE DER EWIGKEIT, Naturnahe Bestattungen in der Schweiz
-      ═══════════════════════════════════════════════════════════════════ */}
-      <section className="py-12 md:py-24 px-6 md:px-10" style={{ background: C.cream }}>
-        <div className="max-w-6xl mx-auto">
 
-          {/* Header row: logo + label + headline */}
-          <div ref={useReveal()} className="mb-12 text-center">
-            <LazyImg
-              src={ASSETS.oaseLogo}
-              alt="Oase der Ewigkeit"
-              style={{ height: "64px", width: "auto", objectFit: "contain", margin: "0 auto 1rem" }}
-              width={320}
-              height={64}
-            />
-            <p className="section-label mb-3">Unser Partner</p>
-            <h2
-              className="display-heading mb-4"
-              style={{ fontSize: "clamp(2rem, 4vw, 3rem)" }}
-            >
-              Oase der Ewigkeit ,{" "}
-              <em style={{ fontStyle: "italic", color: C.gold, fontWeight: 300 }}>Abschied in den Alpen.</em>
-            </h2>
-            <p
-              style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "1rem", lineHeight: 1.8, color: C.stone, maxWidth: "600px", margin: "0 auto" }}
-            >
-              Ein besonderer Bestattungsort in den Schweizer Alpen, mitten in der Natur, für Menschen, die etwas anderes wollten.
-            </p>
-          </div>
-
-          {/* -- Editorial image grid -- */}
-          {/* Row 1: hero wide (bergwiese) + portrait (frau-alpen) */}
-          <div
-            ref={useReveal(100)}
-            className="grid grid-cols-3 gap-2 mb-2"
-          >
-            {/* Wide landscape hero spans 2 of 3 columns, index 0 */}
-            <div
-              className="col-span-2 rounded-xl overflow-hidden cursor-zoom-in"
-              style={{ height: "320px" }}
-              onClick={() => setOaseLb(0)}
-              title="Vergrößern"
-            >
-              <LazyImg
-                src={ASSETS.oaseBergwiese}
-                alt="Bergwiese Schweizer Alpen, Oase der Ewigkeit"
-                className="w-full h-full object-cover block transition-transform duration-500 hover:scale-105"
-                width={800}
-                height={600}
-              />
-            </div>
-            {/* Portrait: frau in den alpen, index 1 */}
-            <div
-              className="rounded-xl overflow-hidden cursor-zoom-in"
-              style={{ height: "320px" }}
-              onClick={() => setOaseLb(1)}
-              title="Vergrößern"
-            >
-              <LazyImg
-                src={ASSETS.oaseFrauAlpen}
-                alt="Frau in den Alpen, Oase der Ewigkeit"
-                className="w-full h-full object-cover block transition-transform duration-500 hover:scale-105"
-                style={{ objectPosition: "top center" }}
-                width={800}
-                height={1067}
-              />
-            </div>
-          </div>
-
-          {/* Row 2: three equal columns */}
-          <div
-            ref={useReveal(150)}
-            className="grid grid-cols-3 gap-2 mb-8"
-          >
-            <div
-              className="rounded-xl overflow-hidden cursor-zoom-in"
-              style={{ height: "200px" }}
-              onClick={() => setOaseLb(2)}
-              title="Vergrößern"
-            >
-              <LazyImg
-                src={ASSETS.oaseSeeAlpen}
-                alt="Alpensee, Oase der Ewigkeit"
-                className="w-full h-full object-cover block transition-transform duration-500 hover:scale-105"
-                width={800}
-                height={600}
-              />
-            </div>
-            <div
-              className="rounded-xl overflow-hidden cursor-zoom-in"
-              style={{ height: "200px" }}
-              onClick={() => setOaseLb(3)}
-              title="Vergrößern"
-            >
-              <LazyImg
-                src={ASSETS.oaseBegraebniswald}
-                alt="Begräbniswald, Oase der Ewigkeit"
-                className="w-full h-full object-cover block transition-transform duration-500 hover:scale-105"
-                width={800}
-                height={600}
-              />
-            </div>
-            <div
-              className="rounded-xl overflow-hidden cursor-zoom-in"
-              style={{ height: "200px" }}
-              onClick={() => setOaseLb(4)}
-              title="Vergrößern"
-            >
-              <LazyImg
-                src={ASSETS.oaseAscheWind}
-                alt="Asche im Wind, Oase der Ewigkeit"
-                className="w-full h-full object-cover block transition-transform duration-500 hover:scale-105"
-                width={800}
-                height={600}
-              />
-            </div>
-          </div>
-
-          {/* CTA row */}
-          <div ref={useReveal(200)} className="text-center">
-            <p
-              style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", lineHeight: 1.8, color: C.stone, marginBottom: "1.5rem" }}
-            >
-              VOGT Bestattungen begleitet Sie auf diesem besonderen Weg, von der ersten Beratung bis zur Beisetzung in den Alpen.
-            </p>
-            <Link href="/oase-der-ewigkeit">
-              <span className="btn-gold cursor-pointer">Mehr erfahren</span>
-            </Link>
-          </div>
-
-        </div>
-      </section>
 
       {/* ═══════════════════════════════════════════════════════════════════
           FINAL CTA, Dark, editorial
@@ -1409,17 +1267,7 @@ export default function Home() {
         />
       )}
 
-      {/* Lightbox for Oase gallery */}
-      {oaseLb !== null && (
-        <Lightbox
-          images={oaseImages}
-          currentIndex={oaseLb}
-          onClose={() => setOaseLb(null)}
-          onPrev={() => setOaseLb(i => (i! - 1 + oaseImages.length) % oaseImages.length)}
-          onNext={() => setOaseLb(i => (i! + 1) % oaseImages.length)}
-          onGoTo={(idx) => setOaseLb(idx)}
-        />
-      )}
+
     </Layout>
   );
 }

@@ -232,7 +232,7 @@ export default function Informationen() {
             Erinnerungsschmuck & Diamanten
           </h3>
           <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: "rgba(255,255,255,0.85)", lineHeight: 1.8, marginBottom: "2rem" }}>
-            Lassen Sie aus einem Teil der Asche oder aus Haaren einen zertifizierten Diamanten pressen oder Fingerabdrücke in zeitlose Schmuckstücke einarbeiten. So tragen Sie Ihr geliebtes Familienmitglied immer nah bei sich.
+            Lassen Sie einen Fingerabdruck in zeitlose Schmuckstücke einarbeiten oder aus Haaren einen zertifizierten Diamanten pressen. So tragen Sie Ihr geliebtes Familienmitglied immer ganz nah am Herzen.
           </p>
 
           <h3 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "1.25rem", color: C.gold, marginTop: "2rem", marginBottom: "1rem" }}>
@@ -248,7 +248,7 @@ export default function Informationen() {
       <section style={{ padding: "4rem 1.5rem", background: C.warmWhite, textAlign: "center" }}>
         <div style={{ maxWidth: "56rem", margin: "0 auto" }}>
           <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "1.75rem", color: C.navy, marginBottom: "1rem", border: "none" }}>
-            Haben Sie weiterführende Fragen?
+            Haben Sie weitere Fragen?
           </h2>
           <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: C.stone, lineHeight: 1.8, marginBottom: "1.5rem" }}>
             Wir beraten Sie gerne unverbindlich zu allen Sonderformen und Details.
@@ -261,7 +261,7 @@ export default function Informationen() {
           </a>
         </div>
       </section>
-      <CtaSection />
+
     </Layout>
   );
 }

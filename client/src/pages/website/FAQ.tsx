@@ -34,7 +34,7 @@ const categories = [
       { q: "Was muss ich tun, wenn jemand gestorben ist?", a: "Rufen Sie zunächst einen Arzt oder Notarzt, der den Tod feststellt und den Totenschein ausstellt. Danach können Sie uns jederzeit anrufen, Wir übernehmen alle weiteren Schritte: Überführung, Behördengänge, Planung der Bestattung. Sie müssen sich um nichts kümmern." },
       { q: "Sind Sie wirklich 24 Stunden erreichbar?", a: `Ja, ${COMPANY.phone} ist rund um die Uhr besetzt. Kein Anrufbeantworter, kein Callcenter. Sie sprechen direkt mit uns.` },
       { q: "Wie schnell können Sie kommen?", a: "Wir sind in der Regel innerhalb weniger Stunden bei Ihnen, ob zu Hause, im Krankenhaus, im Pflegeheim oder an einem anderen Ort in der Region." },
-      { q: "Was passiert mit dem Verstorbenen bis zur Bestattung?", a: "Wir überführen den Verstorbenen in unsere Räumlichkeiten und Wenn Sie sich persönlich verabschieden möchten, ist das jederzeit möglich." },
+      { q: "Was passiert mit dem Verstorbenen bis zur Bestattung?", a: "Wir überführen den Verstorbenen in unsere Räumlichkeiten und wenn Sie sich persönlich verabschieden möchten, ist das jederzeit möglich." },
       { q: "Kann ich den Verstorbenen zu Hause aufbahren?", a: "Ja, das ist in Deutschland möglich. Wir erklären Ihnen die rechtlichen Voraussetzungen und helfen Ihnen dabei." },
     ],
   },
@@ -42,7 +42,7 @@ const categories = [
     title: "Kosten & Finanzen",
     Icon: Banknote,
     faqs: [
-      { q: "Was kostet eine Bestattung?", a: "Die Kosten variieren je nach Bestattungsart, Friedhof und Ihren Wünschen. Eine einfache Feuerbestattung beginnt ab ca. 2.000 €, eine Erdbestattung ab ca. 3.500 €. Wir erstellen Ihnen immer ein schriftliches Angebot, ohne versteckte Kosten." },
+      { q: "Was kostet eine Bestattung?", a: "Die Gesamtkosten richten sich ganz nach der gewählten Bestattungsart, den Gebühren des Friedhofs und Ihren persönlichen Wünschen. Uns ist es wichtig, dass Sie in dieser Situation vollkommene Klarheit haben: Deshalb erstellen wir für Sie ein maßgeschneidertes, schriftliches Angebot. Sie behalten von Anfang an den sicheren Überblick." },
       { q: "Übernimmt die Krankenkasse die Bestattungskosten?", a: "Nein, die gesetzliche Krankenversicherung übernimmt keine Bestattungskosten. Manche privaten Lebens- oder Sterbegeldversicherungen leisten jedoch einen Beitrag. Wir helfen Ihnen bei der Klärung." },
       { q: "Was ist Sterbegeld und wer bekommt es?", a: "Sterbegeld ist eine Leistung aus einer privaten Sterbegeldversicherung. Es gibt kein gesetzliches Sterbegeld mehr. Wenn der Verstorbene eine solche Versicherung hatte, helfen wir Ihnen bei der Abwicklung." },
       { q: "Kann ich Bestattungskosten steuerlich absetzen?", a: "Ja, Bestattungskosten können unter Umständen als außergewöhnliche Belastungen steuerlich geltend gemacht werden. Wir stellen Ihnen alle notwendigen Belege aus." },
@@ -73,7 +73,7 @@ const categories = [
     Icon: Heart,
     faqs: [
       { q: "Was ist Trauerbegleitung?", a: "Trauerbegleitung ist eine Begleitung für Menschen, die einen Verlust erlebt haben. Sie gibt Raum für die Trauer, ohne Zeitdruck und ohne Erwartungen." },
-      { q: "Bieten Sie auch Trauerbegleitung für Kinder an?", a: "Ja, Leonie Vogt ist zertifizierte Trauerbegleiterin für Kinder und begleitet Kinder ab dem Vorschulalter." },
+      { q: "Bieten Sie auch Trauerbegleitung für Kinder an?", a: "Ja, Leonie Vogt ist zertifizierte Trauerbegleiterin für Kinder und begleitet Kinder in jedem Alter." },
       { q: "Muss ich für Trauerbegleitung zahlen?", a: "Das erste Gespräch ist immer kostenlos. Die weiteren Kosten besprechen wir gemeinsam, je nach Umfang." },
     ],
   },

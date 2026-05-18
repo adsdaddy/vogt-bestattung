@@ -9,10 +9,53 @@ import SEO, { breadcrumbSchema } from "../../components/SEO";
 import Layout from "../../components/Layout";
 import CtaSection from "../../components/CtaSection";
 
-const GOOGLE_REVIEW_URL = "https://g.page/r/CdFqhKhVogtBestattungen/review";
+const GOOGLE_REVIEW_URL = "https://g.page/r/Caf3Tr_vfCXCEBM/review";
 const GOOGLE_MAPS_URL = "https://maps.google.com/?q=Vogt+Bestattungen+Dettingen+unter+Teck";
 
+// Reviews sorted: newest first, then by substantiveness (length of review text)
 const reviews = [
+  {
+    name: "Martha Schaefer",
+    initials: "MS",
+    date: "vor wenigen Stunden",
+    stars: 5,
+    text: "Wir danken Leonie Vogt von ganzem Herzen für ihr Engagement und ihre sofortige Zusage, am nächsten Tag, als noch alle Kinder da waren, zu meiner Mutter nach Blaustein bei Ulm zu kommen, um alle Formalitäten und organisatorischen Erfordernisse nach dem Tod meines Vaters mit uns als Familie zu besprechen.",
+  },
+  {
+    name: "Carmen Allgaier",
+    initials: "CA",
+    date: "vor wenigen Stunden",
+    stars: 5,
+    text: "Frau Vogt hat uns sehr einfühlsam und herzlich bei der Gestaltung der Beisetzung unserer Mutter unterstützt. Bei Fragen konnten wir Frau Vogt immer gut erreichen. Sie hat sich um all die Formalitäten gekümmert. Der Blumenschmuck, die geschmückte Kirche mit Kerzen, Foto und die musikalische Begleitung waren wunderschön.",
+  },
+  {
+    name: "Niki Wojnar",
+    initials: "NW",
+    date: "vor wenigen Stunden",
+    stars: 5,
+    text: "Wir haben mit Frau Vogt einen Vorsorgetermin gehabt und sind begeistert mit welch großer Empathie sie meiner Mutter begegnet ist. Dieses Thema hat meine Mutter (und uns) im Vorfeld sehr belastet und am Ende waren wir alle hochzufrieden mit dem Verlauf des Gesprächs und dem Ideenreichtum, dass alles so persönlich gestaltet werden kann.",
+  },
+  {
+    name: "Christian M.",
+    initials: "CM",
+    date: "vor wenigen Stunden",
+    stars: 5,
+    text: "Wenn man eine Bestatterin in Anspruch nehmen muss, dann ist damit leider kein freudiges Ereignis verbunden. Umso wichtiger ist es, dass man in einer solchen Situation auf Menschen wie Frau Vogt trifft, die einem einfühlsam, empathisch, verständnisvoll und fürsorglich in der schweren Zeit zur Seite stehen.",
+  },
+  {
+    name: "Rayanna T.",
+    initials: "RT",
+    date: "vor einem Tag",
+    stars: 5,
+    text: "Ich schätze es sehr, dass Frau Vogt ihren Job aus Leidenschaft macht und ein Herz für die Menschen hat. Mit ihr kann man den Abschied und die Trauerzeit individuell und persönlich gestalten.",
+  },
+  {
+    name: "Manjana Holder",
+    initials: "MH",
+    date: "vor einem Tag",
+    stars: 5,
+    text: "Bei Leonie sollte man viel mehr Sterne haben, sie ist ein absoluter Herzensmensch. Bestatterin mit Leib und Seele – ich habe 2 Trauerfeiern von ihr live miterleben können und war begeistert. Und auch aus dem Freundeskreis höre ich nur Gutes.",
+  },
   {
     name: "Timo Katolla",
     initials: "TK",
@@ -182,48 +225,6 @@ const reviews = [
     text: "",
   },
   {
-    name: "Martha Schaefer",
-    initials: "MS",
-    date: "vor wenigen Stunden",
-    stars: 5,
-    text: "Wir danken Leonie Vogt von ganzem Herzen für ihr Engagement und ihre sofortige Zusage, am nächsten Tag, als noch alle Kinder da waren, zu meiner Mutter nach Blaustein bei Ulm zu kommen, um alle Formalitäten und organisatorischen Erfordernisse nach dem Tod meines Vaters mit uns als Familie zu besprechen.",
-  },
-  {
-    name: "Carmen Allgaier",
-    initials: "CA",
-    date: "vor wenigen Stunden",
-    stars: 5,
-    text: "Frau Vogt hat uns sehr einfühlsam und herzlich bei der Gestaltung der Beisetzung unserer Mutter unterstützt. Bei Fragen konnten wir Frau Vogt immer gut erreichen. Sie hat sich um all die Formalitäten gekümmert. Der Blumenschmuck, die geschmückte Kirche mit Kerzen, Foto und die musikalische Begleitung waren wunderschön.",
-  },
-  {
-    name: "Niki Wojnar",
-    initials: "NW",
-    date: "vor wenigen Stunden",
-    stars: 5,
-    text: "Wir haben mit Frau Vogt einen Vorsorgetermin gehabt und sind begeistert mit welch großer Empathie sie meiner Mutter begegnet ist. Dieses Thema hat meine Mutter (und uns) im Vorfeld sehr belastet und am Ende waren wir alle hochzufrieden mit dem Verlauf des Gesprächs und dem Ideenreichtum, dass alles so persönlich gestaltet werden kann.",
-  },
-  {
-    name: "Christian M.",
-    initials: "CM",
-    date: "vor wenigen Stunden",
-    stars: 5,
-    text: "Wenn man eine Bestatterin in Anspruch nehmen muss, dann ist damit leider kein freudiges Ereignis verbunden. Umso wichtiger ist es, dass man in einer solchen Situation auf Menschen wie Frau Vogt trifft, die einem einfühlsam, empathisch, verständnisvoll und fürsorglich in der schweren Zeit zur Seite stehen.",
-  },
-  {
-    name: "Rayanna T.",
-    initials: "RT",
-    date: "vor einem Tag",
-    stars: 5,
-    text: "Ich schätze es sehr, dass Frau Vogt ihren Job aus Leidenschaft macht und ein Herz für die Menschen hat. Mit ihr kann man den Abschied und die Trauerzeit individuell und persönlich gestalten.",
-  },
-  {
-    name: "Manjana Holder",
-    initials: "MH",
-    date: "vor einem Tag",
-    stars: 5,
-    text: "Bei Leonie sollte man viel mehr Sterne haben, sie ist ein absoluter Herzensmensch. Bestatterin mit Leib und Seele – ich habe 2 Trauerfeiern von ihr live miterleben können und war begeistert. Und auch aus dem Freundeskreis höre ich nur Gutes.",
-  },
-  {
     name: "Peter Dori",
     initials: "PD",
     date: "vor wenigen Stunden",
@@ -318,7 +319,7 @@ export default function Bewertungen() {
     <Layout>
       <SEO
         title="Bewertungen | Vogt Bestattungen Dettingen"
-        description={`${totalReviews} Google-Bewertungen mit ${avgRating} von 5 Sternen. Echte Erfahrungen von Familien, die Vogt Bestattungen in ihrer schwersten Zeit begleitet hat.`}
+        description={`${totalReviews} Google-Bewertungen mit ${avgRating} von 5 Sternen. Erfahrungen von Familien, die Vogt Bestattungen in ihrer schwersten Zeit begleitet hat.`}
         canonical="/bewertungen"
         jsonLd={[
           breadcrumbSchema([
@@ -347,10 +348,10 @@ export default function Bewertungen() {
               Kundenstimmen
             </p>
             <h1 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(2.5rem, 5vw, 3.5rem)", color: C.white, lineHeight: 1.1, marginBottom: "1.25rem" }}>
-              Was Familien wirklich sagen.
+              Was Familien sagen.
             </h1>
             <p style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "clamp(1rem, 2.5vw, 1.5rem)", color: C.gold, fontStyle: "italic", lineHeight: 1.4 }}>
-              Echte Erfahrungen von Familien, die wir begleiten durften.
+              Erfahrungen von Familien, die wir begleiten durften.
             </p>
           </div>
         </section>
@@ -394,7 +395,7 @@ export default function Bewertungen() {
               Jetzt bei Google bewerten
             </a>
             <p className="mt-4 text-xs" style={{ color: "rgba(255,255,255,0.35)", fontFamily: "'DM Sans', sans-serif" }}>
-              Öffnet Google Maps in einem neuen Tab
+              Öffnet Google in einem neuen Tab
             </p>
           </div>
         </section>
@@ -403,7 +404,7 @@ export default function Bewertungen() {
         <section className="py-14 md:py-16" style={{ background: C.warmWhite }}>
           <div className="max-w-2xl mx-auto px-6 text-center">
             <p style={{ fontFamily: "'Source Sans 3', sans-serif", fontSize: "1rem", color: "rgba(13,27,42,0.65)", marginBottom: "1.5rem" }}>
-              Sie haben Fragen oder möchten eine kostenlose Erstberatung?
+              Sie haben Fragen oder möchten eine kostenlose Beratung?
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <a

@@ -251,7 +251,7 @@ const arten: Record<string, BestattungsartData> = {
       "Wir koordinieren alles, von A bis Z",
     ],
     process: [
-      { step: "01", label: "Beratung", desc: "Kostenlose Erstberatung, Wir erklären alle Optionen verständlich." },
+      { step: "01", label: "Beratung", desc: "Kostenlose Beratung, Wir erklären alle Optionen verständlich." },
       { step: "02", label: "Überführung & Formalitäten", desc: "Wir kümmern uns um alle Behördengänge und die Überführung." },
       { step: "03", label: "Trauerfeier", desc: "Persönliche Abschiedsfeier vor oder nach der Einäscherung." },
       { step: "04", label: "Einäscherung & Beisetzung", desc: "Kremation und Beisetzung der Urne nach Ihrem Wunsch." },
@@ -658,7 +658,7 @@ export default function Bestattungsart() {
             </a>
           </div>
           <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: C.stone, marginTop: "1.25rem" }}>
-            Kostenlose Erstberatung · Kein Anrufbeantworter · Persönlich
+            Kostenlose Beratung · Persönlich · 24/7 erreichbar
           </p>
           {/* Trust badge: 5.0 Google Rating */}
           <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "0.375rem", marginTop: "1.5rem" }}>

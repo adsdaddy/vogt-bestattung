@@ -130,7 +130,7 @@ export default function UeberUns() {
               className="text-base leading-relaxed mb-5"
               style={{ color: C.stone, fontFamily: "'DM Sans', sans-serif" }}
             >
-              Auch in meinem freiwilligen sozialen Jahr (FSJ) war der Kreislauf von Leben und Sterben bereits mein Thema: Als erste FSJ-Mitarbeiterin durfte ich meinen sozialen Dienst im Hospiz in Bietigheim-Bissingen leisten <Link href="#"><span style={{ color: C.gold, textDecoration: "underline" }}>(Mehr…)</span></Link>.
+              Auch in meinem freiwilligen sozialen Jahr (FSJ) war der Kreislauf von Leben und Sterben bereits mein Thema: Als erste FSJ-Mitarbeiterin durfte ich meinen sozialen Dienst im Hospiz in Bietigheim-Bissingen leisten.
             </p>
             <p
               className="text-base leading-relaxed mb-5"
@@ -142,7 +142,7 @@ export default function UeberUns() {
               className="text-base leading-relaxed mb-10"
               style={{ color: C.stone, fontFamily: "'DM Sans', sans-serif" }}
             >
-              Und mir wurde klar, die Zeit für Ihre Bestatterin mit Herz ist gekommen. Den Bericht des Teckboten anlässlich der Unternehmensgründung finden Sie <Link href="#"><span style={{ color: C.gold, textDecoration: "underline" }}>hier</span></Link>.
+              Und mir wurde klar, die Zeit für Ihre Bestatterin mit Herz ist gekommen. Den Bericht des Teckboten anlässlich der Unternehmensgründung finden Sie auf der Website des Teckboten.
             </p>
 
           </div>
@@ -181,7 +181,7 @@ export default function UeberUns() {
               className="display-heading"
               style={{ fontSize: "var(--text-3xl)", color: C.navy }}
             >
-              Menschen, die für Sie da sind
+              Wir sind für Sie da!
             </h2>
           </div>
 

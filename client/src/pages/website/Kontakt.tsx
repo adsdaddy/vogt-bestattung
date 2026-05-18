@@ -267,9 +267,7 @@ export default function Kontakt() {
               Wir sind für Sie da.<br />
               <em style={{ fontStyle: "italic", color: C.gold, fontWeight: 300 }}>Rund um die Uhr.</em>
             </h1>
-            <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "1rem", lineHeight: 1.7, color: "rgba(245,245,247,0.6)", maxWidth: "28rem", marginBottom: "2rem" }}>
-              Kein Anrufbeantworter, kein Callcenter, Leonie Vogt persönlich.
-            </p>
+
           </div>
 
           {/* Phone CTA card */}
@@ -308,7 +306,7 @@ export default function Kontakt() {
       <section style={{ background: C.cream, borderBottom: `1px solid rgba(221,170,42,0.12)` }}>
         <div className="max-w-5xl mx-auto px-6 md:px-10 py-5 flex flex-wrap justify-center md:justify-between gap-4">
           {[
-            { label: "Kostenlose Erstberatung",  sub: "Unverbindlich & diskret" },
+            { label: "Kostenlose Beratung",  sub: "Unverbindlich & diskret" },
             { label: "24/7 Erreichbar",           sub: "Kein Anrufbeantworter" },
             { label: "Persönlich & unabhängig",   sub: "Kein Konzern" },
             { label: "15+ Jahre Erfahrung",       sub: "In der Teck-Region" },
