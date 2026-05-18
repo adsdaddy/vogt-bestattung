@@ -258,7 +258,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <a
               href={`tel:${COMPANY.phoneTel}`}
               className="btn-gold hidden md:inline-flex"
-              style={{ padding: "0.625rem 1.5rem", fontSize: "0.625rem" }}
+              style={{ padding: "0.625rem 1.5rem", fontSize: "0.875rem", fontWeight: 600, letterSpacing: "0.02em" }}
               aria-label="Jetzt VOGT Bestattungen anrufen"
             >
               {COMPANY.phone}
@@ -311,7 +311,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 </Link>
                 {l.hasDropdown && (
                   <div className="ml-4 flex flex-col gap-0.5 mb-1">
-                    {leistungenLinks.map(b => (
+                    {(l.href === "/ueber-mich" ? ueberUnsLinks : leistungenLinks).map(b => (
                       <Link key={b.href} href={b.href}>
                         <span
                           className="block px-4 py-2 rounded text-xs cursor-pointer transition-colors"
