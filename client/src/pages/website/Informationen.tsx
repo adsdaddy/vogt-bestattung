@@ -244,23 +244,7 @@ export default function Informationen() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section style={{ padding: "4rem 1.5rem", background: C.warmWhite, textAlign: "center" }}>
-        <div style={{ maxWidth: "56rem", margin: "0 auto" }}>
-          <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "1.75rem", color: C.navy, marginBottom: "1rem", border: "none" }}>
-            Haben Sie weitere Fragen?
-          </h2>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: C.stone, lineHeight: 1.8, marginBottom: "1.5rem" }}>
-            Wir beraten Sie gerne unverbindlich zu allen Sonderformen und Details.
-          </p>
-          <a
-            href={`tel:${COMPANY.phoneTel}`}
-            className="btn-gold"
-          >
-            Jetzt anrufen, 24/7
-          </a>
-        </div>
-      </section>
+      <CtaSection heading="Haben Sie weitere Fragen?" subtext="Wir beraten Sie gerne unverbindlich zu allen Sonderformen und Details." />
 
     </Layout>
   );

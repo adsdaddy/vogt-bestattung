@@ -497,12 +497,12 @@
 
 ## Text Integration Audit (May 2026) – CRITICAL
 
-- [ ] LeistungenBestattung: Replace intro and details with complete HTML template text (Liebesdienst, Abschiednahme, Versprechen, Leistungen)
-- [ ] LeistungenVorsorge: Replace intro and details with complete HTML template text (Verantwortung, Treuhand, BVaG, Vorteile)
-- [ ] LeistungenÜberführung: Replace intro and details with complete HTML template text (Vertrauen, Auslandsüberführungen, Leistungen)
-- [ ] LeistungenTrauerfeier: Replace intro and details with complete HTML template text (Gestaltung, Koordination, Leistungen)
-- [ ] LeistungenTrauerrede: Replace intro and details with complete HTML template text (Seelenklang_Worte, Liebe zum Wort, Trauermut für Kinder)
-- [ ] LeistungenTrauerbegleitung: Replace intro and details with complete HTML template text (Halt & Orientierung, Zertifizierte Trauerbegleitung, HERZLICHT Treff)
+- [x] LeistungenBestattung: Replace intro and details with complete HTML template text (Liebesdienst, Abschiednahme, Versprechen, Leistungen)
+- [x] LeistungenVorsorge: Replace intro and details with complete HTML template text (Verantwortung, Treuhand, BVaG, Vorteile)
+- [x] LeistungenÜberführung: Replace intro and details with complete HTML template text (Vertrauen, Auslandsüberführungen, Leistungen)
+- [x] LeistungenTrauerfeier: Replace intro and details with complete HTML template text (Gestaltung, Koordination, Leistungen)
+- [x] LeistungenTrauerrede: Replace intro and details with complete HTML template text (Seelenklang_Worte, Liebe zum Wort, Trauermut für Kinder)
+- [x] LeistungenTrauerbegleitung: Replace intro and details with complete HTML template text (Halt & Orientierung, Zertifizierte Trauerbegleitung, HERZLICHT Treff)
 
 
 ## Text Integration from HTML Templates (May 15, 2026)
@@ -536,7 +536,7 @@
 
 
 ## CTA Block Standardization (Mai 2026)
-- [ ] Standardize CTA block on all 6 Leistungen pages (remove "Kostenlose Erstberatung..." line)
+- [x] Standardize CTA block on all 6 Leistungen pages (remove "Kostenlose Erstberatung..." line)
   - LeistungenBestattung.tsx (remove line 159)
   - LeistungenVorsorge.tsx (remove line 289)
   - LeistungenTrauerfeier.tsx (remove line 289)
@@ -550,17 +550,15 @@
 - [x] Remove Weitere Bestattungsarten from main nav (keep in footer)
 - [x] Update Über mich section with complete text
 - [x] Fix duplicate Leistungen dropdown bug (separate Leistungen and Über uns dropdowns)
-- [ ] Standardize Contact Section on all pages (match Bestattung page format)
-  - [ ] Bestattungsarten pages (6 pages)
-  - [ ] Informationen page
-  - [ ] Über uns page
-  - [ ] Kontakt page
-  - [ ] Other pages needing standardization
+- [x] Standardize Contact Section on all pages (match Bestattung page format)
+  - [x] Bestattungsarten pages (6 pages)
+  - [x] Informationen page
+  - [x] Über uns page
+  - [x] Kontakt page
+  - [x] Other pages needing standardization
 
 
-## Text Cleanup (Mai 2026)
-- [ ] Remove self-added text from UeberUns.tsx: "Leonie Vogt ist auch ausgebildete Trauerrednerin. Sie schreibt jede Rede selbst..."
-- [ ] Audit all other pages for self-added text not in HTML templates
+## Text Cleanup (Mai 202562:- [x] Remove self-added text from UeberUns.tsx: "Leonie Vogt ist auch ausgebildete Trauerrednerin. Sie schreibt jede Rede selbst..."- [ ] Audit all other pages for self-added text not in HTML templates
 - [ ] Verify all pages match HTML templates 100% exactly
 
 
@@ -574,52 +572,52 @@
 - [x] Fix Hero-Bild auf Startseite nicht sichtbar auf Mobile
 
 ## Regionen Hero-Bilder (Mai 2026)
-- [ ] Generate AI hero image for Dettingen unter Teck
-- [ ] Generate AI hero image for Kirchheim unter Teck
-- [ ] Generate AI hero image for Weilheim an der Teck
-- [ ] Generate AI hero image for Bissingen an der Teck
-- [ ] Generate AI hero image for Lenningen
-- [ ] Generate AI hero image for Owen / Teck
-- [ ] Generate AI hero image for Holzmaden
-- [ ] Upload all 7 regional images to CDN
-- [ ] Integrate regional images into Ortschaft pages (hero + content section)
+- [x] Generate AI hero image for Dettingen unter Teck
+- [x] Generate AI hero image for Kirchheim unter Teck
+- [x] Generate AI hero image for Weilheim an der Teck
+- [x] Generate AI hero image for Bissingen an der Teck
+- [x] Generate AI hero image for Lenningen
+- [x] Generate AI hero image for Owen / Teck
+- [x] Generate AI hero image for Holzmaden
+- [x] Upload all 7 regional images to CDN
+- [x] Integrate regional images into Ortschaft pages (hero + content section)
 
 ## Überregional Landing Page (Mai 2026)
-- [ ] Create /bestatter/ueberregional landing page (SEO-optimized for "überregionaler Bestatter")
-- [ ] Add "Überregional tätig" as first entry in footer Regionen column
-- [ ] Add route /bestatter/ueberregional to App.tsx
-- [ ] Add to sitemap.xml
+- [x] Create /bestatter/ueberregional landing page (SEO-optimized for "überregionaler Bestatter")
+- [x] Add "Überregional tätig" as first entry in footer Regionen column
+- [x] Add route /bestatter/ueberregional to App.tsx
+- [x] Add to sitemap.xml
 
 ## Footer Vollständigkeit & Hero-Einheitlichkeit (Mai 2026)
 - [x] Footer: Alle Seiten verlinken - fehlende Links ergänzen (Leistungen-Unterseiten, Nachhaltigkeit, Oase, Presse, Bewertungen, Informationen, Vorsorge, Über mich, Kontakt, FAQ)
 - [x] Hero-Sektionen einheitlich: Leistungen Hub (45vh, Playfair → Standard), Kontakt (zweispaltig → Standard), Ortschaft (Playfair → Standard), Bestattungsart (60vh → Standard), OaseDerEwigkeit (85vh → Standard)
 
 ## Pending Changes Batch (Mai 2026)
-- [ ] Microsoft Clarity Script in index.html einbinden (ID: wt1ei047ug)
-- [ ] FAQ.tsx: "ab dem Vorschulalter" → "in jedem Alter"
-- [ ] FAQ.tsx: "Die Kosten variieren..." → neuer Klarheits-Text
-- [ ] FAQ.tsx: "Wenn" → "wenn" (Kleinschreibung)
-- [ ] Bewertungen.tsx: "Was Familien wirklich sagen." → "Was Familien sagen."
-- [ ] Bewertungen.tsx: "Echte Erfahrungen..." → "Erfahrungen von Familien, die wir begleiten durften."
-- [ ] Bewertungen.tsx: Google-Button-URL → https://g.page/r/Caf3Tr_vfCXCEBM/review
-- [ ] Bewertungen.tsx: Sortierung neueste/satzstärkste zuerst
-- [ ] ImTrauerfall.tsx: Step 01 Titel + Beschreibung
-- [ ] ImTrauerfall.tsx: Step 02 Beschreibung
-- [ ] ImTrauerfall.tsx: Step 05 Beschreibung
-- [ ] ImTrauerfall.tsx: "Bewirtung" → "Abschiedsessen"
-- [ ] ImTrauerfall.tsx: "Todesanzeige" → "Traueranzeige und Danksagung"
-- [ ] ImTrauerfall.tsx: "Was Sie sofort tun können" Sektion entfernen
-- [ ] ImTrauerfall.tsx: Notarzt-Abschnitt → Hausarzt/116 117
-- [ ] ImTrauerfall.tsx: "Was passiert nach dem Anruf?" → "Die nächsten Schritte im Überblick"
-- [ ] Home.tsx: "Was Familien wirklich sagen." → "Stimmen & Feedback."
-- [ ] Home.tsx: VuB-Link → https://www.bestatterverband.de/
-- [ ] Home.tsx: Oase-Sektion entfernen
-- [ ] UeberUns.tsx: "Menschen, die für Sie da sind" → "Wir sind für Sie da!"
-- [ ] UeberUns.tsx: Kaputte Links fixen
+- [x] Microsoft Clarity Script in index.html einbinden (ID: wt1ei047ug)
+- [x] FAQ.tsx: "ab dem Vorschulalter" → "in jedem Alter"
+- [x] FAQ.tsx: "Die Kosten variieren..." → neuer Klarheits-Text
+- [x] FAQ.tsx: "Wenn" → "wenn" (Kleinschreibung)
+- [x] Bewertungen.tsx: "Was Familien wirklich sagen." → "Was Familien sagen."
+- [x] Bewertungen.tsx: "Echte Erfahrungen..." → "Erfahrungen von Familien, die wir begleiten durften."
+- [x] Bewertungen.tsx: Google-Button-URL → https://g.page/r/Caf3Tr_vfCXCEBM/review
+- [x] Bewertungen.tsx: Sortierung neueste/satzstärkste zuerst
+- [x] ImTrauerfall.tsx: Step 01 Titel + Beschreibung
+- [x] ImTrauerfall.tsx: Step 02 Beschreibung
+- [x] ImTrauerfall.tsx: Step 05 Beschreibung
+- [x] ImTrauerfall.tsx: "Bewirtung" → "Abschiedsessen"
+- [x] ImTrauerfall.tsx: "Todesanzeige" → "Traueranzeige und Danksagung"
+- [x] ImTrauerfall.tsx: "Was Sie sofort tun können" Sektion entfernen
+- [x] ImTrauerfall.tsx: Notarzt-Abschnitt → Hausarzt/116 117
+- [x] ImTrauerfall.tsx: "Was passiert nach dem Anruf?" → "Die nächsten Schritte im Überblick"
+- [x] Home.tsx: "Was Familien wirklich sagen." → "Stimmen & Feedback."
+- [x] Home.tsx: VuB-Link → https://www.bestatterverband.de/
+- [x] Home.tsx: Oase-Sektion entfernen
+- [x] UeberUns.tsx: "Menschen, die für Sie da sind" → "Wir sind für Sie da!"
+- [x] UeberUns.tsx: Kaputte Links fixen
 - [ ] UeberUns.tsx: Partner-Text hinzufügen
-- [ ] Kontakt.tsx: "Kein Anrufbeantworter..." entfernen
-- [ ] Kontakt.tsx: "Kostenlose Erstberatung" → "Kostenlose Beratung"
-- [ ] Layout.tsx: "Kostenlose Erstberatung" → "Kostenlose Beratung" (Trust Strip)
-- [ ] Layout.tsx: Mobiles Menü "Weitere Bestattungsarten" bereinigen
-- [ ] Bestattungsart.tsx: "Kostenlose Erstberatung" → "Kostenlose Beratung"
+- [x] Kontakt.tsx: "Kein Anrufbeantworter..." entfernen
+- [x] Kontakt.tsx: "Kostenlose Erstberatung" → "Kostenlose Beratung"
+- [x] Layout.tsx: "Kostenlose Erstberatung" → "Kostenlose Beratung" (Trust Strip)
+- [x] Layout.tsx: Mobiles Menü "Weitere Bestattungsarten" bereinigen
+- [x] Bestattungsart.tsx: "Kostenlose Erstberatung" → "Kostenlose Beratung"
 - [ ] shared/company.ts: leistungenVorsorge + leistungenUeberfuehrung → neue Bild-URL
