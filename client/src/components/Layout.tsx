@@ -202,18 +202,18 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               } else if (l.href === "/ueber-mich" && l.hasDropdown) {
                 return (
                   <div key={l.href} className="relative" ref={ueberUnsDropdownRef}>
-                    <button
-                      onClick={() => setUeberUnsDropdownOpen(v => !v)}
-                      onMouseEnter={() => setUeberUnsDropdownOpen(true)}
-                      className={`nav-link flex items-center gap-1 ${isUeberUnsActive ? "active" : ""}`}
-                      aria-expanded={ueberUnsDropdownOpen}
-                      aria-haspopup="true"
-                    >
-                      {l.label}
-                      <svg width="8" height="5" viewBox="0 0 8 5" fill="none" style={{ opacity: 0.5, transition: "transform 0.2s", transform: ueberUnsDropdownOpen ? "rotate(180deg)" : "none" }}>
-                        <path d="M1 1l3 3 3-3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                      </svg>
-                    </button>
+                    <Link href="/ueber-mich">
+                      <span
+                        onMouseEnter={() => setUeberUnsDropdownOpen(true)}
+                        className={`nav-link flex items-center gap-1 cursor-pointer ${isUeberUnsActive ? "active" : ""}`}
+                        aria-haspopup="true"
+                      >
+                        {l.label}
+                        <svg width="8" height="5" viewBox="0 0 8 5" fill="none" style={{ opacity: 0.5, transition: "transform 0.2s", transform: ueberUnsDropdownOpen ? "rotate(180deg)" : "none" }}>
+                          <path d="M1 1l3 3 3-3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                        </svg>
+                      </span>
+                    </Link>
                     {ueberUnsDropdownOpen && (
                       <div
                         className="absolute top-full right-0 mt-3 rounded-2xl overflow-hidden"

@@ -68,12 +68,12 @@ export default function UeberUns() {
   return (
     <Layout>
       <SEO
-        title="Über uns | VOGT Bestattungen Dettingen unter Teck"
+        title="Über mich | VOGT Bestattungen Dettingen unter Teck"
         description="Leonie Vogt und ihr Team sind für Familien in der Teck-Region da. Zertifizierte Bestatterin, Trauerbegleiterin für Kinder, FriedWald®-Partnerin."
         canonical="/ueber-mich"
         jsonLd={breadcrumbSchema([
           { name: "Startseite", url: "/" },
-          { name: "Über uns", url: "/ueber-mich" },
+          { name: "Über mich", url: "/ueber-mich" },
         ])}
       />
 
@@ -245,7 +245,7 @@ export default function UeberUns() {
               className="display-heading"
               style={{ fontSize: "var(--text-3xl)", color: C.navy }}
             >
-              Unsere Arbeit 
+              Meine Arbeit 
               <em style={{ fontStyle: "italic", color: C.gold }}> in Bildern</em>
             </h2>
           </div>

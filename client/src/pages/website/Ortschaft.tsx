@@ -5,7 +5,7 @@ import CtaSection from "../../components/CtaSection";
  * Route: /bestatter/:ort
  */
 import { useEffect, useRef } from "react";
-import { Phone, Feather, Flame, TreePine, Waves, Heart, ClipboardList } from "lucide-react";
+import { Phone } from "lucide-react";
 import { Link, useParams } from "wouter";
 import Layout, { C } from "../../components/Layout";
 import { COMPANY, ASSETS } from "../../../../shared/company";
@@ -223,18 +223,17 @@ export default function Ortschaft() {
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {[
-              { Icon: Feather, title: "Erdbestattung", href: "/bestattungsarten/erdbestattung" },
-              { Icon: Flame, title: "Feuerbestattung", href: "/bestattungsarten/feuerbestattung" },
-              { Icon: TreePine, title: "Baumbestattung (FriedWald®)", href: "/bestattungsarten/baumbestattung" },
-              { Icon: Waves, title: "Seebestattung", href: "/bestattungsarten/seebestattung" },
-              { Icon: Heart, title: "Trauerbegleitung Kinder", href: "/trauerbegleitung" },
-              { Icon: ClipboardList, title: "Bestattungsvorsorge", href: "/vorsorge" },
+              { title: "Erdbestattung", href: "/bestattungsarten/erdbestattung" },
+              { title: "Feuerbestattung", href: "/bestattungsarten/feuerbestattung" },
+              { title: "Baumbestattung (FriedWald®)", href: "/bestattungsarten/baumbestattung" },
+              { title: "Seebestattung", href: "/bestattungsarten/seebestattung" },
+              { title: "Trauerbegleitung Kinder", href: "/trauerbegleitung" },
+              { title: "Bestattungsvorsorge", href: "/vorsorge" },
             ].map((s, i) => {
               const ref = useFadeIn(i * 60);
               return (
                 <Link key={s.title} href={s.href}>
                   <div ref={ref} className="flex items-center gap-3 p-4 rounded-xl cursor-pointer transition-all hover:-translate-y-0.5 hover:shadow-md" style={{ background: C.white, border: `1px solid ${C.cream}` }}>
-                    <s.Icon size={20} style={{ color: C.gold, flexShrink: 0 }} />
                     <span className="text-sm font-semibold" style={{ color: C.navy }}>{s.title}</span>
                   </div>
                 </Link>

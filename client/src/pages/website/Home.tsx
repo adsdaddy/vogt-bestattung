@@ -794,9 +794,6 @@ export default function Home() {
             <h2 className="display-heading mb-6" style={{ fontSize: "clamp(2.2rem, 4.5vw, 3.5rem)" }}>
               Bestatterin aus<br /><em style={{ fontStyle: "italic", color: C.gold, fontWeight: 300 }}>Berufung & Überzeugung</em>
             </h2>
-            <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", lineHeight: 1.75, color: C.anthracite, marginBottom: "1rem" }}>
-              Ich bin Bestatterin, weil ich glaube, dass ein Abschied so sein sollte, wie der Mensch war, der gegangen ist. Ich komme aus Dettingen unter Teck, kenne die Region und nehme mir Zeit für Sie, nicht fünf Minuten, sondern so lange wie Sie brauchen.
-            </p>
             <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", lineHeight: 1.75, color: C.stone, marginBottom: "2.5rem" }}>
 "Bestatter in der Nähe" sind nicht zwangsläufig Bestatter, die Ihnen auch nahe sind. Ich bin nicht ortsgebunden und komme auch zu Ihnen, weit über die Region hinaus.
             </p>
