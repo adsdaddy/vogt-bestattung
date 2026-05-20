@@ -164,7 +164,7 @@ export default function ImTrauerfall() {
                 "Warten auf Rückfragen",
               ].map((item) => (
                 <div key={item} className="flex items-center gap-3 p-3 rounded-lg" style={{ background: "rgba(255,255,255,0.07)" }}>
-                  <span style={{ color: C.gold, fontSize: "1rem" }}>✦</span>
+                  <span style={{ color: C.gold, fontSize: "1rem" }}>♥</span>
                   <span className="text-sm" style={{ color: "rgba(255,255,255,0.85)" }}>{item}</span>
                 </div>
               ))}
@@ -187,7 +187,7 @@ export default function ImTrauerfall() {
                 "Die Bestattung soll spätestens 6 - 10 Werktage nach Todeseintritt erfolgt sein (Genehmigungen für Verlängerung möglich).",
               ].map((item, i) => (
                 <div key={i} className="flex items-start gap-3">
-                  <span style={{ color: C.gold, marginTop: "2px", flexShrink: 0 }}>✦</span>
+                  <span style={{ color: C.gold, marginTop: "2px", flexShrink: 0 }}>♥</span>
                   <p className="text-sm leading-relaxed" style={{ color: C.anthracite }}>{item}</p>
                 </div>
               ))}
@@ -250,7 +250,7 @@ export default function ImTrauerfall() {
                   <ul className="space-y-3">
                     {group.items.map((item, ii) => (
                       <li key={ii} className="flex items-start gap-2">
-                        <span style={{ color: C.gold, marginTop: "3px", flexShrink: 0, fontSize: "0.65rem" }}>✦</span>
+                        <span style={{ color: C.gold, marginTop: "3px", flexShrink: 0, fontSize: "0.65rem" }}>♥</span>
                         <span className="text-sm leading-relaxed" style={{ color: C.anthracite }}>{item}</span>
                       </li>
                     ))}
