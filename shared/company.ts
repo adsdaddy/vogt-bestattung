@@ -132,8 +132,8 @@ export const ASSETS = {
 
   // ── Leistungen hero images ──────────────────────────────────────────────────
   leistungenBestattung:        `/manus-storage/hero-leonie-arbeit_6e4dcfa3.png`,
-  leistungenVorsorge:          `/manus-storage/hero-red-roses_4e97db54.png`,
-  leistungenUeberfuehrung:     `/manus-storage/hero-dsc07361_e911ce12.png`,
+  leistungenVorsorge:          `/manus-storage/vorsorge-leistungen_3ead4a18.png`,
+  leistungenUeberfuehrung:     `/manus-storage/hero-red-roses_4e97db54.png`,
   leistungenTrauerfeier:       `/manus-storage/hero-grief-support-circle_f3b4f39c.png`,
   leistungenTrauerrede:        `/manus-storage/hero-memorial-ribbon_20f204e7.png`,
   leistungenTrauerbegleitung:  `/manus-storage/hero-comfort-tiger_01da9176.png`,
