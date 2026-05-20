@@ -229,6 +229,21 @@ export default function Nachhaltigkeit() {
         </div>
       </section>
 
+      {/* Verwandte Seiten */}
+      <section style={{ padding: "3rem 1.5rem", background: "#faf8f5" }}>
+        <div style={{ maxWidth: "56rem", margin: "0 auto", textAlign: "center" }}>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.875rem", color: "#6b7280", marginBottom: "1rem" }}>
+            Weitere Informationen:
+          </p>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem", justifyContent: "center" }}>
+            <Link href="/bestattungsarten/baumbestattung"><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "0.8125rem", fontWeight: 500, color: "#ddaa2a", cursor: "pointer", textDecoration: "underline", textUnderlineOffset: "3px" }}>Baumbestattung</span></Link>
+            <Link href="/bestattungsarten/oase-der-ewigkeit"><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "0.8125rem", fontWeight: 500, color: "#ddaa2a", cursor: "pointer", textDecoration: "underline", textUnderlineOffset: "3px" }}>Oase der Ewigkeit</span></Link>
+            <Link href="/bestattungsarten"><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "0.8125rem", fontWeight: 500, color: "#ddaa2a", cursor: "pointer", textDecoration: "underline", textUnderlineOffset: "3px" }}>Alle Bestattungsarten</span></Link>
+            <Link href="/ueber-mich"><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "0.8125rem", fontWeight: 500, color: "#ddaa2a", cursor: "pointer", textDecoration: "underline", textUnderlineOffset: "3px" }}>Über uns</span></Link>
+          </div>
+        </div>
+      </section>
+
       {/* -- CTA ------------------------------------------------------------ */}
       <CtaSection />
     </Layout>

@@ -3,6 +3,7 @@
  * Dedicated reviews page with all Google reviews, star ratings, and a link to leave a review
  */
 
+import { Link } from "wouter";
 import { C } from "../../components/Layout";
 import { COMPANY, ASSETS } from "../../../../shared/company";
 import SEO, { breadcrumbSchema } from "../../components/SEO";
@@ -402,6 +403,21 @@ export default function Bewertungen() {
 
 
       </main>
+      {/* Verwandte Seiten */}
+      <section style={{ padding: "3rem 1.5rem", background: C.warmWhite }}>
+        <div style={{ maxWidth: "56rem", margin: "0 auto", textAlign: "center" }}>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.875rem", color: C.stone, marginBottom: "1rem" }}>
+            Weitere Informationen:
+          </p>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem", justifyContent: "center" }}>
+            <Link href="/leistungen"><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "0.8125rem", fontWeight: 500, color: C.gold, cursor: "pointer", textDecoration: "underline", textUnderlineOffset: "3px" }}>Unsere Leistungen</span></Link>
+            <Link href="/ueber-mich"><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "0.8125rem", fontWeight: 500, color: C.gold, cursor: "pointer", textDecoration: "underline", textUnderlineOffset: "3px" }}>Über Leonie Vogt</span></Link>
+            <Link href="/trauerbegleitung"><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "0.8125rem", fontWeight: 500, color: C.gold, cursor: "pointer", textDecoration: "underline", textUnderlineOffset: "3px" }}>Trauerbegleitung</span></Link>
+            <Link href="/kontakt"><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "0.8125rem", fontWeight: 500, color: C.gold, cursor: "pointer", textDecoration: "underline", textUnderlineOffset: "3px" }}>Kontakt</span></Link>
+            <Link href="/bestattungsvorsorge"><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "0.8125rem", fontWeight: 500, color: C.gold, cursor: "pointer", textDecoration: "underline", textUnderlineOffset: "3px" }}>Bestattungsvorsorge</span></Link>
+          </div>
+        </div>
+      </section>
       <CtaSection />
     </Layout>
   );

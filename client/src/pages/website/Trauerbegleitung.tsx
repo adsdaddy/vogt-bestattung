@@ -266,6 +266,21 @@ export default function Trauerbegleitung() {
           </div>
         </div>
       </section>
+      {/* Verwandte Seiten */}
+      <section className="py-10 px-6" style={{ background: C.warmWhite }}>
+        <div className="max-w-4xl mx-auto text-center">
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.875rem", color: C.stone, marginBottom: "1rem" }}>
+            Weitere Informationen:
+          </p>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem", justifyContent: "center" }}>
+            <Link href="/leistungen/trauerrede"><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "0.8125rem", fontWeight: 500, color: C.gold, cursor: "pointer", textDecoration: "underline", textUnderlineOffset: "3px" }}>Trauerrede</span></Link>
+            <Link href="/faq"><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "0.8125rem", fontWeight: 500, color: C.gold, cursor: "pointer", textDecoration: "underline", textUnderlineOffset: "3px" }}>Häufige Fragen</span></Link>
+            <Link href="/bewertungen"><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "0.8125rem", fontWeight: 500, color: C.gold, cursor: "pointer", textDecoration: "underline", textUnderlineOffset: "3px" }}>Bewertungen</span></Link>
+            <Link href="/ueber-mich"><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "0.8125rem", fontWeight: 500, color: C.gold, cursor: "pointer", textDecoration: "underline", textUnderlineOffset: "3px" }}>Über Leonie Vogt</span></Link>
+            <Link href="/im-trauerfall"><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "0.8125rem", fontWeight: 500, color: C.gold, cursor: "pointer", textDecoration: "underline", textUnderlineOffset: "3px" }}>Im Trauerfall</span></Link>
+          </div>
+        </div>
+      </section>
       <CtaSection />
     </Layout>
   );

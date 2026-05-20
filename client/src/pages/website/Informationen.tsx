@@ -1,8 +1,10 @@
 /*
  * VOGT Bestattungen - Informationen
  * 100% Text aus HTML-Template ubernommen
+ * SEO: Interne Verlinkung zu Bestattungsarten-Unterseiten und Leistungen
  */
 import { useEffect, useRef } from "react";
+import { Link } from "wouter";
 import Layout, { C } from "../../components/Layout";
 import { COMPANY, ASSETS } from "../../../../shared/company";
 import SEO from "../../components/SEO";
@@ -77,8 +79,11 @@ export default function Informationen() {
             <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "1.75rem", color: C.navy, marginBottom: "1.5rem", borderBottom: `2px solid ${C.gold}`, paddingBottom: "1rem" }}>
               Unsere Expertise für Ihren Frieden
             </h2>
-            <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: C.stone, lineHeight: 1.8, marginBottom: "2rem" }}>
-              Das Bestattungshaus Vogt steht Ihnen mit Erfahrung und tiefem fachlichem Wissen zur Seite. Wir verstehen uns als Ihr verlässlicher Anker, der alle organisatorischen Lasten übernimmt, damit Sie Raum für Ihre Trauer haben. Von der Überführung bis zur finalen Beisetzung kümmern wir uns diskret und seriös um jedes Detail – ganz nach Ihren Wünschen, ohne Ihnen etwas aufzudrängen.
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: C.stone, lineHeight: 1.8, marginBottom: "1.5rem" }}>
+              Das Bestattungshaus Vogt steht Ihnen mit Erfahrung und tiefem fachlichem Wissen zur Seite. Wir verstehen uns als Ihr verlässlicher Anker, der alle organisatorischen Lasten übernimmt, damit Sie Raum für Ihre Trauer haben. Von der <Link href="/leistungen/ueberfuehrung"><span style={{ color: C.gold, textDecoration: "underline", textUnderlineOffset: "3px", cursor: "pointer" }}>Überführung</span></Link> bis zur finalen Beisetzung kümmern wir uns diskret und seriös um jedes Detail – ganz nach Ihren Wünschen, ohne Ihnen etwas aufzudrängen.
+            </p>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: C.stone, lineHeight: 1.8, marginBottom: "0" }}>
+              Erfahren Sie mehr über unsere <Link href="/leistungen"><span style={{ color: C.gold, textDecoration: "underline", textUnderlineOffset: "3px", cursor: "pointer" }}>Leistungen im Überblick</span></Link> oder lesen Sie, was Sie <Link href="/im-trauerfall"><span style={{ color: C.gold, textDecoration: "underline", textUnderlineOffset: "3px", cursor: "pointer" }}>im Trauerfall</span></Link> als erstes tun sollten.
             </p>
           </div>
         </div>
@@ -161,6 +166,16 @@ export default function Informationen() {
                 </div>
               ))}
             </div>
+
+            {/* Internal links to related service pages */}
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", marginTop: "1rem" }}>
+              <Link href="/leistungen/bestattung"><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "0.8125rem", color: C.gold, cursor: "pointer", textDecoration: "underline", textUnderlineOffset: "3px" }}>Bestattung</span></Link>
+              <Link href="/leistungen/ueberfuehrung"><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "0.8125rem", color: C.gold, cursor: "pointer", textDecoration: "underline", textUnderlineOffset: "3px" }}>Überführung</span></Link>
+              <Link href="/leistungen/trauerfeier"><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "0.8125rem", color: C.gold, cursor: "pointer", textDecoration: "underline", textUnderlineOffset: "3px" }}>Trauerfeier</span></Link>
+              <Link href="/leistungen/trauerrede"><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "0.8125rem", color: C.gold, cursor: "pointer", textDecoration: "underline", textUnderlineOffset: "3px" }}>Trauerrede</span></Link>
+              <Link href="/leistungen/vorsorge"><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "0.8125rem", color: C.gold, cursor: "pointer", textDecoration: "underline", textUnderlineOffset: "3px" }}>Vorsorge</span></Link>
+              <Link href="/leistungen/trauerbegleitung"><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "0.8125rem", color: C.gold, cursor: "pointer", textDecoration: "underline", textUnderlineOffset: "3px" }}>Trauerbegleitung</span></Link>
+            </div>
           </div>
         </div>
       </section>
@@ -172,29 +187,34 @@ export default function Informationen() {
             Vielfalt der Bestattungsarten
           </h2>
           <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: C.stone, lineHeight: 1.8, marginBottom: "2rem" }}>
-            Jeder Mensch ist einzigartig – das sollte sich auch in der Form der Bestattung widerspiegeln. Wir beraten Sie zu allen gesetzlichen Möglichkeiten im In- und Ausland.
+            Jeder Mensch ist einzigartig – das sollte sich auch in der Form der Bestattung widerspiegeln. Wir beraten Sie zu allen gesetzlichen Möglichkeiten im In- und Ausland. Einen vollständigen Überblick finden Sie auf unserer Seite <Link href="/bestattungsarten"><span style={{ color: C.gold, textDecoration: "underline", textUnderlineOffset: "3px", cursor: "pointer" }}>Alle Bestattungsarten</span></Link>.
           </p>
 
           {[
             {
               title: "Erdbestattung",
               text: "Die klassische Form: Die Beisetzung im Sarg direkt in der Erde. Diese traditionsreiche Bestattungsart ist oft tief in kulturellen oder religiösen Werten verwurzelt und symbolisiert die Rückkehr zur Natur. Die Ruhezeiten liegen je nach Friedhof meist zwischen 15 und 30 Jahren.",
+              href: "/bestattungsarten/erdbestattung",
             },
             {
               title: "Feuerbestattung & Urnenbeisetzung",
               text: "Die Kremation bietet maximale Flexibilität. Zwischen dem Sterbetag und der Beisetzung liegen meist 10 bis 25 Tage – wertvolle Zeit, um den Abschied in Ruhe und ohne Zeitdruck vorzubereiten. Die Asche kann anschließend auf vielfältige Weise beigesetzt werden (Friedhof, Wald, See).",
+              href: "/bestattungsarten/feuerbestattung",
             },
             {
               title: "Waldbestattung (FriedWald / RuheForst)",
               text: "Eine naturnahe Alternative zum klassischen Friedhof. Die Urne wird im Wurzelbereich eines Baumes beigesetzt. Die Natur übernimmt hier die Grabpflege. Eine kleine Namenstafel am Baum erinnert dezent an den Verstorbenen.",
+              href: "/bestattungsarten/baumbestattung",
             },
             {
               title: "Besondere Formen: See, Luft & Weltraum",
               text: "Ob eine Zeremonie auf hoher See, das Verstreuen der Asche aus einem Heißluftballon oder Flugzeug, oder sogar der Weg in die Unendlichkeit des Alls – wir informieren Sie über die Voraussetzungen für diese außergewöhnlichen Abschiedswege.",
+              href: "/bestattungsarten/seebestattung",
             },
             {
               title: "BaumFrieden & Naturbestattung",
               text: "Bei BaumFrieden wird die Asche in den Niederlanden einem Setzling beigegeben, den Sie später an einem Ort Ihrer Wahl einpflanzen können. Auch Naturbestattungen auf Schweizer Almwiesen oder in Bergbächen sind würdevolle Wege zurück in den Kreislauf des Lebens.",
+              href: "/bestattungsarten/baumbestattung",
             },
           ].map((item, i) => (
             <div
@@ -211,9 +231,14 @@ export default function Informationen() {
                 {item.title}
               </h3>
               <div style={{ height: "2px", width: "40px", background: C.gold, marginBottom: "1rem" }} />
-              <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: C.stone, lineHeight: 1.8, margin: 0 }}>
+              <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: C.stone, lineHeight: 1.8, margin: 0, marginBottom: "0.75rem" }}>
                 {item.text}
               </p>
+              <Link href={item.href}>
+                <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "0.8125rem", fontWeight: 500, color: C.gold, cursor: "pointer" }}>
+                  Mehr erfahren →
+                </span>
+              </Link>
             </div>
           ))}
         </div>
@@ -231,8 +256,11 @@ export default function Informationen() {
           <h3 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "1.25rem", color: C.gold, marginTop: 0, marginBottom: "1rem" }}>
             Erinnerungsschmuck & Diamanten
           </h3>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: "rgba(255,255,255,0.85)", lineHeight: 1.8, marginBottom: "2rem" }}>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: "rgba(255,255,255,0.85)", lineHeight: 1.8, marginBottom: "1rem" }}>
             Lassen Sie einen Fingerabdruck in zeitlose Schmuckstücke einarbeiten oder aus Haaren einen zertifizierten Diamanten pressen. So tragen Sie Ihr geliebtes Familienmitglied immer ganz nah am Herzen.
+          </p>
+          <p style={{ marginBottom: "2rem" }}>
+            <Link href="/bestattungsarten/diamantbestattung"><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "0.8125rem", fontWeight: 500, color: C.gold, cursor: "pointer" }}>Mehr zur Diamantbestattung →</span></Link>
           </p>
 
           <h3 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "1.25rem", color: C.gold, marginTop: "2rem", marginBottom: "1rem" }}>

@@ -4,6 +4,7 @@ import CtaSection from "../../components/CtaSection";
  * 100% Text aus HTML-Template ubernommen
  */
 import { useEffect, useRef } from "react";
+import { Link } from "wouter";
 import Layout, { C } from "../../components/Layout";
 import { COMPANY, ASSETS } from "../../../../shared/company";
 import SEO from "../../components/SEO";
@@ -166,6 +167,21 @@ export default function LeistungenUeberfuehrung() {
               <span style={{ fontWeight: 600, color: C.navy }}>5.0</span>
               <span>Google Bewertung</span>
             </div>
+          </div>
+        </div>
+      </section>
+      {/* Verwandte Seiten */}
+      <section style={{ padding: "3rem 1.5rem", background: C.warmWhite }}>
+        <div style={{ maxWidth: "56rem", margin: "0 auto", textAlign: "center" }}>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.875rem", color: C.stone, marginBottom: "1rem" }}>
+            Weitere Informationen:
+          </p>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem", justifyContent: "center" }}>
+            <Link href="/im-trauerfall"><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "0.8125rem", fontWeight: 500, color: C.gold, cursor: "pointer", textDecoration: "underline", textUnderlineOffset: "3px" }}>Im Trauerfall</span></Link>
+            <Link href="/leistungen/bestattung"><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "0.8125rem", fontWeight: 500, color: C.gold, cursor: "pointer", textDecoration: "underline", textUnderlineOffset: "3px" }}>Bestattung</span></Link>
+            <Link href="/leistungen/trauerfeier"><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "0.8125rem", fontWeight: 500, color: C.gold, cursor: "pointer", textDecoration: "underline", textUnderlineOffset: "3px" }}>Trauerfeier</span></Link>
+            <Link href="/kontakt"><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "0.8125rem", fontWeight: 500, color: C.gold, cursor: "pointer", textDecoration: "underline", textUnderlineOffset: "3px" }}>Kontakt</span></Link>
+            <Link href="/bestatter/ueberregional"><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "0.8125rem", fontWeight: 500, color: C.gold, cursor: "pointer", textDecoration: "underline", textUnderlineOffset: "3px" }}>Überregionaler Bestatter</span></Link>
           </div>
         </div>
       </section>

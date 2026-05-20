@@ -1,8 +1,9 @@
 /**
  * CtaSection – Reusable CTA block used above the footer on all pages.
- * Shows Leonie portrait, heading, subtext, call button and Google rating.
+ * Shows Leonie portrait, heading, subtext, call button, contact link and Google rating.
  */
 
+import { Link } from "wouter";
 import { Star } from "lucide-react";
 import { ASSETS, COMPANY } from "../../../shared/company";
 import { C } from "./Layout";
@@ -77,6 +78,27 @@ export default function CtaSection({
           >
             Jetzt anrufen, 24/7
           </a>
+          <Link href="/kontakt">
+            <span
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "0.5rem",
+                background: "transparent",
+                color: C.navy,
+                fontFamily: "'DM Sans', sans-serif",
+                fontWeight: 600,
+                fontSize: "0.9375rem",
+                padding: "0.875rem 2rem",
+                borderRadius: "9999px",
+                textDecoration: "none",
+                border: `1.5px solid ${C.navy}`,
+                cursor: "pointer",
+              }}
+            >
+              Kontaktformular
+            </span>
+          </Link>
         </div>
         <div
           style={{
@@ -87,23 +109,27 @@ export default function CtaSection({
             marginTop: "2rem",
           }}
         >
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "0.375rem",
-              fontSize: "0.875rem",
-              color: C.stone,
-            }}
-          >
-            <div style={{ display: "flex", gap: "0.125rem" }}>
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} size={14} fill={C.gold} stroke={C.gold} />
-              ))}
-            </div>
-            <span style={{ fontWeight: 600, color: C.navy }}>5.0</span>
-            <span>Google Bewertung</span>
-          </div>
+          <Link href="/bewertungen">
+            <span
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "0.375rem",
+                fontSize: "0.875rem",
+                color: C.stone,
+                cursor: "pointer",
+                textDecoration: "none",
+              }}
+            >
+              <span style={{ display: "flex", gap: "0.125rem" }}>
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} size={14} fill={C.gold} stroke={C.gold} />
+                ))}
+              </span>
+              <span style={{ fontWeight: 600, color: C.navy }}>5,0</span>
+              <span style={{ borderBottom: `1px solid transparent`, transition: "border-color 0.2s" }}>31 Google-Bewertungen</span>
+            </span>
+          </Link>
         </div>
       </div>
     </section>

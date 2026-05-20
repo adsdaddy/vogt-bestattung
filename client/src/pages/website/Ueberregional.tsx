@@ -4,6 +4,7 @@
  * Route: /bestatter/ueberregional
  */
 import { useEffect, useRef } from "react";
+import { Link } from "wouter";
 import { Phone, MapPin, Car, Clock, CheckCircle, Globe, ClipboardList } from "lucide-react";
 import Layout, { C } from "../../components/Layout";
 import { COMPANY, ASSETS } from "../../../../shared/company";
@@ -209,6 +210,21 @@ export default function Ueberregional() {
         </div>
       </section>
 
+      {/* Verwandte Seiten */}
+      <section style={{ padding: "3rem 1.5rem", background: C.warmWhite }}>
+        <div style={{ maxWidth: "56rem", margin: "0 auto", textAlign: "center" }}>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.875rem", color: C.stone, marginBottom: "1rem" }}>
+            Weitere Informationen:
+          </p>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem", justifyContent: "center" }}>
+            <Link href="/im-trauerfall"><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "0.8125rem", fontWeight: 500, color: C.gold, cursor: "pointer", textDecoration: "underline", textUnderlineOffset: "3px" }}>Im Trauerfall</span></Link>
+            <Link href="/bestattungsarten"><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "0.8125rem", fontWeight: 500, color: C.gold, cursor: "pointer", textDecoration: "underline", textUnderlineOffset: "3px" }}>Bestattungsarten</span></Link>
+            <Link href="/leistungen/ueberfuehrung"><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "0.8125rem", fontWeight: 500, color: C.gold, cursor: "pointer", textDecoration: "underline", textUnderlineOffset: "3px" }}>Überführung</span></Link>
+            <Link href="/leistungen"><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "0.8125rem", fontWeight: 500, color: C.gold, cursor: "pointer", textDecoration: "underline", textUnderlineOffset: "3px" }}>Alle Leistungen</span></Link>
+            <Link href="/kontakt"><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "0.8125rem", fontWeight: 500, color: C.gold, cursor: "pointer", textDecoration: "underline", textUnderlineOffset: "3px" }}>Kontakt</span></Link>
+          </div>
+        </div>
+      </section>
       <CtaSection heading="Überregionaler Bestatter gesucht?" subtext="Leonie Vogt kommt zu Ihnen – persönlich, kostenlos, unverbindlich." />
     </Layout>
   );

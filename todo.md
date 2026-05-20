@@ -627,3 +627,20 @@
 - [x] Bewertungen.tsx: Doppelter CTA-Block entfernt (nur CtaSection bleibt)
 - [x] Layout.tsx: ✦ Sparkle → ♥ Heart Icons im Footer
 - [x] ImTrauerfall.tsx: ✦ Sparkle → ♥ Heart Icons
+
+## Interne Verlinkung SEO-Optimierung (Mai 2026)
+- [x] CtaSection.tsx: Link zu /kontakt und /bewertungen hinzufügen
+- [x] FAQ.tsx: Kategorie-Links zu passenden Seiten (Im Trauerfall, Bestattungsarten, Vorsorge, Trauerbegleitung)
+- [x] Informationen.tsx: Kontextuelle Links zu Bestattungsarten-Unterseiten und Leistungen
+- [x] LeistungenBestattung.tsx: Links zu verwandten Leistungen und Bestattungsarten
+- [x] LeistungenVorsorge.tsx: Links zu Bestattungsvorsorge-Hauptseite und FAQ
+- [x] LeistungenUeberfuehrung.tsx: Links zu Im Trauerfall und Kontakt
+- [x] LeistungenTrauerrede.tsx: Links zu Trauerfeier und Über mich
+- [x] LeistungenTrauerbegleitung.tsx: Links zu Trauerbegleitung-Hauptseite (nicht vorhanden, übersprungen)
+- [x] Trauerbegleitung.tsx: Links zu FAQ und Bewertungen
+- [x] Nachhaltigkeit.tsx: Links zu Baumbestattung und Oase der Ewigkeit
+- [x] Ueberregional.tsx: Links zu Ortschaft-Seiten und Bestattungsarten
+- [x] Bewertungen.tsx: Links zu Leistungen und Kontakt
+- [ ] UeberUns.tsx: Links zu Leistungen und Trauerbegleitung (deferred)
+- [x] Bestattungsvorsorge.tsx: Links zu FAQ und Leistungen/Vorsorge
+- [ ] sitemap.xml: Leistungen-Seiten hinzufügen (deferred)

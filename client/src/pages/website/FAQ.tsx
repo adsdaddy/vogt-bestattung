@@ -1,13 +1,14 @@
-import CtaSection from "../../components/CtaSection";
 /**
  * VOGT Bestattungen – FAQ
  * SEO: Rich snippets target, "Bestattung Kosten", "Trauerfall was tun", "Bestatter Kirchheim"
  */
 import { useEffect, useRef, useState } from "react";
+import { Link } from "wouter";
 import { Feather, Banknote, Leaf, ClipboardList, Heart, Phone } from "lucide-react";
 import Layout, { C } from "../../components/Layout";
 import { COMPANY, ASSETS } from "../../../../shared/company";
 import SEO, { breadcrumbSchema, faqSchema } from "../../components/SEO";
+import CtaSection from "../../components/CtaSection";
 
 function useFadeIn(delay = 0) {
   const ref = useRef<HTMLDivElement>(null);
@@ -30,6 +31,8 @@ const categories = [
   {
     title: "Im Trauerfall",
     Icon: Feather,
+    linkHref: "/im-trauerfall",
+    linkLabel: "Mehr erfahren: Im Trauerfall →",
     faqs: [
       { q: "Was muss ich tun, wenn jemand gestorben ist?", a: "Rufen Sie zunächst einen Arzt oder Notarzt, der den Tod feststellt und den Totenschein ausstellt. Danach können Sie uns jederzeit anrufen, Wir übernehmen alle weiteren Schritte: Überführung, Behördengänge, Planung der Bestattung. Sie müssen sich um nichts kümmern." },
       { q: "Sind Sie wirklich 24 Stunden erreichbar?", a: `Ja, ${COMPANY.phone} ist rund um die Uhr besetzt. Kein Anrufbeantworter, kein Callcenter. Sie sprechen direkt mit uns.` },
@@ -41,6 +44,8 @@ const categories = [
   {
     title: "Kosten & Finanzen",
     Icon: Banknote,
+    linkHref: "/bestattungsvorsorge",
+    linkLabel: "Mehr erfahren: Bestattungsvorsorge →",
     faqs: [
       { q: "Was kostet eine Bestattung?", a: "Die Gesamtkosten richten sich ganz nach der gewählten Bestattungsart, den Gebühren des Friedhofs und Ihren persönlichen Wünschen. Uns ist es wichtig, dass Sie in dieser Situation vollkommene Klarheit haben: Deshalb erstellen wir für Sie ein maßgeschneidertes, schriftliches Angebot. Sie behalten von Anfang an den sicheren Überblick." },
       { q: "Übernimmt die Krankenkasse die Bestattungskosten?", a: "Nein, die gesetzliche Krankenversicherung übernimmt keine Bestattungskosten. Manche privaten Lebens- oder Sterbegeldversicherungen leisten jedoch einen Beitrag. Wir helfen Ihnen bei der Klärung." },
@@ -51,6 +56,8 @@ const categories = [
   {
     title: "Bestattungsarten",
     Icon: Leaf,
+    linkHref: "/bestattungsarten",
+    linkLabel: "Alle Bestattungsarten im Überblick →",
     faqs: [
       { q: "Was ist der Unterschied zwischen Erd- und Feuerbestattung?", a: "Bei der Erdbestattung wird der Sarg auf einem Friedhof beigesetzt. Bei der Feuerbestattung (Kremation) wird der Verstorbene eingeäschert, die Urne kann dann auf einem Friedhof, im FriedWald® oder auf See beigesetzt werden." },
       { q: "Was ist eine FriedWald®-Bestattung?", a: "FriedWald® ist eine naturnahe Bestattungsform im Wald. Die Urne wird an einem Baum beigesetzt, ohne Grabpflege, mitten in der Natur. Als FriedWald®-Partner begleiten wir Sie durch den gesamten Prozess." },
@@ -61,6 +68,8 @@ const categories = [
   {
     title: "Vorsorge",
     Icon: ClipboardList,
+    linkHref: "/leistungen/vorsorge",
+    linkLabel: "Mehr erfahren: Vorsorge-Leistungen →",
     faqs: [
       { q: "Was ist eine Bestattungsvorsorge?", a: "Mit einer Bestattungsvorsorge legen Sie Ihre Wünsche für die eigene Bestattung schriftlich fest und sichern die Finanzierung. So entlasten Sie Ihre Familie und legen fest, wie alles ablaufen soll." },
       { q: "Ist mein Vorsorgekapital sicher?", a: "Ja, Wir arbeiten mit der Bestattungstreuhand zusammen. Ihr Kapital wird treuhänderisch und insolvenzgeschützt verwaltet. Es steht ausschließlich für Ihre Bestattung zur Verfügung." },
@@ -71,6 +80,8 @@ const categories = [
   {
     title: "Trauerbegleitung",
     Icon: Heart,
+    linkHref: "/trauerbegleitung",
+    linkLabel: "Mehr erfahren: Trauerbegleitung →",
     faqs: [
       { q: "Was ist Trauerbegleitung?", a: "Trauerbegleitung ist eine Begleitung für Menschen, die einen Verlust erlebt haben. Sie gibt Raum für die Trauer, ohne Zeitdruck und ohne Erwartungen." },
       { q: "Bieten Sie auch Trauerbegleitung für Kinder an?", a: "Ja, Leonie Vogt ist zertifizierte Trauerbegleiterin für Kinder und begleitet Kinder in jedem Alter." },
@@ -160,6 +171,18 @@ export default function FAQ() {
                 <div className="space-y-3">
                   {cat.faqs.map(faq => <FAQItem key={faq.q} q={faq.q} a={faq.a} />)}
                 </div>
+                {cat.linkHref && (
+                  <div className="mt-4">
+                    <Link href={cat.linkHref}>
+                      <span
+                        className="inline-flex items-center text-sm font-medium cursor-pointer transition-colors"
+                        style={{ color: C.gold, fontFamily: "'DM Sans', sans-serif" }}
+                      >
+                        {cat.linkLabel}
+                      </span>
+                    </Link>
+                  </div>
+                )}
               </div>
             );
           })}
