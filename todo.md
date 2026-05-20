@@ -614,10 +614,16 @@
 - [x] Home.tsx: Oase-Sektion entfernen
 - [x] UeberUns.tsx: "Menschen, die für Sie da sind" → "Wir sind für Sie da!"
 - [x] UeberUns.tsx: Kaputte Links fixen
-- [ ] UeberUns.tsx: Partner-Text hinzufügen
+- [x] UeberUns.tsx: Partner-Text hinzufügen
 - [x] Kontakt.tsx: "Kein Anrufbeantworter..." entfernen
 - [x] Kontakt.tsx: "Kostenlose Erstberatung" → "Kostenlose Beratung"
 - [x] Layout.tsx: "Kostenlose Erstberatung" → "Kostenlose Beratung" (Trust Strip)
 - [x] Layout.tsx: Mobiles Menü "Weitere Bestattungsarten" bereinigen
 - [x] Bestattungsart.tsx: "Kostenlose Erstberatung" → "Kostenlose Beratung"
-- [ ] shared/company.ts: leistungenVorsorge + leistungenUeberfuehrung → neue Bild-URL
+- [x] shared/company.ts: leistungenVorsorge + leistungenUeberfuehrung → neue Bild-URL
+
+## Dropdown Fix & Bewertungen CTA (Mai 2026)
+- [x] Layout.tsx: Dropdown-Menü schließt nicht mehr beim Bewegen von Button zu Panel (timeout + bridge div)
+- [x] Bewertungen.tsx: Doppelter CTA-Block entfernt (nur CtaSection bleibt)
+- [x] Layout.tsx: ✦ Sparkle → ♥ Heart Icons im Footer
+- [x] ImTrauerfall.tsx: ✦ Sparkle → ♥ Heart Icons

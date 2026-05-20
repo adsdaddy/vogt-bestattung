@@ -400,33 +400,7 @@ export default function Bewertungen() {
           </div>
         </section>
 
-        {/* Contact CTA */}
-        <section className="py-14 md:py-16" style={{ background: C.warmWhite }}>
-          <div className="max-w-2xl mx-auto px-6 text-center">
-            <p style={{ fontFamily: "'Source Sans 3', sans-serif", fontSize: "1rem", color: "rgba(13,27,42,0.65)", marginBottom: "1.5rem" }}>
-              Sie haben Fragen oder möchten eine kostenlose Beratung?
-            </p>
-            <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <a
-                href={`tel:${COMPANY.phoneTel}`}
-                className="btn-gold inline-flex items-center justify-center gap-2"
-                style={{ padding: "0.875rem 2rem", fontSize: "0.8125rem" }}
-              >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .84h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
-                </svg>
-                {COMPANY.phone}
-              </a>
-              <a
-                href="/kontakt"
-                className="inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-xs font-medium tracking-widest uppercase transition-colors"
-                style={{ border: `1px solid rgba(13,27,42,0.2)`, color: C.navy, fontFamily: "'DM Sans', sans-serif", letterSpacing: "0.12em" }}
-              >
-                Kontakt aufnehmen
-              </a>
-            </div>
-          </div>
-        </section>
+
       </main>
       <CtaSection />
     </Layout>

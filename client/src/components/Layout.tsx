@@ -71,6 +71,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   const dropdownRef = useRef<HTMLDivElement>(null);
   const moreDropdownRef = useRef<HTMLDivElement>(null);
   const ueberUnsDropdownRef = useRef<HTMLDivElement>(null);
+  const dropdownTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const ueberUnsTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const openDropdown = () => { if (dropdownTimeout.current) clearTimeout(dropdownTimeout.current); setDropdownOpen(true); };
+  const closeDropdown = () => { dropdownTimeout.current = setTimeout(() => setDropdownOpen(false), 150); };
+  const openUeberUns = () => { if (ueberUnsTimeout.current) clearTimeout(ueberUnsTimeout.current); setUeberUnsDropdownOpen(true); };
+  const closeUeberUns = () => { ueberUnsTimeout.current = setTimeout(() => setUeberUnsDropdownOpen(false), 150); };
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 40);
@@ -145,10 +152,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             {navLinks.filter(l => l.href !== "/").map(l => {
               if (l.href === "/leistungen") {
                 return (
-                  <div key={l.href} className="relative" ref={dropdownRef} onMouseLeave={() => setDropdownOpen(false)}>
+                  <div key={l.href} className="relative" ref={dropdownRef} onMouseEnter={openDropdown} onMouseLeave={closeDropdown}>
                     <Link href="/leistungen">
                       <span
-                        onMouseEnter={() => setDropdownOpen(true)}
                         className={`nav-link flex items-center gap-1 cursor-pointer ${isLeistungenActive ? "active" : ""}`}
                         aria-haspopup="true"
                       >
@@ -159,6 +165,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                       </span>
                     </Link>
                     {dropdownOpen && (
+                      <>
+                      <div className="absolute top-full left-1/2 h-4 w-full" style={{ transform: "translateX(-50%)", zIndex: 99 }} />
                       <div
                         className="absolute top-full left-1/2 mt-3 rounded-2xl overflow-hidden"
                         style={{
@@ -169,7 +177,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                           minWidth: "240px",
                           zIndex: 100,
                         }}
-                        onMouseLeave={() => setDropdownOpen(false)}
                       >
                         <Link href="/leistungen">
                           <span className="flex items-center justify-between px-5 py-3.5 cursor-pointer hover:bg-amber-50 transition-colors" style={{ borderBottom: `1px solid rgba(221,170,42,0.12)` }}>
@@ -190,15 +197,15 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                           ))}
                         </div>
                       </div>
+                      </>
                     )}
                   </div>
                 );
               } else if (l.href === "/ueber-mich" && l.hasDropdown) {
                 return (
-                  <div key={l.href} className="relative" ref={ueberUnsDropdownRef} onMouseLeave={() => setUeberUnsDropdownOpen(false)}>
+                  <div key={l.href} className="relative" ref={ueberUnsDropdownRef} onMouseEnter={openUeberUns} onMouseLeave={closeUeberUns}>
                     <Link href="/ueber-mich">
                       <span
-                        onMouseEnter={() => setUeberUnsDropdownOpen(true)}
                         className={`nav-link flex items-center gap-1 cursor-pointer ${isUeberUnsActive ? "active" : ""}`}
                         aria-haspopup="true"
                       >
@@ -209,6 +216,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                       </span>
                     </Link>
                     {ueberUnsDropdownOpen && (
+                      <>
+                      <div className="absolute top-full right-0 h-4 w-full" style={{ zIndex: 99 }} />
                       <div
                         className="absolute top-full right-0 mt-3 rounded-2xl overflow-hidden"
                         style={{
@@ -218,7 +227,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                           minWidth: "200px",
                           zIndex: 100,
                         }}
-                        onMouseLeave={() => setUeberUnsDropdownOpen(false)}
                       >
                         <div className="py-2">
                           {ueberUnsLinks.map(m => (
@@ -233,6 +241,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                           ))}
                         </div>
                       </div>
+                      </>
                     )}
                   </div>
                 );
