@@ -373,11 +373,17 @@ export default function UeberUns() {
                   </p>
                 </div>
               </div>
-            ))}
+             ))}
           </div>
+          <p
+            className="mt-8 text-center"
+            style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: "rgba(255,255,255,0.7)", lineHeight: 1.8, maxWidth: "48rem", margin: "2rem auto 0" }}
+          >
+            Lassen Sie uns gemeinsam über die Möglichkeiten sprechen – wir beraten Sie gerne.<br />
+            Selbstverständlich entscheiden Sie ganz frei, ob Sie eigene Redner und Musiker mitbringen oder auf unsere Empfehlungen zurückgreifen möchten.
+          </p>
         </div>
       </section>
-
       {/* -- JONA / Johanniter ------------------------------------------- */}
       <section className="py-24 px-6 md:px-10" style={{ background: C.warmWhite }}>
         <div className="max-w-5xl mx-auto">
