@@ -1,0 +1,24 @@
+{
+  "query": "SELECT id, slug, title, author, publishedAt FROM blog_posts ORDER BY publishedAt DESC LIMIT 10;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2RFa2Pjc5FP5KeX.6449c291cfd4 --database V2n7PhE4HHx92aTiXbF8Ev --execute SELECT id, slug, title, author, publishedAt FROM blog_posts ORDER BY publishedAt DESC LIMIT 10;",
+  "rows": [
+    {
+      "id": "1",
+      "slug": "test-blogbeitrag-bestattungsvorsorge-richtig-planen",
+      "title": "Test Blogbeitrag - Bestattungsvorsorge richtig planen",
+      "author": "Vogt Bestattungen",
+      "publishedAt": "2026-05-29 07:16:35"
+    },
+    {
+      "id": "30001",
+      "slug": "gedenkfeier-vs-beerdigung-unterschied-klar-erklart",
+      "title": "Gedenkfeier vs. Beerdigung: Unterschied klar erklärt",
+      "author": "Vogt Bestattungen",
+      "publishedAt": "2026-05-29 00:00:00"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\tslug\ttitle\tauthor\tpublishedAt\n1\ttest-blogbeitrag-bestattungsvorsorge-richtig-planen\tTest Blogbeitrag - Bestattungsvorsorge richtig planen\tVogt Bestattungen\t2026-05-29 07:16:35\n30001\tgedenkfeier-vs-beerdigung-unterschied-klar-erklart\tGedenkfeier vs. Beerdigung: Unterschied klar erklärt\tVogt Bestattungen\t2026-05-29 00:00:00\n",
+  "stderr": "",
+  "execution_time_ms": 1842
+}

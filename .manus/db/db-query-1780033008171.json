@@ -1,0 +1,9 @@
+{
+  "query": "SELECT id, slug, title, tags, author, publishedAt FROM blog_posts ORDER BY publishedAt DESC LIMIT 10;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2RFa2Pjc5FP5KeX.6449c291cfd4 --database V2n7PhE4HHx92aTiXbF8Ev --execute SELECT id, slug, title, tags, author, publishedAt FROM blog_posts ORDER BY publishedAt DESC LIMIT 10;",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 3765
+}
