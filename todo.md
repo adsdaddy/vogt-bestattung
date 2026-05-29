@@ -654,3 +654,14 @@
 - [x] Alle Google Reviews Links auf https://maps.app.goo.gl/wxsaXpLSxqmMvzZ68 ändern
 - [x] Anzahl Bewertungen überall auf 33 korrigieren
 - [x] Neueste Reviews von Google abchecken und aktualisieren
+
+## Blog & babylovegrowth Integration (Mai 2026)
+- [x] Blog-Datenbank-Schema (blog_posts Tabelle) erstellt
+- [x] tRPC Endpoints (blog.getAll, blog.getBySlug, blog.getLatest, blog.getAllTags) erstellt
+- [x] Webhook-Endpoint (/api/blog/webhook) für babylovegrowth erstellt
+- [x] BLOG_API_KEY generiert und gespeichert
+- [x] Blog-Übersichtsseite (/blog) mit Premium Layout erstellt
+- [x] Blog-Artikelseite (/blog/:slug) mit Markdown-Parser, TOC, Sidebar erstellt
+- [x] Blog-Route in App.tsx hinzugefügt
+- [x] Blog-Link im Footer-Menü (nicht Hauptmenü) hinzugefügt
+- [ ] Blog-Seiten mit echten Beiträgen testen und polieren

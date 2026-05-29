@@ -9,6 +9,7 @@ import { appRouter } from "../routers";
 import { createContext } from "./context";
 import { serveStatic, setupVite } from "./vite";
 import { registerRedirects } from "../redirects";
+import { registerBlogApiRoutes } from "../blogApi";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise(resolve => {
@@ -63,6 +64,8 @@ async function startServer() {
   registerRedirects(app);
   // OAuth callback under /api/oauth/callback
   registerOAuthRoutes(app);
+  // Blog webhook + REST API under /api/blog
+  registerBlogApiRoutes(app);
   // tRPC API
   app.use(
     "/api/trpc",

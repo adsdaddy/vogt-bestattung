@@ -36,6 +36,8 @@ const LeistungenTrauerrede = lazy(() => import("./pages/website/LeistungenTrauer
 const LeistungenTrauerbegleitung = lazy(() => import("./pages/website/LeistungenTrauerbegleitung"));
 const Informationen = lazy(() => import("./pages/website/Informationen"));
 const Ueberregional = lazy(() => import("./pages/website/Ueberregional"));
+const Blog = lazy(() => import("./pages/website/Blog"));
+const BlogArticle = lazy(() => import("./pages/website/BlogArticle"));
 const Impressum = lazy(() => import("./pages/Impressum"));
 const Datenschutz = lazy(() => import("./pages/Datenschutz"));
 
@@ -100,6 +102,10 @@ function Router() {
         {/* -- LOCAL LANDING PAGES ------------------------------------ */}
         <Route path="/bestatter/ueberregional" component={Ueberregional} />
         <Route path="/bestatter/:ort" component={Ortschaft} />
+
+        {/* -- BLOG --------------------------------------------------- */}
+        <Route path="/blog" component={Blog} />
+        <Route path="/blog/:slug" component={BlogArticle} />
 
         {/* -- INTERNAL TOOLS ----------------------------------------- */}
         <Route path="/brand-guide" component={BrandGuide} />
