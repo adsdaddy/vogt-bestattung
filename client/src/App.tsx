@@ -74,6 +74,7 @@ function Router() {
         <Route path="/vorsorge" component={Vorsorge} />
         <Route path="/bestattungsvorsorge" component={Bestattungsvorsorge} />
         <Route path="/oase-der-ewigkeit" component={OaseDerEwigkeit} />
+        <Route path="/leistungen/oase-der-ewigkeit" component={OaseDerEwigkeit} />
         <Route path="/nachhaltigkeit" component={Nachhaltigkeit} />
         <Route path="/impressum" component={Impressum} />
         <Route path="/datenschutz" component={Datenschutz} />

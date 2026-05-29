@@ -38,6 +38,7 @@ const leistungenLinks = [
   { href: "/leistungen/trauerfeier",      label: "Trauerfeier",      Icon: Sparkles },
   { href: "/leistungen/trauerrede",       label: "Trauerrede",       Icon: Waves },
   { href: "/leistungen/trauerbegleitung", label: "Trauerbegleitung", Icon: Leaf },
+  { href: "/leistungen/oase-der-ewigkeit", label: "Oase der Ewigkeit", Icon: TreePine },
 ];
 
 const navLinks = [

@@ -42,6 +42,12 @@ const services = [
     href: "/leistungen/trauerbegleitung",
     image: ASSETS.leistungenTrauerbegleitung,
   },
+  {
+    title: "Oase der Ewigkeit",
+    description: "Naturbestattung in den Schweizer Bergen. Ein letzter Ruheplatz inmitten unberührter Alpenlandschaft.",
+    href: "/leistungen/oase-der-ewigkeit",
+    image: ASSETS.oaseFrauAlpen,
+  },
 ];
 
 export default function Leistungen() {

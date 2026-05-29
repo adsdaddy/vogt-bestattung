@@ -10,60 +10,85 @@ import SEO, { breadcrumbSchema } from "../../components/SEO";
 import Layout from "../../components/Layout";
 import CtaSection from "../../components/CtaSection";
 
-const GOOGLE_REVIEW_URL = "https://g.page/r/Caf3Tr_vfCXCEBM/review";
-const GOOGLE_MAPS_URL = "https://maps.google.com/?q=Vogt+Bestattungen+Dettingen+unter+Teck";
+const GOOGLE_REVIEW_URL = "https://maps.app.goo.gl/wxsaXpLSxqmMvzZ68";
+const GOOGLE_MAPS_URL = "https://maps.app.goo.gl/wxsaXpLSxqmMvzZ68";
 
-// Reviews sorted: newest first, then by substantiveness (length of review text)
+// Reviews sorted chronologically: newest first (by sortOrder ascending = most recent)
 const reviews = [
+  // --- vor einer Woche (newest) ---
+  {
+    name: "Susanne Springer",
+    initials: "SS",
+    date: "vor einer Woche",
+    stars: 5,
+    text: "",
+  },
+  {
+    name: "Mr.D",
+    initials: "MD",
+    date: "vor einer Woche",
+    stars: 5,
+    text: "Liebe Frau Vogt, wir haben uns bei Ihnen sehr gut aufgehoben gefühlt. Die Bestattung und alles andere wurde liebevoll organisiert.",
+  },
   {
     name: "Martha Schaefer",
     initials: "MS",
-    date: "vor wenigen Stunden",
+    date: "vor einer Woche",
     stars: 5,
     text: "Wir danken Leonie Vogt von ganzem Herzen für ihr Engagement und ihre sofortige Zusage, am nächsten Tag, als noch alle Kinder da waren, zu meiner Mutter nach Blaustein bei Ulm zu kommen, um alle Formalitäten und organisatorischen Erfordernisse nach dem Tod meines Vaters mit uns als Familie zu besprechen.",
   },
   {
     name: "Carmen Allgaier",
     initials: "CA",
-    date: "vor wenigen Stunden",
+    date: "vor einer Woche",
     stars: 5,
     text: "Frau Vogt hat uns sehr einfühlsam und herzlich bei der Gestaltung der Beisetzung unserer Mutter unterstützt. Bei Fragen konnten wir Frau Vogt immer gut erreichen. Sie hat sich um all die Formalitäten gekümmert. Der Blumenschmuck, die geschmückte Kirche mit Kerzen, Foto und die musikalische Begleitung waren wunderschön.",
   },
   {
     name: "Niki Wojnar",
     initials: "NW",
-    date: "vor wenigen Stunden",
+    date: "vor einer Woche",
     stars: 5,
     text: "Wir haben mit Frau Vogt einen Vorsorgetermin gehabt und sind begeistert mit welch großer Empathie sie meiner Mutter begegnet ist. Dieses Thema hat meine Mutter (und uns) im Vorfeld sehr belastet und am Ende waren wir alle hochzufrieden mit dem Verlauf des Gesprächs und dem Ideenreichtum, dass alles so persönlich gestaltet werden kann.",
   },
   {
     name: "Christian M.",
     initials: "CM",
-    date: "vor wenigen Stunden",
+    date: "vor einer Woche",
     stars: 5,
     text: "Wenn man eine Bestatterin in Anspruch nehmen muss, dann ist damit leider kein freudiges Ereignis verbunden. Umso wichtiger ist es, dass man in einer solchen Situation auf Menschen wie Frau Vogt trifft, die einem einfühlsam, empathisch, verständnisvoll und fürsorglich in der schweren Zeit zur Seite stehen.",
   },
   {
+    name: "Peter Dori",
+    initials: "PD",
+    date: "vor einer Woche",
+    stars: 5,
+    text: "",
+  },
+  // --- vor einer Woche ---
+  {
     name: "Rayanna T.",
     initials: "RT",
-    date: "vor einem Tag",
+    date: "vor einer Woche",
     stars: 5,
     text: "Ich schätze es sehr, dass Frau Vogt ihren Job aus Leidenschaft macht und ein Herz für die Menschen hat. Mit ihr kann man den Abschied und die Trauerzeit individuell und persönlich gestalten.",
   },
   {
     name: "Manjana Holder",
     initials: "MH",
-    date: "vor einem Tag",
+    date: "vor einer Woche",
     stars: 5,
     text: "Bei Leonie sollte man viel mehr Sterne haben, sie ist ein absoluter Herzensmensch. Bestatterin mit Leib und Seele – ich habe 2 Trauerfeiern von ihr live miterleben können und war begeistert. Und auch aus dem Freundeskreis höre ich nur Gutes.",
   },
+  // --- vor 2 Monaten ---
   {
     name: "Timo Katolla",
     initials: "TK",
-    date: "vor einem Monat",
+    date: "vor 2 Monaten",
     stars: 5,
     text: "Wir haben uns als Trauernde bei Vogt Bestattungen vom ersten Moment an sehr gut aufgehoben gefühlt. In einer so schweren Zeit ist es nicht selbstverständlich, auf so viel Empathie, Ruhe und echtes Verständnis zu treffen. Das gesamte Team hat uns mit großem Respekt und Feingefühl begleitet und war jederzeit ansprechbar. Die Organisation verlief absolut professionell und zuverlässig, gleichzeitig wurde stets auf unsere individuellen Wünsche eingegangen. Besonders beeindruckt hat uns die menschliche Wärme, die in jedem Gespräch spürbar war. Wir sind sehr dankbar für diese würdevolle Unterstützung und können Vogt Bestattungen von Herzen weiterempfehlen.",
   },
+  // --- vor 2 Monaten ---
   {
     name: "Ramona Fleischmann",
     initials: "RF",
@@ -85,6 +110,7 @@ const reviews = [
     stars: 5,
     text: "Leonies Ethos als Bestatterin hat mich beeindruckt. Nicht einfach Dienstleistung, sondern: empathischer Dienst für die Verstorbenen, menschliche Begleitung der Hinterbliebenen und kultivierte Pflege des Gedenkens. Im Trauerfall der absolute Glücksfall!",
   },
+  // --- vor 8 Monaten ---
   {
     name: "Melanie Izyk",
     initials: "MI",
@@ -92,6 +118,7 @@ const reviews = [
     stars: 5,
     text: "Ich bin dankbar dafür, dass ich bisher den Service von Vogt Bestattungen noch nicht nutzen musste. Wenn es soweit ist, weiß ich aber an wen ich mich wenden kann und werde. Das Leben und auch der Tod kündigt sich nicht immer lange im Voraus an und es ist einfach gut zu wissen an wen wir uns wenden können. Die Räumlichkeiten sind sehr schön und dort stehen auch viele Kinderbücher zum Thema Trauer und Tod bereit. An Kinder wird von Anfang an gedacht, denn auch sie brauchen einen Platz zum Trauern. Danke dafür.",
   },
+  // --- vor 9 Monaten ---
   {
     name: "Juergen Zaiser",
     initials: "JZ",
@@ -99,6 +126,29 @@ const reviews = [
     stars: 5,
     text: "Wir haben uns gut aufgehoben gefühlt bei Leonie Vogt und Team. Die relevanten Themen wurden sehr unaufgeregt in einer freundlichen, einfühlsamen und hellen Atmosphäre besprochen. Alle nachfolgenden notwendigen Schritte wurden professionell ausgeführt. Sie war uns eine große Hilfe in den ersten schweren Tagen nach dem Todesfall. Wir können das Bestattungsinstitut Vogt uneingeschränkt empfehlen.",
   },
+  {
+    name: "Rainer Lang",
+    initials: "RL",
+    date: "vor 9 Monaten",
+    stars: 5,
+    text: "Vielen lieben Dank an die wahrscheinlich beste Bestatterin der Welt. Frau Vogt hat uns bei der Bestattung unserer Mutter begleitet und macht das anders als andere. Aber, und das ist das Wichtigste, viel besser.",
+  },
+  {
+    name: "Sebastian Conchi",
+    initials: "SC",
+    date: "vor 9 Monaten",
+    stars: 5,
+    text: "",
+  },
+  // --- vor 10 Monaten ---
+  {
+    name: "Silvia S.",
+    initials: "SS",
+    date: "vor 10 Monaten",
+    stars: 5,
+    text: "Es ist schon einige Monate her, seit wir mit Leonie zusammen die Beerdigung unserer Mutter organisiert haben. Aber wir denken immer noch gerne an die Termine zurück. Sie hat uns genau da abgeholt wo wir standen, die für uns richtige Menge an Ernsthaftigkeit aber auch Humor gezeigt, und Humor haben wir in dieser Zeit dringend gebraucht. Für uns wurde durch etwas Augenzwinkern das dunkle Thema 'Tod' weniger angsteinflößend und bedrohlich, und die ganze Beerdigungszeremonie leichter. Sie hat sich so toll auf uns eingestellt! Sehr emphatisch, während der Beerdigung sehr dezent und zurückhaltend aber immer bereit und alles im Blick. Danke nochmal, und sehr gerne wieder.",
+  },
+  // --- vor einem Jahr ---
   {
     name: "Ute S.",
     initials: "US",
@@ -121,32 +171,11 @@ const reviews = [
     text: "Ich möchte mich bei Frau Vogt für ihre professionelle und einfühlsame Begleitung bedanken. Sie hat uns in jeder Hinsicht unterstützt und uns durch die schwierigen Tage getragen. Ihre lebensbejahende Art hat uns sehr geholfen, den Verlust zu verarbeiten. Ich kann sie jedem wärmstens empfehlen.",
   },
   {
-    name: "Rainer Lang",
-    initials: "RL",
-    date: "vor 9 Monaten",
-    stars: 5,
-    text: "Vielen lieben Dank an die wahrscheinlich beste Bestatterin der Welt. Frau Vogt hat uns bei der Bestattung unserer Mutter begleitet und macht das anders als andere. Aber, und das ist das Wichtigste, viel besser.",
-  },
-  {
-    name: "Silvia S.",
-    initials: "SS",
-    date: "vor 10 Monaten",
-    stars: 5,
-    text: "Es ist schon einige Monate her, seit wir mit Leonie zusammen die Beerdigung unserer Mutter organisiert haben. Aber wir denken immer noch gerne an die Termine zurück. Sie hat uns genau da abgeholt wo wir standen, die für uns richtige Menge an Ernsthaftigkeit aber auch Humor gezeigt, und Humor haben wir in dieser Zeit dringend gebraucht. Für uns wurde durch etwas Augenzwinkern das dunkle Thema 'Tod' weniger angsteinflößend und bedrohlich, und die ganze Beerdigungszeremonie leichter. Sie hat sich so toll auf uns eingestellt! Sehr emphatisch, während der Beerdigung sehr dezent und zurückhaltend aber immer bereit und alles im Blick. Danke nochmal, und sehr gerne wieder.",
-  },
-  {
     name: "Andrea",
     initials: "A",
     date: "vor einem Jahr",
     stars: 5,
     text: "Die liebe Leonie hat die Lebensabschiedsfeier meiner Omi organisiert und so schön gestaltet, wie sie es mehr als verdient hat. Man merkt, dass sie eine offene und alles andere als altmodische Art hat ihren Beruf, der für sie mehr eine Berufung ist, aus voller Leidenschaft ausübt. Besonders möchte ich mich bedanken, dass sie unseren Sohn so schön mit einbezogen hat, für den der Verlust seiner Uromi auch nicht einfach war. Der Anlass war keiner schöner, aber es war schön, dass wir dadurch Leonie kennenlernen durften.",
-  },
-  {
-    name: "CosiMama.",
-    initials: "CM",
-    date: "vor 2 Jahren",
-    stars: 5,
-    text: "Moderne Vollblut-Bestatterin mit Leib, Seele und definitiv mit einem total großem Herzen. Ich wünsche mir, dass Leonie Vogt, wenn es so weit ist, die Trauer meiner Familie begleitet und sich um meine Beerdigung kümmert.",
   },
   {
     name: "Susanne Schultheiß",
@@ -163,32 +192,11 @@ const reviews = [
     text: "Wir haben uns bei Leonie sehr aufgehoben gefühlt. Sie ist wirklich eine tolle Bestatterin. Es hat alles super funktioniert.",
   },
   {
-    name: "Angela Klein",
-    initials: "AK",
-    date: "vor 2 Jahren",
-    stars: 5,
-    text: "Sie hat uns sehr gefühlvoll und taktvoll bei diesem schwierigen Ereignis begleitet. Sehr organisiert, strukturiert! Wir können sie nur empfehlen!",
-  },
-  {
-    name: "Emina Pelak",
-    initials: "EP",
-    date: "vor 2 Jahren",
-    stars: 5,
-    text: "Empathisch und verständnisvoll. Eine sehr organisierte und zuvorkommende Dame mit einem großen Herz und offenem Ohr.",
-  },
-  {
     name: "Margarete Carbone",
     initials: "MC",
     date: "vor einem Jahr",
     stars: 5,
     text: "Ich finde die Arbeit die du machst mega gut, so herzlich, einfach toll! Bist ein toller Mensch.",
-  },
-  {
-    name: "Sebastian Conchi",
-    initials: "SC",
-    date: "vor 9 Monaten",
-    stars: 5,
-    text: "",
   },
   {
     name: "John Doé",
@@ -211,6 +219,28 @@ const reviews = [
     stars: 5,
     text: "",
   },
+  // --- vor 2 Jahren (oldest) ---
+  {
+    name: "CosiMama.",
+    initials: "CM",
+    date: "vor 2 Jahren",
+    stars: 5,
+    text: "Moderne Vollblut-Bestatterin mit Leib, Seele und definitiv mit einem total großem Herzen. Ich wünsche mir, dass Leonie Vogt, wenn es so weit ist, die Trauer meiner Familie begleitet und sich um meine Beerdigung kümmert.",
+  },
+  {
+    name: "Angela Klein",
+    initials: "AK",
+    date: "vor 2 Jahren",
+    stars: 5,
+    text: "Sie hat uns sehr gefühlvoll und taktvoll bei diesem schwierigen Ereignis begleitet. Sehr organisiert, strukturiert! Wir können sie nur empfehlen!",
+  },
+  {
+    name: "Emina Pelak",
+    initials: "EP",
+    date: "vor 2 Jahren",
+    stars: 5,
+    text: "Empathisch und verständnisvoll. Eine sehr organisierte und zuvorkommende Dame mit einem großen Herz und offenem Ohr.",
+  },
   {
     name: "Sarah Schumacher",
     initials: "SS",
@@ -222,13 +252,6 @@ const reviews = [
     name: "M Ki",
     initials: "MK",
     date: "vor 2 Jahren",
-    stars: 5,
-    text: "",
-  },
-  {
-    name: "Peter Dori",
-    initials: "PD",
-    date: "vor wenigen Stunden",
     stars: 5,
     text: "",
   },

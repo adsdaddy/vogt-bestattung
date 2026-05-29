@@ -644,3 +644,13 @@
 - [ ] UeberUns.tsx: Links zu Leistungen und Trauerbegleitung (deferred)
 - [x] Bestattungsvorsorge.tsx: Links zu FAQ und Leistungen/Vorsorge
 - [ ] sitemap.xml: Leistungen-Seiten hinzufügen (deferred)
+
+## Logos Transparent + Oase der Ewigkeit Navigation (Mai 2026)
+- [x] Partner-Logos transparent machen: VuB, FriedWald, Bestattungstreuhand, Oase der Ewigkeit
+- [x] Oase der Ewigkeit im Leistungen-Dropdown-Menü hinzufügen
+- [x] Oase der Ewigkeit auf der Leistungen-Übersichtsseite hinzufügen
+- [x] Oase der Ewigkeit Unterseite prüfen und ggf. wiederherstellen (Route /leistungen/oase-der-ewigkeit hinzugefügt)
+- [x] Google Bewertungen chronologisch sortieren (neueste zuerst) auf allen Seiten
+- [x] Alle Google Reviews Links auf https://maps.app.goo.gl/wxsaXpLSxqmMvzZ68 ändern
+- [x] Anzahl Bewertungen überall auf 33 korrigieren
+- [x] Neueste Reviews von Google abchecken und aktualisieren
