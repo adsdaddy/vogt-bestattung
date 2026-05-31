@@ -133,7 +133,6 @@ export default function Impressum() {
               Porträt Leonie Vogt: © Vogt<br />
               Holzherz: © Gisela – stock.adobe.com<br />
               Blatt am Fluss, Waldweg im Nebel, Feld mit Mohnblüte, Sonnenuntergang im Nebel, Hirsch, Wald im Nebel: © Fotografie Markus Kittel<br />
-              Möwe am Strand, Diamant: © disegno<br />
               Bahnsteig mit Luftballonherz: © Aline – stock.adobe.com<br />
               Weiße Blüten, Rosa Blüten, Rosa Blüte am Boden: © Yuleima Wecht, Trauerpost
             </p>

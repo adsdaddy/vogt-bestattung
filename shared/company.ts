@@ -48,7 +48,6 @@ export const ASSETS = {
   imgFoggyForest1440w: `/manus-storage/foggy-forest-1440w_97e6c694.webp`,
   imgPoppyField:    `${CDN}/img-poppy-field_556eebcc.webp`,
   imgDeer:          `${CDN}/img-deer_d258b732.webp`,
-  imgSeagull:       `${CDN}/img-seagull_b771974b.webp`,
   imgWoodenUrn:     `${CDN}/img-wooden-urn_e8509fa3.webp`,
   imgHeartBalloon:  `${CDN}/img-heart-balloon_a6c6f89d.webp`,
   imgLightForest:   `${CDN}/img-light-forest_461057ed.webp`,
@@ -168,7 +167,6 @@ export const ASSETS = {
   // ── Misc content images ───────────────────────────────────────────────────
   jonaBuch:              `${M}/gaQRgcKCfIbohxNg.png`,
   kirschblueten:         `${M}/ibdtxcrBgVkoxynt.webp`,
-  diamantBlau:           `${M}/eaaJgGcemzlTbqoe.webp`,
   seelenspiegel:         `${M}/KVzWEvOYezEUtJRW.png`,
   weisseBlueten:         `${M}/iqPHJzDaTSJbtICJ.webp`,
   nachhaltigkeitGroup:   `${M}/wrFUnOQNAQlsoykq.webp`,

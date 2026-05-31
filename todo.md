@@ -665,3 +665,9 @@
 - [x] Blog-Route in App.tsx hinzugefügt
 - [x] Blog-Link im Footer-Menü (nicht Hauptmenü) hinzugefügt
 - [ ] Blog-Seiten mit echten Beiträgen testen und polieren
+
+## Disegno-Bilder Entfernung
+- [x] Fotonachweis "Möwe am Strand, Diamant: © disegno" aus Impressum entfernt
+- [x] imgSeagull und diamantBlau Referenzen aus shared/company.ts entfernt
+- [x] BrandGuide.tsx: imgSeagull durch imgLightForest ersetzt
+- [x] Duplikate Blog-Artikel aus Datenbank entfernt

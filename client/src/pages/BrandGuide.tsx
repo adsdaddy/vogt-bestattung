@@ -520,7 +520,7 @@ export default function BrandGuide() {
             { src: ASSETS.imgFoggyForest,   label: "Stille" },
             { src: ASSETS.imgPoppyField,    label: "Hoffnung" },
             { src: ASSETS.imgDeer,          label: "Würde" },
-            { src: ASSETS.imgSeagull,       label: "Freiheit" },
+            { src: ASSETS.imgLightForest,   label: "Freiheit" },
             { src: ASSETS.imgHeartBalloon,  label: "Abschied" },
           ].map((img, i) => (
             <FadeUp key={img.src} delay={i * 40}>
