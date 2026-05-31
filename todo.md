@@ -664,10 +664,16 @@
 - [x] Blog-Artikelseite (/blog/:slug) mit Markdown-Parser, TOC, Sidebar erstellt
 - [x] Blog-Route in App.tsx hinzugefügt
 - [x] Blog-Link im Footer-Menü (nicht Hauptmenü) hinzugefügt
-- [ ] Blog-Seiten mit echten Beiträgen testen und polieren
+- [x] Blog-Seiten mit echten Beiträgen testen und polieren
 
 ## Disegno-Bilder Entfernung
 - [x] Fotonachweis "Möwe am Strand, Diamant: © disegno" aus Impressum entfernt
 - [x] imgSeagull und diamantBlau Referenzen aus shared/company.ts entfernt
 - [x] BrandGuide.tsx: imgSeagull durch imgLightForest ersetzt
 - [x] Duplikate Blog-Artikel aus Datenbank entfernt
+
+## Blog Duplikat-Fix & Formatierung
+- [x] Webhook: Duplikat-Erkennung einbauen (gleicher Titel = Update statt Insert)
+- [x] Duplikate aus DB entfernen
+- [x] Blog-Artikel Markdown-Parser komplett überarbeiten: Tabellen, H1/H2/H3, TLDR, Paragraphen, Bullet Points
+- [x] prose-vogt CSS-Klasse für Blog-Content-Styling hinzugefügt

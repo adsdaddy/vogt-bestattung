@@ -1,0 +1,28 @@
+{
+  "query": "SELECT id, title, slug, publishedAt FROM blog_posts ORDER BY publishedAt DESC LIMIT 15;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2RFa2Pjc5FP5KeX.6449c291cfd4 --database V2n7PhE4HHx92aTiXbF8Ev --execute SELECT id, title, slug, publishedAt FROM blog_posts ORDER BY publishedAt DESC LIMIT 15;",
+  "rows": [
+    {
+      "id": "90001",
+      "title": "Pflegeheim Bestattungsvorsorge: Tipps für Angehörige",
+      "slug": "pflegeheim-bestattungsvorsorge-tipps-fur-angehorige",
+      "publishedAt": "2026-05-31 00:00:00"
+    },
+    {
+      "id": "30003",
+      "title": "Trauerfeier planen: Anleitung für einen würdevollen Abschied",
+      "slug": "trauerfeier-planen-anleitung-fur-einen-wurdevollen-abschied",
+      "publishedAt": "2026-05-30 00:00:00"
+    },
+    {
+      "id": "30001",
+      "title": "Gedenkfeier vs. Beerdigung: Unterschied klar erklärt",
+      "slug": "gedenkfeier-vs-beerdigung-unterschied-klar-erklart",
+      "publishedAt": "2026-05-29 00:00:00"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\ttitle\tslug\tpublishedAt\n90001\tPflegeheim Bestattungsvorsorge: Tipps für Angehörige\tpflegeheim-bestattungsvorsorge-tipps-fur-angehorige\t2026-05-31 00:00:00\n30003\tTrauerfeier planen: Anleitung für einen würdevollen Abschied\ttrauerfeier-planen-anleitung-fur-einen-wurdevollen-abschied\t2026-05-30 00:00:00\n30001\tGedenkfeier vs. Beerdigung: Unterschied klar erklärt\tgedenkfeier-vs-beerdigung-unterschied-klar-erklart\t2026-05-29 00:00:00\n",
+  "stderr": "",
+  "execution_time_ms": 1631
+}

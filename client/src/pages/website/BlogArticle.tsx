@@ -44,7 +44,99 @@ type ContentBlock =
   | { type: "profi_tipp"; text: string }
   | { type: "key_takeaway"; items: string[] };
 
-// ── Markdown Parser ─────────────────────────────────────────────────────────
+// ── Markdown Parser (Block-Grouping Approach) ───────────────────────────────
+
+function convertInlineMarkdown(text: string): string {
+  return text
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*([^*]+)\*/g, "<em>$1</em>")
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" class="text-link">$1</a>');
+}
+
+function parseTableBlock(tableLines: string[]): string {
+  // Filter out separator lines (|---|---|---| etc)
+  const dataLines = tableLines.filter(l => !/^\|?[\s-:|]+\|?$/.test(l.replace(/\|/g, '|')));
+  if (dataLines.length === 0) return '';
+
+  // Split each line into cells
+  const rows = dataLines.map(line =>
+    line.replace(/^\|\s*/, '').replace(/\s*\|$/, '').split('|').map(cell => cell.trim())
+  );
+
+  if (rows.length === 0) return '';
+
+  let html = '<table>';
+  // First row is header
+  html += '<thead><tr>';
+  rows[0].forEach(cell => {
+    html += `<th>${convertInlineMarkdown(cell)}</th>`;
+  });
+  html += '</tr></thead>';
+
+  // Remaining rows are body
+  if (rows.length > 1) {
+    html += '<tbody>';
+    for (let i = 1; i < rows.length; i++) {
+      html += '<tr>';
+      rows[i].forEach(cell => {
+        html += `<td>${convertInlineMarkdown(cell)}</td>`;
+      });
+      html += '</tr>';
+    }
+    html += '</tbody>';
+  }
+  html += '</table>';
+  return html;
+}
+
+function parseTldrBlock(blockquoteLines: string[]): string {
+  // Combine all lines, strip > prefix
+  const contentLines = blockquoteLines.map(l => l.replace(/^>\s?/, ''));
+  // Check if it's a TLDR block
+  const firstContent = contentLines.join(' ').trim();
+  const isTldr = /^\*\*TL;DR:?\*\*/.test(firstContent) || /^TL;DR/i.test(firstContent);
+
+  if (isTldr) {
+    // Extract content after TL;DR label
+    let items: string[] = [];
+    let inList = false;
+    for (const line of contentLines) {
+      const trimmed = line.trim();
+      if (!trimmed || /^\*\*TL;DR:?\*\*\s*$/.test(trimmed)) continue;
+      if (/^[-*]\s/.test(trimmed)) {
+        inList = true;
+        items.push(trimmed.replace(/^[-*]\s/, ''));
+      } else if (inList) {
+        // Continuation of previous item
+        if (items.length > 0) {
+          items[items.length - 1] += ' ' + trimmed;
+        }
+      } else {
+        // Non-list TLDR content
+        const cleaned = trimmed.replace(/^\*\*TL;DR:?\*\*:?\s*/, '');
+        if (cleaned) items.push(cleaned);
+      }
+    }
+
+    let html = '<div class="tldr-box"><span class="tldr-label">TL;DR</span>';
+    if (items.length > 1 || (items.length === 1 && inList)) {
+      html += '<ul>';
+      items.forEach(item => {
+        html += `<li>${convertInlineMarkdown(item)}</li>`;
+      });
+      html += '</ul>';
+    } else if (items.length === 1) {
+      html += `<p>${convertInlineMarkdown(items[0])}</p>`;
+    }
+    html += '</div>';
+    return html;
+  }
+
+  // Regular blockquote
+  const content = contentLines.filter(l => l.trim()).map(l => `<p>${convertInlineMarkdown(l.trim())}</p>`).join('');
+  return `<blockquote>${content}</blockquote>`;
+}
 
 function parseMarkdownToBlocks(markdown: string): ContentBlock[] {
   const blocks: ContentBlock[] = [];
@@ -57,6 +149,8 @@ function parseMarkdownToBlocks(markdown: string): ContentBlock[] {
   let currentFaqQ = "";
   let currentFaqA = "";
   let skipToc = false;
+  let inRecommendation = false;
+  let recommendationLinks: string[] = [];
 
   function flushHtml() {
     if (htmlBuffer.trim()) {
@@ -79,14 +173,59 @@ function parseMarkdownToBlocks(markdown: string): ContentBlock[] {
     inFaq = false;
   }
 
+  function flushRecommendation() {
+    if (recommendationLinks.length > 0) {
+      let html = '<div class="recommendation-links"><h2>Empfehlung</h2><ul>';
+      recommendationLinks.forEach(link => {
+        html += `<li>${convertInlineMarkdown(link)}</li>`;
+      });
+      html += '</ul></div>';
+      htmlBuffer += html;
+      recommendationLinks = [];
+    }
+    inRecommendation = false;
+  }
+
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
+
+    // Skip HTML comments (jsonld etc)
+    if (line.trim().startsWith('<!--')) {
+      // Skip until end of comment
+      if (!line.includes('-->')) {
+        while (i + 1 < lines.length && !lines[i + 1].includes('-->')) { i++; }
+        i++; // skip the closing line
+      }
+      continue;
+    }
 
     // Skip TOC sections
     if (/^##?\s*Inhaltsverzeichnis/i.test(line)) { skipToc = true; continue; }
     if (skipToc) {
       if (/^##?\s/.test(line) && !/Inhaltsverzeichnis/i.test(line)) { skipToc = false; }
       else continue;
+    }
+
+    // Recommendation section detection
+    if (/^##\s*Empfehlung/i.test(line)) {
+      if (inFaq) flushFaq();
+      inRecommendation = true;
+      continue;
+    }
+
+    if (inRecommendation) {
+      if (/^##\s/.test(line) && !/Empfehlung/i.test(line)) {
+        flushRecommendation();
+        // fall through to process this line
+      } else if (/^[-*]\s/.test(line)) {
+        recommendationLinks.push(line.replace(/^[-*]\s/, ''));
+        continue;
+      } else if (line.trim() === '') {
+        continue;
+      } else {
+        recommendationLinks.push(line.trim());
+        continue;
+      }
     }
 
     // FAQ detection
@@ -114,22 +253,22 @@ function parseMarkdownToBlocks(markdown: string): ContentBlock[] {
 
     // YouTube embed
     const ytMatch = line.match(/(?:https?:\/\/)?(?:www\.)?(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]+)/);
-    if (ytMatch) {
+    if (ytMatch && !line.startsWith('[') && !line.startsWith('!')) {
       flushHtml();
       blocks.push({ type: "youtube", videoId: ytMatch[1], title: "Video" });
       continue;
     }
 
-    // Image
-    const imgMatch = line.match(/!\[([^\]]*)\]\(([^)]+)\)/);
+    // Image (standalone on its own line)
+    const imgMatch = line.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
     if (imgMatch) {
       flushHtml();
       blocks.push({ type: "image", src: imgMatch[2], alt: imgMatch[1], isFirst: blocks.filter(b => b.type === "image").length === 0 });
       continue;
     }
 
-    // Profi-Tipp blockquote
-    if (line.startsWith("> **Profi-Tipp") || line.startsWith("> **💡 Profi-Tipp")) {
+    // Profi-Tipp blockquote (special styled)
+    if (/^>\s*\*\*(?:💡\s*)?Profi-Tipp/i.test(line)) {
       flushHtml();
       let tippText = line.replace(/^>\s*\*\*[^*]+\*\*:?\s*/, "");
       while (i + 1 < lines.length && lines[i + 1].startsWith(">")) {
@@ -153,6 +292,44 @@ function parseMarkdownToBlocks(markdown: string): ContentBlock[] {
       continue;
     }
 
+    // Blockquote block (group consecutive > lines)
+    if (line.startsWith(">")) {
+      const blockquoteLines: string[] = [line];
+      while (i + 1 < lines.length && (lines[i + 1].startsWith(">") || lines[i + 1].trim() === '')) {
+        i++;
+        if (lines[i].trim() === '' && (i + 1 >= lines.length || !lines[i + 1].startsWith(">"))) break;
+        if (lines[i].startsWith(">")) blockquoteLines.push(lines[i]);
+      }
+      htmlBuffer += parseTldrBlock(blockquoteLines) + '\n';
+      continue;
+    }
+
+    // Horizontal rule (*** or --- or ___)
+    if (/^(\*{3,}|-{3,}|_{3,})$/.test(line.trim())) {
+      htmlBuffer += `<hr />\n`;
+      continue;
+    }
+
+    // Table block (group consecutive | lines)
+    if (line.trim().startsWith('|') || (line.includes('|') && /^\s*\|/.test(line))) {
+      const tableLines: string[] = [line];
+      while (i + 1 < lines.length && (lines[i + 1].trim().startsWith('|') || /^\|?[\s-:|]+\|$/.test(lines[i + 1].trim()))) {
+        i++;
+        tableLines.push(lines[i]);
+      }
+      htmlBuffer += parseTableBlock(tableLines) + '\n';
+      continue;
+    }
+
+    // H1 heading (strip first H1 as it's used in the page title, render subsequent ones)
+    if (line.startsWith("# ") && !line.startsWith("## ")) {
+      // Skip the first H1 (it's the article title shown in the header)
+      if (blocks.length === 0 && !htmlBuffer.trim()) continue;
+      const text = line.replace(/^# /, "").replace(/\*\*/g, "");
+      htmlBuffer += `<h1>${convertInlineMarkdown(text)}</h1>\n`;
+      continue;
+    }
+
     // H2 heading → add ID for TOC
     if (line.startsWith("## ")) {
       if (inFaq) flushFaq();
@@ -170,57 +347,55 @@ function parseMarkdownToBlocks(markdown: string): ContentBlock[] {
       continue;
     }
 
-    // Unordered list
+    // Unordered list (group consecutive - or * items)
     if (/^[-*]\s/.test(line)) {
-      const listItem = line.replace(/^[-*]\s/, "");
-      htmlBuffer += `<ul><li>${convertInlineMarkdown(listItem)}</li></ul>\n`;
-      continue;
-    }
-
-    // Ordered list
-    if (/^\d+\.\s/.test(line)) {
-      const listItem = line.replace(/^\d+\.\s/, "");
-      htmlBuffer += `<ol><li>${convertInlineMarkdown(listItem)}</li></ol>\n`;
-      continue;
-    }
-
-    // Blockquote (generic)
-    if (line.startsWith("> ") && !line.startsWith("> **Profi") && !line.startsWith("> **Wichtige")) {
-      htmlBuffer += `<blockquote>${convertInlineMarkdown(line.replace(/^>\s*/, ""))}</blockquote>\n`;
-      continue;
-    }
-
-    // Horizontal rule
-    if (/^---+$/.test(line.trim())) {
-      htmlBuffer += `<hr />\n`;
-      continue;
-    }
-
-    // Paragraph
-    if (line.trim()) {
-      htmlBuffer += `<p>${convertInlineMarkdown(line)}</p>\n`;
-      paragraphCount++;
-
-      // Insert CTA after 3rd paragraph
-      if (paragraphCount === 3 && !ctaInserted) {
-        flushHtml();
-        blocks.push({ type: "cta_placeholder" });
-        ctaInserted = true;
+      const listItems: string[] = [line.replace(/^[-*]\s/, '')];
+      while (i + 1 < lines.length && /^[-*]\s/.test(lines[i + 1])) {
+        i++;
+        listItems.push(lines[i].replace(/^[-*]\s/, ''));
       }
+      htmlBuffer += '<ul>';
+      listItems.forEach(item => {
+        htmlBuffer += `<li>${convertInlineMarkdown(item)}</li>`;
+      });
+      htmlBuffer += '</ul>\n';
+      continue;
+    }
+
+    // Ordered list (group consecutive numbered items)
+    if (/^\d+\.\s/.test(line)) {
+      const listItems: string[] = [line.replace(/^\d+\.\s/, '')];
+      while (i + 1 < lines.length && /^\d+\.\s/.test(lines[i + 1])) {
+        i++;
+        listItems.push(lines[i].replace(/^\d+\.\s/, ''));
+      }
+      htmlBuffer += '<ol>';
+      listItems.forEach(item => {
+        htmlBuffer += `<li>${convertInlineMarkdown(item)}</li>`;
+      });
+      htmlBuffer += '</ol>\n';
+      continue;
+    }
+
+    // Empty line – skip
+    if (!line.trim()) continue;
+
+    // Paragraph (default)
+    htmlBuffer += `<p>${convertInlineMarkdown(line)}</p>\n`;
+    paragraphCount++;
+
+    // Insert CTA after 3rd paragraph
+    if (paragraphCount === 3 && !ctaInserted) {
+      flushHtml();
+      blocks.push({ type: "cta_placeholder" });
+      ctaInserted = true;
     }
   }
 
   if (inFaq) flushFaq();
+  if (inRecommendation) flushRecommendation();
   flushHtml();
   return blocks;
-}
-
-function convertInlineMarkdown(text: string): string {
-  return text
-    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
-    .replace(/\*([^*]+)\*/g, "<em>$1</em>")
-    .replace(/`([^`]+)`/g, "<code>$1</code>")
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" class="text-link">$1</a>');
 }
 
 // ── ReadingProgressBar ──────────────────────────────────────────────────────

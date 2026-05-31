@@ -90,13 +90,6 @@ export function registerBlogApiRoutes(app: { use: Function }) {
       const db = await getDb();
       if (!db) { res.status(503).json({ error: "Database unavailable" }); return; }
 
-      // Build slug
-      let slug = body.slug ? toSlug(body.slug) : toSlug(body.title);
-      const existing = await db.select({ slug: blogPosts.slug }).from(blogPosts).where(eq(blogPosts.slug, slug)).limit(1);
-      if (existing.length > 0) {
-        slug = `${slug}-${Date.now()}`;
-      }
-
       // Content: prefer markdown, fall back to HTML
       const content = body.content_markdown?.trim() || stripHtml(body.content_html ?? "") || "";
       if (!content) {
@@ -120,6 +113,45 @@ export function registerBlogApiRoutes(app: { use: Function }) {
       }
       if (body.faqJsonLd) {
         finalContent += `\n\n<!-- jsonld:faq:${JSON.stringify(body.faqJsonLd)} -->`;
+      }
+
+      // Build slug
+      let slug = body.slug ? toSlug(body.slug) : toSlug(body.title);
+      
+      // Duplicate prevention: check if a post with same title already exists
+      const existingByTitle = await db.select({ id: blogPosts.id, slug: blogPosts.slug })
+        .from(blogPosts)
+        .where(eq(blogPosts.title, body.title.trim()))
+        .limit(1);
+      
+      if (existingByTitle.length > 0) {
+        // Update existing post instead of creating duplicate
+        const existingSlug = existingByTitle[0].slug;
+        const updateData: Partial<typeof blogPosts.$inferInsert> = {
+          content: finalContent,
+          excerpt,
+          imageUrl: body.heroImageUrl ?? null,
+          tags,
+          readingTime: estimateReadingTime(content),
+        };
+        await db.update(blogPosts).set(updateData).where(eq(blogPosts.slug, existingSlug));
+        
+        res.status(200).json({
+          success: true,
+          id: existingByTitle[0].id,
+          slug: existingSlug,
+          url: `/blog/${existingSlug}`,
+          publicUrl: `https://www.vogtbestattung.de/blog/${existingSlug}`,
+          message: `Post "${body.title}" updated (duplicate prevented)`,
+          updated: true,
+        });
+        return;
+      }
+      
+      // Check slug collision (different title but same slug)
+      const existingBySlug = await db.select({ slug: blogPosts.slug }).from(blogPosts).where(eq(blogPosts.slug, slug)).limit(1);
+      if (existingBySlug.length > 0) {
+        slug = `${slug}-${Date.now()}`;
       }
 
       const readingTime = estimateReadingTime(content);

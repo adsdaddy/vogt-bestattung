@@ -850,3 +850,239 @@ img.img-load.img-loaded {
     opacity: 1;
   }
 }
+
+/* ============================================================
+   PROSE-VOGT — Blog Article Content Typography
+   Styles for rendered markdown content in blog articles.
+   ============================================================ */
+
+.prose-vogt {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #4A4540;
+}
+
+.prose-vogt h1 {
+  font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.875rem, 1rem + 3vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #0D1B2A;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.prose-vogt h2 {
+  font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.5rem, 1rem + 2vw, 2rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: #0D1B2A;
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(221, 170, 42, 0.15);
+}
+
+.prose-vogt h3 {
+  font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.25rem, 0.9rem + 1.5vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: #0D1B2A;
+  margin-top: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.prose-vogt p {
+  margin-bottom: 1.25rem;
+}
+
+.prose-vogt ul {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 1.25rem;
+}
+
+.prose-vogt ul li {
+  position: relative;
+  padding-left: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.prose-vogt ul li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #DDAA2A;
+}
+
+.prose-vogt ol {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 1.25rem;
+  counter-reset: ol-counter;
+}
+
+.prose-vogt ol li {
+  position: relative;
+  padding-left: 2rem;
+  margin-bottom: 0.5rem;
+  counter-increment: ol-counter;
+}
+
+.prose-vogt ol li::before {
+  content: counter(ol-counter) ".";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: 600;
+  color: #DDAA2A;
+  font-size: 0.875rem;
+}
+
+.prose-vogt blockquote {
+  border-left: 3px solid #DDAA2A;
+  padding: 1rem 1.25rem;
+  margin: 1.5rem 0;
+  background: rgba(221, 170, 42, 0.04);
+  border-radius: 0 0.75rem 0.75rem 0;
+  font-style: italic;
+  color: #4A4540;
+}
+
+.prose-vogt blockquote p {
+  margin-bottom: 0.5rem;
+}
+
+.prose-vogt blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.prose-vogt .tldr-box {
+  border-left: 4px solid #0D1B2A;
+  padding: 1.25rem 1.5rem;
+  margin: 1.5rem 0;
+  background: linear-gradient(135deg, rgba(13, 27, 42, 0.04), rgba(221, 170, 42, 0.03));
+  border-radius: 0 1rem 1rem 0;
+  font-style: normal;
+}
+
+.prose-vogt .tldr-box .tldr-label {
+  font-weight: 700;
+  color: #0D1B2A;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.prose-vogt .tldr-box ul {
+  margin-bottom: 0;
+}
+
+.prose-vogt hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(221, 170, 42, 0.4), transparent);
+  margin: 2rem 0;
+}
+
+.prose-vogt table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.875rem;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  border: 1px solid #E8E4DE;
+}
+
+.prose-vogt table thead {
+  background: linear-gradient(135deg, #0D1B2A, #1a2940);
+  color: #ffffff;
+}
+
+.prose-vogt table th {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+}
+
+.prose-vogt table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #F0EBE3;
+  color: #4A4540;
+}
+
+.prose-vogt table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.prose-vogt table tbody tr:nth-child(even) {
+  background: rgba(240, 235, 227, 0.3);
+}
+
+.prose-vogt table tbody tr:hover {
+  background: rgba(221, 170, 42, 0.05);
+}
+
+.prose-vogt a.text-link {
+  color: #DDAA2A;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color 0.2s ease;
+}
+
+.prose-vogt a.text-link:hover {
+  color: #c49820;
+}
+
+.prose-vogt strong {
+  font-weight: 600;
+  color: #2C2C2C;
+}
+
+.prose-vogt em {
+  font-style: italic;
+}
+
+.prose-vogt code {
+  background: rgba(240, 235, 227, 0.5);
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.25rem;
+  font-size: 0.875em;
+  font-family: monospace;
+}
+
+/* Recommendation links section */
+.prose-vogt .recommendation-links {
+  margin: 2rem 0;
+  padding: 1.25rem 1.5rem;
+  background: rgba(240, 235, 227, 0.5);
+  border-radius: 1rem;
+  border: 1px solid #E8E4DE;
+}
+
+.prose-vogt .recommendation-links h2 {
+  font-size: 1.25rem;
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.prose-vogt .recommendation-links ul {
+  margin-bottom: 0;
+}
