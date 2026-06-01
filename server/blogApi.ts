@@ -116,17 +116,24 @@ export function registerBlogApiRoutes(app: { use: Function }) {
       }
 
       // Build slug
-      let slug = body.slug ? toSlug(body.slug) : toSlug(body.title);
+      const slug = body.slug ? toSlug(body.slug) : toSlug(body.title);
       
-      // Duplicate prevention: check if a post with same title already exists
+      // Duplicate prevention: check by BOTH title AND slug to catch race conditions
       const existingByTitle = await db.select({ id: blogPosts.id, slug: blogPosts.slug })
         .from(blogPosts)
         .where(eq(blogPosts.title, body.title.trim()))
         .limit(1);
       
-      if (existingByTitle.length > 0) {
+      const existingBySlug = await db.select({ id: blogPosts.id, slug: blogPosts.slug })
+        .from(blogPosts)
+        .where(eq(blogPosts.slug, slug))
+        .limit(1);
+      
+      // If post exists by title OR by slug, update it instead of creating duplicate
+      const existingPost = existingByTitle[0] || existingBySlug[0];
+      
+      if (existingPost) {
         // Update existing post instead of creating duplicate
-        const existingSlug = existingByTitle[0].slug;
         const updateData: Partial<typeof blogPosts.$inferInsert> = {
           content: finalContent,
           excerpt,
@@ -134,57 +141,76 @@ export function registerBlogApiRoutes(app: { use: Function }) {
           tags,
           readingTime: estimateReadingTime(content),
         };
-        await db.update(blogPosts).set(updateData).where(eq(blogPosts.slug, existingSlug));
+        await db.update(blogPosts).set(updateData).where(eq(blogPosts.id, existingPost.id));
         
         res.status(200).json({
           success: true,
-          id: existingByTitle[0].id,
-          slug: existingSlug,
-          url: `/blog/${existingSlug}`,
-          publicUrl: `https://www.vogtbestattung.de/blog/${existingSlug}`,
+          id: existingPost.id,
+          slug: existingPost.slug,
+          url: `/blog/${existingPost.slug}`,
+          publicUrl: `https://www.vogtbestattung.de/blog/${existingPost.slug}`,
           message: `Post "${body.title}" updated (duplicate prevented)`,
           updated: true,
         });
         return;
       }
-      
-      // Check slug collision (different title but same slug)
-      const existingBySlug = await db.select({ slug: blogPosts.slug }).from(blogPosts).where(eq(blogPosts.slug, slug)).limit(1);
-      if (existingBySlug.length > 0) {
-        slug = `${slug}-${Date.now()}`;
-      }
 
       const readingTime = estimateReadingTime(content);
       const publishedAt = body.createdAt ? new Date(body.createdAt) : new Date();
 
-      const [result] = await db.insert(blogPosts).values({
-        title: body.title.trim(),
-        slug,
-        excerpt,
-        content: finalContent,
-        imageUrl: body.heroImageUrl ?? null,
-        tags,
-        author: "Vogt Bestattungen",
-        readingTime,
-        isPublished: 1,
-        publishedAt,
-      });
+      try {
+        const [result] = await db.insert(blogPosts).values({
+          title: body.title.trim(),
+          slug,
+          excerpt,
+          content: finalContent,
+          imageUrl: body.heroImageUrl ?? null,
+          tags,
+          author: "Vogt Bestattungen",
+          readingTime,
+          isPublished: 1,
+          publishedAt,
+        });
 
-      // Notify owner
-      await notifyOwner({
-        title: `📝 Neuer Blog-Post: ${body.title}`,
-        content: `Slug: ${slug}\nTags: ${tags}\nLesezeit: ${readingTime} Min.\nURL: /blog/${slug}`,
-      }).catch(() => {});
+        // Notify owner
+        await notifyOwner({
+          title: `\uD83D\uDCDD Neuer Blog-Post: ${body.title}`,
+          content: `Slug: ${slug}\nTags: ${tags}\nLesezeit: ${readingTime} Min.\nURL: /blog/${slug}`,
+        }).catch(() => {});
 
-      // Return 200 (babylovegrowth.ai expects HTTP 200)
-      res.status(200).json({
-        success: true,
-        id: (result as { insertId?: number })?.insertId,
-        slug,
-        url: `/blog/${slug}`,
-        publicUrl: `https://www.vogtbestattung.de/blog/${slug}`,
-        message: `Post "${body.title}" published successfully`,
-      });
+        // Return 200 (babylovegrowth.ai expects HTTP 200)
+        res.status(200).json({
+          success: true,
+          id: (result as { insertId?: number })?.insertId,
+          slug,
+          url: `/blog/${slug}`,
+          publicUrl: `https://www.vogtbestattung.de/blog/${slug}`,
+          message: `Post "${body.title}" published successfully`,
+        });
+      } catch (insertErr: any) {
+        // Handle race condition: if slug already exists due to concurrent insert,
+        // update the existing post instead of failing
+        if (insertErr?.code === 'ER_DUP_ENTRY' || insertErr?.message?.includes('Duplicate entry')) {
+          const updateData: Partial<typeof blogPosts.$inferInsert> = {
+            content: finalContent,
+            excerpt,
+            imageUrl: body.heroImageUrl ?? null,
+            tags,
+            readingTime,
+          };
+          await db.update(blogPosts).set(updateData).where(eq(blogPosts.slug, slug));
+          res.status(200).json({
+            success: true,
+            slug,
+            url: `/blog/${slug}`,
+            publicUrl: `https://www.vogtbestattung.de/blog/${slug}`,
+            message: `Post "${body.title}" updated (race condition resolved)`,
+            updated: true,
+          });
+        } else {
+          throw insertErr;
+        }
+      }
     } catch (err) {
       console.error("[Blog Webhook] error:", err);
       res.status(500).json({ error: "Internal server error" });

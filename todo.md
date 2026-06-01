@@ -681,3 +681,7 @@
 - [x] H3 mit Gold-Linksrand-Akzent und Cormorant Garamond Schrift
 - [x] Bold-only Zeilen als H3-Überschriften erkennen (babylovegrowth Content-Format)
 - [x] Profi-Tipp ohne Blockquote-Prefix erkennen
+
+## Blog Duplikat-Fix v2 (Juni 2026)
+- [x] Duplikat-Artikel (id=120002, slug mit Timestamp) aus DB entfernen
+- [x] Webhook-Deduplication verbessern: Slug-basierte Erkennung + Race-Condition-Schutz via DUP_ENTRY catch
