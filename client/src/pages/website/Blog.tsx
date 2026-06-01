@@ -481,7 +481,7 @@ export default function Blog() {
             <span className="text-xs" style={{ color: "rgba(255,255,255,0.5)" }}>Bewertung</span>
             <span className="text-xs font-semibold text-white ml-1">5,0</span>
             {[1,2,3,4,5].map(s => <Star key={s} size={11} style={{ fill: "#FBBC04", color: "#FBBC04" }} />)}
-            <span className="text-xs ml-1" style={{ color: "rgba(255,255,255,0.5)" }}>(33 Google-Bewertungen)</span>
+            <span className="text-xs ml-1" style={{ color: "rgba(255,255,255,0.5)" }}>(61 Google-Bewertungen)</span>
           </div>
         </div>
       </section>

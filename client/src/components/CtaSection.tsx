@@ -127,7 +127,7 @@ export default function CtaSection({
                 ))}
               </span>
               <span style={{ fontWeight: 600, color: C.navy }}>5,0</span>
-              <span style={{ borderBottom: `1px solid transparent`, transition: "border-color 0.2s" }}>33 Google-Bewertungen</span>
+              <span style={{ borderBottom: `1px solid transparent`, transition: "border-color 0.2s" }}>61 Google-Bewertungen</span>
             </span>
           </Link>
         </div>

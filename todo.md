@@ -685,3 +685,9 @@
 ## Blog Duplikat-Fix v2 (Juni 2026)
 - [x] Duplikat-Artikel (id=120002, slug mit Timestamp) aus DB entfernen
 - [x] Webhook-Deduplication verbessern: Slug-basierte Erkennung + Race-Condition-Schutz via DUP_ENTRY catch
+
+## Google-Bewertungen Update (Juni 2026)
+- [x] Alle 61 Google-Bewertungen manuell gescraped (neueste zuerst)
+- [x] Bewertungen-Seite mit allen 61 Reviews aktualisiert (mit Datum)
+- [x] Homepage-Reviews mit 8 neuesten Bewertungen aktualisiert
+- [x] Bewertungsanzahl überall von 33 auf 61 aktualisiert (Home, CTA, Blog)
