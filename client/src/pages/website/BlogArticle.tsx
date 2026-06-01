@@ -380,6 +380,34 @@ function parseMarkdownToBlocks(markdown: string): ContentBlock[] {
     // Empty line – skip
     if (!line.trim()) continue;
 
+    // Detect bold-only lines as H3 subheadings (e.g., **Bestattungsvorsorgevertrag mit Treuhandkonto**)
+    const boldOnlyMatch = line.match(/^\*\*([^*]+)\*\*\s*$/);
+    if (boldOnlyMatch) {
+      const text = boldOnlyMatch[1].trim();
+      // Only treat as H3 if it looks like a heading (not too long, not a Profi-Tipp)
+      if (text.length > 3 && text.length < 120 && !/^Profi-Tipp/i.test(text)) {
+        htmlBuffer += `<h3>${convertInlineMarkdown(text)}</h3>\n`;
+        continue;
+      }
+    }
+
+    // Detect Profi-Tipp without blockquote prefix (standalone bold label + italic text)
+    if (/^\*\*(?:💡\s*)?Profi-Tipp:?\*\*/.test(line)) {
+      let tippText = line.replace(/^\*\*[^*]+\*\*:?\s*/, "");
+      // Remove surrounding italics if present
+      tippText = tippText.replace(/^\*(.*)\*$/, '$1').replace(/^_(.*)_$/, '$1');
+      // Collect continuation lines (next non-empty lines that don't start a new block)
+      while (i + 1 < lines.length && lines[i + 1].trim() && !/^[#>|\-*\d]/.test(lines[i + 1]) && !/^\*\*/.test(lines[i + 1])) {
+        i++;
+        let cont = lines[i].trim();
+        cont = cont.replace(/^\*(.*)\*$/, '$1').replace(/^_(.*)_$/, '$1');
+        tippText += " " + cont;
+      }
+      flushHtml();
+      blocks.push({ type: "profi_tipp", text: tippText.trim() });
+      continue;
+    }
+
     // Paragraph (default)
     htmlBuffer += `<p>${convertInlineMarkdown(line)}</p>\n`;
     paragraphCount++;

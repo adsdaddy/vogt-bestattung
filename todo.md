@@ -677,3 +677,7 @@
 - [x] Duplikate aus DB entfernen
 - [x] Blog-Artikel Markdown-Parser komplett überarbeiten: Tabellen, H1/H2/H3, TLDR, Paragraphen, Bullet Points
 - [x] prose-vogt CSS-Klasse für Blog-Content-Styling hinzugefügt
+- [x] H2 Gold-Border sichtbarer gemacht (2px, 0.4 Opacity)
+- [x] H3 mit Gold-Linksrand-Akzent und Cormorant Garamond Schrift
+- [x] Bold-only Zeilen als H3-Überschriften erkennen (babylovegrowth Content-Format)
+- [x] Profi-Tipp ohne Blockquote-Prefix erkennen

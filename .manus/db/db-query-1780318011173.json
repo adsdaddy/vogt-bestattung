@@ -1,0 +1,67 @@
+{
+  "query": "SELECT SUBSTRING(content, 1, 3000) as content_start FROM blog_posts WHERE slug = 'pflegeheim-bestattungsvorsorge-tipps-fur-angehorige';",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2RFa2Pjc5FP5KeX.6449c291cfd4 --database V2n7PhE4HHx92aTiXbF8Ev --execute SELECT SUBSTRING(content, 1, 3000) as content_start FROM blog_posts WHERE slug = 'pflegeheim-bestattungsvorsorge-tipps-fur-angehorige';",
+  "rows": [
+    {
+      "content_start": "# Pflegeheim Bestattungsvorsorge: Tipps für Angehörige"
+    },
+    {
+      "content_start": "![Eine ältere Dame sitzt am Tisch und geht sorgfältig ihre Unterlagen zur Bestattungsvorsorge durch.](https://csuxjmfbwmkxiegfpljm.supabase.co/storage/v1/object/public/blog-images/organization-6784/1780196300894_Elderly-woman-reviewing-funeral-planning-documents.jpeg)"
+    },
+    {
+      "content_start": "***"
+    },
+    {
+      "content_start": "> **TL;DR:**"
+    },
+    {
+      "content_start": ">"
+    },
+    {
+      "content_start": "> - Eine rechtzeitig abgeschlossene Bestattungsvorsorge im Pflegeheim schützt Sozialleistungsansprüche effektiv durch angemessene, zweckgebundene Verträge. Ein echtes Treuhandkonto bei einer unabhängigen Gesellschaft bietet dabei den besten Insolvenzschutz und soziale Anerkennung. Frühzeitige Planung, klare Zweckbindung und sorgfältige Vertragsprüfung sind entscheidend für eine rechtssichere Vorsorge."
+    },
+    {
+      "content_start": "***"
+    },
+    {
+      "content_start": "Bestattungsvorsorge im Pflegeheim ist die gezielte finanzielle und organisatorische Planung der eigenen Beisetzung, die Angehörige entlastet und Sozialleistungsansprüche schützt. Der Fachbegriff lautet Bestattungsvorsorgevertrag, ergänzt durch Instrumente wie das Treuhandkonto oder die Sterbegeldversicherung. Wer als Pflegeheimbewohner oder Angehöriger die richtigen Pflegeheim Bestattungsvorsorge Tipps kennt, vermeidet kostspielige Fehler beim Sozialamt und gibt der Familie Sicherheit. Dieser Artikel erklärt, wie viel Vorsorge angemessen ist, welche Vorsorgeform den besten Schutz bietet und wie die Umsetzung rechtssicher gelingt."
+    },
+    {
+      "content_start": "## 1. Wie hoch sollte die Bestattungsvorsorge im Pflegeheim sein?"
+    },
+    {
+      "content_start": "![Ein Mann sitzt am Küchentisch und rechnet aus, mit welchen Kosten er für eine Beerdigung rechnen muss.](https://csuxjmfbwmkxiegfpljm.supabase.co/storage/v1/object/public/blog-images/organization-6784/1780196306245_Man-calculating-funeral-cost-estimates-at-kitchen-table.jpeg)"
+    },
+    {
+      "content_start": "Die richtige Höhe der Bestattungsvorsorge entscheidet darüber, ob das Sozialamt das angesparte Kapital als Schonvermögen anerkennt oder als frei verfügbares Vermögen anrechnet. Zu wenig Vorsorge deckt die tatsächlichen Kosten nicht ab. Zu viel Vorsorge riskiert eine teilweise Ablehnung durch die Behörde."
+    },
+    {
+      "content_start": "Als Orientierung gelten durchschnittliche Bestattungskosten von etwa 4.000 bis 8.000 Euro, je nach Region und Bestattungsart. Das [OVG NRW](https://www.sozialrechtsiegen.de/angemessenheit-einer-bestattungsvorsorge/) hat in einem Urteil einen Vorsorgevertrag über 12.418,72 Euro nur bis zu einem Betrag von 7.500 Euro als angemessen anerkannt. Die Richtwert-Formel des Gerichts lautet: etwa das 1,5-fache der durchschnittlichen örtlichen Bestattungskosten."
+    },
+    {
+      "content_start": "Typische Kostenbereiche nach Bestattungsart:"
+    },
+    {
+      "content_start": "- **Feuerbestattung:** ca. 3.500 bis 5.500 Euro"
+    },
+    {
+      "content_start": "- **Erdbestattung:** ca. 5.000 bis 8.000 Euro"
+    },
+    {
+      "content_start": "- **[Baumbestattung](https://vogtbestattung.de/bestattungsarten/baumbestattung):** ca. 2.500 bis 5.000 Euro"
+    },
+    {
+      "content_start": "- **Seebestattung:** ca. 2.000 bis 4.500 Euro"
+    },
+    {
+      "content_start": "- **Anonyme Bestattung:** ca. 1.500 bis 3.000 Euro"
+    },
+    {
+      "content_start": "**Profi-Tipp:** *Fragen Sie beim Pflegeheim oder beim örtlichen Bestatter konkret nach einer Kostenschätzung für Ihre Region. Vogt Bestattungen erst"
+    }
+  ],
+  "messages": [],
+  "stdout": "content_start\n# Pflegeheim Bestattungsvorsorge: Tipps für Angehörige\n\n![Eine ältere Dame sitzt am Tisch und geht sorgfältig ihre Unterlagen zur Bestattungsvorsorge durch.](https://csuxjmfbwmkxiegfpljm.supabase.co/storage/v1/object/public/blog-images/organization-6784/1780196300894_Elderly-woman-reviewing-funeral-planning-documents.jpeg)\n\n***\n\n> **TL;DR:**\n>\n> - Eine rechtzeitig abgeschlossene Bestattungsvorsorge im Pflegeheim schützt Sozialleistungsansprüche effektiv durch angemessene, zweckgebundene Verträge. Ein echtes Treuhandkonto bei einer unabhängigen Gesellschaft bietet dabei den besten Insolvenzschutz und soziale Anerkennung. Frühzeitige Planung, klare Zweckbindung und sorgfältige Vertragsprüfung sind entscheidend für eine rechtssichere Vorsorge.\n\n***\n\nBestattungsvorsorge im Pflegeheim ist die gezielte finanzielle und organisatorische Planung der eigenen Beisetzung, die Angehörige entlastet und Sozialleistungsansprüche schützt. Der Fachbegriff lautet Bestattungsvorsorgevertrag, ergänzt durch Instrumente wie das Treuhandkonto oder die Sterbegeldversicherung. Wer als Pflegeheimbewohner oder Angehöriger die richtigen Pflegeheim Bestattungsvorsorge Tipps kennt, vermeidet kostspielige Fehler beim Sozialamt und gibt der Familie Sicherheit. Dieser Artikel erklärt, wie viel Vorsorge angemessen ist, welche Vorsorgeform den besten Schutz bietet und wie die Umsetzung rechtssicher gelingt.\n\n## 1. Wie hoch sollte die Bestattungsvorsorge im Pflegeheim sein?\n\n![Ein Mann sitzt am Küchentisch und rechnet aus, mit welchen Kosten er für eine Beerdigung rechnen muss.](https://csuxjmfbwmkxiegfpljm.supabase.co/storage/v1/object/public/blog-images/organization-6784/1780196306245_Man-calculating-funeral-cost-estimates-at-kitchen-table.jpeg)\n\nDie richtige Höhe der Bestattungsvorsorge entscheidet darüber, ob das Sozialamt das angesparte Kapital als Schonvermögen anerkennt oder als frei verfügbares Vermögen anrechnet. Zu wenig Vorsorge deckt die tatsächlichen Kosten nicht ab. Zu viel Vorsorge riskiert eine teilweise Ablehnung durch die Behörde.\n\nAls Orientierung gelten durchschnittliche Bestattungskosten von etwa 4.000 bis 8.000 Euro, je nach Region und Bestattungsart. Das [OVG NRW](https://www.sozialrechtsiegen.de/angemessenheit-einer-bestattungsvorsorge/) hat in einem Urteil einen Vorsorgevertrag über 12.418,72 Euro nur bis zu einem Betrag von 7.500 Euro als angemessen anerkannt. Die Richtwert-Formel des Gerichts lautet: etwa das 1,5-fache der durchschnittlichen örtlichen Bestattungskosten.\n\nTypische Kostenbereiche nach Bestattungsart:\n\n- **Feuerbestattung:** ca. 3.500 bis 5.500 Euro\n- **Erdbestattung:** ca. 5.000 bis 8.000 Euro\n- **[Baumbestattung](https://vogtbestattung.de/bestattungsarten/baumbestattung):** ca. 2.500 bis 5.000 Euro\n- **Seebestattung:** ca. 2.000 bis 4.500 Euro\n- **Anonyme Bestattung:** ca. 1.500 bis 3.000 Euro\n\n**Profi-Tipp:** *Fragen Sie beim Pflegeheim oder beim örtlichen Bestatter konkret nach einer Kostenschätzung für Ihre Region. Vogt Bestattungen erst\n",
+  "stderr": "",
+  "execution_time_ms": 1604
+}

@@ -1,0 +1,19 @@
+{
+  "query": "SELECT SUBSTRING(content, LOCATE('**Bestattungsvorsorgevertrag mit Treuhandkonto', content) - 5, 80) as bold_heading FROM blog_posts WHERE slug = 'pflegeheim-bestattungsvorsorge-tipps-fur-angehorige';",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2RFa2Pjc5FP5KeX.6449c291cfd4 --database V2n7PhE4HHx92aTiXbF8Ev --execute SELECT SUBSTRING(content, LOCATE('**Bestattungsvorsorgevertrag mit Treuhandkonto', content) - 5, 80) as bold_heading FROM blog_posts WHERE slug = 'pflegeheim-bestattungsvorsorge-tipps-fur-angehorige';",
+  "rows": [
+    {
+      "bold_heading": "nd."
+    },
+    {
+      "bold_heading": "**Bestattungsvorsorgevertrag mit Treuhandkonto**"
+    },
+    {
+      "bold_heading": "Ein [echtes Treuhandkonto"
+    }
+  ],
+  "messages": [],
+  "stdout": "bold_heading\nnd.\n\n**Bestattungsvorsorgevertrag mit Treuhandkonto**\n\nEin [echtes Treuhandkonto\n",
+  "stderr": "",
+  "execution_time_ms": 1514
+}
