@@ -44,7 +44,7 @@ const steps = [
   { num: "03", title: "Gemeinsame Planung", desc: "In einem persönlichen Gespräch planen wir gemeinsam den Abschied, nach Ihren Wünschen, Ihrer Kultur und Ihrem Budget.", Icon: MessageCircle },
   { num: "04", title: "Behörden & Formalitäten", desc: "Wir kümmern uns um alle Formalitäten: Sterbeurkunde, Benachrichtigung von Behörden, Krankenversicherung und mehr.", Icon: ClipboardList },
   { num: "05", title: "Trauerfeier gestalten", desc: "Ob kirchlich, weltlich oder ganz individuell, gemeinsam gestalten wir einen Abschied, der so einzigartig ist wie der Mensch selbst.", Icon: Feather },
-  { num: "06", title: "Nachsorge & Begleitung", desc: "Auch nach der Bestattung sind wir für Sie da, mit Trauerbegleitung, Beratung und einem offenen Ohr.", Icon: Heart },
+  { num: "06", title: "Nachsorge & Begleitung", desc: "Auch nach der Bestattung sind wir für Sie da, mit Trauerbegleitung, Beratung und einem offenen Ohr.", Icon: ({ size, style }: { size?: number; style?: React.CSSProperties }) => <img src={ASSETS.herzGoldIcon} alt="" width={size || 18} height={size || 18} style={{ ...style, objectFit: "contain" }} /> },
 ];
 
 const checklist = [
@@ -164,7 +164,7 @@ export default function ImTrauerfall() {
                 "Warten auf Rückfragen",
               ].map((item) => (
                 <div key={item} className="flex items-center gap-3 p-3 rounded-lg" style={{ background: "rgba(255,255,255,0.07)" }}>
-                  <span style={{ color: C.gold, fontSize: "1rem" }}>♥</span>
+                  <img src={ASSETS.herzGoldIcon} alt="" width={16} height={16} className="w-4 h-4 object-contain flex-shrink-0" aria-hidden="true" />
                   <span className="text-sm" style={{ color: "rgba(255,255,255,0.85)" }}>{item}</span>
                 </div>
               ))}
@@ -187,7 +187,7 @@ export default function ImTrauerfall() {
                 "Die Bestattung soll spätestens 6 - 10 Werktage nach Todeseintritt erfolgt sein (Genehmigungen für Verlängerung möglich).",
               ].map((item, i) => (
                 <div key={i} className="flex items-start gap-3">
-                  <span style={{ color: C.gold, marginTop: "2px", flexShrink: 0 }}>♥</span>
+                  <img src={ASSETS.herzGoldIcon} alt="" width={14} height={14} className="w-3.5 h-3.5 object-contain flex-shrink-0 mt-0.5" aria-hidden="true" />
                   <p className="text-sm leading-relaxed" style={{ color: C.anthracite }}>{item}</p>
                 </div>
               ))}
@@ -250,7 +250,7 @@ export default function ImTrauerfall() {
                   <ul className="space-y-3">
                     {group.items.map((item, ii) => (
                       <li key={ii} className="flex items-start gap-2">
-                        <span style={{ color: C.gold, marginTop: "3px", flexShrink: 0, fontSize: "0.65rem" }}>♥</span>
+                        <img src={ASSETS.herzGoldIcon} alt="" width={12} height={12} className="w-3 h-3 object-contain flex-shrink-0 mt-0.5" aria-hidden="true" />
                         <span className="text-sm leading-relaxed" style={{ color: C.anthracite }}>{item}</span>
                       </li>
                     ))}

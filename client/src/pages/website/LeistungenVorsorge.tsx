@@ -144,7 +144,7 @@ export default function LeistungenVorsorge() {
                   "Sterbegeldversicherung als Alternative",
                 ].map((item, i) => (
                   <div key={i} style={{ paddingBottom: "0.75rem", borderBottom: `1px solid rgba(0,0,0,0.06)`, display: "flex", gap: "0.75rem" }}>
-                    <span style={{ color: C.gold, fontWeight: "bold", flexShrink: 0 }}>♥</span>
+                    <img src={ASSETS.herzGoldIcon} alt="" width={14} height={14} style={{ flexShrink: 0, marginTop: "3px", width: "14px", height: "14px", objectFit: "contain" }} aria-hidden="true" />
                     <span style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: C.stone, lineHeight: 1.6 }}>
                       {item}
                     </span>

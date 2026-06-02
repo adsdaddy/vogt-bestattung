@@ -53,7 +53,7 @@ const vorteile = [
     desc: "Sie legen heute fest, wie Ihre Bestattung aussehen soll, nach Ihren persönlichen Wünschen, ohne Kompromisse.",
   },
   {
-    Icon: Heart,
+    Icon: ({ size, style }: { size?: number; style?: React.CSSProperties }) => <img src={ASSETS.herzGoldIcon} alt="" width={size || 28} height={size || 28} style={{ ...style, objectFit: "contain" }} />,
     title: "Entlastung für Angehörige",
     desc: "In einer emotional schweren Zeit müssen Ihre Liebsten keine schwierigen Entscheidungen unter Zeitdruck treffen.",
   },

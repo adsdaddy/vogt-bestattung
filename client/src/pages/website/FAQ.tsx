@@ -79,7 +79,7 @@ const categories = [
   },
   {
     title: "Trauerbegleitung",
-    Icon: Heart,
+    Icon: ({ size, style }: { size?: number; style?: React.CSSProperties }) => <img src={ASSETS.herzGoldIcon} alt="" width={size || 32} height={size || 32} style={{ ...style, objectFit: "contain" }} />,
     linkHref: "/trauerbegleitung",
     linkLabel: "Mehr erfahren: Trauerbegleitung →",
     faqs: [

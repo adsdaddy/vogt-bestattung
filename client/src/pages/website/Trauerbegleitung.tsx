@@ -29,7 +29,7 @@ export default function Trauerbegleitung() {
           position: "relative",
           overflow: "hidden",
           minHeight: "clamp(30vh, 40vh, 47vh)",
-          backgroundImage: `url(${ASSETS.leistungenTrauerfeier})`,
+          backgroundImage: `url(${ASSETS.leistungenTrauerbegleitung})`,
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}

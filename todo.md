@@ -691,3 +691,11 @@
 - [x] Bewertungen-Seite mit allen 61 Reviews aktualisiert (mit Datum)
 - [x] Homepage-Reviews mit 8 neuesten Bewertungen aktualisiert
 - [x] Bewertungsanzahl überall von 33 auf 61 aktualisiert (Home, CTA, Blog)
+
+## Herz-Icon Austausch (Juni 2026)
+- [x] Alle kleinen Herzchen-Icons durch das goldene Herz-Logo ersetzen
+- [x] Herz-Bullet-Points durch das goldene Herz-Logo ersetzen
+
+## Bilder-Tausch Trauerfeier/Trauerbegleitung (Juni 2026)
+- [x] Stuhlkreis-Bild von Trauerfeier-Kachel zur Trauerbegleitung-Kachel verschieben
+- [x] Neues Kerzen-Bild als Titelbild für Trauerfeier-Kachel einsetzen

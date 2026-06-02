@@ -178,9 +178,7 @@ export default function CookieBanner() {
               {/* Left: icon + text */}
               <div className="flex items-start gap-3 flex-1">
                 {/* Gold heart ornament */}
-                <svg width="28" height="28" viewBox="0 0 28 28" fill="none" style={{ flexShrink: 0, marginTop: "1px" }}>
-                  <path d="M14 24s-10-6.5-10-13a6 6 0 0 1 10-4.47A6 6 0 0 1 24 11c0 6.5-10 13-10 13z" fill={C.gold} fillOpacity="0.18" stroke={C.gold} strokeWidth="1.5" strokeLinejoin="round"/>
-                </svg>
+                <img src="/manus-storage/vogt-herz-gold_7bdcf2df.png" alt="" width={28} height={28} style={{ flexShrink: 0, marginTop: "1px", objectFit: "contain" }} aria-hidden="true" />
                 <div>
                   <p style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 500, fontSize: "1rem", color: C.cream, margin: "0 0 0.25rem", letterSpacing: "0.01em" }}>
                     Ihre Privatsphäre liegt uns am Herzen
@@ -270,9 +268,7 @@ export default function CookieBanner() {
             <div>
               {/* Header */}
               <div className="flex items-center gap-3 mb-5">
-                <svg width="22" height="22" viewBox="0 0 28 28" fill="none">
-                  <path d="M14 24s-10-6.5-10-13a6 6 0 0 1 10-4.47A6 6 0 0 1 24 11c0 6.5-10 13-10 13z" fill={C.gold} fillOpacity="0.18" stroke={C.gold} strokeWidth="1.5" strokeLinejoin="round"/>
-                </svg>
+                <img src="/manus-storage/vogt-herz-gold_7bdcf2df.png" alt="" width={22} height={22} style={{ objectFit: "contain" }} aria-hidden="true" />
                 <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 500, fontSize: "1.25rem", color: C.cream, margin: 0, letterSpacing: "0.02em" }}>
                   Cookie-Einstellungen
                 </h2>

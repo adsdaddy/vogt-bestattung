@@ -36,6 +36,7 @@ export const ASSETS = {
   logoOfficial:  `${CDN}/logo-official_67f12291.svg`,
   logoHeart:     `${CDN}/logo-heart_d56c6feb.webp`,
   logoHeartPng:  `${CDN}/logo-heart_5903959f.png`,
+  herzGoldIcon:  `/manus-storage/vogt-herz-gold_7bdcf2df.png`,
   logoWordmark:  `${CDN}/logo-wordmark_a6cef766.webp`,
   leonieHQ:      `${CDN}/leonie-portrait-hq_c2dcb1d8.webp`,
   leonieHQ700w:  `/manus-storage/leonie-hq-700w_63a18fe3.webp`,
@@ -133,9 +134,9 @@ export const ASSETS = {
   leistungenBestattung:        `/manus-storage/hero-leonie-arbeit_6e4dcfa3.png`,
   leistungenVorsorge:          `/manus-storage/vorsorge-leistungen_3ead4a18.png`,
   leistungenUeberfuehrung:     `/manus-storage/hero-red-roses_4e97db54.png`,
-  leistungenTrauerfeier:       `/manus-storage/hero-grief-support-circle_f3b4f39c.png`,
+  leistungenTrauerfeier:       `/manus-storage/trauerfeier-kerzen_13477a36.png`,
   leistungenTrauerrede:        `/manus-storage/hero-memorial-ribbon_20f204e7.png`,
-  leistungenTrauerbegleitung:  `/manus-storage/hero-comfort-tiger_01da9176.png`,
+  leistungenTrauerbegleitung:  `/manus-storage/hero-grief-support-circle_f3b4f39c.png`,
 
   // ── Bestattungsarten hero images (new) ───────────────────────────────────────
   bestattungErdHero:           `/manus-storage/hero-erdbestattung_4e8a5b67.png`,
