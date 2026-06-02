@@ -453,6 +453,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 ["Einäscherung", "/bestattungsarten/einaescherung"],
                 ["Seebestattung", "/bestattungsarten/seebestattung"],
                 ["Anonyme Bestattung", "/bestattungsarten/anonyme-bestattung"],
+                ["Oase der Ewigkeit", "/oase-der-ewigkeit"],
               ].map(([label, href]) => (
                 <li key={href}>
                   <Link href={href}>

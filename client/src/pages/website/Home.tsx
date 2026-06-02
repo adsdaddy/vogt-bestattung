@@ -643,7 +643,7 @@ export default function Home() {
               <div
                 ref={useReveal()}
                 className="group cursor-pointer relative overflow-hidden h-full"
-                style={{ borderRadius: "1.25rem", minHeight: "480px" }}
+                style={{ borderRadius: "1.5rem", minHeight: "580px" }}
               >
                 <LazyImg
                   src="https://d2xsxph8kpxj0f.cloudfront.net/310519663451841155/V2n7PhE4HHx92aTiXbF8Ev/trauerfall-kachel-lilie-VAwNq4gUC4mzmoyc2EcnUF.webp"
@@ -693,7 +693,7 @@ export default function Home() {
               <div
                 ref={useReveal(100)}
                 className="group cursor-pointer relative overflow-hidden h-full"
-                style={{ borderRadius: "1.25rem", minHeight: "480px" }}
+                style={{ borderRadius: "1.5rem", minHeight: "580px" }}
               >
                 <LazyImg
                   src="https://d2xsxph8kpxj0f.cloudfront.net/310519663451841155/V2n7PhE4HHx92aTiXbF8Ev/vorsorge-kachel-kerze-9MmE3gwTTsTrrxHZ53m4dj.webp"
