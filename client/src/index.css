@@ -1088,3 +1088,8 @@ img.img-load.img-loaded {
 .prose-vogt .recommendation-links ul {
   margin-bottom: 0;
 }
+
+/* Portrait cards (Trauerfall/Vorsorge) */
+.card-portrait {
+  aspect-ratio: 3 / 4;
+}

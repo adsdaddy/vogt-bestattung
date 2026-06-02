@@ -706,3 +706,8 @@
 - [x] Homepage-Section "Unsere Leistungen, Jeder Abschied ist einzigartig" durch Trauerfall/Vorsorge-Kacheln ersetzen
 - [x] Footer-Link "Alle Bestattungsarten →" über den einzelnen Bestattungsarten eingefügt
 - [x] Route in App.tsx war bereits registriert
+
+## Trauerfall/Vorsorge Kacheln Portrait-Format (Juni 2026)
+- [x] Kacheln in Hochkant-Format (aspect-ratio 3:4) umstellen
+- [x] Abgerundete Ecken (rounded-2xl / 16px) sichtbar machen
+- [x] Bug-Fix: useReveal() Hook überschrieb inline style.cssText → CSS-Klasse .card-portrait verwendet
