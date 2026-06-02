@@ -107,7 +107,7 @@ export default function OaseDerEwigkeit() {
 
           <div ref={useReveal(150)}>
             <LazyImg
-              src={ASSETS.oaseFrauAlpen}
+              src="/manus-storage/oase-der-ewigkeit-alpen_f658a65f.jpg"
               alt="Frau verstreut Asche in den Schweizer Alpen, Oase der Ewigkeit"
               className="w-full object-cover"
               style={{
@@ -191,7 +191,7 @@ export default function OaseDerEwigkeit() {
               style={{ borderRadius: "0.75rem", overflow: "hidden", aspectRatio: "4/3" }}
             >
               <LazyImg
-                src={ASSETS.oaseFrauAlpen}
+                src="/manus-storage/oase-der-ewigkeit-alpen_f658a65f.jpg"
                 alt="Frau in den Alpen, Abschied in der Natur, Oase der Ewigkeit"
                 style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top", display: "block", transition: "transform 0.6s ease, filter 0.55s cubic-bezier(0.16,1,0.3,1), opacity 0.55s cubic-bezier(0.16,1,0.3,1)" }}
                 width={800}

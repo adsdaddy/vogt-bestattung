@@ -46,7 +46,7 @@ const services = [
     title: "Oase der Ewigkeit",
     description: "Naturbestattung in den Schweizer Bergen. Ein letzter Ruheplatz inmitten unberührter Alpenlandschaft.",
     href: "/leistungen/oase-der-ewigkeit",
-    image: ASSETS.oaseFrauAlpen,
+    image: "/manus-storage/oase-der-ewigkeit-alpen_f658a65f.jpg",
   },
 ];
 
