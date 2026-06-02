@@ -633,103 +633,106 @@ export default function Home() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════════
-          BESTATTUNGSARTEN, Editorial grid, no emojis
+          TRAUERFALL / VORSORGE CARDS
       ═══════════════════════════════════════════════════════════════════ */}
       <section className="py-12 md:py-24 px-6 md:px-10" style={{ background: C.warmWhite }}>
-        <div className="max-w-6xl mx-auto">
-          {/* Section header left-aligned, not centered */}
-          <div ref={useReveal()} className="mb-14 max-w-xl">
-            <p className="section-label mb-3">Unsere Leistungen</p>
-            <h2 className="display-heading" style={{ fontSize: "clamp(2.2rem, 4.5vw, 3.5rem)" }}>
-              Jeder Abschied ist<br /><em style={{ fontStyle: "italic", color: C.gold, fontWeight: 300 }}>einzigartig.</em>
-            </h2>
-          </div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-            {bestattungsarten.map((art, i) => {
-              const ref = useReveal(i * 60);
-              return (
-                <Link key={art.slug} href={`/bestattungsarten/${art.slug}`}>
-                  <div ref={ref} className="luxury-card cursor-pointer group h-full flex flex-col overflow-hidden">
-                    {/* Hero image with gold gradient overlay */}
-                    {art.img && (
-                      <div style={{ height: "160px", overflow: "hidden", position: "relative" }}>
-                        <LazyImg
-                          src={art.img}
-                          srcSet={art.img300 ? `${art.img300} 300w, ${art.img} 600w` : undefined}
-                          sizes="(max-width: 640px) 50vw, (max-width: 1280px) 33vw, 274px"
-                          alt={art.title}
-                          width={600}
-                          height={400}
-                          style={{ width: "100%", height: "100%", objectFit: "cover", transition: "transform 0.6s cubic-bezier(0.16,1,0.3,1)", display: "block" }}
-                          className="group-hover:scale-105"
-                        />
-                        {/* Gold gradient overlay on hover */}
-                        <div
-                          style={{
-                            position: "absolute",
-                            inset: 0,
-                            background: "linear-gradient(to top, rgba(221,170,42,0.18) 0%, transparent 60%)",
-                            opacity: 0,
-                            transition: "opacity 0.4s ease",
-                          }}
-                          className="group-hover:opacity-100"
-                        />
-                      </div>
-                    )}
-                    <div className="p-6 flex flex-col flex-1">
-                      {/* Ordinal number as design element */}
-                      <div style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "1.5rem", lineHeight: 1, color: "rgba(221,170,42,0.25)", marginBottom: "0.625rem" }}>
-                        {String(i + 1).padStart(2, "0")}
-                      </div>
-                      <h3 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 500, fontSize: "1.1875rem", color: C.navy, marginBottom: "0.625rem", lineHeight: 1.2 }}>
-                        {art.title}
-                      </h3>
-                      <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.8125rem", color: C.stone, lineHeight: 1.65, flex: 1 }}>{art.desc}</p>
-                      <div style={{ marginTop: "1.25rem", fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.625rem", letterSpacing: "0.14em", textTransform: "uppercase", color: C.gold, transition: "letter-spacing 0.3s ease" }} className="group-hover:tracking-widest">
-                        Mehr erfahren &#8594;
-                      </div>
-                    </div>
-                  </div>
-                </Link>
-              );
-            })}
-            {/* Overview card 4-image collage */}
-            <Link href="/bestattungsarten">
+        <div className="max-w-5xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-6">
+            {/* Trauerfall Card */}
+            <Link href="/im-trauerfall">
               <div
-                className="cursor-pointer flex flex-col justify-between h-full group overflow-hidden"
-                style={{ background: C.navy, border: `1px solid rgba(221,170,42,0.3)`, borderRadius: "1.25rem", minHeight: "180px", transition: "border-color 0.3s, box-shadow 0.3s, transform 0.4s cubic-bezier(0.16,1,0.3,1)", boxShadow: "0 2px 16px rgba(13,27,42,0.2)", position: "relative" }}
+                ref={useReveal()}
+                className="group cursor-pointer relative overflow-hidden h-full"
+                style={{ borderRadius: "1.25rem", minHeight: "480px" }}
               >
-                {/* 2×2 image grid */}
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gridTemplateRows: "1fr 1fr", height: "100%", minHeight: "180px", borderRadius: "1.25rem", overflow: "hidden" }}>
-                  {[
-                    { src: ASSETS.bestattungErdHero,     src300: ASSETS.bestattungErd300w },
-                    { src: ASSETS.bestattungBaumHero,    src300: ASSETS.bestattungBaum300w },
-                    { src: ASSETS.bestattungSeeHero,     src300: ASSETS.bestattungSee300w },
-                    { src: ASSETS.bestattungDiamantHero, src300: ASSETS.bestattungDiamant300w },
-                  ].map(({ src, src300 }, i) => (
-                    <div key={i} style={{ overflow: "hidden", position: "relative" }}>
-                      <img
-                        src={src300}
-                        srcSet={`${src300} 150w, ${src} 600w`}
-                        sizes="(max-width: 640px) 50vw, 150px"
-                        alt="" aria-hidden="true" loading="lazy"
-                        style={{ width: "100%", height: "100%", objectFit: "cover", transition: "transform 0.6s cubic-bezier(0.16,1,0.3,1)", display: "block" }}
-                        className="group-hover:scale-105"
-                      />
-                    </div>
-                  ))}
+                <LazyImg
+                  src="https://d2xsxph8kpxj0f.cloudfront.net/310519663451841155/V2n7PhE4HHx92aTiXbF8Ev/trauerfall-kachel-lilie-VAwNq4gUC4mzmoyc2EcnUF.webp"
+                  alt="Trauerfall – Weiße Lilie auf Stein"
+                  width={1056}
+                  height={1408}
+                  style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", transition: "transform 0.6s cubic-bezier(0.16,1,0.3,1)" }}
+                  className="group-hover:scale-105"
+                />
+                {/* Dark overlay for text readability */}
+                <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.1) 40%, rgba(0,0,0,0.3) 100%)" }} />
+                {/* Content */}
+                <div style={{ position: "relative", zIndex: 10, padding: "2.5rem 2rem", display: "flex", flexDirection: "column", height: "100%" }}>
+                  <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 500, fontSize: "clamp(2rem, 4vw, 2.5rem)", color: "#fff", marginBottom: "1rem", lineHeight: 1.2 }}>
+                    Trauerfall
+                  </h2>
+                  <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 400, fontSize: "1rem", color: "rgba(255,255,255,0.9)", lineHeight: 1.6, maxWidth: "22rem" }}>
+                    Wir sind für Sie da und unterstützen Sie bei allen einzelnen Schritten, die im Trauerfall notwendig sind.
+                  </p>
+                  <div style={{ marginTop: "auto", paddingTop: "2rem" }}>
+                    <span
+                      style={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: "0.5rem",
+                        padding: "0.75rem 1.5rem",
+                        borderRadius: "0.5rem",
+                        background: "rgba(107,122,85,0.85)",
+                        backdropFilter: "blur(4px)",
+                        color: "#fff",
+                        fontFamily: "'DM Sans', sans-serif",
+                        fontWeight: 500,
+                        fontSize: "0.9375rem",
+                        transition: "background 0.3s ease",
+                      }}
+                      className="group-hover:bg-[rgba(107,122,85,1)]"
+                    >
+                      Mehr erfahren <span style={{ fontSize: "1.1rem" }}>&#8250;</span>
+                    </span>
+                  </div>
                 </div>
-                {/* Overlay */}
-                <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(13,27,42,0.88) 0%, rgba(13,27,42,0.3) 55%, transparent 100%)", borderRadius: "1.25rem", pointerEvents: "none" }} />
-                {/* Text overlay */}
-                <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: "1.25rem 1.5rem" }}>
-                  <div style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "1.5rem", lineHeight: 1, color: "rgba(221,170,42,0.45)", marginBottom: "0.25rem" }}>09</div>
-                  <h3 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 500, fontSize: "1.1875rem", color: "#F5F5F7", marginBottom: "0.375rem" }}>
-                    Alle Bestattungsarten
-                  </h3>
-                  <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "0.625rem", letterSpacing: "0.14em", textTransform: "uppercase", color: C.gold }}>
-                    Übersicht &#8594;
+              </div>
+            </Link>
+
+            {/* Vorsorge Card */}
+            <Link href="/leistungen/vorsorge">
+              <div
+                ref={useReveal(100)}
+                className="group cursor-pointer relative overflow-hidden h-full"
+                style={{ borderRadius: "1.25rem", minHeight: "480px" }}
+              >
+                <LazyImg
+                  src="https://d2xsxph8kpxj0f.cloudfront.net/310519663451841155/V2n7PhE4HHx92aTiXbF8Ev/vorsorge-kachel-kerze-9MmE3gwTTsTrrxHZ53m4dj.webp"
+                  alt="Vorsorge – Kerze und Notizbuch"
+                  width={1056}
+                  height={1408}
+                  style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", transition: "transform 0.6s cubic-bezier(0.16,1,0.3,1)" }}
+                  className="group-hover:scale-105"
+                />
+                {/* Dark overlay for text readability */}
+                <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.1) 40%, rgba(0,0,0,0.3) 100%)" }} />
+                {/* Content */}
+                <div style={{ position: "relative", zIndex: 10, padding: "2.5rem 2rem", display: "flex", flexDirection: "column", height: "100%" }}>
+                  <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 500, fontSize: "clamp(2rem, 4vw, 2.5rem)", color: "#fff", marginBottom: "1rem", lineHeight: 1.2 }}>
+                    Vorsorge
+                  </h2>
+                  <p style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 400, fontSize: "1rem", color: "rgba(255,255,255,0.9)", lineHeight: 1.6, maxWidth: "22rem" }}>
+                    Planen Sie die Bestattung in der Zukunft nach Ihren eigenen Wünschen und Vorstellungen.
+                  </p>
+                  <div style={{ marginTop: "auto", paddingTop: "2rem" }}>
+                    <span
+                      style={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: "0.5rem",
+                        padding: "0.75rem 1.5rem",
+                        borderRadius: "0.5rem",
+                        background: "rgba(107,122,85,0.85)",
+                        backdropFilter: "blur(4px)",
+                        color: "#fff",
+                        fontFamily: "'DM Sans', sans-serif",
+                        fontWeight: 500,
+                        fontSize: "0.9375rem",
+                        transition: "background 0.3s ease",
+                      }}
+                      className="group-hover:bg-[rgba(107,122,85,1)]"
+                    >
+                      Mehr erfahren <span style={{ fontSize: "1.1rem" }}>&#8250;</span>
+                    </span>
                   </div>
                 </div>
               </div>

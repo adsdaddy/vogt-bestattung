@@ -441,11 +441,16 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <div>
             <h3 className="text-sm font-semibold tracking-wider uppercase mb-4" style={{ color: C.gold }}>Bestattungsarten</h3>
             <ul className="space-y-2">
+              <li>
+                <Link href="/bestattungsarten">
+                  <span className="text-sm font-semibold hover:text-white transition-colors cursor-pointer" style={{ color: "rgba(255,255,255,0.9)" }}>Alle Bestattungsarten →</span>
+                </Link>
+              </li>
               {[
                 ["Erdbestattung", "/bestattungsarten/erdbestattung"],
                 ["Feuerbestattung", "/bestattungsarten/feuerbestattung"],
                 ["Baumbestattung", "/bestattungsarten/baumbestattung"],
-                ["Ein\u00e4scherung", "/bestattungsarten/einaescherung"],
+                ["Einäscherung", "/bestattungsarten/einaescherung"],
                 ["Seebestattung", "/bestattungsarten/seebestattung"],
                 ["Anonyme Bestattung", "/bestattungsarten/anonyme-bestattung"],
               ].map(([label, href]) => (

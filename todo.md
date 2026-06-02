@@ -699,3 +699,10 @@
 ## Bilder-Tausch Trauerfeier/Trauerbegleitung (Juni 2026)
 - [x] Stuhlkreis-Bild von Trauerfeier-Kachel zur Trauerbegleitung-Kachel verschieben
 - [x] Neues Kerzen-Bild als Titelbild für Trauerfeier-Kachel einsetzen
+
+## Bestattungsarten-Seite & Homepage-Umbau (Juni 2026)
+- [x] Bilder generieren: Trauerfall-Kachel (weiße Lilie auf Stein, grüner Hintergrund) + Vorsorge-Kachel (Kerze im Glas, Notizbuch, Stift)
+- [x] Neue Unterseite /bestattungsarten erstellen (existierte bereits mit Bento-Grid)
+- [x] Homepage-Section "Unsere Leistungen, Jeder Abschied ist einzigartig" durch Trauerfall/Vorsorge-Kacheln ersetzen
+- [x] Footer-Link "Alle Bestattungsarten →" über den einzelnen Bestattungsarten eingefügt
+- [x] Route in App.tsx war bereits registriert
