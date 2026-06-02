@@ -229,35 +229,35 @@ const bestattungsarten = [
 // Reviews sorted chronologically: newest first (updated June 1, 2026)
 const reviews = [
   {
-    name: "Wolfgang Junker", initials: "WJ", date: "vor 2 Stunden",
+    name: "Wolfgang Junker", initials: "WJ", date: "1. Juni 2026",
     text: "Ich arbeite regelmäßig mit ihr zusammen und habe sie als eine sehr besondere Frau kennengelernt, die mit Leidenschaft und großem Herzen ihrem Beruf nachgeht. Es ist ihr ein wirkliches Anliegen, den Trauernden liebevoll zur Seite zu stehen.",
   },
   {
-    name: "Eberhard Kunzmann", initials: "EK", date: "vor einem Tag",
+    name: "Eberhard Kunzmann", initials: "EK", date: "31. Mai 2026",
     text: "Ich habe Leonie Vogt bei der Trauerfeier und Beisetzung meiner Mutter kennengelernt und war sofort begeistert von ihrer Empathie. Bei ihr ist die Beerdigung nicht antiquiert sondern bunt und auf den Verstorbenen abgestimmt.",
   },
   {
-    name: "Eli MitBaby", initials: "EM", date: "vor 2 Tagen",
+    name: "Eli MitBaby", initials: "EM", date: "30. Mai 2026",
     text: "Eine Bestatterin mit ganz viel Herz. Immer liebevoll, offen für alle Ideen und zu jeder Zeit erreichbar. Man spürt bei ihr, dass sie ihre Berufung lebt.",
   },
   {
-    name: "Mareike Schilling", initials: "MS", date: "vor 3 Tagen",
+    name: "Mareike Schilling", initials: "MS", date: "29. Mai 2026",
     text: "Leonie Vogt hat alles perfekt organisiert. Neben der tiefen Empathie und Professionalität war auch das Preis-Leistungs-Verhältnis absolut fair und transparent. Sehr zu empfehlen!",
   },
   {
-    name: "Annette Essig", initials: "AE", date: "vor 4 Tagen",
+    name: "Annette Essig", initials: "AE", date: "28. Mai 2026",
     text: "Ich habe mich in der ganzen Zeit gut aufgehoben gefühlt und die Trauerfeier sowie die Urnenbeisetzung am Grab waren sehr liebevoll gestaltet. Eine wunderbare Erinnerung.",
   },
   {
-    name: "Marion Schuster", initials: "MS", date: "vor 4 Tagen",
+    name: "Marion Schuster", initials: "MS", date: "28. Mai 2026",
     text: "Unglaublich toll. Besser kann man es nicht machen. Verständnisvoll, fürsorglich, herzlich, erklärt alles, zuverlässig. Dazu ihre tolle ruhige Art.",
   },
   {
-    name: "Sebastian Conchi", initials: "SC", date: "vor 5 Tagen",
+    name: "Sebastian Conchi", initials: "SC", date: "27. Mai 2026",
     text: "Frau Leonie Vogt hat uns in dieser schweren Zeit hervorragend beraten. Mit ihrer einfühlsamen und professionellen Art hat sie uns viel Last von den Schultern genommen.",
   },
   {
-    name: "Timo Katolla", initials: "TK", date: "vor 2 Monaten",
+    name: "Timo Katolla", initials: "TK", date: "April 2026",
     text: "Wir haben uns als Trauernde bei Vogt Bestattungen vom ersten Moment an sehr gut aufgehoben gefühlt. Das gesamte Team hat uns mit großem Respekt und Feingefühl begleitet.",
   },
 ];
