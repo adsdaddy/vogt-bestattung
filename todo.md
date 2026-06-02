@@ -711,3 +711,10 @@
 - [x] Kacheln in Hochkant-Format (aspect-ratio 3:4) umstellen
 - [x] Abgerundete Ecken (rounded-2xl / 16px) sichtbar machen
 - [x] Bug-Fix: useReveal() Hook überschrieb inline style.cssText → CSS-Klasse .card-portrait verwendet
+
+## Neue Presse-Artikel hinzufügen (Juni 2026)
+- [x] 4 PDFs auf CDN hochladen (Trott-war, Meet the Artist, Gemeindebrief, Hospiz)
+- [x] Presse-Seite um 4 neue Artikel-Sektionen erweitern (Überschrift + Absatz + PDF-Download)
+
+## Oase der Ewigkeit auf Bestattungsarten-Seite (Juni 2026)
+- [ ] Oase der Ewigkeit als Bestattungsart auf /bestattungsarten hinzufügen

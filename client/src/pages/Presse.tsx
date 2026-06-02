@@ -170,6 +170,121 @@ function PullQuote({ text }: { text: string }) {
   );
 }
 
+// -- Press Article Card --------------------------------------------------------
+function PressArticle({ title, source, date, description, pdfUrl }: {
+  title: string;
+  source: string;
+  date: string;
+  description: string;
+  pdfUrl: string;
+}) {
+  const ref = useFadeIn();
+  return (
+    <div
+      ref={ref as React.RefObject<HTMLDivElement>}
+      style={{
+        marginBottom: "3rem",
+        padding: "2rem",
+        borderRadius: "0.75rem",
+        border: `1px solid ${C.cream}`,
+        background: C.warmWhite,
+        boxShadow: "0 2px 12px rgba(0,0,0,0.04)",
+      }}
+    >
+      {/* Source + Date */}
+      <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", marginBottom: "1rem", flexWrap: "wrap" }}>
+        <span
+          style={{
+            padding: "0.2rem 0.6rem",
+            fontSize: "0.625rem",
+            fontFamily: "'DM Sans', sans-serif",
+            fontWeight: 600,
+            letterSpacing: "0.12em",
+            textTransform: "uppercase",
+            borderRadius: "2px",
+            background: "rgba(221,170,42,0.1)",
+            color: C.gold,
+            border: "1px solid rgba(221,170,42,0.25)",
+          }}
+        >
+          {source}
+        </span>
+        <span style={{ fontSize: "0.75rem", color: C.stone, fontFamily: "'DM Sans', sans-serif" }}>
+          {date}
+        </span>
+      </div>
+
+      {/* Title */}
+      <h3
+        style={{
+          fontFamily: "'Cormorant Garamond', serif",
+          fontWeight: 400,
+          fontSize: "clamp(1.375rem, 2.5vw, 1.75rem)",
+          color: C.anthracite,
+          lineHeight: 1.3,
+          marginBottom: "1rem",
+        }}
+      >
+        {title}
+      </h3>
+
+      {/* Description */}
+      <p
+        style={{
+          fontFamily: "'DM Sans', sans-serif",
+          fontWeight: 300,
+          fontSize: "0.9375rem",
+          color: C.stone,
+          lineHeight: 1.75,
+          marginBottom: "1.5rem",
+        }}
+      >
+        {description}
+      </p>
+
+      {/* Download button */}
+      <a
+        href={pdfUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        download
+        aria-label={`${title} als PDF herunterladen`}
+        style={{
+          display: "inline-flex",
+          alignItems: "center",
+          gap: "0.5rem",
+          padding: "0.625rem 1.5rem",
+          fontFamily: "'DM Sans', sans-serif",
+          fontWeight: 600,
+          fontSize: "0.6875rem",
+          letterSpacing: "0.12em",
+          textTransform: "uppercase",
+          color: C.gold,
+          border: "1px solid rgba(221,170,42,0.4)",
+          borderRadius: "2px",
+          textDecoration: "none",
+          transition: "background 0.2s, border-color 0.2s",
+        }}
+        onMouseEnter={e => {
+          (e.currentTarget as HTMLAnchorElement).style.background = "rgba(221,170,42,0.08)";
+          (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(221,170,42,0.7)";
+        }}
+        onMouseLeave={e => {
+          (e.currentTarget as HTMLAnchorElement).style.background = "transparent";
+          (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(221,170,42,0.4)";
+        }}
+      >
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </svg>
+        PDF herunterladen
+      </a>
+    </div>
+  );
+}
+
 // -- Main Page -----------------------------------------------------------------
 export default function Presse() {
   return (
@@ -728,6 +843,66 @@ export default function Presse() {
                 PDF herunterladen
               </a>
             </div>
+          </section>
+
+          {/* ═══════════════════════════════════════════════════════════════════
+              WEITERE PRESSEARTIKEL
+          ═══════════════════════════════════════════════════════════════════ */}
+          <section aria-label="Weitere Presseartikel" style={{ marginTop: "5rem" }}>
+            {/* Section header */}
+            <div style={{ display: "flex", alignItems: "center", gap: "1rem", marginBottom: "3rem" }}>
+              <div aria-hidden="true" style={{ height: "1px", flex: 1, background: `linear-gradient(to right, ${C.gold}, transparent)` }} />
+              <h2
+                style={{
+                  fontFamily: "'DM Sans', sans-serif",
+                  fontWeight: 500,
+                  fontSize: "0.6875rem",
+                  letterSpacing: "0.14em",
+                  textTransform: "uppercase",
+                  color: C.gold,
+                  whiteSpace: "nowrap",
+                }}
+              >
+                Weitere Presseartikel
+              </h2>
+              <div aria-hidden="true" style={{ height: "1px", flex: 1, background: `linear-gradient(to left, ${C.gold}, transparent)` }} />
+            </div>
+
+            {/* -- Article 1: Trott-war / Aus der Tabuzone -- */}
+            <PressArticle
+              title="Aus der Tabuzone in die Sichtbarkeit"
+              source="Trott-war Magazin"
+              date="2026"
+              description="Ein ausführliches Portrait über Leonie Vogt und ihren Weg als selbstständige Bestatterin. Das Trott-war Magazin begleitet sie bei ihrer täglichen Arbeit und spricht über individuelle Bestattungsformen, kreative Trauerfeiern, den Herzlicht-Treff und warum es ihr wichtig ist, Tod und Trauer aus der gesellschaftlichen Tabuzone zu holen."
+              pdfUrl="/manus-storage/Trott-warVogt_260310_203735_29428cef.pdf"
+            />
+
+            {/* -- Article 2: Meet the Artist -- */}
+            <PressArticle
+              title="Meet the Artist – Finissage mit Leonie Vogt"
+              source="Ortsbücherei Dettingen"
+              date="September 2023"
+              description="Neben ihrer Arbeit als Bestatterin ist Leonie Vogt auch leidenschaftliche Künstlerin. Unter dem Pseudonym ‚complice_artledoux' verarbeitet sie ihre Emotionen auf Leinwand. Die Ortsbücherei Dettingen widmete ihr eine eigene Ausstellung mit Finissage – ein Einblick in die kreative Seite einer Frau, die Gefühle in Farben übersetzt."
+              pdfUrl="/manus-storage/Pressetext_MeettheArtist_ae0d5c70.pdf"
+            />
+
+            {/* -- Article 3: Gemeindebrief Konfirmanden -- */}
+            <PressArticle
+              title="Konfirmanden entdecken den Friedhof"
+              source="Gemeindebrief Winter 2023"
+              date="Winter 2023"
+              description="Im Rahmen der Konfi-Mittwoche besuchten Konfirmanden gemeinsam mit Leonie Vogt den örtlichen Friedhof. Dabei lernten die Jugendlichen auf einfühlsame Weise, was nach dem Tod passiert, welche Bestattungsformen es gibt und warum der offene Umgang mit dem Thema Sterben wichtig ist."
+              pdfUrl="/manus-storage/Gdebrief_Winter2023_Web_c14dd328.pdf"
+            />
+
+            {/* -- Article 4: Hospiz FSJ -- */}
+            <PressArticle
+              title="Keine Berührungsängste mit dem Tod"
+              source="Bietigheimer Zeitung"
+              date="ca. 2010"
+              description="Schon mit 17 Jahren wusste Leonie Vogt (damals Schubert), dass sie Bestatterin werden möchte. Während ihres Freiwilligen Sozialen Jahres im Hospiz Bietigheim-Bissingen begleitete sie Sterbende, zündete für jeden Verstorbenen eine Kerze an und nahm an Trauerfeiern teil – der Grundstein für ihre heutige Berufung."
+              pdfUrl="/manus-storage/HospizZeitungsartikel_e48e0f8d.pdf"
+            />
           </section>
         </article>
       </main>
