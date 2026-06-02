@@ -69,6 +69,14 @@ const arten = [
     tag: "Besonders",
     span: "span-2x1",
   },
+  {
+    slug: "oase-der-ewigkeit",
+    title: "Oase der Ewigkeit",
+    desc: "Ein einzigartiger Bestattungsort in den Schweizer Alpen \u2013 die letzte Ruhest\u00e4tte inmitten atemberaubender Berglandschaft.",
+    img: ASSETS.oaseBergwiese,
+    tag: "Schweizer Alpen",
+    span: "span-2x1",
+  },
 ];
 
 /** Small helper: blur-to-sharp fade-in for bento card images */
@@ -130,7 +138,7 @@ export default function Bestattungsarten() {
         <div className="max-w-6xl mx-auto">
           <div className="bento-grid">
             {arten.map((art) => (
-              <Link key={art.slug} href={`/bestattungsarten/${art.slug}`}>
+              <Link key={art.slug} href={art.slug === "oase-der-ewigkeit" ? "/oase-der-ewigkeit" : `/bestattungsarten/${art.slug}`}>
                 <div className={`bento-card scroll-fade-up group cursor-pointer h-full ${art.span}`}>
                   {/* Image */}
                   <div className="relative overflow-hidden rounded-xl mb-5" style={{ height: "180px" }}>

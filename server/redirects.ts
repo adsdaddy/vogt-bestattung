@@ -13,8 +13,7 @@ export function registerRedirects(app: Express) {
   // Old /nachhaltigkeit → new /nachhaltigkeit (same, but ensure trailing slash handled)
   app.get("/nachhaltigkeit/", (_req, res) => res.redirect(301, "/nachhaltigkeit"));
 
-  // Old /bestattungsarten → same on new site (no redirect needed, but handle trailing slash)
-  app.get("/bestattungsarten/", (_req, res) => res.redirect(301, "/bestattungsarten"));
+  // Old /bestattungsarten trailing slash → removed (was causing redirect loop in dev)
 
   // ── Ortschaft redirects (old flat URL → new /bestatter/:ort) ────────────
 

@@ -717,4 +717,5 @@
 - [x] Presse-Seite um 4 neue Artikel-Sektionen erweitern (Überschrift + Absatz + PDF-Download)
 
 ## Oase der Ewigkeit auf Bestattungsarten-Seite (Juni 2026)
-- [ ] Oase der Ewigkeit als Bestattungsart auf /bestattungsarten hinzufügen
+- [x] Oase der Ewigkeit als Bestattungsart auf /bestattungsarten hinzufügen
+- [x] Redirect-Loop auf /bestattungsarten behoben (trailing-slash redirect entfernt)
