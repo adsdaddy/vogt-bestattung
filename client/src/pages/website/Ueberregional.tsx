@@ -135,7 +135,7 @@ export default function Ueberregional() {
               <LazyImg
                 src={ASSETS.leonieHQ}
                 alt="Leonie Vogt – Überregionale Bestatterin"
-                style={{ width: "100%", borderRadius: "1rem", objectFit: "cover", objectPosition: "center 15%", aspectRatio: "4/5", maxHeight: "560px", display: "block" }}
+                style={{ width: "100%", borderRadius: "1rem", objectFit: "cover", objectPosition: "center top", aspectRatio: "3/4", maxHeight: "700px", display: "block" }}
               />
             </div>
           </div>

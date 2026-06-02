@@ -636,8 +636,8 @@ export default function Home() {
           TRAUERFALL / VORSORGE CARDS
       ═══════════════════════════════════════════════════════════════════ */}
       <section className="py-12 md:py-24 px-6 md:px-10" style={{ background: C.warmWhite }}>
-        <div className="max-w-5xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-6">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-8">
             {/* Trauerfall Card */}
             <Link href="/im-trauerfall">
               <div
