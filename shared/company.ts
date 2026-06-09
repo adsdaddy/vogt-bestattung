@@ -136,7 +136,7 @@ export const ASSETS = {
   leistungenUeberfuehrung:     `/manus-storage/hero-red-roses_4e97db54.png`,
   leistungenTrauerfeier:       `/manus-storage/trauerfeier-kerzen_13477a36.png`,
   leistungenTrauerrede:        `/manus-storage/hero-memorial-ribbon_20f204e7.png`,
-  leistungenTrauerbegleitung:  `/manus-storage/hero-grief-support-circle_f3b4f39c.png`,
+  leistungenTrauerbegleitung:  `https://d2xsxph8kpxj0f.cloudfront.net/310519663451841155/V2n7PhE4HHx92aTiXbF8Ev/trauerbegleitung-hero-c5phMi6DzTDD2G5yw946Fv.webp`,
 
   // ── Bestattungsarten hero images (new) ───────────────────────────────────────
   bestattungErdHero:           `/manus-storage/hero-erdbestattung_4e8a5b67.png`,

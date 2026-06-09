@@ -719,3 +719,7 @@
 ## Oase der Ewigkeit auf Bestattungsarten-Seite (Juni 2026)
 - [x] Oase der Ewigkeit als Bestattungsart auf /bestattungsarten hinzufügen
 - [x] Redirect-Loop auf /bestattungsarten behoben (trailing-slash redirect entfernt)
+
+## Trauerbegleitung Hero-Bild ändern (Juni 2026)
+- [x] Neues, thematisch passendes Bild für Trauerbegleitung-Seite erstellen/finden
+- [x] Hero-Bild auf Trauerbegleitung-Seite austauschen
