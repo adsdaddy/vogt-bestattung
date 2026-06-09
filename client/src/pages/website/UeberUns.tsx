@@ -30,13 +30,6 @@ const team = [
     bio: "Andrea Tick-Waider sorgt im Hintergrund dafür, dass alle kaufmännischen und buchhalterischen Abläufe reibungslos funktionieren, damit sich das Team voll auf die Begleitung der Familien konzentrieren kann.",
   },
   {
-    name: "Valentin Steinmann",
-    role: "Bestattungsbegleitung",
-    img: "",
-    bio: "Valentin Steinmann unterstützt das Team bei der Bestattungsbegleitung und ist für die Angehörigen da.",
-  },
-
-  {
     name: "Fluxy & Poppy",
     role: "Unsere Seelentröster",
     img: ASSETS.fluxyPoppy,
