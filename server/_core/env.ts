@@ -7,4 +7,6 @@ export const ENV = {
   isProduction: process.env.NODE_ENV === "production",
   forgeApiUrl: process.env.BUILT_IN_FORGE_API_URL ?? "",
   forgeApiKey: process.env.BUILT_IN_FORGE_API_KEY ?? "",
+  ga4ApiSecret: process.env.GA4_API_SECRET ?? "",
+  ga4MeasurementId: process.env.GA4_MEASUREMENT_ID ?? "",
 };

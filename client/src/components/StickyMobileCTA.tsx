@@ -7,6 +7,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import { COMPANY } from "../../../shared/company";
+import { trackPhoneClick } from "@/hooks/useConversionTracking";
 
 const DISMISS_KEY = "vogt_sticky_cta_dismissed";
 const DISMISS_DURATION_MS = 24 * 60 * 60 * 1000; // 24 hours
@@ -72,6 +73,7 @@ export default function StickyMobileCTA() {
         {/* Phone button -- primary */}
         <a
           href={`tel:${COMPANY.phoneTel}`}
+          onClick={trackPhoneClick}
           style={{
             flex: 1,
             display: "flex",

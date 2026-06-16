@@ -13,6 +13,7 @@ import Layout, { C } from "../../components/Layout";
 import { COMPANY, ASSETS } from "../../../../shared/company";
 import { LazyImg } from "../../components/LazyImg";
 import SEO, { breadcrumbSchema } from "../../components/SEO";
+import { trackPhoneClick } from "@/hooks/useConversionTracking";
 import TestimonialSlider from "../../components/TestimonialSlider";
 
 // -- Reveal hook (inline styles, no CSS class dependency) ---------------------
@@ -282,6 +283,7 @@ export default function Bestattungsvorsorge() {
             <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
               <a
                 href={`tel:${COMPANY.phoneTel}`}
+                onClick={trackPhoneClick}
                 className="btn-gold"
               >
                 Jetzt anrufen, 24/7

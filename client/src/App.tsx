@@ -8,6 +8,7 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 import { lazy, Suspense } from "react";
 import CookieBanner from "./components/CookieBanner";
 import { useAnalyticsConsent } from "./hooks/useAnalyticsConsent";
+import { initGlobalConversionTracking } from "./hooks/useConversionTracking";
 
 // Eagerly loaded: Home is the most critical page (LCP)
 import Home from "./pages/website/Home";
@@ -122,6 +123,10 @@ function Router() {
 
 function App() {
   useAnalyticsConsent();
+  // Initialize global click listener for tel:/WhatsApp conversion tracking
+  useEffect(() => {
+    initGlobalConversionTracking();
+  }, []);
   return (
     <HelmetProvider>
       <ErrorBoundary>

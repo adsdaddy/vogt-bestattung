@@ -9,6 +9,7 @@ import Layout, { C } from "../../components/Layout";
 import { COMPANY, ASSETS } from "../../../../shared/company";
 import SEO, { breadcrumbSchema } from "../../components/SEO";
 import { trpc } from "../../lib/trpc";
+import { trackFormSubmission } from "@/hooks/useConversionTracking";
 import CtaSection from "../../components/CtaSection";
 import PageHero from "../../components/PageHero";
 
@@ -229,7 +230,7 @@ export default function Kontakt() {
   };
 
   const submitMutation = trpc.contact.submit.useMutation({
-    onSuccess: () => { setSent(true); setErrorMsg(""); },
+    onSuccess: () => { setSent(true); setErrorMsg(""); trackFormSubmission('contact'); },
     onError: (err) => { setErrorMsg(err.message || "Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut."); },
   });
 

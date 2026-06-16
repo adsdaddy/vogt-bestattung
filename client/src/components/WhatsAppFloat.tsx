@@ -1,5 +1,6 @@
 import { COMPANY } from "@shared/company";
 import { useEffect, useState } from "react";
+import { trackWhatsAppClick } from "@/hooks/useConversionTracking";
 
 export default function WhatsAppFloat() {
   const [visible, setVisible] = useState(false);
@@ -25,6 +26,7 @@ export default function WhatsAppFloat() {
       href={COMPANY.whatsapp}
       target="_blank"
       rel="noopener noreferrer"
+      onClick={trackWhatsAppClick}
       aria-label="WhatsApp schreiben"
       className="fixed bottom-24 md:bottom-8 right-5 z-50 flex items-center gap-2 group"
     >

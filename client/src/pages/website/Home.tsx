@@ -15,6 +15,7 @@ import { Lightbox } from "../../components/Lightbox";
 import { useImgLoad } from "../../hooks/useImgLoad";
 import { hasExternalMediaConsent } from "../../components/CookieBanner";
 import { LazyImg } from "../../components/LazyImg";
+import { trackPhoneClick } from "@/hooks/useConversionTracking";
 
 /* -- Reveal hook ----------------------------------------------------------- */
 function useReveal(delay = 0) {
@@ -198,6 +199,7 @@ function ScrollStickyBar() {
       </span>
       <a
         href={`tel:${COMPANY.phoneTel}`}
+        onClick={trackPhoneClick}
         className="btn-gold"
         style={{ padding: "0.625rem 1.5rem", fontSize: "0.6875rem", whiteSpace: "nowrap" }}
         aria-label="VOGT Bestattungen anrufen"
@@ -515,7 +517,7 @@ export default function Home() {
 
           {/* CTAs */}
           <div className="flex flex-col sm:flex-row gap-3 animate-hero-delay-2">
-            <a href={`tel:${COMPANY.phoneTel}`} className="btn-gold" aria-label="Jetzt kostenlos beraten lassen">
+            <a href={`tel:${COMPANY.phoneTel}`} onClick={trackPhoneClick} className="btn-gold" aria-label="Jetzt kostenlos beraten lassen">
               Jetzt kostenlos beraten lassen
             </a>
             <Link href="/im-trauerfall">
@@ -782,7 +784,7 @@ export default function Home() {
           </div>
 
           <div ref={useReveal(200)} className="mt-14 text-center">
-            <a href={`tel:${COMPANY.phoneTel}`} className="btn-gold" aria-label="Jetzt kostenlos beraten lassen">
+            <a href={`tel:${COMPANY.phoneTel}`} onClick={trackPhoneClick} className="btn-gold" aria-label="Jetzt kostenlos beraten lassen">
               Jetzt kostenlos beraten lassen
             </a>
             <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: C.stone, marginTop: "0.75rem" }}>
@@ -1069,6 +1071,7 @@ export default function Home() {
               <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
                 <a
                   href={`tel:${COMPANY.phoneTel}`}
+                  onClick={trackPhoneClick}
                   style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", fontFamily: "'DM Sans', sans-serif", fontWeight: 500, fontSize: "1rem", color: C.navy, textDecoration: "none" }}
                   aria-label={`VOGT Bestattungen anrufen: ${COMPANY.phone}`}
                 >
@@ -1256,7 +1259,7 @@ export default function Home() {
             </p>
           </div>
           <div ref={useReveal(150)} className="flex flex-col gap-4 items-start md:items-end">
-            <a href={`tel:${COMPANY.phoneTel}`} className="btn-gold" aria-label="Jetzt kostenlos beraten lassen">
+            <a href={`tel:${COMPANY.phoneTel}`} onClick={trackPhoneClick} className="btn-gold" aria-label="Jetzt kostenlos beraten lassen">
               Jetzt kostenlos beraten lassen
             </a>
             <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 300, fontSize: "0.75rem", color: "rgba(245,245,247,0.65)", textAlign: "right" }}>

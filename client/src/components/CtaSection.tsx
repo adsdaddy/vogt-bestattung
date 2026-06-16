@@ -7,6 +7,7 @@ import { Link } from "wouter";
 import { Star } from "lucide-react";
 import { ASSETS, COMPANY } from "../../../shared/company";
 import { C } from "./Layout";
+import { trackPhoneClick } from "@/hooks/useConversionTracking";
 
 interface CtaSectionProps {
   heading?: string;
@@ -62,6 +63,7 @@ export default function CtaSection({
         <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", justifyContent: "center" }}>
           <a
             href={`tel:${COMPANY.phoneTel}`}
+            onClick={trackPhoneClick}
             style={{
               display: "inline-flex",
               alignItems: "center",

@@ -723,3 +723,14 @@
 ## Trauerbegleitung Hero-Bild ändern (Juni 2026)
 - [x] Neues, thematisch passendes Bild für Trauerbegleitung-Seite erstellen/finden
 - [x] Hero-Bild auf Trauerbegleitung-Seite austauschen
+
+## GA4 + Google Ads Conversion Tracking (Juni 2026)
+- [x] Globale gtagSendEvent() Helper-Funktion einbauen (useConversionTracking.ts)
+- [x] Alle tel:-Links mit Ads_Phone_Call_Clicks Event versehen (globaler delegierter Listener)
+- [x] WhatsApp-Link mit Ads_WhatsApp_Clicks Event versehen (globaler delegierter Listener)
+- [x] Kontaktformular mit Ads_Contact_Form_Submissions Event versehen (client + server-side)
+- [x] Vorsorge-Formular mit Ads_Contact_Form_Submissions Event versehen (client-side)
+- [x] Tracking in Browser getestet und verifiziert (Events feuern korrekt)
+- [x] GA4 Measurement Protocol (server-side) für Kontaktformular eingebaut (bypassed AdBlocker)
+- [x] Deduplication: Events feuern nur 1x pro Klick (500ms Fenster)
+- [x] Vitest für GA4 Measurement Protocol (3 Tests bestanden)

@@ -5,6 +5,7 @@ import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, router } from "./_core/trpc";
 import { z } from "zod";
 import { sendFormEmail } from "./email";
+import { trackContactFormServer } from "./ga4";
 import { blogPosts } from "../drizzle/schema";
 import { desc, eq, and, like, sql } from "drizzle-orm";
 import { getDb } from "./db";
@@ -159,7 +160,7 @@ export const appRouter = router({
           input.message,
         ].join("\n");
 
-        // Fire both in parallel — don't block on either
+        // Fire all in parallel — don't block on any
         const [emailSent] = await Promise.allSettled([
           sendFormEmail({
             subject: `Neue Anfrage: ${input.subject} – ${input.name}`,
@@ -169,6 +170,12 @@ export const appRouter = router({
           notifyOwner({
             title: `Neue Kontaktanfrage: ${input.subject} – ${input.name}`,
             content,
+          }),
+          // GA4 Measurement Protocol – server-side conversion tracking
+          trackContactFormServer({
+            formType: "contact",
+            name: input.name,
+            subject: input.subject,
           }),
         ]);
 
