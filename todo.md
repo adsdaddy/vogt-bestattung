@@ -741,8 +741,8 @@
 - [x] Reproduzierbare Quellcode-Momentaufnahme erstellen (Git-Bundle, Arbeitsstand-Patch und Build-Artefakt)
 - [x] Datenbank und Blog-Inhalte vollständig exportieren (vollständiger SQL-Dump sowie 66 Beiträge als JSON, CSV und Markdown)
 - [x] Sämtliche verwendeten externen Bilder, PDFs und Medien lokal sichern (132/132 zentrale Assets und 66/66 Blogbilder; 229 Dateien mit SHA-256)
-- [x] Projektkonfiguration, Integrationen und Automatisierungen ohne Klartext-Geheimnisse dokumentieren (370 Connector-Metadaten, 2 aktiv, 29 Variablen; Secret-Scan ohne Treffer)
-- [x] Wiederherstellungsanleitung, Manifest und SHA-256-Prüfsummen erstellen; isolierter Clone, Patch, Installation, Build und 12 deterministische Tests validiert
+- [x] Projektkonfiguration, Integrationen und Automatisierungen ohne Klartext-Geheimnisse dokumentieren (370 Connector-Metadaten, 2 aktiv, 32 Variablen; Secret-Scan ohne Treffer)
+- [x] Wiederherstellungsanleitung, Manifest und SHA-256-Prüfsummen erstellen; isolierter Clone, Installation, TypeScript, Build und 17 Tests validiert
 - [ ] Backup in privatem GitHub-Repository speichern und verifizieren
 - [ ] Backup in AV Second Brain unter Ventures/Bestatter-Marketer-DE/departments/client-services/active/vogt-bestattungen/website-backup/ speichern und verifizieren
 - [ ] Abschließende Integritätsprüfung durchführen und Sicherungsorte dokumentieren
@@ -770,6 +770,6 @@
 - [x] Resend als Auftragsverarbeiter einschließlich Datenkategorien, USA-Übermittlung, SCC/DPF, Region und Speicherdauer in der Datenschutzerklärung ausweisen
 - [x] SMTP-Fallback und irreführende Formular-Erfolgsmeldung sicher überarbeiten
 - [x] Resend-API-Zugang mit einem nicht versendenden Integrationstest validieren
-- [x] Kontrollierten Doppelversand an VOGT und eine freigegebene Test-Kundenadresse prüfen (beide Testmails an `info@vogtbestattung.de` erfolgreich)
+- [x] Kontrollierten Doppelversand an VOGT und eine freigegebene Test-Kundenadresse prüfen (automatischer Test erfolgreich; zusätzlicher Praxistest vom Nutzer bestätigt)
 - [x] TypeScript, Vitest und Produktions-Build vollständig prüfen (17/17 Tests bestanden; Build erfolgreich)
-- [ ] Backup-Inventar, Konfigurationsdokumentation und Archiv auf Resend aktualisieren
+- [x] Backup-Inventar, Konfigurationsdokumentation und Archiv auf Resend aktualisieren (673 manifestierte Dateien, 229 Medien, 66 Blogbeiträge; SHA-256 und isolierte Wiederherstellung geprüft)
