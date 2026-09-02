@@ -147,8 +147,23 @@ export default function Datenschutz() {
             <p style={{ marginBottom: "1rem" }}>
               Im Rahmen der Kontaktaufnahme mit uns (z.B. per Kontaktformular oder E-Mail) werden personenbezogene Daten erhoben. Welche Daten im Falle der Nutzung eines Kontaktformulars erhoben werden, ist aus dem jeweiligen Kontaktformular ersichtlich. Diese Daten werden ausschließlich zum Zweck der Beantwortung Ihres Anliegens bzw. für die Kontaktaufnahme und die damit verbundene technische Administration gespeichert und verwendet.
             </p>
-            <p>
+            <p style={{ marginBottom: "1rem" }}>
               Rechtsgrundlage für die Verarbeitung dieser Daten ist unser berechtigtes Interesse an der Beantwortung Ihres Anliegens gemäß Art. 6 Abs. 1 lit. f DSGVO. Zielt Ihre Kontaktierung auf den Abschluss eines Vertrages ab, so ist zusätzliche Rechtsgrundlage für die Verarbeitung Art. 6 Abs. 1 lit. b DSGVO. Ihre Daten werden nach abschließender Bearbeitung Ihrer Anfrage gelöscht. Dies ist der Fall, wenn sich aus den Umständen entnehmen lässt, dass der betroffene Sachverhalt abschließend geklärt ist und sofern keine gesetzlichen Aufbewahrungspflichten entgegenstehen.
+            </p>
+
+            <h3 style={h3Style}>E-Mail-Versand über Resend</h3>
+            <p style={{ marginBottom: "1rem" }}>
+              Für den technischen Versand Ihrer Kontaktanfrage und der Eingangsbestätigung nutzen wir den E-Mail-Dienst <strong>Resend</strong> der Plus Five Five, Inc. (USA). Hierbei werden die von Ihnen im Kontaktformular angegebenen Daten – insbesondere Name, E-Mail-Adresse, optionale Telefonnummer, Betreff und Nachricht – sowie technisch erforderliche Versand- und Zustelldaten an Resend übermittelt. Die Verarbeitung dient ausschließlich der Übermittlung und Zustellung Ihrer Anfrage und erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO, soweit Ihre Anfrage der Vertragsanbahnung dient, sowie im Übrigen auf Grundlage unseres berechtigten Interesses an einer zuverlässigen Kommunikation gemäß Art. 6 Abs. 1 lit. f DSGVO.
+            </p>
+            <p style={{ marginBottom: "1rem" }}>
+              Die Versandregion ist auf die EU-Region <code>eu-west-1</code> eingestellt. Nach Angaben des Anbieters werden Nachrichteninhalte, Zustellprotokolle und Kontodaten dennoch in den USA gespeichert. Für Übermittlungen in die USA stützt sich Resend auf die EU-Standardvertragsklauseln und die Teilnahme am EU-US Data Privacy Framework. Mit Resend besteht ein Auftragsverarbeitungsvertrag gemäß Art. 28 DSGVO. Auf den regulären Tarifen werden E-Mail- und Protokolldaten nach Anbieterangaben grundsätzlich 30 Tage gespeichert; Backups bestehen bis zu sieben Tage.
+            </p>
+            <p>
+              Weitere Informationen finden Sie in der{" "}
+              <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer" style={{ color: "#DDAA2A" }}>Datenschutzerklärung von Resend</a>, im{" "}
+              <a href="https://resend.com/legal/dpa" target="_blank" rel="noopener noreferrer" style={{ color: "#DDAA2A" }}>Data Processing Addendum</a>{" "}
+              und in den{" "}
+              <a href="https://resend.com/security/gdpr" target="_blank" rel="noopener noreferrer" style={{ color: "#DDAA2A" }}>DSGVO-Informationen des Anbieters</a>.
             </p>
           </section>
 

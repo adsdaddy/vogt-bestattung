@@ -734,3 +734,42 @@
 - [x] GA4 Measurement Protocol (server-side) für Kontaktformular eingebaut (bypassed AdBlocker)
 - [x] Deduplication: Events feuern nur 1x pro Klick (500ms Fenster)
 - [x] Vitest für GA4 Measurement Protocol (3 Tests bestanden)
+
+## Vollständiges Website-Backup (August 2026)
+- [x] Backup-Zugriffe für GitHub und Google Drive prüfen (beide Upload-Ziele benötigen noch OAuth-Anmeldung)
+- [x] Vollständiges Inventar von Code, Datenbank, Blogs, Medien, Konfiguration und Automatisierungen erstellen
+- [x] Reproduzierbare Quellcode-Momentaufnahme erstellen (Git-Bundle, Arbeitsstand-Patch und Build-Artefakt)
+- [x] Datenbank und Blog-Inhalte vollständig exportieren (vollständiger SQL-Dump sowie 66 Beiträge als JSON, CSV und Markdown)
+- [x] Sämtliche verwendeten externen Bilder, PDFs und Medien lokal sichern (132/132 zentrale Assets und 66/66 Blogbilder; 229 Dateien mit SHA-256)
+- [x] Projektkonfiguration, Integrationen und Automatisierungen ohne Klartext-Geheimnisse dokumentieren (370 Connector-Metadaten, 2 aktiv, 29 Variablen; Secret-Scan ohne Treffer)
+- [x] Wiederherstellungsanleitung, Manifest und SHA-256-Prüfsummen erstellen; isolierter Clone, Patch, Installation, Build und 12 deterministische Tests validiert
+- [ ] Backup in privatem GitHub-Repository speichern und verifizieren
+- [ ] Backup in AV Second Brain unter Ventures/Bestatter-Marketer-DE/departments/client-services/active/vogt-bestattungen/website-backup/ speichern und verifizieren
+- [ ] Abschließende Integritätsprüfung durchführen und Sicherungsorte dokumentieren
+
+## Postmark-Account- und Integrationsprüfung (August 2026)
+- [x] Sämtliche Postmark-Codepfade, Absender, Empfänger und Nachrichtentypen erfassen
+- [x] Verfügbare Postmark-Server-, Sender-, Domain- und Versandmetadaten sicher auslesen (API blockiert: vorhandener Server Token ist ungültig)
+- [x] Ergebnisse ohne Offenlegung des API-Tokens dokumentieren und an den Nutzer übergeben
+
+## Postmark-Versand wiederherstellen (August 2026)
+- [x] Gültigen Postmark Server Token sicher als `POSTMARK_API_TOKEN` hinterlegen (entfällt: Anbieterwechsel zu Resend)
+- [x] Postmark-Serverzugriff und Absenderberechtigung verifizieren (entfällt: Anbieterwechsel zu Resend)
+- [x] Kontaktformular-Versand mit kontrollierter Testnachricht end-to-end prüfen (durch Resend-Doppelversand ersetzt)
+- [x] Sicherstellen, dass ein E-Mail-Fehler nicht fälschlich als erfolgreicher Versand dargestellt wird (mit Resend umgesetzt)
+- [x] Vitest-Suite, TypeScript und Produktions-Build nach der Korrektur ausführen (wird unter Resend validiert)
+
+## Migration zu Resend (August 2026)
+- [x] Resend-Domainstatus und erforderliche DNS-Verifizierung prüfen (`kontakt.vogtbestattung.de`, verified, EU `eu-west-1`)
+- [x] `RESEND_API_KEY` und verifizierte Absenderadresse sicher konfigurieren (`webseite@kontakt.vogtbestattung.de`)
+- [x] Postmark-Laufzeitabhängigkeit durch Resend ersetzen; Alt-Abhängigkeiten entfernt
+- [x] Interne Lead-Mail mit sämtlichen Formulardaten an `info@vogtbestattung.de` senden
+- [x] Separate professionelle Eingangsbestätigung an die im Formular angegebene Kundenadresse senden
+- [x] Interne und externe E-Mail mit getrennten Betreffzeilen, Reply-To-Angaben und datensparsamen Inhalten umsetzen
+- [x] UTM-Parameter, GCLID, Einstiegsseite und Referrer sitzungsweit erfassen und mit der internen Lead-Mail übermitteln
+- [x] Resend als Auftragsverarbeiter einschließlich Datenkategorien, USA-Übermittlung, SCC/DPF, Region und Speicherdauer in der Datenschutzerklärung ausweisen
+- [x] SMTP-Fallback und irreführende Formular-Erfolgsmeldung sicher überarbeiten
+- [x] Resend-API-Zugang mit einem nicht versendenden Integrationstest validieren
+- [x] Kontrollierten Doppelversand an VOGT und eine freigegebene Test-Kundenadresse prüfen (beide Testmails an `info@vogtbestattung.de` erfolgreich)
+- [x] TypeScript, Vitest und Produktions-Build vollständig prüfen (17/17 Tests bestanden; Build erfolgreich)
+- [ ] Backup-Inventar, Konfigurationsdokumentation und Archiv auf Resend aktualisieren

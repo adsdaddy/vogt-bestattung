@@ -1,154 +1,139 @@
 /**
- * email.ts — Transactional email helper (Postmark + SMTP fallback)
+ * Transactional contact-form delivery via Resend.
  *
- * Usage:
- *   await sendFormEmail({ subject: "Neue Anfrage von Max Mustermann", body: "Name: Max\nTelefon: 0151..." });
- *   await sendFormEmail({ subject: "...", body: "...", replyTo: "max@example.com" });
- *
- * body format: plain-text "Key: Value" lines. Supports:
- *   - "=== Section Title ===" for section headers
- *   - "Nachricht:" to start a freeform message block
+ * Every valid submission creates two separate messages:
+ * 1. The full lead notification for VOGT Bestattungen.
+ * 2. A data-minimised receipt confirmation for the sender.
  */
 
-import * as postmark from "postmark";
-import nodemailer from "nodemailer";
+import { Resend } from "resend";
+import { COMPANY } from "../shared/company";
+import { ENV } from "./_core/env";
 
-const RECIPIENT  = "info@vogtbestattung.de";
-const FROM_EMAIL = "noreply@adsdaddy.com";
-const FROM_NAME  = "VOGT Bestattungen Website";
+export type ContactAttribution = {
+  source?: string;
+  medium?: string;
+  campaign?: string;
+  term?: string;
+  content?: string;
+  gclid?: string;
+  landingPage?: string;
+  referrer?: string;
+};
 
-// ── HTML email builder ────────────────────────────────────────────────────────
+export type ContactEmailInput = {
+  name: string;
+  phone?: string;
+  email: string;
+  subject: string;
+  message: string;
+  attribution?: ContactAttribution;
+};
 
-function parseFields(body: string): Array<{ type: "section" | "field" | "message"; label?: string; value: string }> {
-  const rows: Array<{ type: "section" | "field" | "message"; label?: string; value: string }> = [];
-  const lines = body.split("\n");
-  let inMessage = false;
-  let messageLines: string[] = [];
+export type ContactEmailResult = {
+  internalSent: boolean;
+  confirmationSent: boolean;
+  internalMessageId?: string;
+  confirmationMessageId?: string;
+};
 
-  for (const raw of lines) {
-    const line = raw.trim();
-    if (!line || line === "---" || line.startsWith("Submitted via") || line.startsWith("Reply to:")) continue;
+type ResendSendResult = {
+  data: { id: string } | null;
+  error: { message?: string } | null;
+};
 
-    if (line.startsWith("===") && line.endsWith("===")) {
-      if (inMessage && messageLines.length) {
-        rows.push({ type: "message", value: messageLines.join("\n") });
-        messageLines = []; inMessage = false;
-      }
-      rows.push({ type: "section", value: line.replace(/===/g, "").trim() });
-      continue;
-    }
+const INTERNAL_RECIPIENT = COMPANY.email;
 
-    if (line === "Nachricht:" || line === "Message:" || line === "Notes:") {
-      inMessage = true; continue;
-    }
-    if (inMessage) {
-      messageLines.push(line); continue;
-    }
-
-    const colonIdx = line.indexOf(":");
-    if (colonIdx > 0) {
-      const label = line.slice(0, colonIdx).trim();
-      const value = line.slice(colonIdx + 1).trim();
-      rows.push({ type: "field", label, value: value || "—" });
-    } else {
-      rows.push({ type: "field", value: line });
-    }
-  }
-  if (inMessage && messageLines.length) {
-    rows.push({ type: "message", value: messageLines.join("\n") });
-  }
-  return rows;
+function esc(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
 }
 
-function esc(s: string): string {
-  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+function cleanHeader(value: string): string {
+  return value.replace(/[\r\n]+/g, " ").trim();
 }
 
-function buildHtml(subject: string, body: string, replyTo?: string): string {
-  const fields = parseFields(body);
-  const now = new Date().toLocaleString("de-DE", { timeZone: "Europe/Berlin", dateStyle: "full", timeStyle: "short" });
+function sender(): string {
+  const name = cleanHeader(ENV.resendFromName || "VOGT Bestattungen Website");
+  return `${name} <${ENV.resendFromEmail}>`;
+}
 
-  const fieldRows = fields.map(f => {
-    if (f.type === "section") {
-      return `<tr><td colspan="2" style="padding:20px 0 8px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#DDAA2A;border-bottom:2px solid rgba(221,170,42,0.3);">${esc(f.value)}</td></tr>`;
-    }
-    if (f.type === "message") {
-      return `<tr>
-        <td valign="top" style="padding:10px 0;width:140px;font-size:13px;font-weight:600;color:#64748b;">Nachricht</td>
-        <td style="padding:12px 16px;font-size:14px;color:#1e293b;line-height:1.7;white-space:pre-wrap;background:#F8FAFC;border-radius:6px;border-left:3px solid #DDAA2A;">${esc(f.value)}</td>
-      </tr>`;
-    }
-    return `<tr>
-      <td valign="top" style="padding:8px 0;width:140px;font-size:13px;font-weight:600;color:#64748b;white-space:nowrap;">${esc(f.label || "")}</td>
-      <td style="padding:8px 0 8px 16px;font-size:14px;color:#1e293b;">${esc(f.value)}</td>
-    </tr>`;
-  }).join("\n");
+function formatAttribution(attribution?: ContactAttribution): string {
+  if (!attribution) return "Keine Kampagnenzuordnung verfügbar";
+  const entries = [
+    ["Quelle", attribution.source],
+    ["Medium", attribution.medium],
+    ["Kampagne", attribution.campaign],
+    ["Suchbegriff", attribution.term],
+    ["Anzeigeninhalt", attribution.content],
+    ["Google Click ID", attribution.gclid],
+    ["Einstiegsseite", attribution.landingPage],
+    ["Referrer", attribution.referrer],
+  ].filter((entry): entry is [string, string] => Boolean(entry[1]));
 
-  const replyBtn = replyTo
-    ? `<a href="mailto:${esc(replyTo)}?subject=Re: ${esc(subject)}" style="display:inline-block;background:#0D1B2A;color:#DDAA2A;font-size:14px;font-weight:600;padding:12px 28px;border-radius:6px;text-decoration:none;margin-top:8px;border:1px solid #DDAA2A;">Anfrage beantworten</a>`
-    : `<a href="mailto:${esc(RECIPIENT)}" style="display:inline-block;background:#0D1B2A;color:#DDAA2A;font-size:14px;font-weight:600;padding:12px 28px;border-radius:6px;text-decoration:none;margin-top:8px;border:1px solid #DDAA2A;">E-Mail öffnen</a>`;
+  return entries.length
+    ? entries.map(([label, value]) => `${label}: ${value}`).join("\n")
+    : "Keine Kampagnenzuordnung verfügbar";
+}
 
-  return `<!DOCTYPE html>
+function internalText(input: ContactEmailInput): string {
+  return [
+    "Neue Anfrage über vogtbestattung.de",
+    "",
+    `Name: ${input.name}`,
+    `Telefon: ${input.phone || "–"}`,
+    `E-Mail: ${input.email}`,
+    `Betreff: ${input.subject}`,
+    "",
+    "Nachricht:",
+    input.message,
+    "",
+    "Kampagnenzuordnung:",
+    formatAttribution(input.attribution),
+  ].join("\n");
+}
+
+function internalHtml(input: ContactEmailInput): string {
+  const now = new Date().toLocaleString("de-DE", {
+    timeZone: "Europe/Berlin",
+    dateStyle: "full",
+    timeStyle: "short",
+  });
+  const attributionRows = formatAttribution(input.attribution)
+    .split("\n")
+    .map(line => `<div style="margin:3px 0;">${esc(line)}</div>`)
+    .join("");
+
+  return `<!doctype html>
 <html lang="de">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>${esc(subject)}</title>
-</head>
-<body style="margin:0;padding:0;font-family:Arial,Helvetica,sans-serif;background:#F0EBE3;">
-  <table width="100%" cellpadding="0" cellspacing="0" style="background:#F0EBE3;padding:40px 16px;">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Neue Website-Anfrage</title></head>
+<body style="margin:0;background:#F0EBE3;font-family:Arial,Helvetica,sans-serif;color:#0D1B2A;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:32px 12px;background:#F0EBE3;">
     <tr><td align="center">
-      <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;">
-
-        <!-- Header -->
-        <tr>
-          <td style="background:#0D1B2A;border-radius:10px 10px 0 0;padding:28px 36px 24px;">
-            <table width="100%" cellpadding="0" cellspacing="0">
-              <tr>
-                <td>
-                  <p style="margin:0 0 4px;color:rgba(221,170,42,0.7);font-size:10px;letter-spacing:3px;text-transform:uppercase;font-weight:700;">VOGT BESTATTUNGEN</p>
-                  <h1 style="margin:0;color:#ffffff;font-size:22px;font-weight:700;line-height:1.3;">${esc(subject)}</h1>
-                </td>
-                <td align="right" valign="top">
-                  <p style="margin:0;color:rgba(221,170,42,0.7);font-size:11px;text-align:right;">Neue Website-Anfrage</p>
-                  <p style="margin:4px 0 0;color:#ffffff;font-size:11px;text-align:right;opacity:0.7;">${esc(now)}</p>
-                </td>
-              </tr>
-            </table>
-          </td>
-        </tr>
-
-        <!-- Alert banner -->
-        <tr>
-          <td style="background:#DDAA2A;padding:10px 36px;">
-            <p style="margin:0;color:#0D1B2A;font-size:13px;font-weight:600;">&#128276; Neue Anfrage über vogtbestattung.de</p>
-          </td>
-        </tr>
-
-        <!-- Body -->
-        <tr>
-          <td style="background:#ffffff;padding:32px 36px;">
-            <table width="100%" cellpadding="0" cellspacing="0">
-              ${fieldRows}
-            </table>
-          </td>
-        </tr>
-
-        <!-- CTA -->
-        <tr>
-          <td style="background:#F8FAFC;padding:24px 36px;border-top:1px solid #E2E8F0;">
-            ${replyBtn}
-            <p style="margin:16px 0 0;color:#64748b;font-size:13px;">Oder anrufen: <a href="tel:+4915566866603" style="color:#0D1B2A;font-weight:600;">015 566 866 603</a></p>
-          </td>
-        </tr>
-
-        <!-- Footer -->
-        <tr>
-          <td style="background:#0D1B2A;border-radius:0 0 10px 10px;padding:16px 36px;">
-            <p style="margin:0;color:rgba(221,170,42,0.6);font-size:11px;">VOGT Bestattungen &nbsp;·&nbsp; vogtbestattung.de &nbsp;·&nbsp; 24/7 erreichbar</p>
-          </td>
-        </tr>
-
+      <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#FFFFFF;border-radius:12px;overflow:hidden;box-shadow:0 8px 32px rgba(13,27,42,.10);">
+        <tr><td style="padding:28px 32px;background:#0D1B2A;color:#FFFFFF;">
+          <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#DDAA2A;font-weight:700;">VOGT Bestattungen</div>
+          <h1 style="margin:8px 0 0;font-size:24px;line-height:1.25;">Neue Website-Anfrage</h1>
+          <div style="margin-top:8px;font-size:12px;color:#CBD5E1;">${esc(now)}</div>
+        </td></tr>
+        <tr><td style="padding:30px 32px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;line-height:1.65;">
+            <tr><td style="width:120px;padding:6px 12px 6px 0;color:#64748B;font-weight:700;">Name</td><td style="padding:6px 0;">${esc(input.name)}</td></tr>
+            <tr><td style="padding:6px 12px 6px 0;color:#64748B;font-weight:700;">Telefon</td><td style="padding:6px 0;">${esc(input.phone || "–")}</td></tr>
+            <tr><td style="padding:6px 12px 6px 0;color:#64748B;font-weight:700;">E-Mail</td><td style="padding:6px 0;"><a href="mailto:${esc(input.email)}" style="color:#0D1B2A;">${esc(input.email)}</a></td></tr>
+            <tr><td style="padding:6px 12px 6px 0;color:#64748B;font-weight:700;">Betreff</td><td style="padding:6px 0;">${esc(input.subject)}</td></tr>
+          </table>
+          <div style="margin-top:24px;padding:18px;background:#FAF8F5;border-left:4px solid #DDAA2A;border-radius:6px;white-space:pre-wrap;font-size:14px;line-height:1.7;">${esc(input.message)}</div>
+          <div style="margin-top:24px;padding-top:18px;border-top:1px solid #E2E8F0;color:#64748B;font-size:12px;line-height:1.6;">
+            <strong style="color:#0D1B2A;">Kampagnenzuordnung</strong>${attributionRows}
+          </div>
+          <a href="mailto:${esc(input.email)}?subject=${encodeURIComponent(`Re: ${input.subject}`)}" style="display:inline-block;margin-top:24px;padding:12px 22px;border-radius:6px;background:#DDAA2A;color:#0D1B2A;text-decoration:none;font-weight:700;">Anfrage beantworten</a>
+        </td></tr>
+        <tr><td style="padding:16px 32px;background:#0D1B2A;color:#CBD5E1;font-size:11px;">VOGT Bestattungen · ${esc(COMPANY.address)} · ${esc(COMPANY.postcode)} ${esc(COMPANY.city)}</td></tr>
       </table>
     </td></tr>
   </table>
@@ -156,75 +141,128 @@ function buildHtml(subject: string, body: string, replyTo?: string): string {
 </html>`;
 }
 
-// ── Postmark ──────────────────────────────────────────────────────────────────
+function confirmationText(input: ContactEmailInput): string {
+  return [
+    `Guten Tag ${input.name},`,
+    "",
+    "vielen Dank für Ihre Nachricht. Ihre Anfrage ist bei VOGT Bestattungen eingegangen.",
+    `Betreff: ${input.subject}`,
+    "",
+    "Wir melden uns so schnell wie möglich persönlich bei Ihnen. In dringenden Fällen erreichen Sie uns jederzeit telefonisch.",
+    "",
+    `${COMPANY.name}`,
+    `${COMPANY.address}, ${COMPANY.postcode} ${COMPANY.city}`,
+    `Telefon: ${COMPANY.phone}`,
+    `E-Mail: ${COMPANY.email}`,
+    `Web: https://${COMPANY.website}`,
+    "",
+    "Diese E-Mail bestätigt ausschließlich den Eingang Ihrer Anfrage. Bitte antworten Sie direkt auf diese Nachricht, wenn Sie Angaben ergänzen möchten.",
+  ].join("\n");
+}
 
-async function sendViaPostmark(opts: { subject: string; body: string; replyTo?: string }): Promise<boolean> {
-  const token = process.env.POSTMARK_API_TOKEN;
-  if (!token) return false;
+function confirmationHtml(input: ContactEmailInput): string {
+  return `<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ihre Anfrage bei VOGT Bestattungen</title></head>
+<body style="margin:0;background:#F0EBE3;font-family:Arial,Helvetica,sans-serif;color:#0D1B2A;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:32px 12px;background:#F0EBE3;">
+    <tr><td align="center">
+      <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#FFFFFF;border-radius:12px;overflow:hidden;box-shadow:0 8px 32px rgba(13,27,42,.10);">
+        <tr><td style="padding:30px 32px;background:#0D1B2A;text-align:center;">
+          <div style="font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:#DDAA2A;font-weight:700;">VOGT Bestattungen</div>
+          <h1 style="margin:10px 0 0;font-family:Georgia,serif;font-weight:400;font-size:28px;line-height:1.25;color:#FFFFFF;">Vielen Dank für Ihre Nachricht</h1>
+        </td></tr>
+        <tr><td style="padding:34px 32px;font-size:15px;line-height:1.75;">
+          <p style="margin:0 0 18px;">Guten Tag ${esc(input.name)},</p>
+          <p style="margin:0 0 18px;">Ihre Anfrage ist sicher bei uns eingegangen. Wir melden uns so schnell wie möglich persönlich bei Ihnen.</p>
+          <div style="margin:22px 0;padding:16px 18px;background:#FAF8F5;border-left:4px solid #DDAA2A;border-radius:6px;"><strong>Ihr Betreff:</strong><br>${esc(input.subject)}</div>
+          <p style="margin:0 0 22px;">In dringenden Fällen sind wir jederzeit telefonisch für Sie erreichbar.</p>
+          <a href="tel:${esc(COMPANY.phoneTel)}" style="display:inline-block;padding:12px 22px;border-radius:6px;background:#DDAA2A;color:#0D1B2A;text-decoration:none;font-weight:700;">${esc(COMPANY.phone)} anrufen</a>
+        </td></tr>
+        <tr><td style="padding:22px 32px;background:#FAF8F5;border-top:1px solid #E8E1D8;font-size:13px;line-height:1.7;color:#475569;">
+          <strong style="color:#0D1B2A;">${esc(COMPANY.name)}</strong><br>
+          ${esc(COMPANY.address)} · ${esc(COMPANY.postcode)} ${esc(COMPANY.city)}<br>
+          <a href="mailto:${esc(COMPANY.email)}" style="color:#0D1B2A;">${esc(COMPANY.email)}</a> · <a href="https://${esc(COMPANY.website)}" style="color:#0D1B2A;">${esc(COMPANY.website)}</a>
+        </td></tr>
+        <tr><td style="padding:14px 32px;background:#0D1B2A;color:#94A3B8;font-size:10px;line-height:1.5;text-align:center;">Diese E-Mail bestätigt ausschließlich den Eingang Ihrer Anfrage. Antworten auf diese Nachricht erreichen VOGT Bestattungen direkt.</td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>`;
+}
+
+async function deliver(
+  resend: Resend,
+  payload: Parameters<Resend["emails"]["send"]>[0],
+  label: "internal" | "confirmation",
+): Promise<{ ok: boolean; id?: string }> {
   try {
-    const client = new postmark.ServerClient(token);
-    const result = await client.sendEmail({
-      From: `${FROM_NAME} <${FROM_EMAIL}>`,
-      To: RECIPIENT,
-      ReplyTo: opts.replyTo || RECIPIENT,
-      Subject: opts.subject,
-      HtmlBody: buildHtml(opts.subject, opts.body, opts.replyTo),
-      TextBody: opts.body,
-      MessageStream: "outbound",
-    });
-    console.log(`[Email/Postmark] Sent: "${opts.subject}" → ${RECIPIENT} (${result.MessageID})`);
-    return true;
-  } catch (err) {
-    console.error("[Email/Postmark] Failed:", err);
-    return false;
+    const result = (await resend.emails.send(payload)) as ResendSendResult;
+    if (result.error || !result.data?.id) {
+      console.error(`[Email/Resend] ${label} failed:`, result.error?.message || "No message ID returned");
+      return { ok: false };
+    }
+    console.log(`[Email/Resend] ${label} sent (${result.data.id})`);
+    return { ok: true, id: result.data.id };
+  } catch (error) {
+    console.error(`[Email/Resend] ${label} failed:`, error);
+    return { ok: false };
   }
 }
 
-// ── SMTP fallback ─────────────────────────────────────────────────────────────
-
-async function sendViaSMTP(opts: { subject: string; body: string; replyTo?: string }): Promise<boolean> {
-  const user = process.env.SMTP_USER;
-  const pass = process.env.SMTP_PASS;
-  if (!user || !pass) return false;
-  const host = process.env.SMTP_HOST || "smtp.gmail.com";
-  const port = parseInt(process.env.SMTP_PORT || "587", 10);
-  try {
-    const transporter = nodemailer.createTransport({ host, port, secure: port === 465, auth: { user, pass }, tls: { rejectUnauthorized: false } });
-    await transporter.sendMail({
-      from: `${FROM_NAME} <${user}>`,
-      to: RECIPIENT,
-      replyTo: opts.replyTo || RECIPIENT,
-      subject: opts.subject,
-      text: opts.body,
-      html: buildHtml(opts.subject, opts.body, opts.replyTo),
-    });
-    console.log(`[Email/SMTP] Sent: "${opts.subject}" → ${RECIPIENT}`);
-    return true;
-  } catch (err) {
-    console.error("[Email/SMTP] Failed:", err);
-    return false;
+export async function sendContactEmails(input: ContactEmailInput): Promise<ContactEmailResult> {
+  if (!ENV.resendApiKey || !ENV.resendFromEmail) {
+    console.error("[Email/Resend] RESEND_API_KEY or RESEND_FROM_EMAIL is not configured");
+    return { internalSent: false, confirmationSent: false };
   }
-}
 
-// ── Public API ────────────────────────────────────────────────────────────────
+  const resend = new Resend(ENV.resendApiKey);
+  const safeSubject = cleanHeader(input.subject).slice(0, 180);
+  const safeName = cleanHeader(input.name).slice(0, 180);
 
-/**
- * Sends an email notification to info@vogtbestattung.de.
- * Tries Postmark first, then SMTP.
- */
-export async function sendFormEmail(opts: {
-  subject: string;
-  body: string;
-  replyTo?: string;
-}): Promise<boolean> {
-  if (process.env.POSTMARK_API_TOKEN) {
-    const sent = await sendViaPostmark(opts);
-    if (sent) return true;
+  const internal = await deliver(
+    resend,
+    {
+      from: sender(),
+      to: [INTERNAL_RECIPIENT],
+      replyTo: input.email,
+      subject: `Neue Anfrage: ${safeSubject} – ${safeName}`,
+      text: internalText(input),
+      html: internalHtml(input),
+      tags: [
+        { name: "form", value: "contact" },
+        { name: "recipient_type", value: "internal" },
+      ],
+    },
+    "internal",
+  );
+
+  if (!internal.ok) {
+    return { internalSent: false, confirmationSent: false };
   }
-  if (process.env.SMTP_USER && process.env.SMTP_PASS) {
-    const sent = await sendViaSMTP(opts);
-    if (sent) return true;
-  }
-  console.warn("[Email] No email provider configured — add POSTMARK_API_TOKEN to enable email delivery.");
-  return false;
+
+  const confirmation = await deliver(
+    resend,
+    {
+      from: sender(),
+      to: [input.email],
+      replyTo: INTERNAL_RECIPIENT,
+      subject: "Ihre Anfrage bei VOGT Bestattungen ist eingegangen",
+      text: confirmationText(input),
+      html: confirmationHtml(input),
+      tags: [
+        { name: "form", value: "contact" },
+        { name: "recipient_type", value: "confirmation" },
+      ],
+    },
+    "confirmation",
+  );
+
+  return {
+    internalSent: true,
+    confirmationSent: confirmation.ok,
+    internalMessageId: internal.id,
+    confirmationMessageId: confirmation.id,
+  };
 }

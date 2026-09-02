@@ -1,120 +1,76 @@
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { appRouter } from "./routers";
 import type { TrpcContext } from "./_core/context";
 
-// Mock the notifyOwner helper so tests don't hit the real notification service
 vi.mock("./_core/notification", () => ({
   notifyOwner: vi.fn().mockResolvedValue(true),
 }));
 
-// Mock the sendFormEmail helper so tests don't hit the real Postmark API
 vi.mock("./email", () => ({
-  sendFormEmail: vi.fn().mockResolvedValue(true),
+  sendContactEmails: vi.fn().mockResolvedValue({ internalSent: true, confirmationSent: true }),
 }));
 
 function createPublicContext(): TrpcContext {
   return {
     user: null,
-    req: {
-      protocol: "https",
-      headers: {},
-    } as TrpcContext["req"],
-    res: {
-      clearCookie: vi.fn(),
-    } as unknown as TrpcContext["res"],
+    req: { protocol: "https", headers: {} } as TrpcContext["req"],
+    res: { clearCookie: vi.fn() } as unknown as TrpcContext["res"],
   };
 }
 
+const validInput = {
+  name: "Max Mustermann",
+  email: "max@example.com",
+  phone: "0700 123456",
+  subject: "Beratungsgespräch",
+  message: "Ich würde gerne einen Termin vereinbaren.",
+  attribution: { source: "google", medium: "cpc", gclid: "test-click-id" },
+};
+
 describe("contact.submit", () => {
-  it("returns success:true for valid input", async () => {
-    const caller = appRouter.createCaller(createPublicContext());
-
-    const result = await caller.contact.submit({
-      name: "Max Mustermann",
-      email: "max@example.com",
-      phone: "0700 123456",
-      subject: "Beratungsgespräch",
-      message: "Ich würde gerne einen Termin vereinbaren.",
-    });
-
-    expect(result).toEqual({ success: true });
+  beforeEach(async () => {
+    const { sendContactEmails } = await import("./email");
+    vi.mocked(sendContactEmails).mockReset();
+    vi.mocked(sendContactEmails).mockResolvedValue({ internalSent: true, confirmationSent: true });
   });
 
-  it("throws a validation error when name is too short", async () => {
+  it("returns confirmation status for a valid submission", async () => {
     const caller = appRouter.createCaller(createPublicContext());
-
-    await expect(
-      caller.contact.submit({
-        name: "A",
-        email: "max@example.com",
-        subject: "Test",
-        message: "Ich würde gerne einen Termin vereinbaren.",
-      })
-    ).rejects.toThrow();
+    await expect(caller.contact.submit(validInput)).resolves.toEqual({ success: true, confirmationSent: true });
   });
 
-  it("throws a validation error when email is invalid", async () => {
+  it("validates name, email and message", async () => {
     const caller = appRouter.createCaller(createPublicContext());
-
-    await expect(
-      caller.contact.submit({
-        name: "Max Mustermann",
-        email: "kein-email",
-        subject: "Test",
-        message: "Ich würde gerne einen Termin vereinbaren.",
-      })
-    ).rejects.toThrow();
+    await expect(caller.contact.submit({ ...validInput, name: "A" })).rejects.toThrow();
+    await expect(caller.contact.submit({ ...validInput, email: "kein-email" })).rejects.toThrow();
+    await expect(caller.contact.submit({ ...validInput, message: "Kurz" })).rejects.toThrow();
   });
 
-  it("throws a validation error when message is too short", async () => {
-    const caller = appRouter.createCaller(createPublicContext());
-
-    await expect(
-      caller.contact.submit({
-        name: "Max Mustermann",
-        email: "max@example.com",
-        subject: "Test",
-        message: "Kurz",
-      })
-    ).rejects.toThrow();
-  });
-
-  it("still returns success:true even when notifyOwner fails (email is primary channel)", async () => {
+  it("still succeeds when the secondary owner notification fails", async () => {
     const { notifyOwner } = await import("./_core/notification");
     vi.mocked(notifyOwner).mockResolvedValueOnce(false);
-
     const caller = appRouter.createCaller(createPublicContext());
-
-    // Email is the primary channel — form always succeeds as long as email was sent
-    const result = await caller.contact.submit({
-      name: "Max Mustermann",
-      email: "max@example.com",
-      subject: "Test",
-      message: "Ich würde gerne einen Termin vereinbaren.",
-    });
-
-    expect(result).toEqual({ success: true });
+    await expect(caller.contact.submit(validInput)).resolves.toEqual({ success: true, confirmationSent: true });
   });
 
-  it("calls sendFormEmail with correct subject and replyTo", async () => {
-    const { sendFormEmail } = await import("./email");
-    vi.mocked(sendFormEmail).mockClear();
-
+  it("passes lead data and attribution to the Resend helper", async () => {
+    const { sendContactEmails } = await import("./email");
     const caller = appRouter.createCaller(createPublicContext());
+    await caller.contact.submit(validInput);
+    expect(sendContactEmails).toHaveBeenCalledWith(validInput);
+  });
 
-    await caller.contact.submit({
-      name: "Leonie Vogt",
-      email: "leonie@example.com",
-      subject: "Erdbestattung",
-      message: "Ich hätte gerne mehr Informationen.",
-    });
+  it("surfaces an error instead of a false success when VOGT delivery fails", async () => {
+    const { sendContactEmails } = await import("./email");
+    vi.mocked(sendContactEmails).mockResolvedValueOnce({ internalSent: false, confirmationSent: false });
+    const caller = appRouter.createCaller(createPublicContext());
+    await expect(caller.contact.submit(validInput)).rejects.toThrow("konnte gerade nicht versendet werden");
+  });
 
-    expect(sendFormEmail).toHaveBeenCalledOnce();
-    expect(sendFormEmail).toHaveBeenCalledWith(
-      expect.objectContaining({
-        replyTo: "leonie@example.com",
-        subject: expect.stringContaining("Leonie Vogt"),
-      })
-    );
+  it("keeps the lead successful while reporting a customer-confirmation failure", async () => {
+    const { sendContactEmails } = await import("./email");
+    vi.mocked(sendContactEmails).mockResolvedValueOnce({ internalSent: true, confirmationSent: false });
+    const caller = appRouter.createCaller(createPublicContext());
+    await expect(caller.contact.submit(validInput)).resolves.toEqual({ success: true, confirmationSent: false });
   });
 });

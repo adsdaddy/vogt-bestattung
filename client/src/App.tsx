@@ -9,6 +9,7 @@ import { lazy, Suspense } from "react";
 import CookieBanner from "./components/CookieBanner";
 import { useAnalyticsConsent } from "./hooks/useAnalyticsConsent";
 import { initGlobalConversionTracking } from "./hooks/useConversionTracking";
+import { captureLeadAttribution } from "./lib/attribution";
 
 // Eagerly loaded: Home is the most critical page (LCP)
 import Home from "./pages/website/Home";
@@ -126,6 +127,7 @@ function App() {
   // Initialize global click listener for tel:/WhatsApp conversion tracking
   useEffect(() => {
     initGlobalConversionTracking();
+    captureLeadAttribution();
   }, []);
   return (
     <HelmetProvider>

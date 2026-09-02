@@ -12,6 +12,7 @@ import { trpc } from "../../lib/trpc";
 import { trackFormSubmission } from "@/hooks/useConversionTracking";
 import CtaSection from "../../components/CtaSection";
 import PageHero from "../../components/PageHero";
+import { getLeadAttribution } from "../../lib/attribution";
 
 function useReveal(delay = 0) {
   const ref = useRef<HTMLDivElement>(null);
@@ -94,7 +95,7 @@ function ConsentGatedMap() {
   );
 }
 
-function SuccessMessage({ phone, phoneTel }: { phone: string; phoneTel: string }) {
+function SuccessMessage({ phone, phoneTel, email, confirmationSent }: { phone: string; phoneTel: string; email: string; confirmationSent: boolean }) {
   return (
     <div
       style={{
@@ -166,7 +167,10 @@ function SuccessMessage({ phone, phoneTel }: { phone: string; phoneTel: string }
           margin: "0 auto 1.75rem",
         }}
       >
-        Wir haben Ihre Anfrage erhalten und melden uns so schnell wie möglich bei Ihnen.
+        Wir haben Ihre Anfrage erhalten und melden uns so schnell wie möglich bei Ihnen.{" "}
+        {confirmationSent
+          ? `Eine Eingangsbestätigung wurde an ${email} gesendet.`
+          : "Die Eingangsbestätigung konnte nicht versendet werden; Ihre Anfrage liegt uns trotzdem vor."}{" "}
         In dringenden Fällen erreichen Sie uns jederzeit telefonisch.
       </p>
 
@@ -204,6 +208,7 @@ function SuccessMessage({ phone, phoneTel }: { phone: string; phoneTel: string }
 
 export default function Kontakt() {
   const [sent, setSent] = useState(false);
+  const [confirmationSent, setConfirmationSent] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
   const [privacyAccepted, setPrivacyAccepted] = useState(false);
   const [form, setForm] = useState({ name: "", phone: "", email: "", subject: "Allgemeine Anfrage", message: "" });
@@ -230,7 +235,12 @@ export default function Kontakt() {
   };
 
   const submitMutation = trpc.contact.submit.useMutation({
-    onSuccess: () => { setSent(true); setErrorMsg(""); trackFormSubmission('contact'); },
+    onSuccess: result => {
+      setConfirmationSent(result.confirmationSent);
+      setSent(true);
+      setErrorMsg("");
+      trackFormSubmission("contact");
+    },
     onError: (err) => { setErrorMsg(err.message || "Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut."); },
   });
 
@@ -240,7 +250,14 @@ export default function Kontakt() {
     // Mark all fields as touched on submit attempt
     setTouched({ name: true, email: true, message: true });
     if (!isFormValid) return;
-    submitMutation.mutate({ name: form.name, phone: form.phone || undefined, email: form.email, subject: form.subject, message: form.message });
+    submitMutation.mutate({
+      name: form.name,
+      phone: form.phone || undefined,
+      email: form.email,
+      subject: form.subject,
+      message: form.message,
+      attribution: getLeadAttribution(),
+    });
   };
 
   return (
@@ -330,7 +347,7 @@ export default function Kontakt() {
           <div ref={useReveal(150)}>
             <p className="section-label mb-6">Nachricht senden</p>
             {sent ? (
-              <SuccessMessage phone={COMPANY.phone} phoneTel={COMPANY.phoneTel} />
+              <SuccessMessage phone={COMPANY.phone} phoneTel={COMPANY.phoneTel} email={form.email} confirmationSent={confirmationSent} />
             ) : (
               <div className="p-8 rounded-2xl" style={{ background: C.white, border: `1px solid ${C.cream}`, boxShadow: "0 4px 24px rgba(13,27,42,0.06)" }}>
                 <form onSubmit={handleSubmit} className="flex flex-col gap-4">

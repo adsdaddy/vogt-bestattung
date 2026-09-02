@@ -9,4 +9,7 @@ export const ENV = {
   forgeApiKey: process.env.BUILT_IN_FORGE_API_KEY ?? "",
   ga4ApiSecret: process.env.GA4_API_SECRET ?? "",
   ga4MeasurementId: process.env.GA4_MEASUREMENT_ID ?? "",
+  resendApiKey: process.env.RESEND_API_KEY ?? "",
+  resendFromEmail: process.env.RESEND_FROM_EMAIL ?? "",
+  resendFromName: process.env.RESEND_FROM_NAME ?? "VOGT Bestattungen Website",
 };

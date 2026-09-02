@@ -1,30 +1,85 @@
-/**
- * email.test.ts — Validates Postmark API token is valid and reachable
- *
- * This test calls the Postmark API to verify the token is valid.
- * It does NOT send a real email — it only checks the server info endpoint.
- */
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { describe, it, expect } from "vitest";
-import * as postmark from "postmark";
+const { sendMock } = vi.hoisted(() => ({ sendMock: vi.fn() }));
 
-describe("Postmark API Token", () => {
-  it("should have POSTMARK_API_TOKEN set", () => {
-    expect(process.env.POSTMARK_API_TOKEN).toBeTruthy();
+vi.mock("resend", () => ({
+  Resend: vi.fn(() => ({
+    emails: { send: sendMock },
+  })),
+}));
+
+import { sendContactEmails } from "./email";
+
+const contact = {
+  name: "Erika Musterfrau",
+  phone: "07021 123456",
+  email: "erika@example.com",
+  subject: "Beratungsgespräch",
+  message: "Ich wünsche einen Rückruf für ein persönliches Gespräch.",
+  attribution: { source: "google", medium: "cpc", campaign: "vogt-search" },
+};
+
+describe("sendContactEmails", () => {
+  beforeEach(() => {
+    sendMock.mockReset();
   });
 
-  it("should be able to connect to Postmark API and verify token", async () => {
-    const token = process.env.POSTMARK_API_TOKEN;
-    if (!token) {
-      throw new Error("POSTMARK_API_TOKEN is not set");
-    }
+  it("sends the complete lead to VOGT and a separate confirmation to the customer", async () => {
+    sendMock
+      .mockResolvedValueOnce({ data: { id: "internal-1" }, error: null })
+      .mockResolvedValueOnce({ data: { id: "confirmation-1" }, error: null });
 
-    const client = new postmark.ServerClient(token);
+    const result = await sendContactEmails(contact);
 
-    // Get server info — lightweight call that validates the token
-    const server = await client.getServer();
-    expect(server).toBeDefined();
-    expect(server.Name).toBeTruthy();
-    console.log(`[Postmark] Connected to server: "${server.Name}"`);
-  }, 15_000); // 15s timeout for network call
+    expect(result).toEqual({
+      internalSent: true,
+      confirmationSent: true,
+      internalMessageId: "internal-1",
+      confirmationMessageId: "confirmation-1",
+    });
+    expect(sendMock).toHaveBeenCalledTimes(2);
+    expect(sendMock).toHaveBeenNthCalledWith(
+      1,
+      expect.objectContaining({
+        to: ["info@vogtbestattung.de"],
+        replyTo: "erika@example.com",
+        subject: expect.stringContaining("Erika Musterfrau"),
+        text: expect.stringContaining("Quelle: google"),
+      }),
+    );
+    expect(sendMock).toHaveBeenNthCalledWith(
+      2,
+      expect.objectContaining({
+        to: ["erika@example.com"],
+        replyTo: "info@vogtbestattung.de",
+        subject: "Ihre Anfrage bei VOGT Bestattungen ist eingegangen",
+      }),
+    );
+    const confirmationPayload = sendMock.mock.calls[1][0];
+    expect(confirmationPayload.text).not.toContain(contact.message);
+  });
+
+  it("does not send a confirmation when the internal lead delivery fails", async () => {
+    sendMock.mockResolvedValueOnce({ data: null, error: { message: "blocked" } });
+
+    const result = await sendContactEmails(contact);
+
+    expect(result).toEqual({ internalSent: false, confirmationSent: false });
+    expect(sendMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("reports a confirmation failure without losing the successful internal lead", async () => {
+    sendMock
+      .mockResolvedValueOnce({ data: { id: "internal-2" }, error: null })
+      .mockResolvedValueOnce({ data: null, error: { message: "customer mailbox rejected" } });
+
+    const result = await sendContactEmails(contact);
+
+    expect(result).toEqual({
+      internalSent: true,
+      confirmationSent: false,
+      internalMessageId: "internal-2",
+      confirmationMessageId: undefined,
+    });
+  });
 });

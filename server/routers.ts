@@ -3,8 +3,9 @@ import { getSessionCookieOptions } from "./_core/cookies";
 import { notifyOwner } from "./_core/notification";
 import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, router } from "./_core/trpc";
+import { TRPCError } from "@trpc/server";
 import { z } from "zod";
-import { sendFormEmail } from "./email";
+import { sendContactEmails } from "./email";
 import { trackContactFormServer } from "./ga4";
 import { blogPosts } from "../drizzle/schema";
 import { desc, eq, and, like, sql } from "drizzle-orm";
@@ -134,8 +135,18 @@ export const appRouter = router({
           name: z.string().min(2, "Name zu kurz"),
           phone: z.string().optional(),
           email: z.string().email("Ungültige E-Mail-Adresse"),
-          subject: z.string().min(1),
-          message: z.string().min(10, "Nachricht zu kurz"),
+          subject: z.string().min(1).max(180),
+          message: z.string().min(10, "Nachricht zu kurz").max(10_000),
+          attribution: z.object({
+            source: z.string().max(200).optional(),
+            medium: z.string().max(200).optional(),
+            campaign: z.string().max(200).optional(),
+            term: z.string().max(200).optional(),
+            content: z.string().max(200).optional(),
+            gclid: z.string().max(300).optional(),
+            landingPage: z.string().max(2_000).optional(),
+            referrer: z.string().max(2_000).optional(),
+          }).optional(),
         })
       )
       .mutation(async ({ input }) => {
@@ -149,24 +160,8 @@ export const appRouter = router({
           input.message,
         ].join("\n");
 
-        // Send email via Postmark to info@vogtbestattung.de
-        const emailBody = [
-          `Name: ${input.name}`,
-          `Telefon: ${input.phone || "–"}`,
-          `E-Mail: ${input.email}`,
-          `Betreff: ${input.subject}`,
-          ``,
-          `Nachricht:`,
-          input.message,
-        ].join("\n");
-
-        // Fire all in parallel — don't block on any
         const [emailSent] = await Promise.allSettled([
-          sendFormEmail({
-            subject: `Neue Anfrage: ${input.subject} – ${input.name}`,
-            body: emailBody,
-            replyTo: input.email,
-          }),
+          sendContactEmails(input),
           notifyOwner({
             title: `Neue Kontaktanfrage: ${input.subject} – ${input.name}`,
             content,
@@ -179,11 +174,18 @@ export const appRouter = router({
           }),
         ]);
 
-        if (emailSent.status === "rejected" || (emailSent.status === "fulfilled" && !emailSent.value)) {
-          console.warn("[Contact] Email delivery failed — check POSTMARK_API_TOKEN");
+        if (emailSent.status === "rejected" || !emailSent.value.internalSent) {
+          console.error("[Contact] Internal Resend delivery failed");
+          throw new TRPCError({
+            code: "INTERNAL_SERVER_ERROR",
+            message: "Ihre Nachricht konnte gerade nicht versendet werden. Bitte versuchen Sie es erneut oder rufen Sie uns direkt an.",
+          });
         }
 
-        return { success: true };
+        return {
+          success: true,
+          confirmationSent: emailSent.value.confirmationSent,
+        };
       }),
   }),
 });
